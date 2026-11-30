@@ -184,6 +184,14 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   ikonu. Tarayıcı sekmesinde ve telefonda "Ana ekrana ekle"de Kemal'in onayladığı yeşil çuha ikonu görünür
   (`public/ikon/`, `public/manifest.webmanifest`). Görsele dokunulmadı, yalnız boyutlandırıldı; iPhone
   boyunda köşeler kenar rengiyle dolu. Oyunda başka bir şey değişmedi.
+- 30 Kasım 2026 (öneri; `ajans/deneme-kupa-papazi`; Kemal onayladı): 16 Kasım'da `?deneme=klasik-kazan`
+  elinde kupa papazının yerinde maça göründüğü şüphesi denetlendi. Hata yok: ne deneme elinin verisinde
+  ne kart çiziminde. Temel yığınlar soldan maça, kupa, karo, sinek; kupa yığını kızda (Q♥) durur, kupa
+  papazı (K♥) 1. sütundadır; soldaki ilk yığının K♠ olması doğru. Bütün deneme ellerindeki (klasik ve
+  Spider) her açık kartın köşe ve orta simgesi, rengi tek tek denetlendi, yanlış yok. Ekranda bir şey
+  değişmedi; bu eşleme ve deneme eli bozulmasın diye test eklendi (`testler/kart.test.ts`). Bilgisayarda
+  390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
+  `docs/ekran-goruntuleri/deneme-papaz-*.png`.
 - Sırada: 9. paket (kartpostal etkinliği); pul görselleri tasarlandıkça tek tek.
 
 ## Paketler
@@ -456,6 +464,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Bitenler
 
+- `?deneme=klasik-kazan` kupa papazı şüphesi denetlendi, hata yok; simge testi eklendi (`ajans/deneme-kupa-papazi`,
+  30 Kasım 2026; Kemal birleştirince kesinleşir).
 - Ayarlar'daki koyulaştırma açıklaması iki oyunu anlatır; klasik eski kuralda kalır (`ajans/ayar-aciklamasi`,
   26 Kasım 2026; Kemal birleştirince kesinleşir).
 - Spider gri kuralı: sıralı dizi gri olmaz (`ajans/spider-gri-kural`, 26 Kasım 2026; Kemal

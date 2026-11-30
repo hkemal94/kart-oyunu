@@ -1,8 +1,20 @@
 {
   "oyun": "Düzada Cards Club",
   "kaynak": "https://hkemal94.github.io/kart-oyunu/",
-  "not": "Oyunun adı Düzada Cards Club (Kemal, 15 Kasım 2026); 'kart-oyunu' depo adı, çalışma adı olarak kalır. Görüntüler bilgisayarda telefon boyutunda (Playwright) alındı; gerçek telefonda değil. Ana ekran, Ben sekmesi ve ince kenarlı masa görüntüleri öneri dalından (ajans/ana-ekran); ana dala birleşince yayındaki oyun da böyle görünür. Eski görüntüler önceki paketlerden, karşılaştırma için duruyor. Günlük mücadele görüntüleri (gunluk-*.png) öneri dalından (ajans/gunluk-mucadele); saat 15 Kasım 2026'ya sabitlendi, takvimdeki yıldızlar yalnız geliştirmede çalışan hazır veriden (?deneme=takvim). Telefon yorumları görüntüleri (yorum-*.png) öneri dalından (ajans/telefon-yorumlari-1); koyu kartlar hazır deneme ellerinde (?deneme=cift, ?deneme=klasik-orta). Kendiliğinden bitirme görüntüleri (bitir-*.png) öneri dalından (ajans/kendiliginden-bitirme); bitmeye yakın el yalnız geliştirmede çalışan hazır veriden (?deneme=klasik-bitir). Hareketler (dağıtma, kayma, akış) yalnız videoda görünür; videolar depoya konmadı. Pul koleksiyonu görüntüleri (pul-*.png) öneri dalından (ajans/pul-koleksiyonu); saat 15 Kasım 2026'ya sabitlendi, kazanılmış pullar yalnız geliştirmede çalışan hazır veriden (?deneme=pullar). Oyunun adı ve koyulaştırma düzeltmesi görüntüleri (ad-*.png) öneri dalından (ajans/kemal-notlari-15-11); koyu kartlar hazır deneme ellerinde (?deneme=klasik-orta, ?deneme=uzun). Sürek Kulübü destesinin arka yüzü görüntüleri (surek-*.png) öneri dalından (ajans/surek-deste-arkalari, 24 Kasım 2026). Ayarlar açıklaması görüntüsü (aciklama-1-ayarlar.png) öneri dalından (ajans/ayar-aciklamasi, 26 Kasım 2026).",
+  "not": "Oyunun adı Düzada Cards Club (Kemal, 15 Kasım 2026); 'kart-oyunu' depo adı, çalışma adı olarak kalır. Görüntüler bilgisayarda telefon boyutunda (Playwright) alındı; gerçek telefonda değil. Ana ekran, Ben sekmesi ve ince kenarlı masa görüntüleri öneri dalından (ajans/ana-ekran); ana dala birleşince yayındaki oyun da böyle görünür. Eski görüntüler önceki paketlerden, karşılaştırma için duruyor. Günlük mücadele görüntüleri (gunluk-*.png) öneri dalından (ajans/gunluk-mucadele); saat 15 Kasım 2026'ya sabitlendi, takvimdeki yıldızlar yalnız geliştirmede çalışan hazır veriden (?deneme=takvim). Telefon yorumları görüntüleri (yorum-*.png) öneri dalından (ajans/telefon-yorumlari-1); koyu kartlar hazır deneme ellerinde (?deneme=cift, ?deneme=klasik-orta). Kendiliğinden bitirme görüntüleri (bitir-*.png) öneri dalından (ajans/kendiliginden-bitirme); bitmeye yakın el yalnız geliştirmede çalışan hazır veriden (?deneme=klasik-bitir). Hareketler (dağıtma, kayma, akış) yalnız videoda görünür; videolar depoya konmadı. Pul koleksiyonu görüntüleri (pul-*.png) öneri dalından (ajans/pul-koleksiyonu); saat 15 Kasım 2026'ya sabitlendi, kazanılmış pullar yalnız geliştirmede çalışan hazır veriden (?deneme=pullar). Oyunun adı ve koyulaştırma düzeltmesi görüntüleri (ad-*.png) öneri dalından (ajans/kemal-notlari-15-11); koyu kartlar hazır deneme ellerinde (?deneme=klasik-orta, ?deneme=uzun). Sürek Kulübü destesinin arka yüzü görüntüleri (surek-*.png) öneri dalından (ajans/surek-deste-arkalari, 24 Kasım 2026). Ayarlar açıklaması görüntüsü (aciklama-1-ayarlar.png) öneri dalından (ajans/ayar-aciklamasi, 26 Kasım 2026). Deneme eli denetimi görüntüleri (deneme-papaz-*.png) öneri dalından (ajans/deneme-kupa-papazi, 30 Kasım 2026); oyunda bir şey değişmedi.",
   "goruntuler": [
+    {
+      "dosya": "deneme-papaz-1-masa.png",
+      "baslik": "?deneme=klasik-kazan: temeller soldan maça (K♠), kupa (Q♥), karo (K♦), sinek (K♣); kupa papazı (K♥) 1. sütunda. Kart simgeleri doğru (30 Kasım denetimi)",
+      "tarih": "2026-11-30",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "deneme-papaz-2-cift-dokunus.png",
+      "baslik": "?deneme=klasik-kazan: kupa papazına çift dokununca kupa yığınına gider (K♥), oyun biter",
+      "tarih": "2026-11-30",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
     {
       "dosya": "aciklama-1-ayarlar.png",
       "baslik": "Ayarlar → Masa: 'Oynanamayan kartları koyulaştır' açıklaması iki oyunu ayrı anlatır (Spider yeni kural, klasik eski kural; Kemal, 26 Kasım)",
