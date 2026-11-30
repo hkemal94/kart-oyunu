@@ -9,7 +9,9 @@
 // - cift: Spider, 2 renk (Kemal'in telefon yorumları, 15 Kasım). 8♥'ye çift dokununca 9♠ yerine
 //   9♥'nin altına kayar (aynı takım önce); 5♠'ye çift dokununca gidecek yer yok, sallanır. Masada
 //   oynanamayan kartlar koyu.
-// - klasik-kazan: klasik solitaire, 51 kart temelde; papaza çift dokununca oyun biter.
+// - klasik-kazan: klasik solitaire, 51 kart temelde; papaza çift dokununca oyun biter. Temeller soldan
+//   maça, kupa, karo, sinek: kupa yığını kızda (Q♥) durur, kupa papazı (K♥) 1. sütunda; soldaki ilk
+//   yığının K♠ olması doğru (testler/kart.test.ts).
 // - klasik-orta: klasik solitaire, 3 kart çekme; hep aynı el, ipucunun ilk önerisiyle 40 hamle oynanmış.
 // - klasik-bitir: klasik solitaire, bitmeye yakın el (4. paket, kendiliğinden bitirme): deste ve açılan
 //   kartlar boş, sütunlardaki 30 kartın hepsi açık; masada "Bitir" düğmesi görünür.
@@ -17,9 +19,9 @@
 // - pullar: pul koleksiyonu için hazır yıldızlar (aşağıda pulDenemesi).
 
 import type { Kart, RenkSayisi } from './kart';
-import { karistir, spiderKartlari, type SpiderMasasi } from './spider';
-import { cek, ipuclari, klondikeDagit, tasi, TEMEL_TAKIMLARI, type KlondikeMasasi } from './klondike';
-import { ayinGunSayisi, oncekiAy, tarihOku, tarihYaz, type GunlukKaydi } from '../oyun/gunluk';
+import { karistir, spiderKartlari, type SpiderMasasi } from './spider.ts';
+import { cek, ipuclari, klondikeDagit, tasi, TEMEL_TAKIMLARI, type KlondikeMasasi } from './klondike.ts';
+import { ayinGunSayisi, oncekiAy, tarihOku, tarihYaz, type GunlukKaydi } from '../oyun/gunluk.ts';
 
 export type DenemeTuru = 'kazan' | 'dizi' | 'uzun' | 'cift';
 
