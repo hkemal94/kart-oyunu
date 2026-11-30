@@ -6,6 +6,7 @@ yazılır; kaynağı Kemal'e sorulmadan eklenmez.
 | Ne | Nerede | Kaynak | Lisans |
 |---|---|---|---|
 | Poppins yazı tipi (400 ve 600) | bütün ekranlar | `@fontsource/poppins` paketi (https://fontsource.org/fonts/poppins) | SIL Open Font License 1.1 |
+| Uygulama ikonu (`public/ikon/`, `public/favicon.ico`; 1024, 512, 192, iPhone için 180, sekme için 32 ve 16) | tarayıcı sekmesi, "Ana ekrana ekle" | Kemal'in onayladığı ikon (Antigravity'de üretildi; Kemal 30 Kasım 2026: "uygun görünüyor, kullanabiliriz"); görsel değiştirilmedi, yalnız boyutlandırıldı; iPhone boyunda saydam köşeler kenar rengiyle (#1C4330) dolduruldu | Kemal'in |
 | Sürek Kulübü destesi arka yüzü, 1. set lacivert-kiremit ve 2. set ege-kırmızı (`src/assets/surek-arka-1.webp`, `surek-arka-2.webp`; 480x670) | kapalı kartlar (Sürek Kulübü destesi seçiliyken) | Kems Ajans, kodla çizildi, 24 Kasım 2026 | Kemal'in |
 
 Kartların ön yüzü, sade destenin arka yüzü ve masa kodla çiziliyor (yer tutucu). Sürek Kulübü destesinin

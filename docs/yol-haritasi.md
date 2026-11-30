@@ -180,6 +180,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   altındaki, klasik solitaire'de hiçbir yere gidemeyen kartlar koyu" (İngilizcesi de; telefon
   boyutunda iki satıra sığsın diye kısaldı). Klasikte koyulaştırma eski kuralda kalır; oyunda başka bir şey değişmedi. Ekran görüntüsü:
   `docs/ekran-goruntuleri/aciklama-1-ayarlar.png`.
+- 1 Aralık 2026 (öneri; `ajans/uygulama-ikonu`; Kemal 30 Kasım: "uygun görünüyor, kullanabiliriz"): uygulama
+  ikonu. Tarayıcı sekmesinde ve telefonda "Ana ekrana ekle"de Kemal'in onayladığı yeşil çuha ikonu görünür
+  (`public/ikon/`, `public/manifest.webmanifest`). Görsele dokunulmadı, yalnız boyutlandırıldı; iPhone
+  boyunda köşeler kenar rengiyle dolu. Oyunda başka bir şey değişmedi.
 - Sırada: 9. paket (kartpostal etkinliği); pul görselleri tasarlandıkça tek tek.
 
 ## Paketler
