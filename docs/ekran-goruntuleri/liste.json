@@ -1,7 +1,7 @@
 {
   "oyun": "Düzada Cards Club",
   "kaynak": "https://hkemal94.github.io/kart-oyunu/",
-  "not": "Oyunun adı Düzada Cards Club (Kemal, 15 Kasım 2026); 'kart-oyunu' depo adı, çalışma adı olarak kalır. Görüntüler bilgisayarda telefon boyutunda (Playwright) alındı; gerçek telefonda değil. Ana ekran, Ben sekmesi ve ince kenarlı masa görüntüleri öneri dalından (ajans/ana-ekran); ana dala birleşince yayındaki oyun da böyle görünür. Eski görüntüler önceki paketlerden, karşılaştırma için duruyor. Günlük mücadele görüntüleri (gunluk-*.png) öneri dalından (ajans/gunluk-mucadele); saat 15 Kasım 2026'ya sabitlendi, takvimdeki yıldızlar yalnız geliştirmede çalışan hazır veriden (?deneme=takvim). Telefon yorumları görüntüleri (yorum-*.png) öneri dalından (ajans/telefon-yorumlari-1); koyu kartlar hazır deneme ellerinde (?deneme=cift, ?deneme=klasik-orta). Kendiliğinden bitirme görüntüleri (bitir-*.png) öneri dalından (ajans/kendiliginden-bitirme); bitmeye yakın el yalnız geliştirmede çalışan hazır veriden (?deneme=klasik-bitir). Hareketler (dağıtma, kayma, akış) yalnız videoda görünür; videolar depoya konmadı. Pul koleksiyonu görüntüleri (pul-*.png) öneri dalından (ajans/pul-koleksiyonu); saat 15 Kasım 2026'ya sabitlendi, kazanılmış pullar yalnız geliştirmede çalışan hazır veriden (?deneme=pullar). Oyunun adı ve koyulaştırma düzeltmesi görüntüleri (ad-*.png) öneri dalından (ajans/kemal-notlari-15-11); koyu kartlar hazır deneme ellerinde (?deneme=klasik-orta, ?deneme=uzun). Sürek Kulübü destesinin arka yüzü görüntüleri (surek-*.png) öneri dalından (ajans/surek-deste-arkalari, 24 Kasım 2026). Ayarlar açıklaması görüntüsü (aciklama-1-ayarlar.png) öneri dalından (ajans/ayar-aciklamasi, 26 Kasım 2026). Deneme eli denetimi görüntüleri (deneme-papaz-*.png) öneri dalından (ajans/deneme-kupa-papazi, 30 Kasım 2026); oyunda bir şey değişmedi.",
+  "not": "Oyunun adı Düzada Cards Club (Kemal, 15 Kasım 2026); 'kart-oyunu' depo adı, çalışma adı olarak kalır. Görüntüler bilgisayarda telefon boyutunda (Playwright) alındı; gerçek telefonda değil. Ana ekran, Ben sekmesi ve ince kenarlı masa görüntüleri öneri dalından (ajans/ana-ekran); ana dala birleşince yayındaki oyun da böyle görünür. Eski görüntüler önceki paketlerden, karşılaştırma için duruyor. Günlük mücadele görüntüleri (gunluk-*.png) öneri dalından (ajans/gunluk-mucadele); saat 15 Kasım 2026'ya sabitlendi, takvimdeki yıldızlar yalnız geliştirmede çalışan hazır veriden (?deneme=takvim). Telefon yorumları görüntüleri (yorum-*.png) öneri dalından (ajans/telefon-yorumlari-1); koyu kartlar hazır deneme ellerinde (?deneme=cift, ?deneme=klasik-orta). Kendiliğinden bitirme görüntüleri (bitir-*.png) öneri dalından (ajans/kendiliginden-bitirme); bitmeye yakın el yalnız geliştirmede çalışan hazır veriden (?deneme=klasik-bitir). Hareketler (dağıtma, kayma, akış) yalnız videoda görünür; videolar depoya konmadı. Pul koleksiyonu görüntüleri (pul-*.png) öneri dalından (ajans/pul-koleksiyonu); saat 15 Kasım 2026'ya sabitlendi, kazanılmış pullar yalnız geliştirmede çalışan hazır veriden (?deneme=pullar). Oyunun adı ve koyulaştırma düzeltmesi görüntüleri (ad-*.png) öneri dalından (ajans/kemal-notlari-15-11); koyu kartlar hazır deneme ellerinde (?deneme=klasik-orta, ?deneme=uzun). Sürek Kulübü destesinin arka yüzü görüntüleri (surek-*.png) öneri dalından (ajans/surek-deste-arkalari, 24 Kasım 2026). Ayarlar açıklaması görüntüsü (aciklama-1-ayarlar.png) öneri dalından (ajans/ayar-aciklamasi, 26 Kasım 2026). Deneme eli denetimi görüntüleri (deneme-papaz-*.png) öneri dalından (ajans/deneme-kupa-papazi, 30 Kasım 2026); oyunda bir şey değişmedi. Onaylı pul görüntüleri (pul-3..6) öneri dalından (ajans/onayli-pullar, 1 Aralık 2026); pul-3, 4, 5'te saat 2 Nisan 2027'ye alındı, görseli olan 12 pulun ayları yalnız geliştirmede çalışan hazır veriden (?deneme=pullar-onayli); pul-6 bugünün tarihiyle ?deneme=pullar.",
   "goruntuler": [
     {
       "dosya": "deneme-papaz-1-masa.png",
@@ -464,6 +464,30 @@
       "dosya": "gri-1-spider-sirali-dizi.png",
       "baslik": "Spider: aynı takım sıralı diziler açık renkte, gidecek yeri olmasa da; yalnız sırayı bozan kartın altında kalanlar gri (Kemal, 26 Kasım)",
       "tarih": "2026-11-26",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "pul-3-koleksiyon-onayli.png",
+      "baslik": "Pul koleksiyonu, 2027: Ocak–Mart pulları ve çeyreğin büyük pulu kendi resimleriyle; Nisan soluk (kazanılmadı), sonraki aylar kilitli",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "pul-4-koleksiyon-2026.png",
+      "baslik": "Pul koleksiyonu, 2026: Ocak–Mart ve Ekim–Aralık pulları ve büyük pulları resimli; Nisan–Eylül kazanılmadı, soluk yer tutucu",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "pul-5-ben-oduller.png",
+      "baslik": "Ben → Ödüller: 'Pul koleksiyonu' kartında son kazanılan üç pulun resmi",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "pul-6-koleksiyon-bugun.png",
+      "baslik": "Bugünün tarihiyle (?deneme=pullar): Ocak–Mart resimli; Mayıs ve Ağustos kazanıldı ama resmi henüz yok, yer tutucu çerçeve",
+      "tarih": "2026-12-01",
       "cihaz": "telefon (dikey, 390x844)"
     }
   ]

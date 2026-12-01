@@ -159,3 +159,13 @@ export function pulDenemesi(bugun: string): GunlukKaydi {
   }
   return { yildizlar: yildizlar.filter((t) => t <= bugun) };
 }
+
+// Onaylı pullar (?deneme=pullar-onayli): görseli olan 12 pulun ayları tamam (2026 Ocak–Mart, Ekim–Aralık;
+// 2027 Ocak–Mart); arada kalan aylar boş, kazanılmamış hâli de görünsün. Bugünden sonraki günler yazılmaz
+// (bütün pulları görmek için tarayıcının tarihi Nisan 2027'ye alınır). Yalnız geliştirmede.
+export function onayliPulDenemesi(bugun: string): GunlukKaydi {
+  const yildizlar: string[] = [];
+  const aylar: [number, number][] = [[2026, 1], [2026, 2], [2026, 3], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3]];
+  for (const [yil, ay] of aylar) for (let g = 1; g <= ayinGunSayisi(yil, ay); g++) yildizlar.push(tarihYaz(yil, ay, g));
+  return { yildizlar: yildizlar.filter((t) => t <= bugun) };
+}

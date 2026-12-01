@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ceyrekTamamMi, pulDurumu } from '../src/pul/seri.ts';
-import { pulGorseli } from '../src/pul/pullar.ts';
+import { existsSync } from 'node:fs';
+import { PUL_GORSELLERI, pulGorseli } from '../src/pul/pullar.ts';
 import { tamamlananAylar, ayinGunSayisi, tarihYaz } from '../src/oyun/gunluk.ts';
 
 const tumAy = (yil: number, ay: number) => Array.from({ length: ayinGunSayisi(yil, ay) }, (_, i) => tarihYaz(yil, ay, i + 1));
@@ -54,6 +55,14 @@ test('kart oyununun girdisi: yıldızlı günlerden kazanılan aylar; eski rozet
 });
 
 test('görseli olmayan pul yer tutucuyla çizilir', () => {
-  assert.equal(pulGorseli('2026-01'), null);
-  assert.equal(pulGorseli('2026-Q1'), null);
+  assert.equal(pulGorseli('2026-04'), null);
+  assert.equal(pulGorseli('2026-Q2'), null);
+});
+
+test('onaylı 12 pulun görseli kayıtta ve dosyası var', () => {
+  assert.equal(pulGorseli('2026-01'), 'pullar/2026-01.webp');
+  assert.equal(pulGorseli('2027-Q1'), 'pullar/2027-Q1.webp');
+  const yollar = Object.values(PUL_GORSELLERI).filter((y): y is string => !!y);
+  assert.equal(yollar.length, 12);
+  for (const y of yollar) assert.ok(existsSync(new URL(`../public/${y}`, import.meta.url)), y);
 });
