@@ -3,6 +3,7 @@ import { Pul } from '../pul/Pul';
 import { ayAnahtari } from '../pul/seri';
 import { m, type MetinAnahtari } from '../metinler';
 import { YildizSimgesi } from './masaOrtak';
+import { EtkinlikKarti } from './Etkinlik';
 import {
   aydakiYildizlar,
   ayinGunSayisi,
@@ -79,7 +80,7 @@ export const zorlukSec = (s: SonSecim) => (s.oyun === 'spider' ? s.renk : s.cekm
 // iki yanında aylar arası oklar; altında ayın adı ve yıldız sayısı, Pazartesi'den başlayan takvim.
 // Günler yuvarlak: kazanılan gün krem daire içinde kiremit yıldız, bugün kiremit dolu daire, geçmiş
 // gün krem rakam, gelecek gün soluk. Altta seçili günün oyunu ve zorluğu tek satır (dokununca
-// seçenekler açılır) ve tam genişlik "Oyna". Kartpostal etkinliği (9. paket) "Yakında".
+// seçenekler açılır) ve tam genişlik "Oyna". En altta kulüp etkinliği kartı (9. paket).
 
 interface TakvimOzellik {
   gorulenAy: { yil: number; ay: number };
@@ -89,9 +90,10 @@ interface TakvimOzellik {
   secim: SonSecim; // günlük mücadelenin son oyun ve zorluk seçimi
   secimDegistir: (s: Partial<SonSecim>) => void;
   oyna: (el: GunlukEl) => void;
+  etkinlikAc: () => void; // kulüp etkinliği ekranı (9. paket)
 }
 
-export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, secimDegistir, oyna }: TakvimOzellik) {
+export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, secimDegistir, oyna, etkinlikAc }: TakvimOzellik) {
   const bugun = tarihtenBugun();
   const kayit = gunlukOku(localStorage);
   const yarim = gunlukYarimElOku(localStorage);
@@ -256,10 +258,7 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
         )}
       </section>
 
-      <div className="ana-kart kapali gunluk-etkinlik" aria-disabled="true">
-        <span className="ana-kart-ad">{m('ana.etkinlik')}</span>
-        <small>{m('ana.yakinda')}</small>
-      </div>
+      <EtkinlikKarti ac={etkinlikAc} sinif="gunluk-etkinlik" />
     </main>
   );
 }
@@ -271,11 +270,6 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
 export const TakvimSimgesi = () => (
   <svg className="simge ana-kart-simge" viewBox="0 0 16 16" aria-hidden="true">
     <path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5V5M10.5 2.5V5" />
-  </svg>
-);
-export const KartpostalSimgesi = () => (
-  <svg className="simge ana-kart-simge" viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M1.5 3.5h13v9h-13zM9.5 6h3v2.5h-3zM3.5 6.5h4M3.5 9h4M3.5 11h3" />
   </svg>
 );
 

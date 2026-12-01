@@ -6,8 +6,18 @@ export type Dil = 'tr' | 'en';
 export const DILLER: Dil[] = ['tr', 'en'];
 // Desteler (belge 4): Sürek Kulübü destesi ücretsiz ve varsayılan (Kemal, 14 Kasım), sade deste
 // ücretsiz. Sürek destesinin şimdilik yalnız arka yüzü var (24 Kasım); ön yüzü sade deste gibi.
-export type Deste = 'surek' | 'sade';
+// Kulüp etkinliğiyle açılan kart arkaları (Kemal, 1 Aralık 2026) "etkinlik-{no}" diye saklanır; hangisinin
+// açık olduğu etkinlik kaydında (src/oyun/etkinlik.ts). Açılmamış arka seçiliyse açılışta Sürek'e döner (Uygulama).
+export type Deste = 'surek' | 'sade' | `etkinlik-${number}`;
 export const DESTELER: Deste[] = ['surek', 'sade'];
+export const etkinlikArkasi = (no: number): Deste => `etkinlik-${no}`;
+// Arka bir etkinlik arkasıysa etkinliğin numarası, değilse null
+export function etkinlikNo(d: string): number | null {
+  const e = /^etkinlik-([1-9]\d{0,2})$/.exec(d);
+  return e ? Number(e[1]) : null;
+}
+export const desteMi = (d: unknown): d is Deste =>
+  typeof d === 'string' && (DESTELER.includes(d as Deste) || etkinlikNo(d) !== null);
 // Sürek destesi gelmeden önce saklanan "sade" bir seçim değildi (tek seçenekti). Bu sürüm
 // işaretiyle saklanmamış kayıtta deste varsayılana (Sürek) döner.
 const DESTE_SURUMU = 2;
@@ -63,7 +73,7 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
       koyulastir: evetHayir('koyulastir'),
       dil: DILLER.includes(v.dil as Dil) ? (v.dil as Dil) : null,
       deste:
-        v.desteSurumu === DESTE_SURUMU && DESTELER.includes(v.deste as Deste) ? (v.deste as Deste) : VARSAYILAN_AYARLAR.deste,
+        v.desteSurumu === DESTE_SURUMU && desteMi(v.deste) ? v.deste : VARSAYILAN_AYARLAR.deste,
     };
   } catch {
     return { ...VARSAYILAN_AYARLAR };

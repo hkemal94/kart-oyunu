@@ -1,0 +1,303 @@
+// Kulüp etkinliği (yol haritası 9; belge 8.2; Kemal'in 8 cevabı, 1 Aralık 2026). Kurallar ekrandan
+// ayrı; testleri testler/etkinlik.test.ts. Bu dosya ekrana dokunmaz.
+//
+// Kemal'in kararları (1 Aralık):
+// - Adı "Kulüp etkinliği" / "Club event". Etkinlikler ekranda yalnız sırasıyla anılır (Kulüp etkinliği 1, 2…).
+// - Her etkinlik bir kart arkası açar. Önce yedi kartpostal yeri (belgedeki sırayla), sonra 12 paket deste.
+// - Izgara 4×5 = 20 kare. Kazanılan el bir kare açar; kayıpta ceza yok.
+// - Izgarayı bitiren beklemeden sıradaki etkinliğe geçer (etkinlik günlük değil).
+// - Karelerde Spider ve klasik solitaire karışık; renk zorluğu söyler (kolay krem, orta Sessiz Bej, zor kiremit;
+//   karede 1, 2, 3 nokta da).
+// - Her etkinlik 14 gün (ayarlar.json → etkinlik.gun).
+// - Süresi biten etkinlik (Kemal, 1 Aralık; throwback yerine): geçmiş etkinlikler süresiz açık kalır,
+//   yalnız bedeli iki kat: 14 gün bitince kalan her kare iki kazanılmış el ister (20 karenin 12'si
+//   açıldıysa kalan 8 kare 16 el). Hiç başlanmamış geçmiş etkinlik 20 × 2 = 40 el. Süresi içinde
+//   açılan kareler açık kalır.
+//
+// DENEME (Kemal onaylamadı): ilk etkinlik oyuncu oyunu ilk açtığında başlar (ilkAcilis); karelerdeki
+// kolay / orta / zor sayıları (ayarlar.json → etkinlik) ve zorluk ↔ oyun eşlemesi (ZORLUK_OYUNLARI);
+// 12 destenin sırası (belgedeki yazılış sırası).
+
+import { ayarSayisi } from './ayarOku.ts';
+import { tohumluRastgele } from './gunluk.ts';
+import { yarimElOku, yarimElSil, yarimElYaz, type Depo, type YarimEl } from './yarimEl.ts';
+
+// ---------------------------------------------------------------------------------------------
+// Etkinlikler. Konu yalnız kod içinde: ekranda etkinliğin sıra numarası yazar. Kartpostal yerleri Kemal'in
+// 15 Kasım seçimi (belge 8.2); metin dosyasındaki adları ekranda küçük "konu" satırı olarak görünür.
+// Destelerin adı [Kemal] olduğu için ekranda konu yazmaz.
+
+export interface Etkinlik {
+  no: number; // 1'den başlar; ekranda "Kulüp etkinliği {no}"
+  konu: string; // kod içi kimlik
+  konuYazisi: boolean; // metin dosyasında "etkinlik.konu.{no}" var mı (yalnız Kemal'in seçtiği yer adları)
+}
+
+const YERLER = ['iskele', 'liman', 'stadyum', 'ciftlik', 'merkez', 'tepe', 'sahil'];
+// 12 paket deste (belge 4.2): beş mahallenin her biri için iki deste, sonra iki renk destesi. Sıra DENEME.
+const DESTELER = ['liman', 'iskele', 'ciftlik', 'merkez', 'stadyum'].flatMap((m) => [`deste-${m}-1`, `deste-${m}-2`]).concat(['deste-renk-1', 'deste-renk-2']);
+
+export const ETKINLIKLER: Etkinlik[] = [
+  ...YERLER.map((y) => ({ konu: `kartpostal-${y}`, konuYazisi: true })),
+  ...DESTELER.map((d) => ({ konu: d, konuYazisi: false })),
+].map((e, i) => ({ ...e, no: i + 1 }));
+
+export const ETKINLIK_SAYISI = ETKINLIKLER.length;
+
+// ---------------------------------------------------------------------------------------------
+// Izgara: 4 sütun × 5 satır (Kemal). Kare sırası soldan sağa, yukarıdan aşağıya.
+
+export const SUTUN = 4;
+export const SATIR = 5;
+export const KARE_SAYISI = SUTUN * SATIR;
+
+export type Zorluk = 'kolay' | 'orta' | 'zor';
+export const ZORLUKLAR: Zorluk[] = ['kolay', 'orta', 'zor'];
+export const NOKTA: Record<Zorluk, number> = { kolay: 1, orta: 2, zor: 3 };
+
+export interface Kare {
+  zorluk: Zorluk;
+  oyun: 'spider' | 'klasik';
+  oyunZorluk: number; // Spider: renk sayısı (1/2/4); klasik: çekme (1/3)
+}
+
+// Zorluk ↔ oyun (DENEME, Kemal onaylamadı): kolay Spider 1 renk ya da klasik 1 kart; orta Spider 2 renk
+// ya da klasik 3 kart; zor Spider 4 renk.
+export const ZORLUK_OYUNLARI: Record<Zorluk, { oyun: Kare['oyun']; oyunZorluk: number }[]> = {
+  kolay: [
+    { oyun: 'spider', oyunZorluk: 1 },
+    { oyun: 'klasik', oyunZorluk: 1 },
+  ],
+  orta: [
+    { oyun: 'spider', oyunZorluk: 2 },
+    { oyun: 'klasik', oyunZorluk: 3 },
+  ],
+  zor: [{ oyun: 'spider', oyunZorluk: 4 }],
+};
+
+// Bir ızgarada kaç kolay, orta, zor kare (DENEME; ayarlar.json → etkinlik). Toplam 20'yi tutmazsa
+// fazlası zordan, ortadan kesilir; eksiği kolay kareyle dolar.
+export function zorlukSayilari(oku = ayarSayisi): Record<Zorluk, number> {
+  const tam = (v: number) => Math.max(0, Math.floor(v));
+  const zor = Math.min(KARE_SAYISI, tam(oku('etkinlik', 'zor', 4)));
+  const orta = Math.min(KARE_SAYISI - zor, tam(oku('etkinlik', 'orta', 8)));
+  const kolay = KARE_SAYISI - zor - orta;
+  return { kolay, orta, zor };
+}
+
+// Etkinliğin kareleri: etkinlik numarasından türeyen sabit karıştırma; her telefonda aynı ızgara.
+export function kareler(no: number, sayilar = zorlukSayilari()): Kare[] {
+  const r = tohumluRastgele(0x9e3779b1 ^ (no * 2654435761));
+  const liste: Zorluk[] = ZORLUKLAR.flatMap((z) => Array.from({ length: sayilar[z] }, () => z));
+  for (let i = liste.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [liste[i], liste[j]] = [liste[j], liste[i]];
+  }
+  return liste.map((zorluk) => {
+    const secenek = ZORLUK_OYUNLARI[zorluk];
+    return { zorluk, ...secenek[Math.floor(r() * secenek.length)] };
+  });
+}
+
+// ---------------------------------------------------------------------------------------------
+// Kayıt. Telefonun tarayıcısında saklanır.
+
+export interface EtkinlikKaydi {
+  ilk: number | null; // ilk etkinliğin başladığı an (ms); DENEME: oyunun ilk açılışı
+  acilan: Record<string, number[]>; // etkinlik no → açılan kareler (ne zaman açıldığına bakmadan)
+  sonradan: Record<string, number[]>; // etkinlik no → süresi bittikten sonra (iki elle) açılan kareler
+  yarim: Record<string, number[]>; // etkinlik no → süresi bittikten sonra iki elin biri kazanılmış kareler
+  biten: Record<string, number>; // etkinlik no → ızgaranın bittiği an (ms); kart arkası açıldı
+}
+
+export const ETKINLIK_ANAHTARI = 'kartOyunu.etkinlik';
+export const bosEtkinlik = (): EtkinlikKaydi => ({ ilk: null, acilan: {}, sonradan: {}, yarim: {}, biten: {} });
+
+const anMi = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
+const noMu = (k: string) => /^\d+$/.test(k) && Number(k) >= 1 && Number(k) <= ETKINLIK_SAYISI;
+
+export function etkinlikOku(depo: Pick<Depo, 'getItem'>): EtkinlikKaydi {
+  try {
+    const v = JSON.parse(depo.getItem(ETKINLIK_ANAHTARI) ?? 'null') as Partial<EtkinlikKaydi> | null;
+    if (!v || typeof v !== 'object') return bosEtkinlik();
+    const liste = (ham: unknown) => {
+      const sonuc: Record<string, number[]> = {};
+      for (const [k, l] of Object.entries((ham ?? {}) as Record<string, unknown>)) {
+        if (!noMu(k) || !Array.isArray(l)) continue;
+        sonuc[k] = [...new Set(l.filter((i) => Number.isInteger(i) && i >= 0 && i < KARE_SAYISI))].sort((a, b) => a - b);
+      }
+      return sonuc;
+    };
+    const acilan = liste(v.acilan);
+    // Sonradan açılan kare açılanların içindedir; yarım kare açılmamıştır
+    const sonradan = Object.fromEntries(Object.entries(liste(v.sonradan)).map(([k, l]) => [k, l.filter((i) => acilan[k]?.includes(i))]));
+    const yarim = Object.fromEntries(Object.entries(liste(v.yarim)).map(([k, l]) => [k, l.filter((i) => !acilan[k]?.includes(i))]));
+    const biten: Record<string, number> = {};
+    for (const [k, t] of Object.entries(v.biten ?? {})) if (noMu(k) && anMi(t)) biten[k] = t;
+    return { ilk: anMi(v.ilk) ? v.ilk : null, acilan, sonradan, yarim, biten };
+  } catch {
+    return bosEtkinlik();
+  }
+}
+
+export function etkinlikYaz(depo: Pick<Depo, 'setItem'>, k: EtkinlikKaydi): void {
+  try {
+    depo.setItem(ETKINLIK_ANAHTARI, JSON.stringify(k));
+  } catch {
+    // saklama kapalıysa ilerleme yalnız bu açılışta durur
+  }
+}
+
+// İlk açılış (DENEME kuralı): kayıtta başlangıç yoksa şimdi yazılır. Bir kez çalışır.
+export function ilkAcilis(k: EtkinlikKaydi, simdi: number): EtkinlikKaydi {
+  return k.ilk === null ? { ...k, ilk: simdi } : k;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Etkinlik takvimi (tek yer). Her etkinlik başladığı andan 14 gün sürer; ızgara erken biterse sıradaki
+// hemen başlar, bitmezse süre dolunca sıradaki başlar. Süresi biten etkinlik "geçmiş" olur: süresiz
+// oynanır, kalan her kare iki el ister (Kemal, 1 Aralık).
+
+export const GUN_MS = 24 * 60 * 60 * 1000;
+export const etkinlikGunu = () => ayarSayisi('etkinlik', 'gun', 14); // Kemal, 1 Aralık
+
+export type DonemDurumu = 'bitti' | 'gecmis' | 'etkin';
+
+export interface Donem {
+  no: number; // etkinlik
+  baslangic: number; // ms
+  bitis: number; // süre dolumu (ms)
+  durum: DonemDurumu; // bitti: ızgara bitti · gecmis: süre bitti, iki kat bedelle oynanır · etkin: sürüyor
+}
+
+export interface Takvim {
+  donemler: Donem[]; // başlamış dönemler, eskiden yeniye
+  etkin: Donem | null;
+  sirada: number | null; // etkin olanın arkasından gelecek etkinlik (kilitli)
+}
+
+export function takvim(k: EtkinlikKaydi, simdi: number, gun = etkinlikGunu()): Takvim {
+  const donemler: Donem[] = [];
+  if (k.ilk === null) return { donemler, etkin: null, sirada: null };
+  let s = k.ilk;
+  for (const e of ETKINLIKLER) {
+    const bitis = s + gun * GUN_MS;
+    const biten = k.biten[e.no];
+    if (biten !== undefined && biten >= s && biten < bitis) {
+      donemler.push({ no: e.no, baslangic: s, bitis, durum: 'bitti' });
+      s = biten;
+      continue;
+    }
+    if (simdi < bitis) {
+      const etkin: Donem = { no: e.no, baslangic: s, bitis, durum: 'etkin' };
+      donemler.push(etkin);
+      return { donemler, etkin, sirada: e.no < ETKINLIK_SAYISI ? e.no + 1 : null };
+    }
+    // Süresi biten: ızgara sonradan (iki kat bedelle) bittiyse kart arkası açıktır, yine "bitti" görünür
+    donemler.push({ no: e.no, baslangic: s, bitis, durum: arkaAcikMi(k, e.no) ? 'bitti' : 'gecmis' });
+    s = bitis;
+  }
+  return { donemler, etkin: null, sirada: null };
+}
+
+export const acilanKareler = (k: EtkinlikKaydi, no: number) => k.acilan[no] ?? [];
+export const arkaAcikMi = (k: EtkinlikKaydi, no: number) => k.biten[no] !== undefined;
+// Açılan kart arkaları, etkinlik sırasıyla
+export const acilanArkalar = (k: EtkinlikKaydi) =>
+  ETKINLIKLER.filter((e) => arkaAcikMi(k, e.no)).map((e) => e.no);
+
+// Kalan süre: gün, saat, dakika (aşağı yuvarlanır)
+export function kalanSure(bitis: number, simdi: number): { gun: number; saat: number; dakika: number } {
+  const dk = Math.max(0, Math.floor((bitis - simdi) / 60000));
+  return { gun: Math.floor(dk / 1440), saat: Math.floor((dk % 1440) / 60), dakika: dk % 60 };
+}
+
+export const sonradanAcilan = (k: EtkinlikKaydi, no: number) => k.sonradan[no] ?? [];
+export const yarimKareler = (k: EtkinlikKaydi, no: number) => k.yarim[no] ?? [];
+
+// Süresi bitmiş etkinliğin el bedeli: kalan kareler × 2 (Kemal, 1 Aralık). toplam: süre bittiğinde
+// kalan karelerin istediği el; yapilan: o zamandan beri kazanılan el (yarım kareler dahil).
+export function gecmisEl(k: EtkinlikKaydi, no: number): { yapilan: number; toplam: number } {
+  const zamanindaAcilan = acilanKareler(k, no).length - sonradanAcilan(k, no).length;
+  return {
+    toplam: (KARE_SAYISI - zamanindaAcilan) * 2,
+    yapilan: sonradanAcilan(k, no).length * 2 + yarimKareler(k, no).length,
+  };
+}
+
+// Bir kare daha kaç el ister: açık kare 0; etkin etkinlikte 1; geçmişte 2 (yarım dolu kare 1)
+export function kareBedeli(k: EtkinlikKaydi, no: number, kare: number, durum: DonemDurumu): number {
+  if (acilanKareler(k, no).includes(kare) || durum === 'bitti') return 0;
+  if (durum === 'etkin') return 1;
+  return yarimKareler(k, no).includes(kare) ? 1 : 2;
+}
+
+export interface KareSonucu {
+  kayit: EtkinlikKaydi;
+  acildi: boolean; // bu kazançla kare açıldı
+  yarimDoldu: boolean; // geçmiş etkinlikte iki elin ilki kazanıldı, kare yarım
+  tamamlandi: boolean; // bu kareyle ızgara bitti, kart arkası açıldı
+}
+
+// Etkinlik eli kazanıldı. Etkin etkinlikte kare açılır; süresi bitmiş etkinlikte kare iki elde açılır
+// (ilk el yarım doldurur). Henüz başlamamış (sıradaki) etkinlikte bir şey olmaz. Izgara bitince kart
+// arkası açılır; süresi içinde bittiyse sıradaki etkinlik (takvimde) o an başlar.
+export function kareAc(k: EtkinlikKaydi, no: number, kare: number, simdi: number, gun = etkinlikGunu()): KareSonucu {
+  const yok = { kayit: k, acildi: false, yarimDoldu: false, tamamlandi: false };
+  const donem = takvim(k, simdi, gun).donemler.find((d) => d.no === no);
+  if (!donem || donem.durum === 'bitti' || kare < 0 || kare >= KARE_SAYISI) return yok;
+  const eski = acilanKareler(k, no);
+  if (eski.includes(kare)) return yok;
+  const sirala = (l: number[]) => [...l].sort((a, b) => a - b);
+  if (donem.durum === 'gecmis' && !yarimKareler(k, no).includes(kare)) {
+    return { kayit: { ...k, yarim: { ...k.yarim, [no]: sirala([...yarimKareler(k, no), kare]) } }, acildi: false, yarimDoldu: true, tamamlandi: false };
+  }
+  const yeni = sirala([...eski, kare]);
+  const kayit: EtkinlikKaydi = { ...k, acilan: { ...k.acilan, [no]: yeni } };
+  if (donem.durum === 'gecmis') {
+    kayit.yarim = { ...k.yarim, [no]: yarimKareler(k, no).filter((i) => i !== kare) };
+    kayit.sonradan = { ...k.sonradan, [no]: sirala([...sonradanAcilan(k, no), kare]) };
+  }
+  const tamamlandi = yeni.length === KARE_SAYISI;
+  if (tamamlandi) kayit.biten = { ...k.biten, [no]: simdi };
+  return { kayit, acildi: true, yarimDoldu: false, tamamlandi };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Etkinlik elinin yarısı: normal ve günlük yarım elden ayrı saklanır. Tek etkinlik yarım eli olur;
+// hangi etkinliğin hangi karesi olduğu yanında durur.
+
+export const ETKINLIK_YARIM_ANAHTARI = 'kartOyunu.etkinlikYarimEl';
+
+export interface EtkinlikEli {
+  no: number;
+  kare: number;
+}
+
+export interface EtkinlikYarimEl extends EtkinlikEli {
+  el: YarimEl;
+}
+
+export function etkinlikYarimElOku(depo: Pick<Depo, 'getItem'>): EtkinlikYarimEl | null {
+  const el = yarimElOku(depo, ETKINLIK_YARIM_ANAHTARI);
+  if (!el) return null;
+  try {
+    const v = JSON.parse(depo.getItem(ETKINLIK_YARIM_ANAHTARI) ?? 'null');
+    const no = v?.etkinlik;
+    const kare = v?.kare;
+    if (!Number.isInteger(no) || no < 1 || no > ETKINLIK_SAYISI) return null;
+    if (!Number.isInteger(kare) || kare < 0 || kare >= KARE_SAYISI) return null;
+    return { no, kare, el };
+  } catch {
+    return null;
+  }
+}
+
+export const etkinlikYarimElEki = (e: EtkinlikEli) => ({ etkinlik: e.no, kare: e.kare });
+
+export const etkinlikYarimElYaz = (depo: Depo, e: EtkinlikEli, el: YarimEl) =>
+  yarimElYaz(depo, { ...el, ...etkinlikYarimElEki(e) } as unknown as YarimEl, ETKINLIK_YARIM_ANAHTARI);
+
+export const etkinlikYarimElSil = (depo: Depo) => yarimElSil(depo, ETKINLIK_YARIM_ANAHTARI);
+
+export const ayniKareMi = (y: EtkinlikYarimEl, e: EtkinlikEli) => y.no === e.no && y.kare === e.kare;

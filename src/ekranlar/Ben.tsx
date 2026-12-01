@@ -4,13 +4,14 @@ import { istatistikOku, istatistikYukle } from '../oyun/istatistik';
 import { puanAnahtari } from '../kart/puan';
 import { oyunAdi } from './AnaEkran';
 import { PulKoleksiyonu, PulKoleksiyonuKarti } from './Gunluk';
+import { KartArkalari, KartArkalariKarti } from './Etkinlik';
 
 // Ben sekmesi (yol haritası 7; belge 2 ve 8.4; Kemal, 15 Kasım):
-// ödüller (pul koleksiyonu, 15 Kasım akşam; dokununca ayrı sayfa; kartpostal koleksiyonu şimdilik boş yer tutucu), istatistik, ayarlar
+// ödüller (pul koleksiyonu, 15 Kasım akşam; kart arkaları, 1 Aralık; ikisi de dokununca ayrı sayfa), istatistik, ayarlar
 // (mevcut ayarlar ekranı üstüne açılır), nasıl oynanır, yardım, oyun hakkında, gizlilik (son üçü
 // kısa düz metin, 1 Aralık; kurgu ve slogan yok). Satıra dokununca alt sayfa açılır; "Geri" listeye döner.
 
-export type BenSayfasi = 'pullar' | 'istatistik' | 'nasil' | 'yardim' | 'hakkinda' | 'gizlilik';
+export type BenSayfasi = 'pullar' | 'arkalar' | 'istatistik' | 'nasil' | 'yardim' | 'hakkinda' | 'gizlilik';
 
 interface Ozellik {
   sayfa: BenSayfasi | null;
@@ -43,10 +44,8 @@ export function Ben({ sayfa, sayfaAc, ayarAc, ozelAc }: Ozellik) {
         <div className="odul-kartlari">
           {/* Pul koleksiyonu: bütün günleri yıldızlanan her ay bir pul, çeyreğin üçü bir büyük pul */}
           <PulKoleksiyonuKarti ac={() => sayfaAc('pullar')} />
-          <div className="odul-karti">
-            <span>{m('ben.koleksiyon')}</span>
-            <small>{m('ben.bos')}</small>
-          </div>
+          {/* Kart arkaları (Kemal, 1 Aralık 2026; Kartpostal koleksiyonunun yerine): kulüp etkinlikleriyle açılanlar */}
+          <KartArkalariKarti ac={() => sayfaAc('arkalar')} />
         </div>
       </section>
 
@@ -68,6 +67,7 @@ export function Ben({ sayfa, sayfaAc, ayarAc, ozelAc }: Ozellik) {
 
 const BASLIK: Record<BenSayfasi, MetinAnahtari> = {
   pullar: 'ben.pullar',
+  arkalar: 'ben.arkalar',
   istatistik: 'ben.istatistik',
   nasil: 'ben.nasil',
   yardim: 'ben.yardim',
@@ -88,6 +88,7 @@ function AltSayfa({ sayfa, geri }: { sayfa: BenSayfasi; geri: () => void }) {
         <h1 className="sekme-baslik">{m(BASLIK[sayfa])}</h1>
       </header>
       {sayfa === 'pullar' && <PulKoleksiyonu />}
+      {sayfa === 'arkalar' && <KartArkalari />}
       {sayfa === 'istatistik' && <Istatistik />}
       {sayfa === 'nasil' && <NasilOynanir />}
       {sayfa === 'yardim' && <p className="ben-metin">{m('ben.yardim.yerTutucu')}</p>}

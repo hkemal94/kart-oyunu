@@ -5,6 +5,8 @@ import { yarimMi, type YarimEl } from '../oyun/yarimEl';
 import { ipucuHakkiAl } from '../reklam/ipucuHakki';
 import { KartYuzu } from '../kart/KartYuzu';
 import { gunlukRastgele, type GunlukEl } from '../oyun/gunluk';
+import type { EtkinlikEli } from '../oyun/etkinlik';
+import { useEtkinlikKaresi } from './Etkinlik';
 import { tarihYazisi, useGunlukYildiz } from './Gunluk';
 import { ekranaGoreAralik, kartOlcusu, sutunKonumlari } from '../kart/duzen';
 import { TAKIM_SIMGESI, type Kart } from '../kart/kart';
@@ -42,6 +44,7 @@ import {
   ReklamKutusu,
   useElBirakma,
   useElKaydi,
+  ayriKayit,
   useGeriAlHakki,
   useHareket,
   useKayanlar,
@@ -134,9 +137,11 @@ interface Ozellik {
   devam?: YarimEl; // kaldığı yerden açılan el (7. paket)
   baslangic?: KlondikeMasasi; // yalnız geliştirmedeki deneme eli için
   gunluk?: GunlukEl; // günlük mücadele eli (8. paket): dağıtım günün sabit karıştırmasıyla
+  etkinlik?: EtkinlikEli; // kulüp etkinliği eli (9. paket): kazanınca o kare açılır; dağıtım her seferinde yeni
+  arkaKullan?: (no: number) => void; // ızgara bitince oyun sonundaki "Şimdi kullan"
 }
 
-export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, devam, baslangic, gunluk }: Ozellik) {
+export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
   // Günlük elde "Yeni el" aynı günün elini baştan dağıtır (8. paket)
   const dagitim = () => klondikeDagit(cekme, gunluk ? gunlukRastgele(gunluk) : undefined);
   const [masa, setMasa] = useState<KlondikeMasasi>(() => (devam?.masa as KlondikeMasasi | undefined) ?? baslangic ?? dagitim());
@@ -163,8 +168,9 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('klasik', masa.cekme, klondikeOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)
-  const kayit = useElKaydi({ oyun: 'klasik', zorluk: masa.cekme, masa } as Parameters<typeof useElKaydi>[0], saniye, geriAlHak.hak, kazandi, !!devam, gunluk?.tarih);
+  const kayit = useElKaydi({ oyun: 'klasik', zorluk: masa.cekme, masa } as Parameters<typeof useElKaydi>[0], saniye, geriAlHak.hak, kazandi, !!devam, ayriKayit(gunluk, etkinlik));
   const gunlukSonuc = useGunlukYildiz(gunluk, kazandi);
+  const etkinlikSonuc = useEtkinlikKaresi(etkinlik, kazandi);
   const birakma = useElBirakma(yarimMi(masa.hamle, kazandi), () => {
     puan.seriyiBitir();
     kayit.birak();
@@ -461,6 +467,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
         ayarAc={ayarAc}
         ozelAc={ozelAc}
         gunluk={gunluk && tarihYazisi(gunluk.tarih, true)}
+        etkinlik={etkinlik?.no}
       />
 
       <div className="oyun-alani" ref={alanRef} onPointerUp={alaniBirak}>
@@ -585,7 +592,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
       {geriAlHak.kutu && <ReklamKutusu kapat={geriAlHak.kutuyuKapat} hakAl={geriAlHak.reklamlaAl} />}
 
       {kazandi && (
-        <OyunSonu altBaslik={m('masa.baslikKlasik', masa.cekme)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} />
+        <OyunSonu altBaslik={m('masa.baslikKlasik', masa.cekme)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
       )}
     </main>
   );

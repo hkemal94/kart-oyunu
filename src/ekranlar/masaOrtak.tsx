@@ -5,6 +5,8 @@ import { geriAlHakkiAl } from '../reklam/geriAlHakki';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import { yarimElSil, yarimElYaz, yarimMi, type YarimEl } from '../oyun/yarimEl';
 import { GUNLUK_YARIM_ANAHTARI } from '../oyun/gunluk';
+import { EtkinlikSimgesi } from './etkinlikSimgesi';
+import { ETKINLIK_YARIM_ANAHTARI, etkinlikYarimElEki, type EtkinlikEli } from '../oyun/etkinlik';
 import { elBasladi, elKazanildi as istatistikKazanildi, istatistikGuncelle } from '../oyun/istatistik';
 import { hakBaslat, hakKullan, reklamHakkiEkle, yeniElHakki, type GeriAlHakki } from '../kart/geriAlHakki';
 import {
@@ -284,13 +286,22 @@ export function usePuan(oyun: Oyun, zorluk: number, ozet: ElOzeti, kazandi: bool
 //   telefonun tarayıcısına yazılır (src/oyun/yarimEl.ts). Kazanınca ya da bırakınca silinir.
 // - İstatistik: ilk hamlede "oynanan", kazanınca "kazanılan" ve en iyi süre (src/oyun/istatistik.ts).
 //   Kaldığı yerden açılan el yeniden sayılmaz.
-// - Günlük mücadele eli (8. paket; gunlukTarih verilir) ayrı yerde, tarihiyle saklanır; normal
-//   yarım elle karışmaz (src/oyun/gunluk.ts).
+// - Günlük mücadele eli (8. paket) ve kulüp etkinliği eli (9. paket) ayrı yerde saklanır (ayri: anahtar
+//   ve yanında duran bilgi, ör. günün tarihi); normal yarım elle karışmaz (src/oyun/gunluk.ts, etkinlik.ts).
 type ElBilgisi = Omit<YarimEl, 'saniye' | 'hak'>;
-export function useElKaydi(el: ElBilgisi, saniye: number, hak: GeriAlHakki, kazandi: boolean, devam: boolean, gunlukTarih?: string) {
+export interface AyriKayit {
+  anahtar: string;
+  ek: Record<string, unknown>;
+}
+export function ayriKayit(gunluk?: { tarih: string }, etkinlik?: EtkinlikEli): AyriKayit | undefined {
+  if (gunluk) return { anahtar: GUNLUK_YARIM_ANAHTARI, ek: { tarih: gunluk.tarih } };
+  if (etkinlik) return { anahtar: ETKINLIK_YARIM_ANAHTARI, ek: etkinlikYarimElEki(etkinlik) };
+  return undefined;
+}
+export function useElKaydi(el: ElBilgisi, saniye: number, hak: GeriAlHakki, kazandi: boolean, devam: boolean, ayri?: AyriKayit) {
   const anahtar = puanAnahtari(el.oyun, el.zorluk);
-  const depoAnahtari = gunlukTarih ? GUNLUK_YARIM_ANAHTARI : undefined;
-  const ek = gunlukTarih ? { tarih: gunlukTarih } : {};
+  const depoAnahtari = ayri?.anahtar;
+  const ek = ayri?.ek ?? {};
   const sayildi = useRef(devam); // bu elin "oynanan"ı sayıldı mı
   const kazancSayildi = useRef(false);
   const birakildi = useRef(false); // el bırakıldıysa bir daha yazılmaz
@@ -404,6 +415,7 @@ export function BilgiSatiri(o: {
   ayarAc: () => void;
   ozelAc: () => void;
   gunluk?: string; // günlük mücadele elinde günün tarihi (8. paket): başlığın yanında küçük işaret
+  etkinlik?: number; // kulüp etkinliği elinde etkinliğin sırası (9. paket): başlığın yanında küçük işaret
 }) {
   const sayac = !o.ayarlar.sayaclariGizle;
   const puan = o.ayarlar.puaniGoster;
@@ -420,6 +432,12 @@ export function BilgiSatiri(o: {
             <small className="gunluk-isaret" aria-label={m('gunluk.masaIsaret', o.gunluk)}>
               <YildizSimgesi />
               {o.gunluk}
+            </small>
+          )}
+          {o.etkinlik !== undefined && (
+            <small className="gunluk-isaret" aria-label={m('etkinlik.ad', o.etkinlik)}>
+              <EtkinlikSimgesi />
+              {o.etkinlik}
             </small>
           )}
         </span>
@@ -547,6 +565,8 @@ export function OyunSonu(o: {
   yeniEl: () => void;
   geri: () => void;
   gunluk?: { tarih: string; ayTamam: boolean; ceyrekTamam?: boolean } | null;
+  etkinlik?: { no: number; acildi: boolean; yarimDoldu: boolean; tamamlandi: boolean } | null; // kulüp etkinliği eli (9. paket)
+  arkaKullan?: (no: number) => void;
 }) {
   return (
     <div className="oyun-sonu">
@@ -591,7 +611,25 @@ export function OyunSonu(o: {
         )}
         {o.gunluk?.ayTamam && <p className="ayin-odulu-sonu">{m('sonu.ayinPulu')}</p>}
         {o.gunluk?.ceyrekTamam && <p className="ayin-odulu-sonu">{m('gunluk.buyukPul')}</p>}
-        {o.gunluk ? (
+        {o.etkinlik && (
+          <p className="gunun-yildizi">
+            <EtkinlikSimgesi />
+            <span>{m(o.etkinlik.tamamlandi ? 'etkinlik.sonu.arka' : o.etkinlik.acildi ? 'etkinlik.sonu.kare' : o.etkinlik.yarimDoldu ? 'etkinlik.sonu.yarim' : 'etkinlik.sonu.acilmadi')}</span>
+            <small>{m('etkinlik.ad', o.etkinlik.no)}</small>
+          </p>
+        )}
+        {o.etkinlik ? (
+          <>
+            {o.etkinlik.tamamlandi && o.arkaKullan && (
+              <button className="dugme ana genis" onClick={() => o.arkaKullan?.(o.etkinlik!.no)}>
+                {m('etkinlik.simdiKullan')}
+              </button>
+            )}
+            <button className={`dugme genis ${o.etkinlik.tamamlandi ? 'ikincil' : 'ana'}`} onClick={o.geri}>
+              {m('etkinlik.don')}
+            </button>
+          </>
+        ) : o.gunluk ? (
           <button className="dugme ana genis" onClick={o.geri}>
             {m('sonu.takvim')}
           </button>

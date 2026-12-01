@@ -236,6 +236,18 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Derleme artık iki dil dosyasında yer tutucu kalırsa uyarı yazar (durdurmaz); testi de var.
   Bilgisayarda 390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran-goruntuleri/yt-*.png`.
+- 1 Aralık 2026 (öneri; `ajans/kulup-etkinligi`; Kemal'in 8 cevabı ve süre kuralı): 9. paket, **Kulüp
+  etkinliği** (kartpostal etkinliğinin yerine; belge 8.2). Ana ekrandaki ve Mücadeleler'deki "Yakında"
+  kartı Kulüp etkinliği kartı oldu (kalan gün, açılan kare x/20, "Oyna"); dokununca etkinlik ekranı:
+  yana kaydırılan kartlar (bitmiş etkinlik "Kullan", süren etkinlik 4×5 kilitli renkli kare, süresi
+  bitmiş etkinlik iki kat bedelle, sıradaki kilitli), kare seçilince zorluk, oyun ve "Oyna", (i) "Nasıl
+  çalışır". Kazanılan el kare açar; ızgara bitince kart arkası Özelleştirme'de açılır, Ben → Ödüller →
+  "Kart arkaları"nda görünür, sıradaki etkinlik hemen başlar. Süresi biten etkinlik süresiz oynanır,
+  kalan her kare iki el (geçici gösterim: kare ikiye bölünür). Kart arkaları yer tutucu kod çizimi
+  (görseller İllüstratör ve Kemal'de). DENEME: ilk etkinlik oyunun ilk açılışında başlar; kare dağılımı
+  (8 orta, 4 zor) ve zorluğun oyun karşılığı; destelerin sırası. Bilgisayarda 390x844 ve 360x640
+  boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/etk-*.png`.
+- Sırada: 10. paket (kart arkası görselleri; Kemal'in onayıyla tek tek).
 
 ## Paketler
 
@@ -443,20 +455,29 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Spider). Ekran görüntüleri: `docs/ekran-goruntuleri/gunluk-*.png`.
 - Neye bağlı: 7. paket.
 
-### 9. Kartpostal etkinliği (Kemal, 15 Kasım; örnek oyun)
+### 9. Kulüp etkinliği (Kemal, 15 Kasım; 1 Aralık'ta kart arkasına döndü) · öneri (`ajans/kulup-etkinligi`)
 
-- Süreli etkinlik; resim karelere bölünür, kazanılan her el bir kare açar; kare rengi zorluğu
-  gösterir; biten resim koleksiyona girer, önceki bitmeden sonraki kilitli (belge 8.2).
-- Kare sayısı, süre, renk ve zorluk eşleşmesi [Kemal]; o zamana kadar yer tutucu resim ve değer.
+- Eski adı "Kartpostal etkinliği". Kemal'in 1 Aralık cevaplarıyla: süreli etkinlik kart arkası açar;
+  4×5 = 20 kare, kazanılan her el bir kare; renk = zorluk (kolay krem, orta Sessiz Bej, zor kiremit;
+  1–2–3 nokta); her etkinlik 14 gün; ızgarayı bitiren beklemeden sıradakine geçer; önce yedi kartpostal
+  yeri, sonra 12 paket deste; süresi biten etkinlik süresiz oynanır, kalan her kare iki el (belge 8.2).
+- Ekranlar: ana ekran ve Mücadeleler kartı, etkinlik ekranı, masada işaret ve oyun sonu, Özelleştirme →
+  Kartın arkası'nda kilitli ve açılmış arkalar, Ben → Ödüller → Kart arkaları.
+- DENEME (Kemal onaylamadı): ilk etkinlik oyunun ilk açılışında başlar; bir ızgarada 8 orta, 4 zor
+  kare (`src/oyun/ayarlar.json` → etkinlik); zorluğun oyun karşılığı; 12 destenin sırası; iki katın
+  ızgaradaki gösterimi (kare ikiye bölünür).
+- Deneme yolları (yalnız geliştirmede): `?deneme=etkinlik`, `?deneme=etkinlik-gecmis`,
+  `?deneme=etkinlik-kazan`.
 - Neye bağlı: 7. paket.
 
-### 10. Kartpostal görselleri (görsel paketi)
+### 10. Kart arkası görselleri (görsel paketi; eski adı "Kartpostal görselleri")
 
-- Düzada kartpostalları; yerler seçildi (Kemal, 15 Kasım soru turu 2. set; belge 8.2): İskele ve
-  The Imperial Kemsköy; Liman ve Deniz Feneri; Dirlik Stadı; Küçükçetmi Çiftliği; Merkez ve
-  Belediye; Ada Tepesi ve sırtlar (Kuzey Sırtı, Çetmi Sırtı); Sahil Yolu ve Güney Burnu.
-  Kartpostallar yazısız. Sırası [Kemal]. Her yer künyede ve vikide yeniden okunur, ilham
-  panosuna bakılır; taslak görsel, Kemal seçer, oyuna girer. **Görsel üretimi Kemal onayıyla.**
+- 19 kulüp etkinliğinin kart arkası: önce yedi kartpostal yeri (Kemal, 15 Kasım soru turu 2. set; belge
+  8.2): İskele ve The Imperial Kemsköy; Liman ve Deniz Feneri; Dirlik Stadı; Küçükçetmi Çiftliği; Merkez
+  ve Belediye; Ada Tepesi ve sırtlar (Kuzey Sırtı, Çetmi Sırtı); Sahil Yolu ve Güney Burnu. Sonra 12 paket
+  destenin arka yüzü (14. paketle ortak). Yazısız. İllüstratör taslak çizer, Kemal Canva'da seçip
+  onaylar (Kemal, 1 Aralık); onaylı görsel `src/kart/etkinlikArkalari.tsx`'e eklenir, başka dosya
+  değişmez. Her yer künyede ve vikide yeniden okunur. **Görsel üretimi Kemal onayıyla.**
 - Neye bağlı: 9. paket.
 
 ### 11. Kulüp evi masası (görsel)

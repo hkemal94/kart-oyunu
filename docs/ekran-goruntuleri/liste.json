@@ -747,6 +747,198 @@
       "baslik": "Pul koleksiyonu: pulların altında ay adı, süren ayda ilerleme çizgisi",
       "tarih": "2026-12-01",
       "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-1-ana-ekran-390x844.png",
+      "baslik": "Ana ekran: Kulüp etkinliği kartı (kalan gün, 7/20, \"Oyna\")",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-1-ana-ekran-360x640.png",
+      "baslik": "Ana ekran: Kulüp etkinliği kartı (kalan gün, 7/20, \"Oyna\")",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-2-etkinlik-suren-390x844.png",
+      "baslik": "Kulüp etkinliği: süren etkinlik, 4×5 kilitli renkli kareler",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-2-etkinlik-suren-360x640.png",
+      "baslik": "Kulüp etkinliği: süren etkinlik, 4×5 kilitli renkli kareler",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-3-kare-secimi-390x844.png",
+      "baslik": "Kulüp etkinliği: kare seçili, zorluk ve oyun, \"Oyna\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-3-kare-secimi-360x640.png",
+      "baslik": "Kulüp etkinliği: kare seçili, zorluk ve oyun, \"Oyna\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-4-etkinlik-bitmis-390x844.png",
+      "baslik": "Kulüp etkinliği: bitmiş etkinlik, açılmış kart arkası ve \"Kullan\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-4-etkinlik-bitmis-360x640.png",
+      "baslik": "Kulüp etkinliği: bitmiş etkinlik, açılmış kart arkası ve \"Kullan\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-5-etkinlik-siradaki-390x844.png",
+      "baslik": "Kulüp etkinliği: sıradaki etkinlik kilitli, \"Önce bu etkinliği bitir\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-5-etkinlik-siradaki-360x640.png",
+      "baslik": "Kulüp etkinliği: sıradaki etkinlik kilitli, \"Önce bu etkinliği bitir\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-6-nasil-calisir-390x844.png",
+      "baslik": "Kulüp etkinliği: \"Nasıl çalışır\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-6-nasil-calisir-360x640.png",
+      "baslik": "Kulüp etkinliği: \"Nasıl çalışır\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-7-mucadeleler-390x844.png",
+      "baslik": "Mücadeleler: altta Kulüp etkinliği kartı",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-7-mucadeleler-360x640.png",
+      "baslik": "Mücadeleler: altta Kulüp etkinliği kartı",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-8-ben-oduller-390x844.png",
+      "baslik": "Ben → Ödüller: Kart arkaları kartı",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-8-ben-oduller-360x640.png",
+      "baslik": "Ben → Ödüller: Kart arkaları kartı",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-9-kart-arkalari-390x844.png",
+      "baslik": "Ben → Ödüller → Kart arkaları: açılan ve kilitli arkalar",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-9-kart-arkalari-360x640.png",
+      "baslik": "Ben → Ödüller → Kart arkaları: açılan ve kilitli arkalar",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-10-ozel-arka-390x844.png",
+      "baslik": "Özelleştirme → Kartın arkası: açılmış etkinlik arkası ve kilitli olanlar",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-10-ozel-arka-360x640.png",
+      "baslik": "Özelleştirme → Kartın arkası: açılmış etkinlik arkası ve kilitli olanlar",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-11-ozel-arka-kilitli-390x844.png",
+      "baslik": "Özelleştirme → Kartın arkası: kilitli etkinlik arkaları (\"Etkinlikle açılır\")",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-11-ozel-arka-kilitli-360x640.png",
+      "baslik": "Özelleştirme → Kartın arkası: kilitli etkinlik arkaları (\"Etkinlikle açılır\")",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-12-gecmis-yarim-390x844.png",
+      "baslik": "Süresi bitmiş etkinlik: iki kat bedel, yarısı açılmış kareler, \"2 / 16 el · iki kat\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-12-gecmis-yarim-360x640.png",
+      "baslik": "Süresi bitmiş etkinlik: iki kat bedel, yarısı açılmış kareler, \"2 / 16 el · iki kat\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-13-gecmis-baslanmamis-390x844.png",
+      "baslik": "Hiç başlanmamış geçmiş etkinlik: \"0 / 40 el · iki kat\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-13-gecmis-baslanmamis-360x640.png",
+      "baslik": "Hiç başlanmamış geçmiş etkinlik: \"0 / 40 el · iki kat\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-14-son-kare-oyun-sonu-390x844.png",
+      "baslik": "Masa: son kare kazanıldı, \"Kart arkası açıldı\", \"Şimdi kullan\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-14-son-kare-oyun-sonu-360x640.png",
+      "baslik": "Masa: son kare kazanıldı, \"Kart arkası açıldı\", \"Şimdi kullan\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-15-kullaniliyor-390x844.png",
+      "baslik": "\"Şimdi kullan\"dan sonra: sıradaki etkinlik başladı",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-15-kullaniliyor-360x640.png",
+      "baslik": "\"Şimdi kullan\"dan sonra: sıradaki etkinlik başladı",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "etk-16-etkinlik-en-390x844.png",
+      "baslik": "Club event (İngilizce)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "etk-16-etkinlik-en-360x640.png",
+      "baslik": "Club event (İngilizce)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
     }
   ]
 }

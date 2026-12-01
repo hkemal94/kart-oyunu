@@ -3,12 +3,14 @@ import { m, type MetinAnahtari } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
 import type { Deste, OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
-import { acikMi, OZEL_SECENEKLER, OZEL_TURLER, seciliId, type OzelSecenek, type OzelTur } from '../oyun/ozellestirme';
+import { acikMi, OZEL_TURLER, secenekler, seciliId, type OzelSecenek, type OzelTur } from '../oyun/ozellestirme';
+import { acilanArkalar, acilanKareler, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinlik';
 
 // Özelleştirme (Kemal, 1 Aralık 2026; referans karşılaştırması soru 10): masadan, Ben'den ve
 // Ayarlar'daki kısayoldan açılan tek sayfa. Üç sekme: Masa · Kartın önü · Kartın arkası. Her sekmede
 // önizlemeli ızgara, seçilende kiremit çerçeve ve işaret. Deste seçimi Ayarlar'dan buraya taşındı.
-// Kilitli seçenek (ileride etkinlikle açılan kart arkaları) soluk ve kilitli çizilir; bugün hepsi açık.
+// Kulüp etkinliğiyle açılan kart arkaları (1 Aralık 2026) etkinliğin ızgarası bitene kadar soluk ve kilitli;
+// altında "Etkinlikle açılır", süren etkinliğinkinde açılan kare sayısı. Bitince seçilebilir.
 // Paketler (13. paket) bu sayfanın içinde açılacak; şimdilik "Yakında". Önizlemeler oyundaki
 // kartlarla kodla çizilir; yeni görsel yok.
 
@@ -51,6 +53,9 @@ function Onizleme({ tur, s }: { tur: OzelTur; s: OzelSecenek }) {
 export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
   const [sekme, setSekme] = useState<OzelTur>('arka');
   const secili = seciliId(sekme, ayarlar.deste);
+  const kayit = etkinlikOku(localStorage);
+  const etkin = takvim(kayit, Date.now()).etkin;
+  const liste = secenekler(sekme, acilanArkalar(kayit));
   const sec = (s: OzelSecenek) => {
     if (!acikMi(s)) return;
     if (sekme === 'arka') degistir({ deste: s.id as Deste });
@@ -75,8 +80,8 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
           ))}
         </div>
 
-        <div className="ozel-izgara" role="tabpanel">
-          {OZEL_SECENEKLER[sekme].map((s) => {
+        <div className={`ozel-izgara ${liste.length > 4 ? 'cok' : ''}`} role="tabpanel">
+          {liste.map((s) => {
             const kilitli = !acikMi(s);
             const seciliMi = s.id === secili;
             return (
@@ -88,7 +93,14 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
                 aria-pressed={seciliMi}
               >
                 <Onizleme tur={sekme} s={s} />
-                <span className="ozel-ad">{m(s.ad as MetinAnahtari)}</span>
+                <span className="ozel-ad">{s.adDeger === undefined ? m(s.ad as MetinAnahtari) : m(s.ad as MetinAnahtari, s.adDeger)}</span>
+                {s.kilit && (
+                  <small className="ozel-kilit-yazi">
+                    {etkin?.no === s.kilit.no
+                      ? `${m('ana.etkinlik')} · ${m('etkinlik.kareSayisi', acilanKareler(kayit, s.kilit.no).length, KARE_SAYISI)}`
+                      : m('ozel.etkinlikle')}
+                  </small>
+                )}
                 {seciliMi && (
                   <svg className="ozel-isaret" viewBox="0 0 16 16" aria-hidden="true">
                     <circle cx="8" cy="8" r="7.5" />

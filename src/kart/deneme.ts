@@ -22,6 +22,7 @@ import type { Kart, RenkSayisi } from './kart';
 import { karistir, spiderKartlari, type SpiderMasasi } from './spider.ts';
 import { cek, ipuclari, klondikeDagit, tasi, TEMEL_TAKIMLARI, type KlondikeMasasi } from './klondike.ts';
 import { ayinGunSayisi, oncekiAy, tarihOku, tarihYaz, type GunlukKaydi } from '../oyun/gunluk.ts';
+import { GUN_MS, kareler, type EtkinlikEli, type EtkinlikKaydi } from '../oyun/etkinlik.ts';
 
 export type DenemeTuru = 'kazan' | 'dizi' | 'uzun' | 'cift';
 
@@ -168,4 +169,32 @@ export function onayliPulDenemesi(bugun: string): GunlukKaydi {
   const aylar: [number, number][] = [[2026, 1], [2026, 2], [2026, 3], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3]];
   for (const [yil, ay] of aylar) for (let g = 1; g <= ayinGunSayisi(yil, ay); g++) yildizlar.push(tarihYaz(yil, ay, g));
   return { yildizlar: yildizlar.filter((t) => t <= bugun) };
+}
+
+// Kulüp etkinliği (9. paket) için hazır kayıtlar (yalnız geliştirmede, ekran görüntüsü ve elle deneme):
+// - etkinlik: 1. etkinlik bitmiş (kart arkası açık), 2. etkinlik sürüyor (7 kare açık, 8 gün kaldı),
+//   3. etkinlik sırada.
+// - etkinlik-gecmis: 1. ve 2. etkinliğin süresi bitmiş (1.'de 12 kare açık, iki kare yarım dolu;
+//   2.'ye hiç başlanmamış), 3. etkinlik sürüyor.
+// - etkinlik-kazan: 2. etkinliğin 19 karesi açık; kalan karenin eli bir hamlede biten Spider.
+export function etkinlikDenemesi(tur: 'etkinlik' | 'etkinlik-gecmis' | 'etkinlik-kazan', simdi: number): { kayit: EtkinlikKaydi; el: EtkinlikEli } {
+  const gun = GUN_MS;
+  if (tur === 'etkinlik-gecmis') {
+    const ilk = simdi - 31 * gun;
+    return {
+      kayit: { ilk, acilan: { 1: [0, 1, 2, 3, 5, 6, 8, 9, 12, 13, 16, 19] }, sonradan: {}, yarim: { 1: [4, 7] }, biten: {} },
+      el: { no: 1, kare: 10 },
+    };
+  }
+  const ilk = simdi - 9 * gun;
+  const biten = { 1: ilk + 3 * gun };
+  const hepsi = Array.from({ length: 20 }, (_, i) => i);
+  if (tur === 'etkinlik-kazan') {
+    const son = kareler(2).findIndex((k) => k.oyun === 'spider');
+    return {
+      kayit: { ilk, acilan: { 1: hepsi, 2: hepsi.filter((i) => i !== son) }, sonradan: {}, yarim: {}, biten },
+      el: { no: 2, kare: son },
+    };
+  }
+  return { kayit: { ilk, acilan: { 1: hepsi, 2: [0, 3, 5, 6, 10, 13, 17] }, sonradan: {}, yarim: {}, biten }, el: { no: 2, kare: 1 } };
 }

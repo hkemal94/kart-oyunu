@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
-import type { Deste } from '../oyun/oyuncuAyarlari';
+import { etkinlikNo, type Deste } from '../oyun/oyuncuAyarlari';
+import { EtkinlikArkasi } from './etkinlikArkalari';
 import { KIRMIZI_TAKIMLAR, TAKIM_SIMGESI, kartSeti, type Kart, type KartSeti } from './kart';
 import surekArka1 from '../assets/surek-arka-1.webp';
 import surekArka2 from '../assets/surek-arka-2.webp';
@@ -42,6 +43,9 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
     ...stil,
   };
   if (!kart.acik) {
+    // Kulüp etkinliğiyle açılan arka (1 Aralık 2026): görseli gelene kadar kodla çizilen yer tutucu
+    const etkinlik = etkinlikNo(arka ?? deste);
+    if (etkinlik !== null) return <EtkinlikArkasi no={etkinlik} sinif={sinif} stil={kutu} />;
     if ((arka ?? deste) === 'surek') {
       const set = kartSeti(kart.id);
       return (
