@@ -3,8 +3,7 @@ import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
 
 // Açılış (belge 2): kısa; logo yok. Oyunun adı "Düzada Cards Club", altında "Solitaire · Spider"
-// (Kemal, 15 Kasım). Alt satırdaki kulüp izi Kemal'in kararını bekliyor; karar gelene kadar
-// ekranda yok (1 Aralık; yer tutucu yazı kalktı). Dokununca oyun seçimi.
+// (Kemal, 15 Kasım). Alt satıra kulüp izi konmaz (Kemal, 1 Aralık). Dokununca oyun seçimi.
 const YELPAZE: Pick<Kart, 'takim' | 'deger' | 'acik'>[] = [
   { takim: 'maca', deger: 1, acik: true },
   { takim: 'kupa', deger: 13, acik: true },

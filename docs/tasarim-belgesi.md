@@ -24,6 +24,9 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **1 Aralık (ana ekran ve açılış):** Ana ekran artık dikeyde ortalanmaz; içerik öbür menü
+  ekranları gibi üstten (telefonun çentik payının hemen altından) başlar, kalan boşluk altta (Kemal:
+  üstte boşluk kalmasın). Açılışın alt satırına Sürek Kulübü izi konmaz (Kemal); 7. bölümdeki soru kapandı.
 - **16 Kasım (puan formülü):** Kemal formülü seçti: **a · çarpanlı taban (aşama çarpanlı)**. b ve c
   adayları kalktı; adresle aday denemesi (`?puan=`) artık bir şey yapmaz. Kemal yalnız formülü
   seçti, sayıları onaylamadı: 2000 taban, hamle başı 2, dakikada 30, en az 200 deneme varsayılanı
@@ -328,7 +331,8 @@ yerde oturup oyun açmak" hissine çevirir.
 Dikey, kısa ve derli toplu; boş delik kalmaz, ekrana yayılmaz (Kemal'in DK Lite kuralı, burada da
 öneri). Her ekran Türkçe ve İngilizce; İngilizcede yazı uzayabileceği için düğmeler buna göre
 bırakılır (öneri).
-- **Açılış:** Kems Company ve Sürek Kulübü izi (minik, boğmayan), sonra masa. Uzun açılış videosu yok.
+- **Açılış:** Kems Company, sonra masa. Uzun açılış videosu yok. Alt satıra Sürek Kulübü izi konmaz
+  (Kemal, 1 Aralık).
   Ortada kart yelpazesi, oyunun adı "Düzada Cards Club" ve altında "Solitaire · Spider" (Kemal, 15 Kasım gece).
 - **Alt sekmeler (Kemal, 15 Kasım):** altta üç sekme: ana ekran, mücadeleler, ben. Masada sekmeler
   görünmez (Kemal, 15 Kasım; masa tam ekran). Masadan "Ana ekran" ile çıkınca geri gelir (7. paket).
@@ -737,6 +741,7 @@ Açık kalanlar:
 - **Oyunun adı:** **kapandı** (Kemal, 15 Kasım gece): Düzada Cards Club; tanıtıcı satır "Solitaire ·
   Spider". Oyun logosu ertelendi.
 - **Sonraki masalar:** 3.3'teki adaylar hangi sırayla paket olur.
+- **Açılıştaki Sürek Kulübü izi:** **cevaplandı (Kemal, 1 Aralık): konmasın** (2, 8.4).
 
 ## 8. Örnek oyundan gelenler (Kemal, 15 Kasım)
 
@@ -876,7 +881,7 @@ göster"). "Yardım", "oyun hakkında" ve "gizlilik" metinleri 1 Aralık'ta kıs
 (Kems Company'nin oyunu, Düzada evreninde, web denemesi), gizlilik yalnız gerçek olan (veriler
 cihazda, reklam ve satın alma yok). Kurgu ve slogan yok; Kemal değiştirebilir. Telefon uygulaması
 adımında gizlilik metni mağaza kurallarına göre yeniden yazılır (6. bölüm). Açılıştaki kulüp izi
-bir işaret olduğu için Kemal'in kararında; karar gelene kadar ekranda yok. Derleme, dil dosyalarında
+**cevaplandı (Kemal, 1 Aralık): konmasın**; açılışın alt satırında yalnız Kems Company ve sürüm. Derleme, dil dosyalarında
 `[YER TUTUCU` ya da `[PLACEHOLDER` kalırsa uyarı yazar.
 "Nasıl oynanır" (7. paket; Kems'in işi, 15 Kasım): Spider ve klasik solitaire'in standart
 kurallarının kısa özeti ve iki oyunda ortak üç madde (dokunarak taşıma, geri al ve ipucu, puan).

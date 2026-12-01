@@ -261,11 +261,9 @@ button:disabled { cursor: default; }
 
 .sekme-ekrani, .cerceve > .secim { padding: calc(var(--kenar) + env(safe-area-inset-top)) calc(var(--kenar) + env(safe-area-inset-right)) var(--kenar) calc(var(--kenar) + env(safe-area-inset-left)); gap: clamp(10px, 2vh, 18px); justify-content: flex-start; }
 .sekme-ekrani > *, .cerceve > .secim > * { width: 100%; max-width: var(--icerik-en); align-self: center; flex: none; }
-/* Dikeyde ortalama: ilk ve son öğedeki otomatik pay; içerik uzunsa pay sıfırlanır, kaydırılır */
-/* Yalnız Ana ekran dikeyde ortalanır. Öbür menü ekranları (Mücadeleler, Ben ve alt sayfaları, oyun
-   seçimi) ortalanmaz (Kemal, 16 Kasım): içerik başlığın hemen altından başlar, kalan boşluk altta. */
-.sekme-ekrani.ana-ekran > :first-child { margin-top: auto; }
-.sekme-ekrani.ana-ekran > :last-child { margin-bottom: auto; }
+/* Menü ekranları dikeyde ortalanmaz: içerik üstten (güvenli alan payının hemen altından) başlar,
+   kalan boşluk altta (Mücadeleler, Ben, oyun seçimi: Kemal, 16 Kasım; Ana ekran: Kemal, 1 Aralık,
+   eskiden ortalandığı için üstte boşluk kalıyordu). */
 .acilis { padding: calc(var(--kenar) + env(safe-area-inset-top)) var(--kenar) calc(var(--kenar) + env(safe-area-inset-bottom)); }
 /* Ana ekran: uzun telefonda öğeler büyür, ortada büyük boşluk kalmaz (kompakt) */
 .ana-ekran { justify-content: flex-start; gap: clamp(14px, 3.2vh, 34px); }
