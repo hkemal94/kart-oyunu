@@ -252,10 +252,15 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   bitmiş etkinlik iki kat bedelle, sıradaki kilitli), kare seçilince zorluk, oyun ve "Oyna", (i) "Nasıl
   çalışır". Kazanılan el kare açar; ızgara bitince kart arkası Özelleştirme'de açılır, Ben → Ödüller →
   "Kart arkaları"nda görünür, sıradaki etkinlik hemen başlar. Süresi biten etkinlik süresiz oynanır,
-  kalan her kare iki el (geçici gösterim: kare ikiye bölünür). Kart arkaları yer tutucu kod çizimi
-  (görseller İllüstratör ve Kemal'de). DENEME: ilk etkinlik oyunun ilk açılışında başlar; kare dağılımı
-  (8 orta, 4 zor) ve zorluğun oyun karşılığı; destelerin sırası. Bilgisayarda 390x844 ve 360x640
+  kalan her kare iki el (kare ikiye bölünür). Kart arkaları yer tutucu kod çizimi
+  (görseller İllüstratör ve Kemal'de). DENEME: ilk etkinlik oyunun ilk açılışında başlar; kare dağılımı;
+  destelerin sırası. Bilgisayarda 390x844 ve 360x640
   boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/etk-*.png`.
+- 1 Aralık 2026 (öneri; `ajans/etkinlik-duzeltme`; Kemal'in iki düzeltmesi ve A seçimi): kare dağılımı
+  ızgaraya uydu: 10 kolay, 6 orta, 4 zor = 20 (DENEME; eskiden 8 + 4 + 12 = 24 yazıyordu); toplam 20
+  değilse test düşer. Zorluk Kemal'in seçtiği gibi: klasik 3 kart ortadan zora geçti (orta yalnız
+  Spider 2 renk); kare seçiminde ve (i) "Nasıl çalışır"daki renk listesinde oyun karşılığı yazar. İki
+  kat gösterimi A kesinleşti. Gerçek telefonda denenmedi.
 - Sırada: 10. paket (kart arkası görselleri; Kemal'in onayıyla tek tek).
 
 ## Paketler
@@ -472,9 +477,11 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   yeri, sonra 12 paket deste; süresi biten etkinlik süresiz oynanır, kalan her kare iki el (belge 8.2).
 - Ekranlar: ana ekran ve Mücadeleler kartı, etkinlik ekranı, masada işaret ve oyun sonu, Özelleştirme →
   Kartın arkası'nda kilitli ve açılmış arkalar, Ben → Ödüller → Kart arkaları.
-- DENEME (Kemal onaylamadı): ilk etkinlik oyunun ilk açılışında başlar; bir ızgarada 8 orta, 4 zor
-  kare (`src/oyun/ayarlar.json` → etkinlik); zorluğun oyun karşılığı; 12 destenin sırası; iki katın
-  ızgaradaki gösterimi (kare ikiye bölünür).
+- Kemal'in 1 Aralık seçimleri: zorluğun oyun karşılığı (kolay Spider 1 renk ya da klasik 1 kart, orta
+  Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart); iki katın ızgaradaki gösterimi A (kare ikiye
+  bölünür, her el yarısını açar).
+- DENEME (Kemal onaylamadı): ilk etkinlik oyunun ilk açılışında başlar; bir ızgarada 10 kolay, 6 orta,
+  4 zor kare (`src/oyun/ayarlar.json` → etkinlik); 12 destenin sırası.
 - Deneme yolları (yalnız geliştirmede): `?deneme=etkinlik`, `?deneme=etkinlik-gecmis`,
   `?deneme=etkinlik-kazan`.
 - Neye bağlı: 7. paket.

@@ -34,6 +34,9 @@ En yeni üstte.
   etkinliğin geri gelmesi) yerine Kemal'in kuralı: **süresi biten etkinlik süresiz açık kalır, kalan her
   kare iki el ister** (12/20 açıkken süre biterse kalan 8 kare 16 el; hiç başlanmamış geçmiş etkinlik
   20 × 2 = 40 el); süresi içinde açılan kareler açık kalır.
+- **1 Aralık (Kulüp etkinliği düzeltmesi, Kemal):** zorluğun oyun karşılığı kesinleşti (kolay Spider 1
+  renk ya da klasik 1 kart, orta Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart); iki katın
+  gösterimi A (kare ikiye bölünür). Kare dağılımı ızgaraya uydu: 10 kolay, 6 orta, 4 zor = 20 (DENEME).
 - **1 Aralık (referans oyunla karşılaştırma, sorular 1–7):** Kemal on sorunun hepsinde önerilen
   seçeneği seçti; 8. soru (kartpostal etkinliği ekranı) ayrıca tasarlanıyor, 9 ve 10 ayrı PR'da.
   Takvimin başında ayın pulu (ay tamamlanmadıysa soluk); günler yuvarlak (kazanılan gün krem daire
@@ -775,12 +778,14 @@ Açık kalanlar:
   etkinliklerinin ilk yedisi (8.2). Açık kalan: 12 paket destenin etkinlik sırası (şimdilik 4.2'deki
   yazılış sırası, DENEME).
 - **Kare sayısı, etkinlik süresi, renk ve zorluk eşleşmesi:** **cevaplandı (Kemal, 1 Aralık):** 4×5 = 20
-  kare, 14 gün, kolay krem · orta Sessiz Bej · zor kiremit (8.2). Açık kalan: hangi zorluk hangi oyun ve
-  bir ızgarada kaç kolay, orta, zor kare (DENEME; ayar dosyasında).
+  kare, 14 gün, kolay krem · orta Sessiz Bej · zor kiremit (8.2). Zorluğun oyun karşılığı da
+  **cevaplandı (Kemal, 1 Aralık):** kolay Spider 1 renk ya da klasik 1 kart, orta Spider 2 renk, zor
+  Spider 4 renk ya da klasik 3 kart. Açık kalan: bir ızgarada kaç kolay, orta, zor kare (DENEME 10 / 6 /
+  4; ayar dosyasında).
 - **Throwback (kaçırılan etkinliğin geri gelmesi):** **kalktı (Kemal 1 Aralık: yerine kalan×2 kuralı).**
   Süresi biten etkinlik süresiz oynanır, kalan her kare iki el ister (8.2).
-- **İki katın ızgarada gösterimi:** Kemal'e soruluyor (ör. kare ikiye bölünür, her el bir yarıyı açar).
-  Şimdilik önerilen A (ince lacivert çizgiyle ikiye bölünmüş kare); Kemal seçecek.
+- **İki katın ızgarada gösterimi:** **cevaplandı (Kemal, 1 Aralık): A** (kare ince lacivert çizgiyle
+  ikiye bölünür, her el bir yarıyı açar; sayaç "8 / 16 el · iki kat"; 8.2).
 - **İlk etkinliğin başlangıcı:** web denemesinde oyuncunun oyunu ilk açtığı an (DENEME). Yayın sürümünde
   herkes için ortak takvim mi: [Kemal].
 - **Pul koleksiyonu:** kazanma, yer ve yazı kapandı (Kemal, 15 Kasım akşam; 8.1). Açık kalan: her
@@ -922,10 +927,11 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
   bırakılınca kare kapalı kalır, başka ceza yok (puan serisi her elde olduğu gibi biter, 8.3).
 - **Zorluk ve renk:** karelerde Spider ve klasik solitaire karışık; renk zorluğu söyler: kolay krem
   #F3EFE8, orta Sessiz Bej #BBA591, zor kiremit #F26B6F; renk ayrımı zor olan oyuncu için karede 1, 2, 3
-  nokta da (Kemal). Hangi zorluğun hangi oyun olduğu DENEME: kolay Spider 1 renk ya da klasik 1 kart,
-  orta Spider 2 renk ya da klasik 3 kart, zor Spider 4 renk. Bir ızgarada kaç kolay, orta, zor kare
-  olduğu DENEME (8 orta, 4 zor, kalan 12 kolay; `src/oyun/ayarlar.json` → etkinlik, KKM → Oyunlar →
-  Ayarlar). Karelerin yeri etkinlik numarasından türer; her telefonda aynı ızgara. Dağıtım her elde yeni.
+  nokta da (Kemal). **Zorluğun oyun karşılığı (Kemal, 1 Aralık):** kolay Spider 1 renk ya da klasik
+  1 kart, orta Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart. Etkinlik ekranında kare seçilince
+  ve (i) "Nasıl çalışır"daki renk listesinde bu karşılık yazar. Bir ızgarada kaç kolay, orta, zor kare
+  olduğu DENEME (Kemal onaylamadı): 10 kolay, 6 orta, 4 zor = 20 (`src/oyun/ayarlar.json` → etkinlik,
+  KKM → Oyunlar → Ayarlar; toplam 20 değilse test düşer). Karelerin yeri etkinlik numarasından türer; her telefonda aynı ızgara. Dağıtım her elde yeni.
 - **Süre:** her etkinlik 14 gün (Kemal). Etkinlik günlük değil: ızgarayı bitiren beklemeden sıradakine
   geçer, sıradakinin 14 günü o an başlar; bitmezse 14 gün dolunca sıradaki başlar. Önceki bitmeden
   (ya da süresi dolmadan) sonraki kilitli: "Önce bu etkinliği bitir" (15 Kasım kuralı sürüyor).
@@ -935,9 +941,9 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
   kareler açık kalır. **Cevaplandı (Kemal, 1 Aralık):** eski "etkinlik süresi bitince yarım resim ne
   olur: [Kemal]" sorusu bu kuralla kapandı: süre bitince kalan kare × 2 el; açılmış kareler açık kalır;
   başlanmamış geçmiş etkinlik 40 el.
-- **İki katın ızgaradaki gösterimi (geçici, Kemal seçecek):** süresi biten etkinlikte kalan her kare
-  ince lacivert çizgiyle ikiye bölünür; her kazanılan el bir yarıyı açar (Kemal'e soruda önerilen A).
-  Sayaç "8 / 16 el · iki kat". Kemal başka seçerse değişir.
+- **İki katın ızgaradaki gösterimi: cevaplandı (Kemal, 1 Aralık): A.** Süresi biten etkinlikte kalan
+  her kare ince lacivert çizgiyle ikiye bölünür; her kazanılan el bir yarıyı açar. Sayaç "8 / 16 el ·
+  iki kat".
 - **İlk etkinliğin başlangıcı (DENEME, Kemal onaylamadı):** oyuncu oyunu ilk açtığında ilk etkinlik
   başlar (web denemesinde herkes için uydurma bir tarih yerine). Yayın sürümünde ortak bir takvim
   istenirse yalnız bu kural değişir.
@@ -1030,8 +1036,8 @@ Açık kalanlar sayı ya da seçim; web denemesinde ve ilgili paket gelince soru
    set): yedi yer, yazısız (8.2). Sıra da **cevaplandı (Kemal, 1 Aralık):** belgedeki sırayla, kulüp
    etkinliklerinin ilk yedisi.
 3. Kart oyunu: Kartpostal etkinliğinde kare sayısı, etkinlik süresi, renk ve zorluk eşleşmesi?
-   **Cevaplandı (Kemal, 1 Aralık):** Kulüp etkinliği, 20 kare, 14 gün, renk = zorluk (8.2). Açık kalan:
-   zorluğun oyun karşılığı ve kare dağılımı (DENEME, web denemesinde).
+   **Cevaplandı (Kemal, 1 Aralık):** Kulüp etkinliği, 20 kare, 14 gün, renk = zorluk, zorluğun oyun
+   karşılığı (8.2). Açık kalan: kare dağılımı (DENEME 10 kolay, 6 orta, 4 zor; web denemesinde).
 4. Kart oyunu: Aylık ödülde hangi ay hangi Düzada nesnesi ya da simgesi? **Değişti:** rozet yerine
    pul koleksiyonu (Kemal 15 Kasım akşam; 8.1). Kazanma, yer ve yazı cevaplandı; her pulun
    tasarımı ayrı çalışılır, konuları [Kemal].

@@ -14,9 +14,13 @@
 //   açıldıysa kalan 8 kare 16 el). Hiç başlanmamış geçmiş etkinlik 20 × 2 = 40 el. Süresi içinde
 //   açılan kareler açık kalır.
 //
+// - Zorluk ↔ oyun (ZORLUK_OYUNLARI): kolay Spider 1 renk ya da klasik 1 kart, orta Spider 2 renk, zor
+//   Spider 4 renk ya da klasik 3 kart.
+// - İki katın gösterimi A: kalan kare ikiye bölünür, her kazanılan el bir yarıyı açar; sayaç "8 / 16 el · iki kat".
+//
 // DENEME (Kemal onaylamadı): ilk etkinlik oyuncu oyunu ilk açtığında başlar (ilkAcilis); karelerdeki
-// kolay / orta / zor sayıları (ayarlar.json → etkinlik) ve zorluk ↔ oyun eşlemesi (ZORLUK_OYUNLARI);
-// 12 destenin sırası (belgedeki yazılış sırası).
+// kolay / orta / zor sayıları (ayarlar.json → etkinlik: 10 kolay, 6 orta, 4 zor); 12 destenin sırası
+// (belgedeki yazılış sırası).
 
 import { ayarSayisi } from './ayarOku.ts';
 import { tohumluRastgele } from './gunluk.ts';
@@ -61,26 +65,27 @@ export interface Kare {
   oyunZorluk: number; // Spider: renk sayısı (1/2/4); klasik: çekme (1/3)
 }
 
-// Zorluk ↔ oyun (DENEME, Kemal onaylamadı): kolay Spider 1 renk ya da klasik 1 kart; orta Spider 2 renk
-// ya da klasik 3 kart; zor Spider 4 renk.
+// Zorluk ↔ oyun (Kemal, 1 Aralık): kolay Spider 1 renk ya da klasik 1 kart; orta Spider 2 renk; zor
+// Spider 4 renk ya da klasik 3 kart.
 export const ZORLUK_OYUNLARI: Record<Zorluk, { oyun: Kare['oyun']; oyunZorluk: number }[]> = {
   kolay: [
     { oyun: 'spider', oyunZorluk: 1 },
     { oyun: 'klasik', oyunZorluk: 1 },
   ],
-  orta: [
-    { oyun: 'spider', oyunZorluk: 2 },
+  orta: [{ oyun: 'spider', oyunZorluk: 2 }],
+  zor: [
+    { oyun: 'spider', oyunZorluk: 4 },
     { oyun: 'klasik', oyunZorluk: 3 },
   ],
-  zor: [{ oyun: 'spider', oyunZorluk: 4 }],
 };
 
-// Bir ızgarada kaç kolay, orta, zor kare (DENEME; ayarlar.json → etkinlik). Toplam 20'yi tutmazsa
-// fazlası zordan, ortadan kesilir; eksiği kolay kareyle dolar.
+// Bir ızgarada kaç kolay, orta, zor kare (DENEME; ayarlar.json → etkinlik; 10 + 6 + 4 = 20, testi
+// ayar dosyasındaki toplamı ızgarayla karşılaştırır). Toplam 20'yi tutmazsa fazlası zordan, ortadan
+// kesilir; kolay kalan kareler olur.
 export function zorlukSayilari(oku = ayarSayisi): Record<Zorluk, number> {
   const tam = (v: number) => Math.max(0, Math.floor(v));
   const zor = Math.min(KARE_SAYISI, tam(oku('etkinlik', 'zor', 4)));
-  const orta = Math.min(KARE_SAYISI - zor, tam(oku('etkinlik', 'orta', 8)));
+  const orta = Math.min(KARE_SAYISI - zor, tam(oku('etkinlik', 'orta', 6)));
   const kolay = KARE_SAYISI - zor - orta;
   return { kolay, orta, zor };
 }
