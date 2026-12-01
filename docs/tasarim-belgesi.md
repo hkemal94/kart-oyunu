@@ -337,7 +337,9 @@ bırakılır (öneri).
   "yeni oyun". El yarımken "yeni oyun"a dokununca önce onay sorusu çıkar (aşağıda, "Eli bırakma").
   **Yapılan (7. paket):** üstte "Günlük mücadele" ve "Kartpostal etkinliği" kartları "Yakında"
   (8. ve 9. paket; **8. paketle** "Günlük mücadele" kartında bugünün tarihi ve "Oyna", bugün
-  kazanıldıysa yıldız ve "Takvim"); ortada küçük kart yelpazesi, oyunun adı (Düzada Cards Club), "En iyi puan" ve hangi oyunun
+  kazanıldıysa yıldız ve "Takvim"; **1 Aralık'tan beri** (Kemal) karta ya da "Oyna"ya dokununca oyun
+  doğrudan açılmaz, Mücadeleler'deki takvim bugün seçili açılır, el oradan oynanır; DK Lite'taki
+  "Günlük Bölüm" düğmesiyle aynı); ortada küçük kart yelpazesi, oyunun adı (Düzada Cards Club), "En iyi puan" ve hangi oyunun
   puanı olduğu (yarım el varsa onun, yoksa son seçilen oyun ve zorluk; öneri); altta "Oyuna devam
   et" (yarım el yoksa soluk, altında "Yarım el yok") ve "Yeni oyun". Soruya "Evet" denirse yarım
   el silinir, o oyunun serisi biter, oyun seçimi açılır; "Hayır" denirse soru kapanır, ana ekran
@@ -782,7 +784,8 @@ tasarımımızdır; görsel üretimi Kemal onayıyla.
     görseli olmayan pul yer tutucuyla çizilir.
 - **Günlük mücadele eli puan serisine sayılır** (Kemal, 15 Kasım soru turu): kazanınca serinin
   aşaması artar, kaybedince seri biter (8.3). Önceki öneri ("ayrı tutulsun") düştü.
-- Takvim Mücadeleler sekmesinde; ana ekranın üstünde günün kartı.
+- Takvim Mücadeleler sekmesinde; ana ekranın üstünde günün kartı. Günün kartı (ve üstündeki "Oyna")
+  takvimi bugün seçili açar; günün eli takvimdeki "Oyna"dan başlar (Kemal, 1 Aralık 2026).
 - **Yapılan (8. paket, `ajans/gunluk-mucadele`; Kemal, 15 Kasım: "Günlük mücadeleye başla"):**
   - Dağıtım: tarih, oyun ve zorluktan türeyen sabit karıştırma; aynı gün, aynı oyun ve zorlukta
     her telefonda aynı el, başka gün ya da zorlukta başka el (yukarıdaki öneri, Kemal "bunu yap").

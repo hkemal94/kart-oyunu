@@ -155,6 +155,18 @@
       "cihaz": "telefon (dikey, 390x844)"
     },
     {
+      "dosya": "takvim-1-ana-ekran.png",
+      "baslik": "Ana ekran: \"Günlük mücadele\" kartı ve \"Oyna\" (dokununca takvim açılır)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "takvim-2-mucadeleler-bugun.png",
+      "baslik": "Karta dokununca: Mücadeleler takvimi, bugün seçili; el buradaki \"Oyna\" ile başlar",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
       "dosya": "ana-1-ana-ekran.png",
       "baslik": "Ana ekran (yarım el varken: Oyuna devam et açık; ince kenar)",
       "tarih": "2026-11-15",

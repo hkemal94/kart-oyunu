@@ -6,7 +6,7 @@ import { KlondikeMasa } from './ekranlar/KlondikeMasa';
 import { AnaEkran } from './ekranlar/AnaEkran';
 import { Ben, type BenSayfasi } from './ekranlar/Ben';
 import { SekmeCubugu, type Sekme } from './ekranlar/Sekmeler';
-import { Mucadeleler, zorlukSec } from './ekranlar/Gunluk';
+import { Mucadeleler } from './ekranlar/Gunluk';
 import {
   ayniElMi,
   gunlukYarimElOku,
@@ -169,13 +169,6 @@ export function Uygulama() {
     gunlukYarimElSil(localStorage);
     if (gunlukBirak) gunlukBaslat(gunlukBirak);
   };
-  // Ana ekrandaki günün kartı: bugünün yarım eli varsa o, yoksa son günlük seçimle bugünün eli
-  const bugunuOyna = () => {
-    const bugun = tarihtenBugun();
-    const y = gunlukYarimElOku(localStorage);
-    if (y && y.tarih === bugun) return gunlukOyna({ tarih: bugun, oyun: y.el.oyun, zorluk: y.el.zorluk });
-    gunlukOyna({ tarih: bugun, oyun: gunlukSecim.oyun, zorluk: zorlukSec(gunlukSecim) });
-  };
   const takvimeDon = () => {
     if (gunluk) {
       setSeciliGun(gunluk.tarih);
@@ -202,8 +195,8 @@ export function Uygulama() {
           yarimEl={yarimEl}
           devamEt={devamEt}
           yeniOyun={yeniOyun}
-          gunlukOyna={bugunuOyna}
           takvim={() => {
+            // Günlük kart ve "Oyna": takvim bugün seçili açılır, el oradan oynanır (Kemal, 1 Aralık)
             setSeciliGun(tarihtenBugun());
             setGorulenAy(ayi(tarihtenBugun()));
             sekmeSec('mucadeleler');

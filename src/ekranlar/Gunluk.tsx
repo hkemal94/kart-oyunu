@@ -227,11 +227,13 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
 // ---------------------------------------------------------------------------------------------
 // Ana ekrandaki günün kartı: bugünün tarihi ve "Oyna"; bugün kazanıldıysa yıldız ve "Takvim".
 
-export function GununKarti({ oyna, takvim }: { oyna: () => void; takvim: () => void }) {
+// Kart ve üstündeki "Oyna" oyunu doğrudan açmaz; Mücadeleler'deki takvim bugün seçili açılır, el
+// oradan oynanır (Kemal, 1 Aralık 2026; DK Lite'taki Günlük Bölüm düğmesiyle aynı davranış).
+export function GununKarti({ takvim }: { takvim: () => void }) {
   const bugun = tarihtenBugun();
   const kazanildi = yildizVarMi(gunlukOku(localStorage), bugun);
   return (
-    <button className={`ana-kart gunluk-kart ${kazanildi ? 'kazanildi' : ''}`} onClick={kazanildi ? takvim : oyna}>
+    <button className={`ana-kart gunluk-kart ${kazanildi ? 'kazanildi' : ''}`} onClick={takvim}>
       <span className="ana-kart-ad">{m('ana.gunluk')}</span>
       <span className="gunluk-kart-tarih">
         {kazanildi && <YildizSimgesi />}
