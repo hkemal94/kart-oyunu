@@ -15,6 +15,9 @@ interface Ozellik {
   durum: PulDurumu;
   buyuk?: boolean;
   etiket: string; // ekran okuyucu için (ör. "Ocak 2026 pulu, kazanıldı")
+  // Takvimin üstündeki ayın pulu (Kemal, 1 Aralık 2026): görseli varsa ay tamamlanmadan da
+  // görselle (soluk) çizilir; koleksiyon sayfasında kazanılmamış pul yine yer tutucu çerçevedir.
+  onizleme?: boolean;
 }
 
 // Ölçüler pul biriminde (viewBox); ekrandaki boyutu CSS verir
@@ -39,15 +42,15 @@ function delikler(en: number, boy: number, r: number, aralik: number) {
   return d.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={r} fill="#000" />);
 }
 
-export function Pul({ anahtar, durum, buyuk = false, etiket }: Ozellik) {
+export function Pul({ anahtar, durum, buyuk = false, etiket, onizleme = false }: Ozellik) {
   const id = useId().replace(/:/g, '');
   const o = buyuk ? OLCU.buyuk : OLCU.kucuk;
-  const gorsel = durum === 'kazanildi' ? pulGorseli(anahtar) : null;
+  const gorsel = durum === 'kazanildi' || onizleme ? pulGorseli(anahtar) : null;
   const ic = { x: o.pay, y: o.pay, w: o.en - 2 * o.pay, h: o.boy - 2 * o.pay };
   const sus = 3.2; // büyük pulun ikinci çerçevesinin içe payı
   if (gorsel) {
     return (
-      <svg className={`pul ${buyuk ? 'buyuk' : ''} ${durum}`} viewBox={`0 0 ${o.en} ${o.boy}`} role="img" aria-label={etiket}>
+      <svg className={`pul ${buyuk ? 'buyuk' : ''} ${durum} gorselli`} viewBox={`0 0 ${o.en} ${o.boy}`} role="img" aria-label={etiket}>
         <image href={`${import.meta.env.BASE_URL}${gorsel}`} width={o.en} height={o.boy} preserveAspectRatio="xMidYMid meet" />
       </svg>
     );

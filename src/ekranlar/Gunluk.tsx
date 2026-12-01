@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { Pul } from '../pul/Pul';
+import { ayAnahtari } from '../pul/seri';
 import { m, type MetinAnahtari } from '../metinler';
 import { YildizSimgesi } from './masaOrtak';
 import {
@@ -73,8 +75,11 @@ const ZORLUKLAR: Record<GunlukEl['oyun'], number[]> = { spider: [1, 2, 4], klasi
 export const zorlukSec = (s: SonSecim) => (s.oyun === 'spider' ? s.renk : s.cekme);
 
 // ---------------------------------------------------------------------------------------------
-// Mücadeleler sekmesi: ayın adı ve yıldız sayısı, Pazartesi'den başlayan takvim, önceki aylara
-// ok; altta seçili günün oyunu, zorluğu ve "Oyna". Kartpostal etkinliği (9. paket) "Yakında".
+// Mücadeleler sekmesi: üstte ayın pulu (ay tamamlanmadıysa soluk; Kemal, 1 Aralık 2026) ve
+// iki yanında aylar arası oklar; altında ayın adı ve yıldız sayısı, Pazartesi'den başlayan takvim.
+// Günler yuvarlak: kazanılan gün krem daire içinde kiremit yıldız, bugün kiremit dolu daire, geçmiş
+// gün krem rakam, gelecek gün soluk. Altta seçili günün oyunu ve zorluğu tek satır (dokununca
+// seçenekler açılır) ve tam genişlik "Oyna". Kartpostal etkinliği (9. paket) "Yakında".
 
 interface TakvimOzellik {
   gorulenAy: { yil: number; ay: number };
@@ -99,6 +104,9 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
   const el: GunlukEl = { tarih: seciliGun, oyun: secim.oyun, zorluk };
   const devamMi = !!yarim && ayniElMi(yarim, el);
   const kazanildi = yildizVarMi(kayit, seciliGun);
+  const [secimAcik, setSecimAcik] = useState(false);
+  const ayTamam = ayTamamMi(kayit, yil, ay);
+  const pulDurum = ayTamam ? 'kazanildi' : 'eksik';
 
   const zorlukDegistir = (z: number) =>
     secimDegistir(secim.oyun === 'spider' ? { renk: z as SonSecim['renk'] } : { cekme: z as SonSecim['cekme'] });
@@ -119,12 +127,13 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
               <path d="M10 3.5 5.5 8 10 12.5" />
             </svg>
           </button>
-          <div className="takvim-baslik">
-            <strong>{m('takvim.ay', ayAdi(ay), yil)}</strong>
-            <span>
-              <YildizSimgesi />
-              {m('gunluk.yildizSayisi', aydakiYildizlar(kayit, yil, ay), ayinGunSayisi(yil, ay))}
-            </span>
+          <div className={`takvim-pul ${pulDurum}`}>
+            <Pul
+              anahtar={ayAnahtari(yil, ay)}
+              durum={pulDurum}
+              onizleme
+              etiket={m('pul.ayEtiketi', ayAdi(ay), yil, m(ayTamam ? 'pul.kazanildi' : 'pul.eksik'))}
+            />
           </div>
           <button
             className="takvim-ok"
@@ -137,6 +146,13 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
             </svg>
           </button>
         </header>
+        <div className="takvim-baslik">
+          <strong>{m('takvim.ay', ayAdi(ay), yil)}</strong>
+          <span>
+            <YildizSimgesi />
+            {m('gunluk.yildizSayisi', aydakiYildizlar(kayit, yil, ay), ayinGunSayisi(yil, ay))}
+          </span>
+        </div>
 
         <div className="takvim-izgara" role="grid">
           {[1, 2, 3, 4, 5, 6, 7].map((g) => (
@@ -166,7 +182,7 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
             );
           })}
         </div>
-        {ayTamamMi(kayit, yil, ay) && (
+        {ayTamam && (
           <p className="takvim-odul">
             {m('gunluk.ayTamam')} · {m('gunluk.ayinPulu')}
             {ceyrekTamamMi(tamamlananAylar(kayit), tarihYaz(yil, ay, 1).slice(0, 7)) && (
@@ -195,20 +211,44 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
           <p className="gunluk-kilitli">{m('gunluk.kilitli')}</p>
         ) : (
           <>
-            <div className="secenekler">
-              {(['spider', 'klasik'] as const).map((o) => (
-                <button key={o} className={o === secim.oyun ? 'secili' : ''} onClick={() => secimDegistir({ oyun: o })}>
-                  {m(o === 'spider' ? 'secim.spider' : 'secim.klasik')}
-                </button>
-              ))}
-            </div>
-            <div className="secenekler">
-              {ZORLUKLAR[secim.oyun].map((z) => (
-                <button key={z} className={z === zorluk ? 'secili' : ''} onClick={() => zorlukDegistir(z)}>
-                  {m(secim.oyun === 'spider' ? 'secim.renk' : 'secim.cekme', z)}
-                </button>
-              ))}
-            </div>
+            <button
+              className={`gunluk-secim-satiri ${secimAcik ? 'acik' : ''}`}
+              onClick={() => setSecimAcik(!secimAcik)}
+              aria-expanded={secimAcik}
+            >
+              <span>
+                {m(secim.oyun === 'spider' ? 'secim.spider' : 'secim.klasik')} ·{' '}
+                {m(secim.oyun === 'spider' ? 'secim.renk' : 'secim.cekme', zorluk)}
+              </span>
+              <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 6 8 10.5 12.5 6" />
+              </svg>
+            </button>
+            {secimAcik && (
+              <>
+                <div className="secenekler">
+                  {(['spider', 'klasik'] as const).map((o) => (
+                    <button key={o} className={o === secim.oyun ? 'secili' : ''} onClick={() => secimDegistir({ oyun: o })}>
+                      {m(o === 'spider' ? 'secim.spider' : 'secim.klasik')}
+                    </button>
+                  ))}
+                </div>
+                <div className="secenekler">
+                  {ZORLUKLAR[secim.oyun].map((z) => (
+                    <button
+                      key={z}
+                      className={z === zorluk ? 'secili' : ''}
+                      onClick={() => {
+                        zorlukDegistir(z);
+                        setSecimAcik(false);
+                      }}
+                    >
+                      {m(secim.oyun === 'spider' ? 'secim.renk' : 'secim.cekme', z)}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
             <button className="dugme ana genis" onClick={() => oyna(el)}>
               {m(devamMi ? 'gunluk.devam' : kazanildi ? 'gunluk.yenidenOyna' : 'gunluk.oyna')}
             </button>
@@ -227,6 +267,18 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
 // ---------------------------------------------------------------------------------------------
 // Ana ekrandaki günün kartı: bugünün tarihi ve "Oyna"; bugün kazanıldıysa yıldız ve "Takvim".
 
+// Kartların küçük simgeleri kodla çizilir (Kemal, 1 Aralık 2026; örnek oyunun simgesi kopyalanmaz)
+export const TakvimSimgesi = () => (
+  <svg className="simge ana-kart-simge" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5V5M10.5 2.5V5" />
+  </svg>
+);
+export const KartpostalSimgesi = () => (
+  <svg className="simge ana-kart-simge" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M1.5 3.5h13v9h-13zM9.5 6h3v2.5h-3zM3.5 6.5h4M3.5 9h4M3.5 11h3" />
+  </svg>
+);
+
 // Kart ve üstündeki "Oyna" oyunu doğrudan açmaz; Mücadeleler'deki takvim bugün seçili açılır, el
 // oradan oynanır (Kemal, 1 Aralık 2026; DK Lite'taki Günlük Bölüm düğmesiyle aynı davranış).
 export function GununKarti({ takvim }: { takvim: () => void }) {
@@ -234,7 +286,10 @@ export function GununKarti({ takvim }: { takvim: () => void }) {
   const kazanildi = yildizVarMi(gunlukOku(localStorage), bugun);
   return (
     <button className={`ana-kart gunluk-kart ${kazanildi ? 'kazanildi' : ''}`} onClick={takvim}>
-      <span className="ana-kart-ad">{m('ana.gunluk')}</span>
+      <span className="ana-kart-ust">
+        <TakvimSimgesi />
+        <span className="ana-kart-ad">{m('ana.gunluk')}</span>
+      </span>
       <span className="gunluk-kart-tarih">
         {kazanildi && <YildizSimgesi />}
         {tarihYazisi(bugun, true)}
@@ -259,18 +314,27 @@ function pulYazilari(): PulYazilari {
     ceyrek: ceyrekYazisi,
     ayEtiketi: (yil, ay, d) => m('pul.ayEtiketi', ayAdi(ay), yil, durumYazisi(d)),
     buyukEtiketi: (yil, c, d) => m('pul.buyukEtiketi', ceyrekYazisi(yil, c * 3 - 2, c * 3), durumYazisi(d)),
+    ayAdi,
+    ilerleme: (a, b) => m('gunluk.yildizSayisi', a, b),
     sayac: (a, b) => m('pul.sayac', a, b),
     bos: m('pul.bos'),
     not: m('pul.not'),
   };
 }
 
-const pulGirdisi = () => ({
-  kazanilanAylar: tamamlananAylar(gunlukOku(localStorage)),
-  bugun: tarihtenBugun(),
-  ilkYil: TAKVIM_ILK_AY.yil,
-  yazilar: pulYazilari(),
-});
+// Süren ayın ilerlemesi: bu ay kaç gün yıldızlandı (pulun altındaki çizgi; Kemal, 1 Aralık 2026)
+function pulGirdisi() {
+  const kayit = gunlukOku(localStorage);
+  const bugun = tarihtenBugun();
+  const { yil, ay } = tarihOku(bugun);
+  return {
+    kazanilanAylar: tamamlananAylar(kayit),
+    ilerleme: { ay: ayAnahtari(yil, ay), yapilan: aydakiYildizlar(kayit, yil, ay), toplam: ayinGunSayisi(yil, ay) },
+    bugun,
+    ilkYil: TAKVIM_ILK_AY.yil,
+    yazilar: pulYazilari(),
+  };
+}
 
 export const PulKoleksiyonuKarti = ({ ac }: { ac: () => void }) => (
   <KoleksiyonKarti baslik={m('ben.pullar')} ac={ac} {...pulGirdisi()} />

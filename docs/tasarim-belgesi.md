@@ -24,6 +24,16 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **1 Aralık (referans oyunla karşılaştırma, sorular 1–7):** Kemal on sorunun hepsinde önerilen
+  seçeneği seçti; 8. soru (kartpostal etkinliği ekranı) ayrıca tasarlanıyor, 9 ve 10 ayrı PR'da.
+  Takvimin başında ayın pulu (ay tamamlanmadıysa soluk); günler yuvarlak (kazanılan gün krem daire
+  içinde kiremit yıldız, bugün kiremit dolu daire, geçmiş gün krem rakam, gelecek soluk); takvimin
+  altında oyun ve zorluk tek satır, altında tam genişlik "Oyna". Ana ekranda iki kart yan yana kalır,
+  küçük simgeleriyle (etkinlik gelince kalan süre kartında; şimdilik "Yakında"); düğmeler başparmak
+  hizasında, en iyi puan kutusuz; yarım el yoksa "Oyuna devam et" görünmez ve "Yeni oyun" kiremit,
+  yarım el varsa "Oyuna devam et" kiremit ve "Yeni oyun" krem zeminde ince çerçeveli. Pul
+  koleksiyonunda her aylık pulun altında ayın adı, süren ayın pulunun altında ince ilerleme çizgisi
+  ve yıldız sayısı (3+1 düzeni değişmedi). Referans görseli depoya girmedi (8).
 - **1 Aralık (ana ekran ve açılış):** Ana ekran artık dikeyde ortalanmaz; içerik öbür menü
   ekranları gibi üstten (telefonun çentik payının hemen altından) başlar, kalan boşluk altta (Kemal:
   üstte boşluk kalmasın). Açılışın alt satırına Sürek Kulübü izi konmaz (Kemal); 7. bölümdeki soru kapandı.
@@ -348,6 +358,13 @@ bırakılır (öneri).
   et" (yarım el yoksa soluk, altında "Yarım el yok") ve "Yeni oyun". Soruya "Evet" denirse yarım
   el silinir, o oyunun serisi biter, oyun seçimi açılır; "Hayır" denirse soru kapanır, ana ekran
   kalır (öneri).
+  **1 Aralık düzeni (Kemal, referans karşılaştırması soru 4–6):** iki kart yan yana kalır, her birinin
+  başında kodla çizilen küçük simge (takvim; kartpostal). Etkinlik gelince kartında etkinliğe kalan
+  süre yazar; etkinlik yokken "Yakında" (uydurma süre yok). Ortada yelpaze, ad ve en iyi puan kutusuz
+  ("En iyi puan · oyun · zorluk" küçük, altında puan büyük); ortadaki bölüm kalan alanın ortasında
+  durur. Düğmeler altta, başparmak hizasında. Yarım el yoksa "Oyuna devam et" görünmez, "Yeni oyun"
+  tek kiremit düğme; yarım el varsa "Oyuna devam et" kiremit, "Yeni oyun" krem zeminde ince lacivert
+  çerçeveli (ikincil).
 - **Oyun seçimi:** "yeni oyun"a dokununca açılır (öneri; 7. pakette böyle). Alttaki "Ayarlar"
   ayarları, "İstatistik" Ben sekmesindeki istatistiği açar; "Paketler" yakında. Altta sekmeler görünür. Alt alta iki kart: Spider (üstte),
   klasik solitaire (Kemal, 15 Kasım). Her birinin altında zorluk seçimi (1/3 kart; 1/2/4 renk).
@@ -356,6 +373,13 @@ bırakılır (öneri).
   "yıldız/gün sayısı", Pazartesi'den başlayan takvim (kazanılan günde yıldız, bugün vurgulu,
   gelecek günler soluk ve kilitli), önceki aylara ok; altta seçili günün oyunu, zorluğu ve
   "Oyna"; en altta "Kartpostal etkinliği · Yakında".
+  **1 Aralık düzeni (Kemal, referans karşılaştırması soru 1–3):** takvim kartının başında görülen ayın
+  pulu, iki yanında aylar arası oklar; ay tamamlandıysa pul renkli, tamamlanmadıysa soluk (onaylı
+  görseli varsa görseli, yoksa yer tutucu çerçeve). Altında solda ay ve yıl, sağda yıldız ve "x/y gün".
+  Günler yuvarlak: kazanılan gün krem daire içinde kiremit yıldız, bugün kiremit dolu daire, geçmiş
+  kazanılmamış gün krem rakam (oynanır), gelecek gün soluk ve kilitli; seçili gün krem halkayla belli.
+  Altta seçili günün tarihi, oyun ve zorluk tek satır ("Spider · 1 renk"; dokununca iki sıra seçenek
+  açılır, zorluk seçilince kapanır) ve tam genişlik "Oyna".
 - **Ben sekmesi (Kemal, 15 Kasım):** ödüller (pul koleksiyonu ve kartpostal koleksiyonu; aylık
   ödüllerin yerine 15 Kasım akşam pul koleksiyonu geldi, 8.1), ayarlar,
   nasıl oynanır, yardım, oyun hakkında, gizlilik. İstatistik ve paketlerin yeri: öneri, bu sekme;
@@ -363,6 +387,8 @@ bırakılır (öneri).
   koleksiyonu, ikisi boş yer tutucu); altında İstatistik, Ayarlar (5. paketteki ekran üstüne
   açılır), Nasıl oynanır; sonra Yardım, Oyun hakkında, Gizlilik (yer tutucu). Satıra dokununca
   sayfa açılır, "Geri" listeye döner. Paketler henüz bu sekmede yok (13. paket).
+  **Pul koleksiyonu (Kemal, 1 Aralık; referans karşılaştırması soru 7):** 3+1 düzeni aynı; her aylık
+  pulun altında ayın adı, süren ayın pulunun altında ince kiremit ilerleme çizgisi ve "x/y gün".
 - **Masa:** (7. paket: alt şeritteki dördüncü düğme "Oyun seçimi" yerine "Ana ekran"; soru sormadan
   masadan çıkar, el saklanır; öneri.) **Kart hareketleri (Kemal, 15 Kasım telefon yorumları):** yeni
   elde kartlar desteden masaya teker teker, hızlı uçarak dağılır (Spider'da "Dağıt"taki on kart da;
@@ -742,6 +768,15 @@ Açık kalanlar:
   Spider". Oyun logosu ertelendi.
 - **Sonraki masalar:** 3.3'teki adaylar hangi sırayla paket olur.
 - **Açılıştaki Sürek Kulübü izi:** **cevaplandı (Kemal, 1 Aralık): konmasın** (2, 8.4).
+
+1 Aralık (referans oyunla karşılaştırma; sorular Kems Ajans `oneriler/cards-club-referans-karsilastirma-01-12-2026.md`)
+kapananlar: **cevaplandı (Kemal, 1 Aralık): on sorunun hepsinde önerilen seçenek.** 1 takvimin
+üstünde ayın pulu · 2 yuvarlak günler · 3 oyun ve zorluk tek satır, altında "Oyna" · 4 ana ekranda iki
+kart yan yana, simgeli · 5 düğmeler başparmak hizasında, gri kutu kalkar · 6 "Devam et" yalnız yarım
+el varken · 7 pulun altında ay adı ve süren ayın ilerlemesi (bu yedisi `ajans/takvim-ana-ekran`;
+2, 8.1) · 9 masada puan ortada büyük, sağda küçük "En iyi" · 10 Özelleştirme sayfası (Masa · Kartın
+önü · Kartın arkası). 9 ve 10 ayrı PR'da. 8 (kartpostal etkinliği ekranı) ertelendi: Kemal'in yeni
+fikriyle (kartpostal yerine kart arkaları) ayrıca tasarlanıyor.
 
 ## 8. Örnek oyundan gelenler (Kemal, 15 Kasım)
 
