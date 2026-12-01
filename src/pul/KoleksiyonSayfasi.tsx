@@ -5,26 +5,37 @@ import { ceyreginAylari, pulDurumu, type Ceyrek, type PulDurumu } from './seri';
 // "kazanılan aylar" ("YYYY-AA"), bugün ve koleksiyonun ilk yılı. Yazılar oyunun metin dosyasından
 // gelir; oyun onları `yazilar` ile verir (bu klasör metin dosyasını kendisi okumaz).
 // Sayfa: her yıl bir bölüm; her çeyrek bir satır: üç aylık pul ve yanında büyük 4. pul, altında
-// çeyreğin ve yılın adı. Pullar yazısız.
+// çeyreğin ve yılın adı. Pullar yazısız; her aylık pulun altında ayın adı, süren ayın pulunun
+// altında ince ilerleme çizgisi ve yıldız sayısı (Kemal, 1 Aralık 2026; 3+1 düzeni değişmez).
 
 export interface PulYazilari {
   yil: (yil: number) => string; // bölüm başlığı
   ceyrek: (yil: number, ilkAy: number, sonAy: number) => string; // "Ocak–Mart 2026"
   ayEtiketi: (yil: number, ay: number, durum: PulDurumu) => string; // ekran okuyucu
   buyukEtiketi: (yil: number, ceyrek: Ceyrek, durum: PulDurumu) => string; // ekran okuyucu
+  ayAdi: (ay: number) => string; // aylık pulun altındaki ad
+  ilerleme: (yapilan: number, toplam: number) => string; // süren ayın pulunun altında ("4/30")
   sayac: (ayPulu: number, buyukPul: number) => string;
   bos: string; // hiç pul yokken kartta
   not: string; // sayfanın altında kısa kural
 }
 
+// Süren ayın ilerlemesi: hangi ay ("YYYY-AA"), kaç birim yapıldı, toplam kaç (kart oyununda gün)
+export interface AyIlerlemesi {
+  ay: string;
+  yapilan: number;
+  toplam: number;
+}
+
 interface Ozellik {
   kazanilanAylar: string[];
+  ilerleme?: AyIlerlemesi;
   bugun: string;
   ilkYil: number;
   yazilar: PulYazilari;
 }
 
-export function KoleksiyonSayfasi({ kazanilanAylar, bugun, ilkYil, yazilar }: Ozellik) {
+export function KoleksiyonSayfasi({ kazanilanAylar, ilerleme, bugun, ilkYil, yazilar }: Ozellik) {
   const k = pulDurumu(kazanilanAylar, bugun, ilkYil);
   return (
     <div className="pul-koleksiyonu">
@@ -37,10 +48,26 @@ export function KoleksiyonSayfasi({ kazanilanAylar, bugun, ilkYil, yazilar }: Oz
             return (
               <figure key={c.anahtar} className="pul-ceyrek">
                 <div className="pul-seri">
-                  {c.aylar.map((a) => (
-                    <Pul key={a.anahtar} anahtar={a.anahtar} durum={a.durum} etiket={yazilar.ayEtiketi(a.yil, a.ay, a.durum)} />
-                  ))}
-                  <Pul anahtar={c.anahtar} durum={c.buyuk} buyuk etiket={yazilar.buyukEtiketi(c.yil, c.ceyrek, c.buyuk)} />
+                  {c.aylar.map((a) => {
+                    const suren = ilerleme && ilerleme.ay === a.anahtar && a.durum === 'eksik' ? ilerleme : null;
+                    return (
+                      <span key={a.anahtar} className={`pul-hucre ${a.durum}`}>
+                        <Pul anahtar={a.anahtar} durum={a.durum} etiket={yazilar.ayEtiketi(a.yil, a.ay, a.durum)} />
+                        <span className="pul-ay">{yazilar.ayAdi(a.ay)}</span>
+                        {suren && (
+                          <span className="pul-ilerleme">
+                            <span className="pul-cubuk" aria-hidden="true">
+                              <span style={{ width: `${Math.min(100, (suren.yapilan / Math.max(1, suren.toplam)) * 100)}%` }} />
+                            </span>
+                            <span>{yazilar.ilerleme(suren.yapilan, suren.toplam)}</span>
+                          </span>
+                        )}
+                      </span>
+                    );
+                  })}
+                  <span className="pul-hucre buyuk">
+                    <Pul anahtar={c.anahtar} durum={c.buyuk} buyuk etiket={yazilar.buyukEtiketi(c.yil, c.ceyrek, c.buyuk)} />
+                  </span>
                 </div>
                 <figcaption>{yazilar.ceyrek(c.yil, ilk, son)}</figcaption>
               </figure>

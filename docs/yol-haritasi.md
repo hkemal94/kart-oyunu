@@ -199,6 +199,14 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   başlıyor, kalan boşluk altta (Mücadeleler ve Ben gibi). Açılışa Sürek Kulübü izi konmayacak (Kemal);
   belgedeki soru kapandı. Bilgisayarda 390x844 ve 360x640 boyutunda denendi; gerçek telefonda
   denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/bosluk-*.png`.
+- 1 Aralık 2026 (öneri; `ajans/takvim-ana-ekran`; Kemal, referans karşılaştırmasında soru 1–7 önerilen):
+  Mücadeleler'de takvimin başında ayın pulu (ay tamamlanmadıysa soluk), yuvarlak günler (kazanılan gün
+  krem daire içinde kiremit yıldız, bugün kiremit dolu daire), altta oyun ve zorluk tek satır ve tam
+  genişlik "Oyna". Ana ekranda kartlara küçük simge, en iyi puan kutusuz, düğmeler başparmak hizasında;
+  yarım el yoksa yalnız kiremit "Yeni oyun", varsa kiremit "Oyuna devam et" ve çerçeveli "Yeni oyun".
+  Pul koleksiyonunda pulların altında ay adı, süren ayda ilerleme çizgisi. Kartpostal etkinliği ekranı
+  (8. soru) bu işte yok. Bilgisayarda 390x844 ve 360x640 boyutunda denendi; gerçek telefonda
+  denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/ta-*.png`.
 - 1 Aralık 2026 (öneri; `ajans/gunluk-mucadele-takvim`; Kemal): ana ekrandaki "Günlük mücadele"
   kartına ya da üstündeki "Oyna"ya dokununca oyun doğrudan açılmıyor; Mücadeleler sekmesindeki
   takvim bugün seçili açılıyor, el oradan "Oyna" ile başlıyor (DK Lite'taki "Günlük Bölüm" gibi).
@@ -492,6 +500,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Bitenler
 
+- Takvimin başında ayın pulu, yuvarlak günler, tek satır oyun seçimi; ana ekranda simgeli kartlar ve
+  başparmak hizasında düğmeler; pulların altında ay adı ve ilerleme (`ajans/takvim-ana-ekran`,
+  1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Ana ekranın üstündeki boşluk kalktı; açılışa kulüp izi konmayacak (`ajans/ana-ekran-ust-bosluk`,
   1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Ekranlardaki yer tutucu yazılar kalktı; düz metinler yazıldı, kulüp izi Kemal'in kararında
