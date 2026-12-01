@@ -73,10 +73,7 @@ button:disabled { cursor: default; }
 .masa { height: 100%; display: flex; flex-direction: column; background: var(--lacivert); color: var(--krem); padding: calc(6px + env(safe-area-inset-top)) 6px calc(8px + env(safe-area-inset-bottom)); touch-action: none; position: relative; }
 /* Üstte ince bilgi satırı: süre, oyun, hamle (belge 2) */
 .masa-bilgi { display: flex; align-items: center; justify-content: space-between; gap: 3px; padding: 0 4px 8px; font-size: clamp(10.5px, 3vw, 12px); font-variant-numeric: tabular-nums; opacity: 0.85; }
-.masa-bilgi > span { flex: none; white-space: nowrap; }
-.masa-bilgi > span:last-child { text-align: right; }
 .masa-bilgi-baslik { text-align: center; font-weight: 600; opacity: 0.75; }
-.masa-bilgi > .masa-bilgi-baslik { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .oyun-alani { position: relative; flex: 1; min-height: 0; }
 .kart-katmani { position: absolute; inset: 0; }
 .yuva { position: absolute; top: 0; border: 1px dashed rgba(243, 239, 232, 0.3); }
@@ -285,12 +282,19 @@ button:disabled { cursor: default; }
 .masa { padding: calc(6px + env(safe-area-inset-top)) calc(var(--kenar) + env(safe-area-inset-right)) calc(var(--kenar) + env(safe-area-inset-bottom)) calc(var(--kenar) + env(safe-area-inset-left)); }
 .masa-blok { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .oyun-alani { flex: 1; min-height: 0; }
-/* Bilgi satırı iki satır: üstte oyun ve ayar düğmesi, altında süre, hamle, puan, aşama; okunaklı */
-.masa-blok > .masa-bilgi { flex-wrap: wrap; row-gap: 2px; padding: 0 0 8px; font-size: clamp(12.5px, 3.6vw, 15px); opacity: 1; }
-.masa-bilgi > .masa-bilgi-baslik { order: -2; flex: 1 1 calc(100% - 32px); text-align: left; font-size: 1.05em; opacity: 1; }
-.masa-bilgi > .ayar-dugmesi { order: -1; width: 32px; height: 32px; margin: -4px -6px -4px 0; }
+/* Masanın üst bilgisi (Kemal, 1 Aralık): üstte oyun ve iki küçük düğme; ortada puan büyük, altında
+   süre, hamle ve aşama; sağda küçük "En iyi". */
+.masa-blok > .masa-bilgi { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 6px; font-size: clamp(12px, 3.4vw, 14px); opacity: 1; }
+.masa-bilgi-ust { display: flex; align-items: center; gap: 6px; }
+.masa-bilgi-ust .masa-bilgi-baslik { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; opacity: 0.85; }
+.masa-bilgi-ust .ayar-dugmesi { width: 32px; height: 30px; margin: -4px -4px -4px 0; }
+.masa-bilgi-puan { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 6px; margin-top: -2px; }
+.masa-puan { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.masa-puan strong { font-size: clamp(22px, 3.4vh, 30px); font-weight: 600; letter-spacing: 0.01em; }
+.masa-puan span { font-size: 0.85em; opacity: 0.75; white-space: nowrap; }
+.masa-en-iyi { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; font-size: 0.85em; font-weight: 600; line-height: 1.2; opacity: 0.85; white-space: nowrap; }
+.masa-en-iyi small { font-size: 0.85em; font-weight: 400; opacity: 0.75; }
 .masa-bilgi .ayar-dugmesi .simge { width: 22px; height: 22px; }
-.masa-bilgi > span:not(.masa-bilgi-baslik) { opacity: 0.8; }
 .masa-blok > .masa-alt { padding: 8px 0 0; }
 /* Düğmeler başparmak boyunda: simge üstte, yazı altta */
 .masa-blok > .masa-dugmeler { padding: 10px 0 0; gap: 8px; }
@@ -377,3 +381,25 @@ button:disabled { cursor: default; }
   .acilis .yelpaze { transform: scale(1.2); transform-origin: center bottom; margin: 0 0 26px; }
   .acilis .alt-yazi { font-size: 15px; margin-bottom: 18px; }
 }
+
+/* Özelleştirme (Kemal, 1 Aralık): üç sekme, önizlemeli ızgara; seçilende kiremit çerçeve ve işaret,
+   kilitli seçenek soluk ve kilitli. Ayarlar katmanının üstüne aynı biçimde açılır. */
+.ozellestirme { gap: 10px; }
+.ozel-sekmeler button { border-color: rgba(14, 28, 79, 0.25); color: var(--lacivert); font-size: 13px; padding: 8px 4px; }
+.ozel-sekmeler button.secili { background: var(--lacivert); color: var(--krem); border-color: var(--lacivert); }
+.ozel-izgara { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.ozel-secenek { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 8px; border: none; border-radius: 14px; background: var(--lacivert); color: var(--krem); }
+.ozel-secenek.secili { box-shadow: 0 0 0 2.5px var(--kiremit); }
+.ozel-secenek.kilitli > :not(.ozel-kilit) { opacity: 0.35; }
+.ozel-ad { font-size: 12px; font-weight: 600; text-align: center; }
+.ozel-ikili { display: flex; gap: 6px; padding: 2px 0; }
+.ozel-masa { display: grid; grid-template-columns: repeat(6, 18px); gap: 3px; padding: 10px 8px 22px; border-radius: 8px; background: var(--lacivert); box-shadow: inset 0 0 0 1px rgba(243, 239, 232, 0.25); }
+.ozel-masa .kart { box-shadow: none; }
+.ozel-isaret { position: absolute; right: 6px; top: 6px; width: 20px; height: 20px; }
+.ozel-isaret circle { fill: var(--kiremit); }
+.ozel-isaret path { fill: none; stroke: var(--krem); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ozel-kilit { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; transform: translate(-50%, -60%); fill: none; stroke: var(--krem); stroke-width: 1.3; }
+.ozel-paketler { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 12px; border: 1px dashed rgba(14, 28, 79, 0.3); font-size: 14px; font-weight: 600; opacity: 0.7; }
+.ozel-paketler small { font-size: 11px; background: rgba(14, 28, 79, 0.1); padding: 2px 8px; border-radius: 999px; }
+.ayar-kisayol { border: none; background: transparent; color: inherit; font: inherit; text-align: left; width: 100%; }
+.ayar-kisayol .simge { flex: none; width: 16px; height: 16px; opacity: 0.6; }

@@ -27,6 +27,11 @@ En yeni üstte.
 - **1 Aralık (ana ekran ve açılış):** Ana ekran artık dikeyde ortalanmaz; içerik öbür menü
   ekranları gibi üstten (telefonun çentik payının hemen altından) başlar, kalan boşluk altta (Kemal:
   üstte boşluk kalmasın). Açılışın alt satırına Sürek Kulübü izi konmaz (Kemal); 7. bölümdeki soru kapandı.
+- **1 Aralık (referans oyunla karşılaştırma, sorular 9 ve 10):** Kemal önerilen seçenekleri seçti.
+  Masanın üstünde puan ortada büyük, altında süre, hamle ve aşama; sağda küçük "En iyi". Özelleştirme
+  tek sayfa, üç sekme (Masa · Kartın önü · Kartın arkası), önizlemeli ızgara, seçilene işaret; masadan
+  ve Ben'den açılır; deste seçimi Ayarlar'dan buraya taşındı (Ayarlar'da kısayol); Paketler (13. paket)
+  bu sayfanın içinde. Yalnız oyunda olan seçenekler; her seçenek ileride kilit durumu taşıyabilir.
 - **16 Kasım (puan formülü):** Kemal formülü seçti: **a · çarpanlı taban (aşama çarpanlı)**. b ve c
   adayları kalktı; adresle aday denemesi (`?puan=`) artık bir şey yapmaz. Kemal yalnız formülü
   seçti, sayıları onaylamadı: 2000 taban, hamle başı 2, dakikada 30, en az 200 deneme varsayılanı
@@ -375,6 +380,10 @@ bırakılır (öneri).
   alanı, arkada seçili masa (kulüp evi ya da Sade Meyhane), altta başparmak hizasında ince bir
   şerit: geri al, ipucu, yeni el, menü. Deneme elinde bilgi satırında küçük, sessiz bir "deneme"
   izi (öneri). Bilgi satırında o anki aşama da görünebilir (öneri; "Aşama 1, 2, 3…", 8.3).
+  **1 Aralık düzeni (Kemal, referans karşılaştırması soru 9):** üstte solda oyun ve zorluk, sağda iki
+  küçük düğme (Özelleştirme ve Ayarlar); altında puan ortada büyük, onun altında süre, hamle ve aşama
+  tek satır; sağda küçük "En iyi" ve o oyun ve zorluğun en iyi puanı. "Sayaçları gizle" süre ve hamleyi,
+  "puanı göster" kapalıyken puan, aşama ve en iyi görünmez.
 - **Eli bırakma (Kemal, 15 Kasım):** el yarımken "yeni oyun"a dokununca kısa bir onay sorusu
   çıkar; anlamı "eli bırakıyor musun, serin biter". Metni (1 Aralık): "Bu eli bırakıp
   yeni oyuna geçmek istiyor musun? Serin biter."; Kemal değiştirebilir. "Evet" denirse yeni el başlar; bırakılan el kaybedilmiş sayılır ve seri
@@ -397,6 +406,13 @@ bırakılır (öneri).
   Reklamsız paket burada. Web deneme sürümünde "aç" ve "reklam izle" düğmeleri gerçek değildir
   (5. bölüm). Sürek Kulübü destesinin kartında fiziksel desteye küçük, sessiz bir bağlantı olabilir
   (öneri; satış yeri ve metni Kemal'in).
+- **Özelleştirme (Kemal, 1 Aralık; referans karşılaştırması soru 10):** masadaki küçük düğmeden, Ben
+  sekmesinden ve Ayarlar'daki "Deste" kısayolundan açılan tek sayfa. Üç sekme: Masa · Kartın önü ·
+  Kartın arkası; her sekmede önizlemeli ızgara, seçilende kiremit çerçeve ve işaret. Yalnız oyunda
+  olan seçenekler: masa tek (düz lacivert), kartın önü tek (sade), kartın arkası Sürek Kulübü destesi ve
+  sade deste. Paketler (13. paket) bu sayfanın içinde açılacak; şimdilik "Yakında". Seçenek listesi
+  `src/oyun/ozellestirme.ts`'te; her seçenek bir kilit durumu taşıyabilir (ileride etkinlikle açılan
+  kart arkaları için; Kemal'in yeni fikri ayrıca tasarlanıyor). Bugün hepsi açık.
 - **Ayarlar (öneri):** ses ve mahalle sesi ayrı ayrı, dil (Türkçe / İngilizce), sol el düzeni,
   sayaçları gizle, deste seçimi. **Titreşim** ve **"her hamlede puanı göster"** (Kemal, 15 Kasım).
   Ayarlar Ben sekmesindedir.
@@ -412,6 +428,7 @@ bırakılır (öneri).
   hamle görünmez. Puanı göster kapalıysa puan ve aşama görünmez (oyun sonu kutusunda puan yine
   görünür). Varsayılanlar (öneri): sesler açık, sağ el, sayaçlar ve puan görünür; dil telefonun
   diline göre.
+  **1 Aralık:** deste seçimi Özelleştirme'ye taşındı; Ayarlar'da "Deste" satırı Özelleştirme'yi açar.
 
 ## 3. Düzada masası
 
@@ -705,6 +722,8 @@ Açık kalanlar:
 - **Paket desteler:** içerik kapandı (Kemal, 15 Kasım akşam: 5 mahalle × 2 + 2 renk destesi; 4.2).
   Açık kalan: deste ve seri adları [Kemal]; yayın sürümünde hangilerinin kilitli ve satılık olacağı,
   fiyat (yayın öncesi konuşulacak).
+  Deste seçimi 1 Aralık'tan beri Özelleştirme'de (**cevaplandı (Kemal, 1 Aralık)**: referans
+  karşılaştırması soru 10; soru 9, masada puan ortada büyük ve sağda "En iyi", de cevaplandı).
 - **Sade Meyhane masası:** ne görüneceği ve web denemesinde açık mı duracağı; görseli gelince
   (Kemal, 15 Kasım). Künyede yalnız taş fabrika binası, koya bakan yamaç ve otelin yanı var.
 - **Kartpostal sırası:** yedi yer seçildi (8.2); hangi sırayla açılacağı [Kemal].
@@ -872,6 +891,7 @@ tasarımımızdır; görsel üretimi Kemal onayıyla.
   eli bırakmak yalnız "yeni oyun" ya da "yeni el" ile olur). 7. paketle geldi: sayfa kapanınca
   yarım el artık kaybolmuyor.
 - Ayarlarda "her hamlede puanı göster" (Kemal): açıksa masanın bilgi satırında puan görünür.
+- Masada puan ortada büyük, sağda küçük "En iyi" (Kemal, 1 Aralık; 2. bölüm, Masa).
 
 ### 8.4 Ana ekran ve Ben sekmesi
 

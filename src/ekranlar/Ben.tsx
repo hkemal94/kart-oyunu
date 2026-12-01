@@ -16,6 +16,7 @@ interface Ozellik {
   sayfa: BenSayfasi | null;
   sayfaAc: (s: BenSayfasi | null) => void;
   ayarAc: () => void;
+  ozelAc: () => void; // Özelleştirme (Kemal, 1 Aralık 2026)
 }
 
 const Ok = () => (
@@ -24,7 +25,7 @@ const Ok = () => (
   </svg>
 );
 
-export function Ben({ sayfa, sayfaAc, ayarAc }: Ozellik) {
+export function Ben({ sayfa, sayfaAc, ayarAc, ozelAc }: Ozellik) {
   if (sayfa) return <AltSayfa sayfa={sayfa} geri={() => sayfaAc(null)} />;
 
   const satir = (ad: MetinAnahtari, git: () => void) => (
@@ -51,6 +52,7 @@ export function Ben({ sayfa, sayfaAc, ayarAc }: Ozellik) {
 
       <section className="ben-bolum liste">
         {satir('ben.istatistik', () => sayfaAc('istatistik'))}
+        {satir('ben.ozellestirme', ozelAc)}
         {satir('ben.ayarlar', ayarAc)}
         {satir('ben.nasil', () => sayfaAc('nasil'))}
       </section>

@@ -112,7 +112,7 @@
   "ben.hakkinda": "About the game",
   "ben.gizlilik": "Privacy",
   "ben.geri": "Back",
-  "ben.yardim.yerTutucu": "The rules are under How to play. When you're stuck, Hint shows the next move and Undo takes back the last one. An unfinished hand isn't lost; pick it up with Continue game on the home screen. Left-handed layout, language and deck are in Settings.",
+  "ben.yardim.yerTutucu": "The rules are under How to play. When you're stuck, Hint shows the next move and Undo takes back the last one. An unfinished hand isn't lost; pick it up with Continue game on the home screen. Left-handed layout and language are in Settings; table and deck are in Customize.",
   "ben.hakkinda.yerTutucu": "A single-player card game by Kems Company, set in the Düzada universe. Play Spider and classic solitaire. This is the web trial version.",
   "ben.gizlilik.yerTutucu": "The game asks for no account or personal information. Your settings, scores, statistics and unfinished hand are stored only on this device, in your browser, and are never sent anywhere. This web trial version has no ads and no purchases.",
   "istatistik.oynanan": "Played",
@@ -189,5 +189,16 @@
   "pul.not": "Star every day of a month to earn that month's stamp. Collect a quarter's three stamps to earn its large stamp. Past months can still be completed later.",
   "gunluk.ayinPulu": "This month's stamp earned",
   "gunluk.buyukPul": "The quarter's large stamp earned",
-  "sonu.ayinPulu": "Month complete · This month's stamp earned"
+  "sonu.ayinPulu": "Month complete · This month's stamp earned",
+  "ozel.baslik": "Customize",
+  "ozel.masa": "Table",
+  "ozel.on": "Card front",
+  "ozel.arka": "Card back",
+  "ozel.masa.lacivert": "Navy table",
+  "ozel.on.sade": "Plain",
+  "ozel.kilitli": "Locked",
+  "ozel.paketler": "Packs",
+  "masa.enIyi": "Best",
+  "ben.ozellestirme": "Customize",
+  "ayar.desteKisayol": "Table, card front and back are in Customize"
 }

@@ -1,5 +1,5 @@
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
-import { DESTELER, DILLER, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { DILLER, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 
 // Ayarlar (yol haritası 5; belge 2, "Ayarlar"). Oyun seçiminden ve masadaki küçük düğmeden açılır;
 // masanın üstüne gelir, kapanınca el kaldığı yerden sürer. Değişiklik anında geçerli olur ve
@@ -12,9 +12,10 @@ interface Ozellik {
   ayarlar: OyuncuAyarlari;
   degistir: (yeni: Partial<OyuncuAyarlari>) => void;
   kapat: () => void;
+  ozelAc: () => void; // Özelleştirme (deste seçimi orada)
 }
 
-export function Ayarlar({ ayarlar, degistir, kapat }: Ozellik) {
+export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
   const satir = (anahtar: Anahtar, aciklama?: MetinAnahtari) => {
     const ad = `ayar.${anahtar}` as MetinAnahtari;
     return (
@@ -72,16 +73,16 @@ export function Ayarlar({ ayarlar, degistir, kapat }: Ozellik) {
               ))}
             </div>
           </div>
-          <div className="ayar-secim">
-            <span>{m('ayar.deste')}</span>
-            <div className="secenekler">
-              {DESTELER.map((d) => (
-                <button key={d} className={d === ayarlar.deste ? 'secili' : ''} onClick={() => degistir({ deste: d })}>
-                  {m(`ayar.deste.${d}` as MetinAnahtari)}
-                </button>
-              ))}
-            </div>
-          </div>
+          {/* Deste seçimi Özelleştirme'ye taşındı (Kemal, 1 Aralık 2026); burada kısayol */}
+          <button className="ayar-satiri ayar-kisayol" onClick={ozelAc}>
+            <span className="ayar-yazi">
+              <span>{m('ayar.deste')}</span>
+              <small>{m('ayar.desteKisayol')}</small>
+            </span>
+            <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6 3.5 10.5 8 6 12.5" />
+            </svg>
+          </button>
         </section>
       </main>
     </div>

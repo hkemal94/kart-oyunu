@@ -10,6 +10,7 @@ import { hakBaslat, hakKullan, reklamHakkiEkle, yeniElHakki, type GeriAlHakki } 
 import {
   elKazanildi,
   elPuani,
+  enIyiOku,
   kayitOku,
   kayitYaz,
   puanAnahtari,
@@ -267,6 +268,7 @@ export function usePuan(oyun: Oyun, zorluk: number, ozet: ElOzeti, kazandi: bool
     // Masada görünen: biriken seri puanı ve bu elin "şimdi bitse" puanı; el kazanılınca kesin puan
     puan: sonuc ? sonuc.seriPuani : seri.puan + elPuani(ozet, seri.asama),
     asama: seri.asama,
+    enIyi: enIyiOku(kayit, anahtar), // bu oyun ve zorluğun en iyi puanı (masanın sağ üstünde; 1 Aralık)
     // El yarımken bırakıldı (ya da kaybedildi): seri biter
     seriyiBitir: () => kaydet(seriBitir(kayitOku(localStorage), anahtar)),
     // Yeni el: kazanılan elden sonra seri sürer
@@ -387,43 +389,72 @@ export function ElBirakmaSorusu({ evet, hayir }: { evet: () => void; hayir: () =
   );
 }
 
-// Üst bilgi satırı: süre, hamle, başlık, puan ve aşama (tek satır, kompakt), sonda küçük ayar
-// düğmesi. Ayarlarda "sayaçları gizle" açıksa süre ve hamle, "her hamlede puanı göster" kapalıysa
-// puan ve aşama görünmez (5. paket).
+// Üst bilgi (Kemal, 1 Aralık 2026; referans karşılaştırması soru 9): üstte solda oyun ve zorluk,
+// sağda Özelleştirme ve ayar düğmeleri; ortada puan büyük, altında süre, hamle ve aşama; sağda küçük
+// "En iyi". Ayarlarda "sayaçları gizle" açıksa süre ve hamle, "her hamlede puanı göster" kapalıysa
+// puan, aşama ve en iyi görünmez (5. paket).
 export function BilgiSatiri(o: {
   saniye: number;
   baslik: string;
   hamle: number;
   puan: number;
   asama: number;
+  enIyi: number | null;
   ayarlar: OyuncuAyarlari;
   ayarAc: () => void;
+  ozelAc: () => void;
   gunluk?: string; // günlük mücadele elinde günün tarihi (8. paket): başlığın yanında küçük işaret
 }) {
   const sayac = !o.ayarlar.sayaclariGizle;
   const puan = o.ayarlar.puaniGoster;
+  const alt = [
+    ...(sayac ? [m('masa.sure', sureYazisi(o.saniye)), m('masa.hamle', o.hamle)] : []),
+    ...(puan ? [m('masa.asama', o.asama)] : []),
+  ];
   return (
     <header className="masa-bilgi">
-      {sayac && <span>{m('masa.sure', sureYazisi(o.saniye))}</span>}
-      {sayac && <span>{m('masa.hamle', o.hamle)}</span>}
-      <span className="masa-bilgi-baslik">
-        {o.baslik}
-        {o.gunluk && (
-          <small className="gunluk-isaret" aria-label={m('gunluk.masaIsaret', o.gunluk)}>
-            <YildizSimgesi />
-            {o.gunluk}
-          </small>
-        )}
-      </span>
-      {puan && <span>{m('masa.puan', sayi(o.puan))}</span>}
-      {puan && <span>{m('masa.asama', o.asama)}</span>}
-      <button className="ayar-dugmesi" onClick={o.ayarAc} aria-label={m('masa.ayarlar')}>
-        <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M2.5 4.5h7M12.5 4.5h1M2.5 11.5h1M6.5 11.5h7" />
-          <circle cx="11" cy="4.5" r="1.5" />
-          <circle cx="5" cy="11.5" r="1.5" />
-        </svg>
-      </button>
+      <div className="masa-bilgi-ust">
+        <span className="masa-bilgi-baslik">
+          {o.baslik}
+          {o.gunluk && (
+            <small className="gunluk-isaret" aria-label={m('gunluk.masaIsaret', o.gunluk)}>
+              <YildizSimgesi />
+              {o.gunluk}
+            </small>
+          )}
+        </span>
+        <button className="ayar-dugmesi" onClick={o.ozelAc} aria-label={m('ozel.baslik')}>
+          {/* Özelleştirme: iki kart üst üste (kodla çizilir) */}
+          <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5.5 2.5h7v10h-7z" />
+            <path d="M5.5 4.5 3 5.2l2.2 8.3 5.3-1" />
+          </svg>
+        </button>
+        <button className="ayar-dugmesi" onClick={o.ayarAc} aria-label={m('masa.ayarlar')}>
+          <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 4.5h7M12.5 4.5h1M2.5 11.5h1M6.5 11.5h7" />
+            <circle cx="11" cy="4.5" r="1.5" />
+            <circle cx="5" cy="11.5" r="1.5" />
+          </svg>
+        </button>
+      </div>
+      {(puan || alt.length > 0) && (
+        <div className="masa-bilgi-puan">
+          <span aria-hidden="true" />
+          <div className="masa-puan">
+            {puan && <strong aria-label={m('masa.puan', sayi(o.puan))}>{sayi(o.puan)}</strong>}
+            {alt.length > 0 && <span>{alt.join(' · ')}</span>}
+          </div>
+          {puan ? (
+            <span className="masa-en-iyi">
+              <small>{m('masa.enIyi')}</small>
+              {o.enIyi === null ? m('ana.enIyiYok') : sayi(o.enIyi)}
+            </span>
+          ) : (
+            <span aria-hidden="true" />
+          )}
+        </div>
+      )}
     </header>
   );
 }
