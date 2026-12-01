@@ -146,7 +146,7 @@ button:disabled { cursor: default; }
 .masa-dugmeler .hak { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: rgba(243, 239, 232, 0.18); font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; }
 .oyun-sonu.hizli { animation-delay: 0s; animation-duration: 0.2s; }
 .oyun-sonu-kutu h2.kucuk { font-size: 18px; }
-.reklam-yeri { margin: 0 0 4px; padding: 26px 12px; border: 1px dashed rgba(14, 28, 79, 0.35); border-radius: 12px; font-size: 13px; opacity: 0.75; }
+.reklam-yeri { margin: 0 0 4px; font-size: 13px; opacity: 0.75; }
 
 /* Klasik solitaire (3. paket): üstte temel yığınlar, açılan kartlar ve deste; altında yedi sütun */
 .yuva.temel { display: flex; align-items: center; justify-content: center; color: rgba(243, 239, 232, 0.28); line-height: 1; }
@@ -239,9 +239,10 @@ button:disabled { cursor: default; }
 .odul-karti small { font-size: 10px; font-weight: 400; opacity: 0.6; }
 .alt-sayfa-ust { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .geri-dugmesi { display: flex; align-items: center; gap: 2px; border: none; background: transparent; padding: 4px 0; font-size: 14px; color: var(--lacivert); opacity: 0.7; }
-.yer-tutucu-yazi { margin: 0; padding: 22px 14px; border: 1px dashed rgba(14, 28, 79, 0.3); border-radius: 12px; font-size: 13px; opacity: 0.75; text-align: center; }
+.ben-metin { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(14, 28, 79, 0.05); font-size: 14px; line-height: 1.5; text-align: left; }
 .hakkinda { display: flex; flex-direction: column; gap: 6px; text-align: center; }
 .hakkinda-ad { margin: 6px 0 0; font-size: 22px; font-weight: 600; color: var(--lacivert, #0E1C4F); }
+.hakkinda .ben-metin { text-align: center; }
 .hakkinda-alt { margin: 0 0 8px; font-size: 13px; opacity: 0.7; letter-spacing: 0.04em; }
 .istatistik { width: 100%; border-collapse: collapse; background: var(--lacivert); color: var(--krem); border-radius: 14px; overflow: hidden; font-size: 13px; font-variant-numeric: tabular-nums; }
 .istatistik th, .istatistik td { padding: 10px 6px; text-align: center; }

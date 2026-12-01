@@ -3,7 +3,8 @@ import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
 
 // Açılış (belge 2): kısa; logo yok. Oyunun adı "Düzada Cards Club", altında "Solitaire · Spider"
-// (Kemal, 15 Kasım). Kulüp izi yer tutucu. Dokununca oyun seçimi.
+// (Kemal, 15 Kasım). Alt satırdaki kulüp izi Kemal'in kararını bekliyor; karar gelene kadar
+// ekranda yok (1 Aralık; yer tutucu yazı kalktı). Dokununca oyun seçimi.
 const YELPAZE: Pick<Kart, 'takim' | 'deger' | 'acik'>[] = [
   { takim: 'maca', deger: 1, acik: true },
   { takim: 'kupa', deger: 13, acik: true },
@@ -33,7 +34,6 @@ export function Acilis({ basla }: { basla: () => void }) {
       </div>
       <footer className="acilis-alt">
         <span className="sirket">{m('acilis.sirket')}</span>
-        <span className="kulup-izi">{m('acilis.kulupIzi')}</span>
         <span className="surum">{m('acilis.surum')}</span>
       </footer>
     </main>

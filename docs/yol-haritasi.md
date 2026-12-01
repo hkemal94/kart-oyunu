@@ -199,6 +199,16 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   kazanılmamış pul soluk yer tutucu, gelecek ay kilitli (kural değişmedi). Henüz çizilmemiş ya da
   onaylanmamış ayların pulu kazanılınca yer tutucu çerçeve görünür. Bilgisayarda telefon boyutunda
   denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/pul-3-*.png`.
+- 1 Aralık 2026 (öneri; `ajans/yer-tutucular`; Kemal: ekrana "[YER TUTUCU: …]" yazıları çıkıyor):
+  ekranlardaki yer tutucu yazılar kalktı. Düz metin olanlar yazıldı (Türkçe ve İngilizce): oyun
+  seçimindeki iki oyunun kısa anlatımı (standart kurallar), eli bırakma sorusu, geri alma hakları
+  bitince çıkan kutudaki satır ("deneme sürümünde reklam yok"), Kartpostal koleksiyonunun "Henüz boş"u,
+  Ben → Yardım, Oyun hakkında (yalnız olgu), Gizlilik (yalnız gerçek olan). Açılıştaki "Sürek
+  Kulübü izi" bir işaret olduğu için yazılmadı; karar gelene kadar ekrandan kalktı (adaylar Kemal'de).
+  Kullanılmayan "kartpostal etkinliği" yer tutucusu silindi (etkinliğin adı ana ekranda zaten var).
+  Derleme artık iki dil dosyasında yer tutucu kalırsa uyarı yazar (durdurmaz); testi de var.
+  Bilgisayarda 390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
+  `docs/ekran-goruntuleri/yt-*.png`.
 
 ## Paketler
 
@@ -470,6 +480,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Bitenler
 
+- Ekranlardaki yer tutucu yazılar kalktı; düz metinler yazıldı, kulüp izi Kemal'in kararında
+  (`ajans/yer-tutucular`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Onaylı 12 pulun görseli oyunda: kazanılmış pul artık kendi resmiyle görünür; kazanılmamış ve gelecek
   pullar eskisi gibi yer tutucu (`ajans/onayli-pullar`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
 - `?deneme=klasik-kazan` kupa papazı şüphesi denetlendi, hata yok; simge testi eklendi (`ajans/deneme-kupa-papazi`,
