@@ -31,9 +31,10 @@ interface Ozellik {
   yukseklik?: number; // verilmezse standart oran (Spider masasında uzun ekranda kart biraz uzar)
   stil?: CSSProperties;
   sinif?: string;
+  arka?: Deste; // verilirse arka yüz seçili desteden değil bundan (Özelleştirme önizlemesi)
 }
 
-export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif }: Ozellik) {
+export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif, arka }: Ozellik) {
   const kutu: CSSProperties = {
     width: genislik,
     height: yukseklik,
@@ -41,7 +42,7 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
     ...stil,
   };
   if (!kart.acik) {
-    if (deste === 'surek') {
+    if ((arka ?? deste) === 'surek') {
       const set = kartSeti(kart.id);
       return (
         <div

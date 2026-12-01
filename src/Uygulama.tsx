@@ -22,6 +22,7 @@ import { kayitOku, kayitYaz, puanAnahtari, seriBitir } from './kart/puan';
 import { GUNLUK_SECIM_ANAHTARI, sonSecimOku, sonSecimYaz, type SonSecim } from './oyun/sonSecim';
 import { yarimElOku, yarimElSil, type YarimEl } from './oyun/yarimEl';
 import { Ayarlar } from './ekranlar/Ayarlar';
+import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
 import { desteSec } from './kart/KartYuzu';
 import { ayarlariOku, ayarlariYaz, ilkDil, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
@@ -72,6 +73,12 @@ export function Uygulama() {
     setAyarlar(a);
   };
   const ayarAc = () => setAyarAcik(true);
+  // Özelleştirme (1 Aralık 2026): masadan, Ben'den ve Ayarlar'daki kısayoldan; her ekranın üstüne açılır
+  const [ozelAcik, setOzelAcik] = useState(false);
+  const ozelAc = () => {
+    setAyarAcik(false);
+    setOzelAcik(true);
+  };
 
   const [deneme] = useState(denemeOku);
   const [ekran, setEkran] = useState<Ekran>(deneme ? deneme.oyun : 'acilis');
@@ -219,7 +226,7 @@ export function Uygulama() {
           oyna={gunlukOyna}
         />
       )}
-      {ekran === 'sekmeler' && sekme === 'ben' && <Ben sayfa={benSayfa} sayfaAc={setBenSayfa} ayarAc={ayarAc} />}
+      {ekran === 'sekmeler' && sekme === 'ben' && <Ben sayfa={benSayfa} sayfaAc={setBenSayfa} ayarAc={ayarAc} ozelAc={ozelAc} />}
       {ekran === 'secim' && (
         <OyunSecimi
           renk={secim.renk}
@@ -251,6 +258,7 @@ export function Uygulama() {
           gunluk={gunluk}
           ayarlar={ayarlar}
           ayarAc={ayarAc}
+          ozelAc={ozelAc}
           devam={devam?.oyun === 'spider' ? devam : undefined}
           baslangic={deneme?.oyun === 'spider' && elNo === 0 ? deneme.masa : undefined}
         />
@@ -264,6 +272,7 @@ export function Uygulama() {
           gunluk={gunluk}
           ayarlar={ayarlar}
           ayarAc={ayarAc}
+          ozelAc={ozelAc}
           devam={devam?.oyun === 'klasik' ? devam : undefined}
           baslangic={deneme?.oyun === 'klasik' && elNo === 0 ? deneme.masa : undefined}
         />
@@ -273,7 +282,8 @@ export function Uygulama() {
       )}
       {birakSoru && <ElBirakmaSorusu evet={eliBirak} hayir={() => setBirakSoru(false)} />}
       {gunlukBirak && <ElBirakmaSorusu evet={gunlukEliBirak} hayir={() => setGunlukBirak(null)} />}
-      {ayarAcik && <Ayarlar ayarlar={ayarlar} degistir={ayarDegistir} kapat={() => setAyarAcik(false)} />}
+      {ayarAcik && <Ayarlar ayarlar={ayarlar} degistir={ayarDegistir} kapat={() => setAyarAcik(false)} ozelAc={ozelAc} />}
+      {ozelAcik && <Ozellestirme ayarlar={ayarlar} degistir={ayarDegistir} kapat={() => setOzelAcik(false)} />}
     </div>
   );
 }

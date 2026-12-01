@@ -213,6 +213,13 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Takvim ekranının kendisi değişmedi. Kemal'in daha önce gönderdiği takvim referans görüntüleri
   depoda bulunamadı (belge 8: örnek oyunun görseli depoya girmez). Bilgisayarda 390x844 boyutunda
   denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/takvim-*.png`.
+- 1 Aralık 2026 (öneri; `ajans/masa-puan-ozellestirme`; Kemal, referans karşılaştırmasında soru 9 ve 10
+  önerilen): masanın üstünde puan ortada büyük, altında süre, hamle ve aşama, sağda küçük "En iyi".
+  Yeni Özelleştirme sayfası (Masa · Kartın önü · Kartın arkası; önizlemeli ızgara, seçilene işaret):
+  masadaki küçük düğmeden, Ben'den ve Ayarlar'daki "Deste" satırından açılır. Deste seçimi Ayarlar'dan
+  buraya taşındı. Yalnız oyunda olan seçenekler; seçenekler ileride kilitli olabilecek biçimde (bugün
+  hepsi açık). Paketler bu sayfada "Yakında". Bilgisayarda 390x844 ve 360x640 boyutunda denendi; gerçek
+  telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/oz-*.png`.
 - 1 Aralık 2026 (öneri; `ajans/onayli-pullar`; Kemal: "pulları oyunlara taşıma hemen başlasın"):
   Kemal'in onayladığı 12 pul oyuna girdi (2026 Ocak–Mart ve büyük pulu; 2026 Ekim–Aralık ve büyük
   pulu; 2027 Ocak–Mart ve büyük pulu). Kazanılmış pul kendi resmiyle, dişli kenarı resmin içinde;
@@ -465,6 +472,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ### 13. Paketler ekranı (yer tutucu)
 
+- 1 Aralık 2026: Paketler Özelleştirme sayfasının içinde açılacak (Kemal); sayfada şimdilik "Yakında".
 - İki sekme (desteler, masalar); Sürek Kulübü destesi ve sade deste "kullan"; kilitli deste yer
   tutucu kart. "Aç" ve "reklam izle, bir el dene" görünür ama web'de gerçek değildir.
 - Sade Meyhane bu pakette yok (Kemal, 15 Kasım: görseli gelince karar).
@@ -505,6 +513,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Ana ekranın üstündeki boşluk kalktı; açılışa kulüp izi konmayacak (`ajans/ana-ekran-ust-bosluk`,
   1 Aralık 2026; Kemal birleştirince kesinleşir).
+- Masada puan ortada büyük ve "En iyi"; Özelleştirme sayfası, deste seçimi oraya taşındı
+  (`ajans/masa-puan-ozellestirme`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Ekranlardaki yer tutucu yazılar kalktı; düz metinler yazıldı, kulüp izi Kemal'in kararında
   (`ajans/yer-tutucular`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Onaylı 12 pulun görseli oyunda: kazanılmış pul artık kendi resmiyle görünür; kazanılmamış ve gelecek

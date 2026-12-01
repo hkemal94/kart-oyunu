@@ -111,7 +111,7 @@
   "ben.hakkinda": "Oyun hakkında",
   "ben.gizlilik": "Gizlilik",
   "ben.geri": "Geri",
-  "ben.yardim.yerTutucu": "Kurallar Nasıl oynanır'da. Takıldığında İpucu bir sonraki hamleyi gösterir, Geri al son hamleyi geri getirir. Yarım kalan el kaybolmaz; ana ekranda Oyuna devam et ile sürer. Sol el düzeni, dil ve deste Ayarlar'da.",
+  "ben.yardim.yerTutucu": "Kurallar Nasıl oynanır'da. Takıldığında İpucu bir sonraki hamleyi gösterir, Geri al son hamleyi geri getirir. Yarım kalan el kaybolmaz; ana ekranda Oyuna devam et ile sürer. Sol el düzeni ve dil Ayarlar'da; masa ve deste Özelleştirme'de.",
   "ben.hakkinda.yerTutucu": "Kems Company'nin tek kişilik kart oyunu, Düzada evreninde. Spider ve klasik solitaire oynanır. Bu sürüm web denemesidir.",
   "ben.gizlilik.yerTutucu": "Oyun hesap ya da kişisel bilgi istemez. Ayarların, puanların, istatistiklerin ve yarım kalan elin yalnız bu cihazda, tarayıcında saklanır; hiçbir yere gönderilmez. Bu web deneme sürümünde reklam ve satın alma yok.",
   "istatistik.oynanan": "Oynanan",
@@ -188,5 +188,16 @@
   "pul.not": "Ayın bütün günleri yıldızlanınca o ayın pulu gelir. Bir çeyreğin üç pulu toplanınca yanına büyük pul gelir. Geçmiş aylar sonradan da tamamlanabilir.",
   "gunluk.ayinPulu": "Bu ayın pulu kazanıldı",
   "gunluk.buyukPul": "Çeyreğin büyük pulu kazanıldı",
-  "sonu.ayinPulu": "Ay tamamlandı · Bu ayın pulu kazanıldı"
+  "sonu.ayinPulu": "Ay tamamlandı · Bu ayın pulu kazanıldı",
+  "ozel.baslik": "Özelleştirme",
+  "ozel.masa": "Masa",
+  "ozel.on": "Kartın önü",
+  "ozel.arka": "Kartın arkası",
+  "ozel.masa.lacivert": "Lacivert masa",
+  "ozel.on.sade": "Sade",
+  "ozel.kilitli": "Kilitli",
+  "ozel.paketler": "Paketler",
+  "masa.enIyi": "En iyi",
+  "ben.ozellestirme": "Özelleştirme",
+  "ayar.desteKisayol": "Masa, kartın önü ve arkası Özelleştirme'de"
 }

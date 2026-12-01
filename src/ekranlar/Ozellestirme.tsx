@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import { m, type MetinAnahtari } from '../metinler';
+import { KartYuzu } from '../kart/KartYuzu';
+import type { Kart } from '../kart/kart';
+import type { Deste, OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { acikMi, OZEL_SECENEKLER, OZEL_TURLER, seciliId, type OzelSecenek, type OzelTur } from '../oyun/ozellestirme';
+
+// Özelleştirme (Kemal, 1 Aralık 2026; referans karşılaştırması soru 10): masadan, Ben'den ve
+// Ayarlar'daki kısayoldan açılan tek sayfa. Üç sekme: Masa · Kartın önü · Kartın arkası. Her sekmede
+// önizlemeli ızgara, seçilende kiremit çerçeve ve işaret. Deste seçimi Ayarlar'dan buraya taşındı.
+// Kilitli seçenek (ileride etkinlikle açılan kart arkaları) soluk ve kilitli çizilir; bugün hepsi açık.
+// Paketler (13. paket) bu sayfanın içinde açılacak; şimdilik "Yakında". Önizlemeler oyundaki
+// kartlarla kodla çizilir; yeni görsel yok.
+
+interface Ozellik {
+  ayarlar: OyuncuAyarlari;
+  degistir: (yeni: Partial<OyuncuAyarlari>) => void;
+  kapat: () => void;
+}
+
+const SEKME_ADI: Record<OzelTur, MetinAnahtari> = { masa: 'ozel.masa', on: 'ozel.on', arka: 'ozel.arka' };
+
+const on = (takim: Kart['takim'], deger: number) => ({ takim, deger, acik: true });
+
+function Onizleme({ tur, s }: { tur: OzelTur; s: OzelSecenek }) {
+  if (tur === 'masa')
+    return (
+      <span className="ozel-masa" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <KartYuzu key={i} kart={{ takim: 'maca', deger: 1, acik: false }} genislik={18} sinif="ozel-mini" />
+        ))}
+        <KartYuzu kart={on('kupa', 13)} genislik={18} sinif="ozel-mini" />
+      </span>
+    );
+  if (tur === 'on')
+    return (
+      <span className="ozel-ikili" aria-hidden="true">
+        <KartYuzu kart={on('kupa', 13)} genislik={44} />
+        <KartYuzu kart={on('maca', 9)} genislik={44} />
+      </span>
+    );
+  // Kartın arkası: iki setin arka yüzü yan yana (Sürek destesinde iki renk; sade destede aynı)
+  return (
+    <span className="ozel-ikili" aria-hidden="true">
+      <KartYuzu kart={{ id: '0-maca-1', takim: 'maca', deger: 1, acik: false }} genislik={44} arka={s.id as Deste} />
+      <KartYuzu kart={{ id: '4-maca-1', takim: 'maca', deger: 1, acik: false }} genislik={44} arka={s.id as Deste} />
+    </span>
+  );
+}
+
+export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
+  const [sekme, setSekme] = useState<OzelTur>('arka');
+  const secili = seciliId(sekme, ayarlar.deste);
+  const sec = (s: OzelSecenek) => {
+    if (!acikMi(s)) return;
+    if (sekme === 'arka') degistir({ deste: s.id as Deste });
+    // Masa ve kartın önünde şimdilik tek seçenek var; ikincisi gelince ayara yazılır
+  };
+
+  return (
+    <div className="ayarlar-katman" onClick={kapat}>
+      <main className="ayarlar ozellestirme" role="dialog" aria-label={m('ozel.baslik')} onClick={(e) => e.stopPropagation()}>
+        <header className="ayarlar-ust">
+          <h1>{m('ozel.baslik')}</h1>
+          <button className="dugme ana" onClick={kapat}>
+            {m('ayar.tamam')}
+          </button>
+        </header>
+
+        <div className="secenekler ozel-sekmeler" role="tablist">
+          {OZEL_TURLER.map((t) => (
+            <button key={t} role="tab" aria-selected={t === sekme} className={t === sekme ? 'secili' : ''} onClick={() => setSekme(t)}>
+              {m(SEKME_ADI[t])}
+            </button>
+          ))}
+        </div>
+
+        <div className="ozel-izgara" role="tabpanel">
+          {OZEL_SECENEKLER[sekme].map((s) => {
+            const kilitli = !acikMi(s);
+            const seciliMi = s.id === secili;
+            return (
+              <button
+                key={s.id}
+                className={`ozel-secenek ${seciliMi ? 'secili' : ''} ${kilitli ? 'kilitli' : ''}`}
+                onClick={() => sec(s)}
+                disabled={kilitli}
+                aria-pressed={seciliMi}
+              >
+                <Onizleme tur={sekme} s={s} />
+                <span className="ozel-ad">{m(s.ad as MetinAnahtari)}</span>
+                {seciliMi && (
+                  <svg className="ozel-isaret" viewBox="0 0 16 16" aria-hidden="true">
+                    <circle cx="8" cy="8" r="7.5" />
+                    <path d="M4.8 8.2 7 10.4l4.2-4.6" />
+                  </svg>
+                )}
+                {kilitli && (
+                  <svg className="ozel-kilit" viewBox="0 0 16 16" role="img" aria-label={m('ozel.kilitli')}>
+                    <path d="M5 7V5.2a3 3 0 0 1 6 0V7" />
+                    <rect x="3.5" y="7" width="9" height="6.5" rx="1.2" />
+                  </svg>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="ozel-paketler" aria-disabled="true">
+          <span>{m('ozel.paketler')}</span>
+          <small>{m('ana.yakinda')}</small>
+        </div>
+      </main>
+    </div>
+  );
+}

@@ -115,12 +115,13 @@ interface Ozellik {
   oyunSecimi: () => void; // oyun sonundan
   ayarlar: OyuncuAyarlari;
   ayarAc: () => void;
+  ozelAc: () => void; // Özelleştirme (masa, kartın önü, kartın arkası; 1 Aralık 2026)
   devam?: YarimEl; // kaldığı yerden açılan el (7. paket)
   baslangic?: SpiderMasasi; // yalnız geliştirmedeki deneme eli için
   gunluk?: GunlukEl; // günlük mücadele eli (8. paket): dağıtım günün sabit karıştırmasıyla
 }
 
-export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, devam, baslangic, gunluk }: Ozellik) {
+export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, devam, baslangic, gunluk }: Ozellik) {
   // Günlük elde "Yeni el" aynı günün elini baştan dağıtır (8. paket)
   const dagitim = () => spiderDagit(renk, gunluk ? gunlukRastgele(gunluk) : undefined);
   const [masa, setMasa] = useState<SpiderMasasi>(() => (devam?.masa as SpiderMasasi | undefined) ?? baslangic ?? dagitim());
@@ -429,8 +430,10 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, devam, basla
         hamle={masa.hamle}
         puan={puan.puan}
         asama={puan.asama}
+        enIyi={puan.enIyi}
         ayarlar={ayarlar}
         ayarAc={ayarAc}
+        ozelAc={ozelAc}
         gunluk={gunluk && tarihYazisi(gunluk.tarih, true)}
       />
 
