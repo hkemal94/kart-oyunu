@@ -317,11 +317,9 @@ button:disabled { cursor: default; }
 .takvim-ok { flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(243, 239, 232, 0.25); border-radius: 50%; background: transparent; color: var(--krem); }
 .takvim-ok:disabled { opacity: 0.25; }
 .takvim-ok .simge { width: 18px; height: 18px; }
-/* Ayın pulu takvimin başında (Kemal, 1 Aralık): ay tamamlanmadıysa soluk */
+/* Ayın pulu takvimin başında (Kemal, 1 Aralık): ay tamamlanmadıysa soluk (kenar net, resim siluet; .pul kuralları) */
 .takvim-pul { display: flex; justify-content: center; }
 .takvim-pul .pul { width: clamp(40px, 7vh, 72px); }
-.takvim-pul.eksik .pul { opacity: 0.4; filter: grayscale(0.7); }
-.takvim-pul.eksik .pul:not(.gorselli) { opacity: 0.8; filter: none; }
 .takvim-baslik { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
 .takvim-baslik strong { font-size: 16px; font-weight: 600; }
 .takvim-baslik span { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -372,13 +370,29 @@ button:disabled { cursor: default; }
 .pul-cizgi { fill: none; stroke: var(--lacivert); stroke-width: 0.7; }
 .pul-sus { fill: var(--lacivert); }
 .pul.kazanildi { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
-.pul.eksik .pul-zemin { fill: rgba(243, 239, 232, 0.28); }
-.pul.eksik .pul-cizgi, .pul.eksik .pul-sus { stroke: rgba(14, 28, 79, 0.45); }
-.pul.eksik .pul-sus { fill: rgba(14, 28, 79, 0.45); stroke: none; }
-.pul.gelecek .pul-zemin { fill: rgba(243, 239, 232, 0.09); }
-.pul.gelecek .pul-cizgi { stroke: rgba(243, 239, 232, 0.22); }
-.pul.gelecek .pul-sus { fill: rgba(243, 239, 232, 0.22); }
-.pul-kilit { fill: none; stroke: rgba(243, 239, 232, 0.4); stroke-width: 0.9; }
+/* Soluk pul (Kemal, 1 Aralık 2026: "pul deseni gidiyor"): kâğıt ve tırtıklı kenar her durumda tam ve
+   net; soluk olan yalnız resim (neredeyse tek renk, çok düşük kontrast siluet; Pul.tsx). Gelecek ayın
+   pulunda kâğıt da biraz kısık ama yine düz renk: tırtıklar seçilir. */
+.pul-kagit-renk { flood-color: var(--krem); }
+.pul-siluet-renk { flood-color: #8f93a6; }
+.pul-bos-ic { fill: #8f93a6; }
+.pul.eksik .pul-cizgi { stroke: rgba(14, 28, 79, 0.35); }
+.pul.eksik .pul-sus { fill: rgba(14, 28, 79, 0.35); }
+.pul.gelecek .pul-zemin { fill: #6f7593; }
+.pul.gelecek .pul-bos-ic { fill: #4b5378; }
+.pul.gelecek .pul-cizgi { stroke: rgba(14, 28, 79, 0.3); }
+.pul.gelecek .pul-sus { fill: rgba(14, 28, 79, 0.3); }
+.pul-kilit { fill: none; stroke: rgba(243, 239, 232, 0.55); stroke-width: 0.9; }
+/* Açılış (acilis.ts): pul kazanılınca ilk gösteren ekranda bir kez, ~1 sn; soluk hâlin üstünde renkli
+   hâl belirir, pul hafifçe büyüyüp yerine oturur. Ses yok. "Hareketi azalt" açıksa yalnız yumuşak geçiş. */
+.pul.pul-acilis { transform-origin: 50% 50%; animation: pul-acilis-boy 1s cubic-bezier(0.3, 0.7, 0.3, 1) 0.25s both; }
+.pul.pul-acilis .pul-renk { animation: pul-acilis-renk 1s ease-out 0.25s both; }
+@keyframes pul-acilis-boy { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes pul-acilis-renk { 0%, 10% { opacity: 0; } 75%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pul.pul-acilis { animation: none; }
+  .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0.9s ease-out 0.25s both; }
+}
 .pul-karti { background: none; color: inherit; text-align: left; align-items: flex-start; }
 .pul-karti-seri { display: flex; gap: 4px; }
 .pul-karti-seri .pul { width: 24px; }

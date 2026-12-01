@@ -7,6 +7,7 @@ import { ceyreginAylari, pulDurumu, type Ceyrek, type PulDurumu } from './seri';
 // Sayfa: her yıl bir bölüm; her çeyrek bir satır: üç aylık pul ve yanında büyük 4. pul, altında
 // çeyreğin ve yılın adı. Pullar yazısız; her aylık pulun altında ayın adı, süren ayın pulunun
 // altında ince ilerleme çizgisi ve yıldız sayısı (Kemal, 1 Aralık 2026; 3+1 düzeni değişmez).
+// Yeni kazanılan pul burada ilk kez görünüyorsa açılışı bir kez oynar (acilis.ts); kart oynatmaz.
 
 export interface PulYazilari {
   yil: (yil: number) => string; // bölüm başlığı
@@ -52,7 +53,7 @@ export function KoleksiyonSayfasi({ kazanilanAylar, ilerleme, bugun, ilkYil, yaz
                     const suren = ilerleme && ilerleme.ay === a.anahtar && a.durum === 'eksik' ? ilerleme : null;
                     return (
                       <span key={a.anahtar} className={`pul-hucre ${a.durum}`}>
-                        <Pul anahtar={a.anahtar} durum={a.durum} etiket={yazilar.ayEtiketi(a.yil, a.ay, a.durum)} />
+                        <Pul anahtar={a.anahtar} durum={a.durum} acilabilir etiket={yazilar.ayEtiketi(a.yil, a.ay, a.durum)} />
                         <span className="pul-ay">{yazilar.ayAdi(a.ay)}</span>
                         {suren && (
                           <span className="pul-ilerleme">
@@ -66,7 +67,7 @@ export function KoleksiyonSayfasi({ kazanilanAylar, ilerleme, bugun, ilkYil, yaz
                     );
                   })}
                   <span className="pul-hucre buyuk">
-                    <Pul anahtar={c.anahtar} durum={c.buyuk} buyuk etiket={yazilar.buyukEtiketi(c.yil, c.ceyrek, c.buyuk)} />
+                    <Pul anahtar={c.anahtar} durum={c.buyuk} buyuk acilabilir etiket={yazilar.buyukEtiketi(c.yil, c.ceyrek, c.buyuk)} />
                   </span>
                 </div>
                 <figcaption>{yazilar.ceyrek(c.yil, ilk, son)}</figcaption>

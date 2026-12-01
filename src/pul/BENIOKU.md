@@ -5,7 +5,10 @@ kart oyunundaki uygulamasıdır. Ortak standart (tasarım dili, 3+1 seri, koleks
 Kems Ajans deposunda `docs/pul-koleksiyonu.md`.
 
 - `seri.ts`: 3+1 hesabı. Girdi: kazanılan aylar (`"YYYY-AA"` listesi) ve bugün. Saf; ekrana dokunmaz.
-- `Pul.tsx`: pul çerçevesi (tırtıklı kenar, krem zemin, lacivert ince çizgi) ve büyük pul (çift çerçeve).
+- `Pul.tsx`: pul çerçevesi (tırtıklı kenar, krem zemin, lacivert ince çizgi) ve büyük pul (çift çerçeve). Soluk pulda
+  kenar tam, resim siluet; açılışta soluk hâlin üstünde renkli hâl belirir.
+- `acilis.ts`: pulun açılışı (1 Aralık 2026). Pul kazanılınca onu ilk gösteren ekranda bir kez oynar; gösterilenler
+  bu cihazda (`kartOyunu.pulAcilislari`). Başka oyuna kopyalanırken yalnız bu kaydın adı değişir.
 - `KoleksiyonSayfasi.tsx`: koleksiyon sayfası ve onu açan kart. Yazıları oyun verir (`yazilar`).
 - `pullar.ts`: görsel kaydı (görseller `public/pullar/`, webp, pulun tamamı). Anahtar `"YYYY-AA"` (aylık pul) ya da `"YYYY-Q1"`..`"YYYY-Q4"` (büyük pul);
   görseli olmayan pul yer tutucu çerçeveyle çizilir.
