@@ -193,6 +193,15 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran-goruntuleri/deneme-papaz-*.png`.
 - Sırada: 9. paket (kartpostal etkinliği); pul görselleri tasarlandıkça tek tek.
+- 1 Aralık 2026 (öneri; `ajans/pul-gorunum-animasyon`; Kemal: "pul deseni gidiyor pullarda"):
+  kazanılmamış pulda tırtıklı kenar ve kâğıt artık her durumda tam ve net; soluk olan yalnız resim:
+  neredeyse tek renk, çok düşük kontrastlı, hafif bulanık bir siluet (ne olduğu anlaşılmaz). Görseli
+  olmayan kazanılmamış pul da aynı kâğıtla, içi düz siluet renginde. Pul kazanılınca onu ilk gösteren
+  ekranda (Mücadeleler'deki ayın pulu ya da Pul koleksiyonu) bir kez, yaklaşık 1 saniyelik sakin açılış:
+  soluktan renkliye geçer, hafifçe büyüyüp yerine oturur; ses yok; telefonda "hareketi azalt" açıksa
+  yalnız yumuşak geçiş. Tekrar açılışta oynamaz; güncellemeden önce kazanılmış pullarda oynamaz.
+  Aynı görünüm ve açılış DK Lite ve Dondurmacı Kızlar'da da. Bilgisayarda 390x844 ve 360x640
+  boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/pa-*.png`.
 - 1 Aralık 2026 (öneri; `ajans/ana-ekran-ust-bosluk`; Kemal: ana ekranın üstünde boşluk var): Ana
   ekranın üstündeki boşluk kalktı. Ekran dikeyde ortalandığı için içerik kısa kalınca üstte (390x844'te
   yaklaşık 85 piksel) boşluk açılıyordu; artık kartlar üstten, telefonun çentik payının hemen altından

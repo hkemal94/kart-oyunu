@@ -842,6 +842,11 @@ tasarımımızdır; görsel üretimi Kemal onayıyla.
     oyuna özgü tek girdi kazanılan aylar (`src/oyun/gunluk.ts` → `tamamlananAylar`). Pul görselleri
     `src/pul/pullar.ts`'e anahtarla eklenir: `"2026-01"` aylık pul, `"2026-Q1"` çeyreğin büyük pulu;
     görseli olmayan pul yer tutucuyla çizilir.
+    Soluk pul ve açılış (Kemal, 1 Aralık 2026): kazanılmamış pulda kenar (tırtık, kâğıt) her durumda
+    tam ve net, soluk olan yalnız resim (neredeyse tek renk, çok düşük kontrastlı siluet; sürpriz).
+    Pul kazanılınca onu ilk gösteren ekranda (takvimdeki ayın pulu ya da Pul koleksiyonu) bir kez
+    ~1 sn açılış: soluktan renkliye, hafif büyüyüp yerine oturur; ses yok; "hareketi azalt" açıksa
+    yalnız yumuşak geçiş (`src/pul/acilis.ts`).
 - **Günlük mücadele eli puan serisine sayılır** (Kemal, 15 Kasım soru turu): kazanınca serinin
   aşaması artar, kaybedince seri biter (8.3). Önceki öneri ("ayrı tutulsun") düştü.
 - Takvim Mücadeleler sekmesinde; ana ekranın üstünde günün kartı. Günün kartı (ve üstündeki "Oyna")

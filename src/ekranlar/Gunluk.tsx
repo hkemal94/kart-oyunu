@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pul } from '../pul/Pul';
 import { ayAnahtari } from '../pul/seri';
+import { acilisKurulumu } from '../pul/acilis';
 import { m, type MetinAnahtari } from '../metinler';
 import { YildizSimgesi } from './masaOrtak';
 import {
@@ -107,6 +108,7 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
   const [secimAcik, setSecimAcik] = useState(false);
   const ayTamam = ayTamamMi(kayit, yil, ay);
   const pulDurum = ayTamam ? 'kazanildi' : 'eksik';
+  acilisKurulumu(tamamlananAylar(kayit)); // pulun açılışı yalnız bundan sonra kazanılan pulda (acilis.ts)
 
   const zorlukDegistir = (z: number) =>
     secimDegistir(secim.oyun === 'spider' ? { renk: z as SonSecim['renk'] } : { cekme: z as SonSecim['cekme'] });
@@ -129,9 +131,11 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
           </button>
           <div className={`takvim-pul ${pulDurum}`}>
             <Pul
+              key={ayAnahtari(yil, ay)}
               anahtar={ayAnahtari(yil, ay)}
               durum={pulDurum}
               onizleme
+              acilabilir
               etiket={m('pul.ayEtiketi', ayAdi(ay), yil, m(ayTamam ? 'pul.kazanildi' : 'pul.eksik'))}
             />
           </div>
@@ -327,6 +331,7 @@ function pulGirdisi() {
   const kayit = gunlukOku(localStorage);
   const bugun = tarihtenBugun();
   const { yil, ay } = tarihOku(bugun);
+  acilisKurulumu(tamamlananAylar(kayit));
   return {
     kazanilanAylar: tamamlananAylar(kayit),
     ilerleme: { ay: ayAnahtari(yil, ay), yapilan: aydakiYildizlar(kayit, yil, ay), toplam: ayinGunSayisi(yil, ay) },
