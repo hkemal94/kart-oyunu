@@ -36,10 +36,11 @@
     },
     "etkinlik": {
       "ad": "Kulüp etkinliği",
-      "aciklama": "Kart arkası açan süreli etkinlik (Kemal, 1 Aralık; belge 8.2). Izgara 4×5 = 20 kare (Kemal). İlk etkinlik oyuncu oyunu ilk açtığında başlar (DENEME kuralı, Kemal onaylamadı). Kalan kareler kolay (krem): 20 - orta - zor.",
+      "aciklama": "Kart arkası açan süreli etkinlik (Kemal, 1 Aralık; belge 8.2). Izgara 4×5 = 20 kare (Kemal); kolay + orta + zor toplamı 20 olmalı. Zorluk ↔ oyun (Kemal, 1 Aralık): kolay Spider 1 renk ya da klasik 1 kart, orta Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart. İlk etkinlik oyuncu oyunu ilk açtığında başlar (DENEME kuralı, Kemal onaylamadı).",
       "ayarlar": {
         "gun": { "ad": "Bir etkinliğin süresi", "deger": 14, "birim": "gün", "not": "Kemal, 1 Aralık" },
-        "orta": { "ad": "Izgarada orta (Sessiz Bej) kare", "deger": 8, "birim": "kare", "not": "DENEME varsayılanı, Kemal seçecek" },
+        "kolay": { "ad": "Izgarada kolay (krem) kare", "deger": 10, "birim": "kare", "not": "DENEME varsayılanı, Kemal seçecek. Oyun kalan kareleri kolay sayar: 20 - orta - zor" },
+        "orta": { "ad": "Izgarada orta (Sessiz Bej) kare", "deger": 6, "birim": "kare", "not": "DENEME varsayılanı, Kemal seçecek" },
         "zor": { "ad": "Izgarada zor (kiremit) kare", "deger": 4, "birim": "kare", "not": "DENEME varsayılanı, Kemal seçecek. Kiremit az kullanılır: zor kareler azınlıkta" }
       }
     }

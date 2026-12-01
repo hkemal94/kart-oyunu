@@ -21,6 +21,7 @@ import {
   kalanSure,
   takvim,
   zorlukSayilari,
+  ZORLUK_OYUNLARI,
   type EtkinlikKaydi,
 } from '../src/oyun/etkinlik.ts';
 import { yarimElOku, type Depo, type YarimEl } from '../src/oyun/yarimEl.ts';
@@ -28,6 +29,7 @@ import { spiderDagit } from '../src/kart/spider.ts';
 import { DESTELER, desteMi, etkinlikNo } from '../src/oyun/oyuncuAyarlari.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
+import ayarlar from '../src/oyun/ayarlar.json' with { type: 'json' };
 
 const GUN = 14;
 const T0 = Date.UTC(2026, 11, 1, 9, 0);
@@ -59,10 +61,24 @@ test('ızgara 4×5 = 20 kare; zorluk sayıları tutar, aynı etkinlik hep aynı 
   assert.deepEqual(k, kareler(3));
   assert.notDeepEqual(k, kareler(4));
   assert.equal(k.filter((x) => x.zorluk === 'zor').length, s.zor);
-  // Spider ve klasik karışık; zor kare yalnız Spider 4 renk
+  // Spider ve klasik karışık; her kare kendi zorluğunun oyunlarından biri
   const hepsiK = ETKINLIKLER.flatMap((e) => kareler(e.no));
   assert.ok(hepsiK.some((x) => x.oyun === 'spider') && hepsiK.some((x) => x.oyun === 'klasik'));
-  assert.ok(hepsiK.filter((x) => x.zorluk === 'zor').every((x) => x.oyun === 'spider' && x.oyunZorluk === 4));
+  for (const x of hepsiK) assert.ok(ZORLUK_OYUNLARI[x.zorluk].some((o) => o.oyun === x.oyun && o.oyunZorluk === x.oyunZorluk));
+});
+
+test('ayar dosyasındaki kare dağılımı ızgarayı tam doldurur (kolay + orta + zor = 20)', () => {
+  const e = ayarlar.bolumler.etkinlik.ayarlar;
+  assert.equal(e.kolay.deger + e.orta.deger + e.zor.deger, KARE_SAYISI);
+  assert.deepEqual(zorlukSayilari(), { kolay: e.kolay.deger, orta: e.orta.deger, zor: e.zor.deger });
+});
+
+test('zorluk ↔ oyun (Kemal, 1 Aralık): kolay Spider 1 renk / klasik 1 kart, orta Spider 2 renk, zor Spider 4 renk / klasik 3 kart', () => {
+  assert.deepEqual(ZORLUK_OYUNLARI, {
+    kolay: [{ oyun: 'spider', oyunZorluk: 1 }, { oyun: 'klasik', oyunZorluk: 1 }],
+    orta: [{ oyun: 'spider', oyunZorluk: 2 }],
+    zor: [{ oyun: 'spider', oyunZorluk: 4 }, { oyun: 'klasik', oyunZorluk: 3 }],
+  });
 });
 
 test('ayar dosyasındaki toplam 20yi aşarsa kesilir, eksikte kolay dolar', () => {

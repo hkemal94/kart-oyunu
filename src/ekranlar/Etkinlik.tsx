@@ -24,6 +24,7 @@ import {
   type Donem,
   type EtkinlikEli,
   type Kare,
+  ZORLUK_OYUNLARI,
 } from '../oyun/etkinlik';
 import { EtkinlikSimgesi } from './etkinlikSimgesi';
 import { tarihYazisi } from './Gunluk';
@@ -273,7 +274,7 @@ function EtkinlikSlayti({ no, durum, en, secili, sec }: { no: number; durum: Don
           <div className="etkinlik-izgara" style={{ padding: Math.round(en * 0.05) }}>
             {liste.map((k, i) => {
               // Süresi bitmiş etkinlikte kalan kare ince lacivert çizgiyle ikiye bölünür, her kazanılan el bir
-              // yarıyı açar (geçici gösterim; Kemal'e soruldu, önerilen A)
+              // yarıyı açar (Kemal, 1 Aralık: A)
               const bedel = kareBedeli(kayit, no, i, durum);
               if (bedel === 0) return <span key={i} className="etkinlik-kare acik" />;
               const yarimMi = yarim.includes(i);
@@ -393,7 +394,9 @@ function NasilCalisir({ kapat }: { kapat: () => void }) {
           {(['kolay', 'orta', 'zor'] as const).map((z) => (
             <span key={z}>
               <span className={`etkinlik-renk ${z}`} aria-hidden="true" />
-              {m(ZORLUK_ADI[z])}
+              <b>{m(ZORLUK_ADI[z])}</b>
+              {/* Zorluğun oyun karşılığı (Kemal, 1 Aralık) */}
+              <small>{ZORLUK_OYUNLARI[z].map((o) => oyunYazisi({ zorluk: z, ...o })).join(' / ')}</small>
             </span>
           ))}
         </p>
