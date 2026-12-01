@@ -370,8 +370,8 @@ bırakılır (öneri).
   şerit: geri al, ipucu, yeni el, menü. Deneme elinde bilgi satırında küçük, sessiz bir "deneme"
   izi (öneri). Bilgi satırında o anki aşama da görünebilir (öneri; "Aşama 1, 2, 3…", 8.3).
 - **Eli bırakma (Kemal, 15 Kasım):** el yarımken "yeni oyun"a dokununca kısa bir onay sorusu
-  çıkar; anlamı "eli bırakıyor musun, serin biter". Metni [YER TUTUCU: eli bırakma
-  sorusu], Kemal onaylar. "Evet" denirse yeni el başlar; bırakılan el kaybedilmiş sayılır ve seri
+  çıkar; anlamı "eli bırakıyor musun, serin biter". Metni (1 Aralık): "Bu eli bırakıp
+  yeni oyuna geçmek istiyor musun? Serin biter."; Kemal değiştirebilir. "Evet" denirse yeni el başlar; bırakılan el kaybedilmiş sayılır ve seri
   biter (8.3). "Hayır" denirse oyuncu ele döner. Sessiz ve kısa; uyarı dili, ünlem yok (ton).
   Masadaki "yeni el" ve "oyun seçimi" düğmeleri de aynı soruyu sorar (6. paket; öneri). Hiç hamle
   yapılmamış elde soru çıkmaz (öneri). Düğmeler "Evet" ve "Hayır".
@@ -714,7 +714,8 @@ Açık kalanlar:
   (o an "yeniden dene" kutusu çıkar).
 - **Seri oyun ve zorluk başına mı:** şimdilik evet (öneri; en iyi puan gibi). Aday: tek seri,
   hangi oyun oynanırsa oynansın sürer.
-- **Eli bırakma sorusunun metni:** [YER TUTUCU], Kemal onaylar (2. bölüm).
+- **Eli bırakma sorusunun metni:** 1 Aralık'ta yazıldı ("Bu eli bırakıp yeni oyuna geçmek istiyor
+  musun? Serin biter."); Kemal değiştirebilir (2. bölüm).
 - **El sonu reklamı:** birkaç elde bir (Kemal, 15 Kasım); kaç elde bir ve ilk kaç oyunda hiç
   yok: [Kemal]. Reklamsız satın alınınca ipucu reklamsız mı: [Kemal].
 - **Günlük mücadelede dağıtım:** aynı gün aynı zorlukta herkese aynı dağıtım (8.1). Kemal 15 Kasım'da
@@ -867,8 +868,13 @@ tasarımımızdır; görsel üretimi Kemal onayıyla.
 ### 8.4 Ana ekran ve Ben sekmesi
 
 Ayrıntı 2. bölümde (alt sekmeler, ana ekran, Ben sekmesi, ayarlarda titreşim ve "her hamlede puanı
-göster"). "Yardım", "oyun hakkında" ve "gizlilik" metinleri Kemal'in; yazılana kadar
-`[YER TUTUCU: …]` durur. Gizlilik metni telefon adımında gerekir (6. bölüm).
+göster"). "Yardım", "oyun hakkında" ve "gizlilik" metinleri 1 Aralık'ta kısa düz metin olarak yazıldı
+(Kemal: ekranda yer tutucu kalmasın): yardım oyunun düğmelerini anlatır, oyun hakkında yalnız olgu
+(Kems Company'nin oyunu, Düzada evreninde, web denemesi), gizlilik yalnız gerçek olan (veriler
+cihazda, reklam ve satın alma yok). Kurgu ve slogan yok; Kemal değiştirebilir. Telefon uygulaması
+adımında gizlilik metni mağaza kurallarına göre yeniden yazılır (6. bölüm). Açılıştaki kulüp izi
+bir işaret olduğu için Kemal'in kararında; karar gelene kadar ekranda yok. Derleme, dil dosyalarında
+`[YER TUTUCU` ya da `[PLACEHOLDER` kalırsa uyarı yazar.
 "Nasıl oynanır" (7. paket; Kems'in işi, 15 Kasım): Spider ve klasik solitaire'in standart
 kurallarının kısa özeti ve iki oyunda ortak üç madde (dokunarak taşıma, geri al ve ipucu, puan).
 Kurgu değil, kural anlatımıdır; Türkçesi ve İngilizcesi metin dosyalarında. **Taslak, Kemal
@@ -900,8 +906,8 @@ Açık kalanlar sayı ya da seçim; web denemesinde ve ilgili paket gelince soru
    yok. Adaylar: yalnız eli bırakınca (önerilen, şu anki) · yapılacak hamle kalmayınca da.
 9. Kart oyunu: Seri her oyun ve zorlukta ayrı mı sürsün? Adaylar: ayrı, en iyi puan gibi
    (önerilen, şu anki) · tek seri, oyun değişse de sürer.
-10. Kart oyunu: Eli bırakma sorusunun metni ne olsun? Şimdi "[YER TUTUCU: eli bırakma sorusu]";
-   anlamı "eli bırakıyor musun, serin biter" (2).
+10. Kart oyunu: Eli bırakma sorusunun metni ne olsun? **Yazıldı** (1 Aralık, Kemal: ekranda yer
+   tutucu kalmasın): "Bu eli bırakıp yeni oyuna geçmek istiyor musun? Serin biter." (2).
 11. Kart oyunu: "Nasıl oynanır" metni uygun mu? Neden: standart kuralların kısa özeti olarak
    ajans yazdı (7. paket). Adaylar: olduğu gibi kalsın (önerilen) · düzeltmelerimi yazarım.
 12. Kart oyunu: Masadaki dördüncü düğme "Ana ekran" olsun mu (eli bırakmadan çıkar)? Adaylar:

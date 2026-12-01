@@ -8,7 +8,7 @@ import { PulKoleksiyonu, PulKoleksiyonuKarti } from './Gunluk';
 // Ben sekmesi (yol haritası 7; belge 2 ve 8.4; Kemal, 15 Kasım):
 // ödüller (pul koleksiyonu, 15 Kasım akşam; dokununca ayrı sayfa; kartpostal koleksiyonu şimdilik boş yer tutucu), istatistik, ayarlar
 // (mevcut ayarlar ekranı üstüne açılır), nasıl oynanır, yardım, oyun hakkında, gizlilik (son üçü
-// yer tutucu). Satıra dokununca alt sayfa açılır; "Geri" listeye döner.
+// kısa düz metin, 1 Aralık; kurgu ve slogan yok). Satıra dokununca alt sayfa açılır; "Geri" listeye döner.
 
 export type BenSayfasi = 'pullar' | 'istatistik' | 'nasil' | 'yardim' | 'hakkinda' | 'gizlilik';
 
@@ -88,16 +88,16 @@ function AltSayfa({ sayfa, geri }: { sayfa: BenSayfasi; geri: () => void }) {
       {sayfa === 'pullar' && <PulKoleksiyonu />}
       {sayfa === 'istatistik' && <Istatistik />}
       {sayfa === 'nasil' && <NasilOynanir />}
-      {sayfa === 'yardim' && <p className="yer-tutucu-yazi">{m('ben.yardim.yerTutucu')}</p>}
+      {sayfa === 'yardim' && <p className="ben-metin">{m('ben.yardim.yerTutucu')}</p>}
       {sayfa === 'hakkinda' && (
         <div className="hakkinda">
-          {/* Oyunun adı ve tanıtıcı satırı (Kemal, 15 Kasım); metnin kendisi yer tutucu */}
+          {/* Oyunun adı ve tanıtıcı satırı (Kemal, 15 Kasım); altında yalnız olgu */}
           <h2 className="hakkinda-ad">{m('oyun.ad')}</h2>
           <p className="hakkinda-alt">{m('acilis.altYazi')}</p>
-          <p className="yer-tutucu-yazi">{m('ben.hakkinda.yerTutucu')}</p>
+          <p className="ben-metin">{m('ben.hakkinda.yerTutucu')}</p>
         </div>
       )}
-      {sayfa === 'gizlilik' && <p className="yer-tutucu-yazi">{m('ben.gizlilik.yerTutucu')}</p>}
+      {sayfa === 'gizlilik' && <p className="ben-metin">{m('ben.gizlilik.yerTutucu')}</p>}
     </main>
   );
 }

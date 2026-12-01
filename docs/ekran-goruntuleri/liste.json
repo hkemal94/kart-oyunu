@@ -489,6 +489,48 @@
       "baslik": "Bugünün tarihiyle (?deneme=pullar): Ocak–Mart resimli; Mayıs ve Ağustos kazanıldı ama resmi henüz yok, yer tutucu çerçeve",
       "tarih": "2026-12-01",
       "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yt-1-acilis.png",
+      "baslik": "Açılış: alt satırda yer tutucu yok (kulüp izi Kemal'in kararında)",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yt-2-oyun-secimi.png",
+      "baslik": "Oyun seçimi: Spider ve klasik solitaire'in kısa anlatımı",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yt-3-eli-birakma.png",
+      "baslik": "El yarımken \"Yeni el\": eli bırakma sorusu",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yt-4-ben.png",
+      "baslik": "Ben: Kartpostal koleksiyonu \"Henüz boş\"",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yt-5-yardim.png",
+      "baslik": "Ben → Yardım",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yt-6-hakkinda.png",
+      "baslik": "Ben → Oyun hakkında",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yt-7-gizlilik.png",
+      "baslik": "Ben → Gizlilik",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
     }
   ]
 }
