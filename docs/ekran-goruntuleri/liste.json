@@ -543,6 +543,30 @@
       "baslik": "Ben → Gizlilik",
       "tarih": "2026-12-01",
       "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "bosluk-1-once-390x844.png",
+      "baslik": "Ana ekran, önce: üstte boşluk",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "bosluk-2-sonra-390x844.png",
+      "baslik": "Ana ekran, sonra: içerik üstten başlar",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "bosluk-3-once-360x640.png",
+      "baslik": "Ana ekran, önce: üstte boşluk",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "bosluk-4-sonra-360x640.png",
+      "baslik": "Ana ekran, sonra: içerik üstten başlar",
+      "tarih": "2026-12-01",
+      "cihaz": "telefon (dikey, 360x640)"
     }
   ]
 }

@@ -193,6 +193,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran-goruntuleri/deneme-papaz-*.png`.
 - Sırada: 9. paket (kartpostal etkinliği); pul görselleri tasarlandıkça tek tek.
+- 1 Aralık 2026 (öneri; `ajans/ana-ekran-ust-bosluk`; Kemal: ana ekranın üstünde boşluk var): Ana
+  ekranın üstündeki boşluk kalktı. Ekran dikeyde ortalandığı için içerik kısa kalınca üstte (390x844'te
+  yaklaşık 85 piksel) boşluk açılıyordu; artık kartlar üstten, telefonun çentik payının hemen altından
+  başlıyor, kalan boşluk altta (Mücadeleler ve Ben gibi). Açılışa Sürek Kulübü izi konmayacak (Kemal);
+  belgedeki soru kapandı. Bilgisayarda 390x844 ve 360x640 boyutunda denendi; gerçek telefonda
+  denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/bosluk-*.png`.
 - 1 Aralık 2026 (öneri; `ajans/gunluk-mucadele-takvim`; Kemal): ana ekrandaki "Günlük mücadele"
   kartına ya da üstündeki "Oyna"ya dokununca oyun doğrudan açılmıyor; Mücadeleler sekmesindeki
   takvim bugün seçili açılıyor, el oradan "Oyna" ile başlıyor (DK Lite'taki "Günlük Bölüm" gibi).
@@ -486,6 +492,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Bitenler
 
+- Ana ekranın üstündeki boşluk kalktı; açılışa kulüp izi konmayacak (`ajans/ana-ekran-ust-bosluk`,
+  1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Ekranlardaki yer tutucu yazılar kalktı; düz metinler yazıldı, kulüp izi Kemal'in kararında
   (`ajans/yer-tutucular`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Onaylı 12 pulun görseli oyunda: kazanılmış pul artık kendi resmiyle görünür; kazanılmamış ve gelecek
