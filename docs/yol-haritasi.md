@@ -193,6 +193,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran-goruntuleri/deneme-papaz-*.png`.
 - Sırada: 9. paket (kartpostal etkinliği); pul görselleri tasarlandıkça tek tek.
+- 1 Aralık 2026 (öneri; `ajans/onayli-pullar`; Kemal: "pulları oyunlara taşıma hemen başlasın"):
+  Kemal'in onayladığı 12 pul oyuna girdi (2026 Ocak–Mart ve büyük pulu; 2026 Ekim–Aralık ve büyük
+  pulu; 2027 Ocak–Mart ve büyük pulu). Kazanılmış pul kendi resmiyle, dişli kenarı resmin içinde;
+  kazanılmamış pul soluk yer tutucu, gelecek ay kilitli (kural değişmedi). Henüz çizilmemiş ya da
+  onaylanmamış ayların pulu kazanılınca yer tutucu çerçeve görünür. Bilgisayarda telefon boyutunda
+  denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/pul-3-*.png`.
 
 ## Paketler
 
@@ -464,6 +470,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Bitenler
 
+- Onaylı 12 pulun görseli oyunda: kazanılmış pul artık kendi resmiyle görünür; kazanılmamış ve gelecek
+  pullar eskisi gibi yer tutucu (`ajans/onayli-pullar`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
 - `?deneme=klasik-kazan` kupa papazı şüphesi denetlendi, hata yok; simge testi eklendi (`ajans/deneme-kupa-papazi`,
   30 Kasım 2026; Kemal birleştirince kesinleşir).
 - Ayarlar'daki koyulaştırma açıklaması iki oyunu anlatır; klasik eski kuralda kalır (`ajans/ayar-aciklamasi`,

@@ -7,6 +7,8 @@ import { pulGorseli } from './pullar';
 // Büyük pul (çeyreğin 4. pulu) aynı çerçevenin daha büyük ve daha süslü hâli: çift çerçeve ve
 // köşelerde küçük süs. Kazanılmamış pul soluk; gelecek ayın pulu çok soluk ve kilitli.
 // Renkler CSS'ten (stil.css: .pul): bu dosyada oyuna özgü bir şey yok.
+// Kazanılmış pulun görseli varsa (pullar.ts) görsel pulun tamamıdır: dişli kenarı, kâğıdı ve
+// çerçevesi görselin içinde, dışı saydam. O zaman yer tutucu çerçeve çizilmez (çift kenar olmasın).
 
 interface Ozellik {
   anahtar: string; // "2026-01" ya da "2026-Q1" (pullar.ts)
@@ -43,6 +45,13 @@ export function Pul({ anahtar, durum, buyuk = false, etiket }: Ozellik) {
   const gorsel = durum === 'kazanildi' ? pulGorseli(anahtar) : null;
   const ic = { x: o.pay, y: o.pay, w: o.en - 2 * o.pay, h: o.boy - 2 * o.pay };
   const sus = 3.2; // büyük pulun ikinci çerçevesinin içe payı
+  if (gorsel) {
+    return (
+      <svg className={`pul ${buyuk ? 'buyuk' : ''} ${durum}`} viewBox={`0 0 ${o.en} ${o.boy}`} role="img" aria-label={etiket}>
+        <image href={`${import.meta.env.BASE_URL}${gorsel}`} width={o.en} height={o.boy} preserveAspectRatio="xMidYMid meet" />
+      </svg>
+    );
+  }
   return (
     <svg
       className={`pul ${buyuk ? 'buyuk' : ''} ${durum}`}
@@ -57,9 +66,6 @@ export function Pul({ anahtar, durum, buyuk = false, etiket }: Ozellik) {
         </mask>
       </defs>
       <rect className="pul-zemin" width={o.en} height={o.boy} mask={`url(#tirtik-${id})`} />
-      {gorsel ? (
-        <image href={`${import.meta.env.BASE_URL}${gorsel}`} x={ic.x} y={ic.y} width={ic.w} height={ic.h} preserveAspectRatio="xMidYMid slice" />
-      ) : null}
       <rect className="pul-cizgi" x={ic.x} y={ic.y} width={ic.w} height={ic.h} />
       {buyuk && (
         <>
