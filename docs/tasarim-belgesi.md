@@ -24,6 +24,16 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **1 Aralık (Kulüp etkinliği; Kemal'in 8 cevabı ve süre kuralı):** kartpostal etkinliğinin yerine
+  kart arkası açan **Kulüp etkinliği** / "Club event" geldi (8.2). Önce yedi kartpostal yeri (belgedeki
+  sırayla), sonra 12 paket deste etkinliklere girer. Izgara 4×5 = 20 kare; etkinlik günlük değil,
+  ızgarayı bitiren beklemeden sıradakine geçer. Karelerde Spider ve klasik solitaire karışık; renk =
+  zorluk (kolay krem #F3EFE8, orta Sessiz Bej #BBA591, zor kiremit #F26B6F; karede 1–2–3 nokta da). Her
+  etkinlik 14 gün. Çizimleri İllüstratör taslak çizer, Kemal Canva'da seçer; görsel gelene kadar kodla
+  çizilen yer tutucu. Ödüller'deki Kartpostal koleksiyonu "Kart arkaları" kartı oldu. Throwback (kaçırılan
+  etkinliğin geri gelmesi) yerine Kemal'in kuralı: **süresi biten etkinlik süresiz açık kalır, kalan her
+  kare iki el ister** (12/20 açıkken süre biterse kalan 8 kare 16 el; hiç başlanmamış geçmiş etkinlik
+  20 × 2 = 40 el); süresi içinde açılan kareler açık kalır.
 - **1 Aralık (referans oyunla karşılaştırma, sorular 1–7):** Kemal on sorunun hepsinde önerilen
   seçeneği seçti; 8. soru (kartpostal etkinliği ekranı) ayrıca tasarlanıyor, 9 ve 10 ayrı PR'da.
   Takvimin başında ayın pulu (ay tamamlanmadıysa soluk); günler yuvarlak (kazanılan gün krem daire
@@ -354,7 +364,8 @@ bırakılır (öneri).
 - **Ana ekran (Kemal, 15 Kasım):** üstte günlük mücadele ve etkinlik kartları; ortada oyunun adı
   (Düzada Cards Club) ve en iyi puan (en yüksek seri puanı; 8.3); altta "devam et" (yarım el varsa) ve
   "yeni oyun". El yarımken "yeni oyun"a dokununca önce onay sorusu çıkar (aşağıda, "Eli bırakma").
-  **Yapılan (7. paket):** üstte "Günlük mücadele" ve "Kartpostal etkinliği" kartları "Yakında"
+  **Yapılan (7. paket):** üstte "Günlük mücadele" ve "Kartpostal etkinliği" (değişti, Kemal 1 Aralık:
+  "Kulüp etkinliği", 8.2) kartları "Yakında"
   (8. ve 9. paket; **8. paketle** "Günlük mücadele" kartında bugünün tarihi ve "Oyna", bugün
   kazanıldıysa yıldız ve "Takvim"; **1 Aralık'tan beri** (Kemal) karta ya da "Oyna"ya dokununca oyun
   doğrudan açılmaz, Mücadeleler'deki takvim bugün seçili açılır, el oradan oynanır; DK Lite'taki
@@ -365,7 +376,9 @@ bırakılır (öneri).
   kalır (öneri).
   **1 Aralık düzeni (Kemal, referans karşılaştırması soru 4–6):** iki kart yan yana kalır, her birinin
   başında kodla çizilen küçük simge (takvim; kartpostal). Etkinlik gelince kartında etkinliğe kalan
-  süre yazar; etkinlik yokken "Yakında" (uydurma süre yok). Ortada yelpaze, ad ve en iyi puan kutusuz
+  süre yazar; etkinlik yokken "Yakında" (uydurma süre yok). **Değişti (Kemal, 1 Aralık; 8.2):** sağdaki
+  kart "Kulüp etkinliği": karelere bölünmüş kart simgesi, kalan gün, açılan kare (x/20) ve "Oyna";
+  dokununca etkinlik ekranı açılır. Bütün etkinlikler bitince "Sıradaki etkinlik yakında". Ortada yelpaze, ad ve en iyi puan kutusuz
   ("En iyi puan · oyun · zorluk" küçük, altında puan büyük); ortadaki bölüm kalan alanın ortasında
   durur. Düğmeler altta, başparmak hizasında. Yarım el yoksa "Oyuna devam et" görünmez, "Yeni oyun"
   tek kiremit düğme; yarım el varsa "Oyuna devam et" kiremit, "Yeni oyun" krem zeminde ince lacivert
@@ -373,7 +386,8 @@ bırakılır (öneri).
 - **Oyun seçimi:** "yeni oyun"a dokununca açılır (öneri; 7. pakette böyle). Alttaki "Ayarlar"
   ayarları, "İstatistik" Ben sekmesindeki istatistiği açar; "Paketler" yakında. Altta sekmeler görünür. Alt alta iki kart: Spider (üstte),
   klasik solitaire (Kemal, 15 Kasım). Her birinin altında zorluk seçimi (1/3 kart; 1/2/4 renk).
-- **Mücadeleler sekmesi:** günlük mücadelenin takvimi ve kartpostal etkinliği (8.1 ve 8.2).
+- **Mücadeleler sekmesi:** günlük mücadelenin takvimi ve kulüp etkinliği (8.1 ve 8.2; en alttaki
+  "Kartpostal etkinliği · Yakında" kartı 1 Aralık'tan beri Kulüp etkinliği kartı, ana ekrandakiyle aynı).
   7. pakette yer tutucu: iki "Yakında" kartı ve "[YER TUTUCU]". **8. paketle:** üstte ayın adı ve
   "yıldız/gün sayısı", Pazartesi'den başlayan takvim (kazanılan günde yıldız, bugün vurgulu,
   gelecek günler soluk ve kilitli), önceki aylara ok; altta seçili günün oyunu, zorluğu ve
@@ -385,7 +399,8 @@ bırakılır (öneri).
   kazanılmamış gün krem rakam (oynanır), gelecek gün soluk ve kilitli; seçili gün krem halkayla belli.
   Altta seçili günün tarihi, oyun ve zorluk tek satır ("Spider · 1 renk"; dokununca iki sıra seçenek
   açılır, zorluk seçilince kapanır) ve tam genişlik "Oyna".
-- **Ben sekmesi (Kemal, 15 Kasım):** ödüller (pul koleksiyonu ve kartpostal koleksiyonu; aylık
+- **Ben sekmesi (Kemal, 15 Kasım):** ödüller (pul koleksiyonu ve kartpostal koleksiyonu (değişti, Kemal
+  1 Aralık: "Kart arkaları" kartı, 8.2); aylık
   ödüllerin yerine 15 Kasım akşam pul koleksiyonu geldi, 8.1), ayarlar,
   nasıl oynanır, yardım, oyun hakkında, gizlilik. İstatistik ve paketlerin yeri: öneri, bu sekme;
   karar Kemal'in. **Yapılan (7. paket):** en üstte "Ödüller" (aylık ödüller ve kartpostal
@@ -437,8 +452,10 @@ bırakılır (öneri).
   Kartın arkası; her sekmede önizlemeli ızgara, seçilende kiremit çerçeve ve işaret. Yalnız oyunda
   olan seçenekler: masa tek (düz lacivert), kartın önü tek (sade), kartın arkası Sürek Kulübü destesi ve
   sade deste. Paketler (13. paket) bu sayfanın içinde açılacak; şimdilik "Yakında". Seçenek listesi
-  `src/oyun/ozellestirme.ts`'te; her seçenek bir kilit durumu taşıyabilir (ileride etkinlikle açılan
-  kart arkaları için; Kemal'in yeni fikri ayrıca tasarlanıyor). Bugün hepsi açık.
+  `src/oyun/ozellestirme.ts`'te; her seçenek bir kilit durumu taşıyabilir. **1 Aralık (Kemal; 8.2):**
+  Kartın arkası sekmesinde Sürek ve sade destenin ardından 19 kulüp etkinliğinin arkası gelir; ızgarası
+  bitene kadar soluk ve kilitli ("Etkinlikle açılır", süren etkinlikte açılan kare sayısı), bitince
+  seçilebilir.
 - **Ayarlar (öneri):** ses ve mahalle sesi ayrı ayrı, dil (Türkçe / İngilizce), sol el düzeni,
   sayaçları gizle, deste seçimi. **Titreşim** ve **"her hamlede puanı göster"** (Kemal, 15 Kasım).
   Ayarlar Ben sekmesindedir.
@@ -597,7 +614,9 @@ birden çok deste seçilebilir; biri Kems'in satacağı fiziksel deste.
    - Öğeler yalnız künyeden; yazı, harf, rakam, logo, gerçek kişi yok. Deste ve seri adları
      [Kemal]; ajans istenirse yalnız aday listesi getirir.
    - Masa ve deste **ayrı paketler** (Kemal, 15 Kasım akşam).
-   - **Web deneme sürümünde hepsi açık, kilit yok** (Kemal, 15 Kasım akşam). Hangilerinin kilitli
+   - **Web deneme sürümünde hepsi açık, kilit yok** (Kemal, 15 Kasım akşam). **Değişti (Kemal,
+     1 Aralık):** 12 destenin arka yüzü kulüp etkinlikleriyle açılır (8.2); etkinlik kilidi web
+     denemesinde de gerçek çalışır. Hangilerinin kilitli
      geleceği, satılacağı ve fiyatı yayın sürümünden önce konuşulacak (fiyat: veri yok).
    - Sürek Kulübü destesi gibi okunurluk kuralına uyar.
 4. **Sonraki paket desteler:** yeni arka yüz ve figür tasarımları. İçerikleri, kaç tane oldukları
@@ -752,9 +771,18 @@ Açık kalanlar:
   karşılaştırması soru 10; soru 9, masada puan ortada büyük ve sağda "En iyi", de cevaplandı).
 - **Sade Meyhane masası:** ne görüneceği ve web denemesinde açık mı duracağı; görseli gelince
   (Kemal, 15 Kasım). Künyede yalnız taş fabrika binası, koya bakan yamaç ve otelin yanı var.
-- **Kartpostal sırası:** yedi yer seçildi (8.2); hangi sırayla açılacağı [Kemal].
-- **Kare sayısı, etkinlik süresi, renk ve zorluk eşleşmesi:** web denemesinde ayarlanabilir gelir,
-  Kemal seçer (Kemal, 15 Kasım soru turu). Sayılar [Kemal].
+- **Kartpostal sırası:** **cevaplandı (Kemal, 1 Aralık):** belgedeki sırayla, yedi yer kulüp
+  etkinliklerinin ilk yedisi (8.2). Açık kalan: 12 paket destenin etkinlik sırası (şimdilik 4.2'deki
+  yazılış sırası, DENEME).
+- **Kare sayısı, etkinlik süresi, renk ve zorluk eşleşmesi:** **cevaplandı (Kemal, 1 Aralık):** 4×5 = 20
+  kare, 14 gün, kolay krem · orta Sessiz Bej · zor kiremit (8.2). Açık kalan: hangi zorluk hangi oyun ve
+  bir ızgarada kaç kolay, orta, zor kare (DENEME; ayar dosyasında).
+- **Throwback (kaçırılan etkinliğin geri gelmesi):** **kalktı (Kemal 1 Aralık: yerine kalan×2 kuralı).**
+  Süresi biten etkinlik süresiz oynanır, kalan her kare iki el ister (8.2).
+- **İki katın ızgarada gösterimi:** Kemal'e soruluyor (ör. kare ikiye bölünür, her el bir yarıyı açar).
+  Şimdilik önerilen A (ince lacivert çizgiyle ikiye bölünmüş kare); Kemal seçecek.
+- **İlk etkinliğin başlangıcı:** web denemesinde oyuncunun oyunu ilk açtığı an (DENEME). Yayın sürümünde
+  herkes için ortak takvim mi: [Kemal].
 - **Pul koleksiyonu:** kazanma, yer ve yazı kapandı (Kemal, 15 Kasım akşam; 8.1). Açık kalan: her
   pulun tasarımı (her biri ayrı çalışılır; ilk pullar hangi aylardan başlar ve konuları [Kemal]);
   4. pulun ne kadar büyük ve süslü olacağı tasarımla birlikte. Eski 18 adaylık nesne listesi düştü.
@@ -868,14 +896,21 @@ tasarımımızdır; görsel üretimi Kemal onayıyla.
   - Seri: günlük el normal elle aynı seriye (oyun ve zorluk başına) sayılır; kazanınca aşama
     artar, bırakınca seri biter.
 
-### 8.2 Kartpostal etkinliği
+### 8.2 Kulüp etkinliği (kart arkası)
 
-- Süreli etkinlik (Kemal). Bir resim karelere bölünür; kazanılan her el bir kareyi açar.
-- Kare rengi o karenin zorluğunu gösterir (Kemal).
-- Biten resim koleksiyona girer (Ben sekmesi, ödüller). Önceki resim açılmadan sonraki kilitli
-  kalır (Kemal).
-- Resimler **Düzada kartpostalları** (Kems'in önerisi; Kemal "Kartpostal etkinliği"ni seçti).
-- **Kartpostal yerleri (Kemal, 15 Kasım soru turu 2. set):**
+**Kemal'in kararları (1 Aralık 2026; tasarım önerisi Kems Ajans
+`oneriler/cards-club-kart-arkasi-etkinligi-01-12-2026.md`).** Eski "Kartpostal etkinliği" bunun yerine
+geçti; aşağıda eski kararlar "değişti" diye işaretli.
+
+- **Ad:** "Kulüp etkinliği" / "Club event". Etkinlikler ekranda yalnız sırasıyla anılır ("Kulüp
+  etkinliği 1, 2…"); kendi adı yok.
+- **Ne açar:** her etkinlik bir **kart arkası** açar (eskiden kartpostal resmi; değişti, Kemal 1 Aralık).
+  Izgara bitince arka Özelleştirme → Kartın arkası'nda kilitsiz olur ve Ben → Ödüller → "Kart arkaları"
+  kartında görünür (Kartpostal koleksiyonu bu karta dönüştü; Kemal 1 Aralık).
+- **Sıra:** önce yedi kartpostal yeri (aşağıdaki sırayla), sonra 4.2'deki 12 paket deste (beş mahallenin
+  ikişer destesi, sonra iki renk destesi). Yedi yerin adı Kemal'in 15 Kasım seçimi olduğu için etkinlik
+  kartının altında küçük "konu" satırı olarak görünür; destelerin adı [Kemal], konu satırı boş. 12
+  destenin kendi sırası (şimdilik 4.2'deki yazılış sırası) DENEME.
   1. İskele ve The Imperial Kemsköy
   2. Liman ve Deniz Feneri
   3. Dirlik Stadı
@@ -883,17 +918,52 @@ tasarımımızdır; görsel üretimi Kemal onayıyla.
   5. Merkez ve Belediye
   6. Ada Tepesi ve sırtlar (Kuzey Sırtı, Çetmi Sırtı)
   7. Sahil Yolu ve Güney Burnu
-
-  Sıra burada yazıldığı gibidir; hangi sırayla açılacağı [Kemal]. Yalnız künyede olan yerler
-  çizilir; her görselden önce yer künyede ve vikide okunur, haritadaki konumuna bakılır (ortak
-  kurallar, "Çizmeden önce yerine bak").
-- **Kartpostallar yazısız** (Kemal, 15 Kasım soru turu 2. set): üstünde yer adı ya da başka yazı
-  yok.
-- Kare sayısı, etkinlik süresi, renk ve zorluk eşleşmesi **web denemesinde ayarlanabilir gelir,
-  Kemal seçer** (Kemal, 15 Kasım soru turu). Sayılar [Kemal]; kodda yalnız işaretli deneme
-  varsayılanı durur. Uydurma sayı yok.
-- Etkinlik süresi bitince yarım resim ne olur: [Kemal].
-- Görseller ayrı bir görsel paketiyle gelir (yol haritası); o zamana kadar yer tutucu resim.
+- **Izgara:** 4 sütun × 5 satır = 20 kare (Kemal). Kazanılan el bir kare açar; kaybedince ya da el
+  bırakılınca kare kapalı kalır, başka ceza yok (puan serisi her elde olduğu gibi biter, 8.3).
+- **Zorluk ve renk:** karelerde Spider ve klasik solitaire karışık; renk zorluğu söyler: kolay krem
+  #F3EFE8, orta Sessiz Bej #BBA591, zor kiremit #F26B6F; renk ayrımı zor olan oyuncu için karede 1, 2, 3
+  nokta da (Kemal). Hangi zorluğun hangi oyun olduğu DENEME: kolay Spider 1 renk ya da klasik 1 kart,
+  orta Spider 2 renk ya da klasik 3 kart, zor Spider 4 renk. Bir ızgarada kaç kolay, orta, zor kare
+  olduğu DENEME (8 orta, 4 zor, kalan 12 kolay; `src/oyun/ayarlar.json` → etkinlik, KKM → Oyunlar →
+  Ayarlar). Karelerin yeri etkinlik numarasından türer; her telefonda aynı ızgara. Dağıtım her elde yeni.
+- **Süre:** her etkinlik 14 gün (Kemal). Etkinlik günlük değil: ızgarayı bitiren beklemeden sıradakine
+  geçer, sıradakinin 14 günü o an başlar; bitmezse 14 gün dolunca sıradaki başlar. Önceki bitmeden
+  (ya da süresi dolmadan) sonraki kilitli: "Önce bu etkinliği bitir" (15 Kasım kuralı sürüyor).
+- **Süresi biten etkinlik (Kemal, 1 Aralık; throwback yerine):** geçmiş etkinlikler süresiz açık kalır,
+  yalnız bedeli iki kat: 14 gün bitince kalan her kare iki kazanılmış el ister. Örnek: 20 karenin 12'si
+  açıldıysa kalan 8 kare 16 el. Hiç başlanmamış geçmiş etkinlik 20 × 2 = 40 el. Süresi içinde açılan
+  kareler açık kalır. **Cevaplandı (Kemal, 1 Aralık):** eski "etkinlik süresi bitince yarım resim ne
+  olur: [Kemal]" sorusu bu kuralla kapandı: süre bitince kalan kare × 2 el; açılmış kareler açık kalır;
+  başlanmamış geçmiş etkinlik 40 el.
+- **İki katın ızgaradaki gösterimi (geçici, Kemal seçecek):** süresi biten etkinlikte kalan her kare
+  ince lacivert çizgiyle ikiye bölünür; her kazanılan el bir yarıyı açar (Kemal'e soruda önerilen A).
+  Sayaç "8 / 16 el · iki kat". Kemal başka seçerse değişir.
+- **İlk etkinliğin başlangıcı (DENEME, Kemal onaylamadı):** oyuncu oyunu ilk açtığında ilk etkinlik
+  başlar (web denemesinde herkes için uydurma bir tarih yerine). Yayın sürümünde ortak bir takvim
+  istenirse yalnız bu kural değişir.
+- **Ekranlar:** ana ekranda ve Mücadeleler'de Kulüp etkinliği kartı (kalan gün, x/20, "Oyna"); dokununca
+  etkinlik ekranı. Etkinlik ekranı: üstte geri, "Kulüp etkinliği", (i); altında süren etkinliğin bitişine
+  kalan süre (gün ve saat; son gün saat ve dakika); ortada yana kaydırılan kartlar: bitmiş etkinlik
+  (açılmış arka, "Kullan" ya da "Kullanılıyor"), süren etkinlik (arkanın üstünde 4×5 kilitli renkli
+  kare; kare seçilince zorluk, oyun ve "Oyna"), süresi biten etkinlik (aynı ızgara, iki kat bedel,
+  "x / y el · iki kat"), sıradaki (soluk, kilitli, "Önce bu etkinliği bitir"); altında noktalar. (i)
+  "Nasıl çalışır": dört kısa madde ve renklerin anlamı, Türkçe ve İngilizce, düz metin. Masada bilgi
+  satırında küçük etkinlik işareti; kazanınca oyun sonunda "Kare açıldı" (geçmiş etkinlikte "Karenin
+  yarısı açıldı"), son karede "Kart arkası açıldı", "Şimdi kullan" ve "Etkinliğe dön". Etkinlik yarım
+  eli ayrı saklanır; başka bir karenin yarım eli varken yeni kare seçilirse eli bırakma sorusu çıkar.
+- **Görseller:** kart arkalarını İllüstratör taslak çizer, Kemal Canva'da seçip onaylar (Kemal). O
+  zamana kadar açıkça yer tutucu kod çizimi: lacivert zemin, kesik krem çerçeve, ortada etkinliğin
+  sırası; yer adı ve başka yazı yok. Onaylı görsel gelince yalnız `src/kart/etkinlikArkalari.tsx`
+  değişir. Kart arkaları yazısız; yalnız künyedeki öğeler (4.2). Görsel üretimi Kemal onayıyla.
+- Eski kararlar: "Resimler Düzada kartpostalları" (Kems'in önerisi, Kemal seçti, 15 Kasım) **değişti
+  (Kemal, 1 Aralık):** resim kart arkası; yedi yer kart arkalarının ilk yedi konusu oldu. "Biten resim
+  koleksiyona girer" **değişti (Kemal, 1 Aralık):** Ödüller → Kart arkaları. "Kartpostallar yazısız"
+  kart arkaları için de geçerli. "Kare sayısı, etkinlik süresi web denemesinde ayarlanabilir" **değişti
+  (Kemal, 1 Aralık):** kare 20, süre 14 gün Kemal'in; renk ve zorluk eşleşmesinin oyun tarafı ve kare
+  dağılımı yine ayar dosyasında DENEME.
+- **Yapılan (`ajans/kulup-etkinligi`, 1 Aralık):** yukarıdakilerin hepsi; kurallar `src/oyun/etkinlik.ts`
+  (testleri `testler/etkinlik.test.ts`), ekranlar `src/ekranlar/Etkinlik.tsx`. Deneme yolları (yalnız
+  geliştirmede): `?deneme=etkinlik`, `?deneme=etkinlik-gecmis`, `?deneme=etkinlik-kazan`.
 
 ### 8.3 Puan ve en iyi puan
 
@@ -957,9 +1027,11 @@ Açık kalanlar sayı ya da seçim; web denemesinde ve ilgili paket gelince soru
    uydurulmaz, kodda yalnız deneme varsayılanı var. Nasıl denenir: adres sonuna `?geriAlHak=` ve
    bir sayı. Adaylar: web denemesinde birkaç sayıyı deneyip seçerim (önerilen) · şimdi ben söylerim.
 2. Kart oyunu: Kartpostallarda hangi Düzada yerleri olsun? **Cevaplandı** (15 Kasım soru turu 2.
-   set): yedi yer, yazısız (8.2). Açık kalan: hangi sırayla açılacakları.
+   set): yedi yer, yazısız (8.2). Sıra da **cevaplandı (Kemal, 1 Aralık):** belgedeki sırayla, kulüp
+   etkinliklerinin ilk yedisi.
 3. Kart oyunu: Kartpostal etkinliğinde kare sayısı, etkinlik süresi, renk ve zorluk eşleşmesi?
-   Web denemesinde ayarlanabilir gelir (9. paket), Kemal seçer.
+   **Cevaplandı (Kemal, 1 Aralık):** Kulüp etkinliği, 20 kare, 14 gün, renk = zorluk (8.2). Açık kalan:
+   zorluğun oyun karşılığı ve kare dağılımı (DENEME, web denemesinde).
 4. Kart oyunu: Aylık ödülde hangi ay hangi Düzada nesnesi ya da simgesi? **Değişti:** rozet yerine
    pul koleksiyonu (Kemal 15 Kasım akşam; 8.1). Kazanma, yer ve yazı cevaplandı; her pulun
    tasarımı ayrı çalışılır, konuları [Kemal].

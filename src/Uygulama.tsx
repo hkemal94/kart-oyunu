@@ -7,6 +7,20 @@ import { AnaEkran } from './ekranlar/AnaEkran';
 import { Ben, type BenSayfasi } from './ekranlar/Ben';
 import { SekmeCubugu, type Sekme } from './ekranlar/Sekmeler';
 import { Mucadeleler } from './ekranlar/Gunluk';
+import { EtkinlikEkrani } from './ekranlar/Etkinlik';
+import {
+  acilanArkalar,
+  ayniKareMi,
+  etkinlikOku,
+  etkinlikYarimElOku,
+  etkinlikYarimElSil,
+  etkinlikYaz,
+  ilkAcilis,
+  type EtkinlikEli,
+  type Kare,
+} from './oyun/etkinlik';
+import { gecerliDeste } from './oyun/ozellestirme';
+import { etkinlikDenemesi } from './kart/deneme';
 import {
   ayniElMi,
   gunlukYarimElOku,
@@ -28,7 +42,7 @@ import { desteSec } from './kart/KartYuzu';
 import { ayarlariOku, ayarlariYaz, ilkDil, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
 import { denemeMasasi, gunlukDenemesi, klondikeDenemesi, onayliPulDenemesi, pulDenemesi, type DenemeTuru, type KlondikeDenemeTuru } from './kart/deneme';
 
-type Ekran = 'acilis' | 'sekmeler' | 'secim' | 'spider' | 'klasik';
+type Ekran = 'acilis' | 'sekmeler' | 'secim' | 'spider' | 'klasik' | 'etkinlik';
 
 // Yalnız geliştirmede: adres sonuna ?deneme=kazan, ?deneme=dizi, ?deneme=uzun, ?deneme=cift, ?deneme=klasik-kazan ya da
 // ?deneme=klasik-orta (ya da ?deneme=klasik-bitir: bitmeye yakın el, 4. paket) yazılınca hazır bir el doğrudan masada açılır (ekran görüntüsü ve elle
@@ -42,6 +56,15 @@ function denemeOku() {
   if (tur === 'takvim' || tur === 'gunluk-kazan') gunlukYaz(localStorage, gunlukDenemesi(tarihtenBugun()));
   if (tur === 'pullar') gunlukYaz(localStorage, pulDenemesi(tarihtenBugun()));
   if (tur === 'pullar-onayli') gunlukYaz(localStorage, onayliPulDenemesi(tarihtenBugun()));
+  // ?deneme=etkinlik: biri bitmiş, ikincisi süren (7 kare açık), üçüncüsü sırada üç kulüp etkinliği;
+  // ?deneme=etkinlik-gecmis: süresi bitmiş iki etkinlik (biri yarım), üçüncüsü süren;
+  // ?deneme=etkinlik-kazan: süren etkinliğin 19 karesi açık, son karenin eli bir hamlede biten Spider
+  if (tur === 'etkinlik' || tur === 'etkinlik-gecmis' || tur === 'etkinlik-kazan') {
+    const d = etkinlikDenemesi(tur, Date.now());
+    etkinlikYaz(localStorage, d.kayit);
+    if (tur === 'etkinlik-kazan') return { oyun: 'spider' as const, etkinlik: d.el, ...denemeMasasi('kazan') };
+    return null;
+  }
   if (tur === 'gunluk-kazan') return { oyun: 'spider' as const, gunluk: true, ...denemeMasasi('kazan') };
   if (tur === 'kazan' || tur === 'dizi' || tur === 'uzun' || tur === 'cift') return { oyun: 'spider' as const, ...denemeMasasi(tur as DenemeTuru) };
   if (tur === 'klasik-kazan' || tur === 'klasik-orta' || tur === 'klasik-bitir') {
@@ -52,7 +75,12 @@ function denemeOku() {
 
 // Açılışta ayarlar okunur ve dil seçilir (ilk çizimden önce)
 function ilkAyarlar(): OyuncuAyarlari {
-  const a = ayarlariOku(localStorage);
+  // Kulüp etkinliği: ilk açılışta ilk etkinlik başlar (DENEME kuralı; src/oyun/etkinlik.ts)
+  const ek = etkinlikOku(localStorage);
+  if (ek.ilk === null) etkinlikYaz(localStorage, ilkAcilis(ek, Date.now()));
+  const okunan = ayarlariOku(localStorage);
+  // Açılmamış bir etkinlik arkası seçili kalmışsa (ör. kayıt silindi) Sürek destesine dönülür
+  const a = { ...okunan, deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))) };
   dilSec(ilkDil(location.search, a.dil, navigator.language));
   desteSec(a.deste);
   return a;
@@ -124,14 +152,21 @@ export function Uygulama() {
   // Başka bir günlük yarım el varken yeni günlük el: önce eli bırakma sorusu (bekleyen el burada)
   const [gunlukBirak, setGunlukBirak] = useState<GunlukEl | null>(null);
 
+  // Kulüp etkinliği (9. paket): masadaki el etkinlik eliyse etkinliğin ve karenin numarası. Etkinlik
+  // ekranından geri dönülecek sekme. Başka bir karenin yarım eli varken yeni kare: önce eli bırakma sorusu.
+  const [etkinlik, setEtkinlik] = useState<EtkinlikEli | undefined>(() => (deneme && 'etkinlik' in deneme ? deneme.etkinlik : undefined));
+  const [etkinlikGeri, setEtkinlikGeri] = useState<Sekme>('ana');
+  const [etkinlikBirak, setEtkinlikBirak] = useState<{ el: EtkinlikEli; kare: Kare } | null>(null);
+
   const anaEkranaDon = () => {
     setSekme('ana');
     setBenSayfa(null);
     setEkran('sekmeler');
   };
-  const masayaGit = (oyun: 'spider' | 'klasik', d?: YarimEl, g?: GunlukEl) => {
+  const masayaGit = (oyun: 'spider' | 'klasik', d?: YarimEl, g?: GunlukEl, e?: EtkinlikEli) => {
     setDevam(d);
     setGunluk(g);
+    setEtkinlik(e);
     setElNo((n) => n + 1);
     setEkran(oyun);
   };
@@ -186,6 +221,40 @@ export function Uygulama() {
     setEkran('sekmeler');
   };
 
+  // Etkinlik ekranı: ana ekrandaki ve Mücadeleler'deki karttan açılır; geri, açıldığı sekmeye döner
+  const etkinlikAc = (geri: Sekme) => {
+    setEtkinlikGeri(geri);
+    setEkran('etkinlik');
+  };
+  const etkinlikBaslat = (el: EtkinlikEli, kare: Kare) => {
+    setEtkinlikBirak(null);
+    secimDegistirMasa(kare);
+    masayaGit(kare.oyun, undefined, undefined, el);
+  };
+  // Masadaki oyun ve zorluk karenin kendisinden gelir (secim değişmez)
+  const [etkinlikKare, setEtkinlikKare] = useState<Kare | null>(() =>
+    deneme && 'etkinlik' in deneme ? { zorluk: 'kolay', oyun: 'spider', oyunZorluk: deneme.renk } : null,
+  );
+  const secimDegistirMasa = (k: Kare) => setEtkinlikKare(k);
+  const etkinlikOyna = (el: EtkinlikEli, kare: Kare) => {
+    const y = etkinlikYarimElOku(localStorage);
+    if (y && ayniKareMi(y, el)) {
+      secimDegistirMasa(kare);
+      return masayaGit(kare.oyun, y.el, undefined, el);
+    }
+    if (y) return setEtkinlikBirak({ el, kare });
+    etkinlikBaslat(el, kare);
+  };
+  // Bırakılan etkinlik eli kaybedilmiş sayılır: o oyun ve zorluğun serisi biter (8.3); kare kapalı kalır
+  const etkinlikEliBirak = () => {
+    const y = etkinlikYarimElOku(localStorage);
+    if (y) kayitYaz(localStorage, seriBitir(kayitOku(localStorage), puanAnahtari(y.el.oyun, y.el.zorluk)));
+    etkinlikYarimElSil(localStorage);
+    if (etkinlikBirak) etkinlikBaslat(etkinlikBirak.el, etkinlikBirak.kare);
+  };
+  const etkinligeDon = () => setEkran('etkinlik');
+  const arkaKullan = (no: number) => ayarDegistir({ deste: `etkinlik-${no}` });
+
   const sekmeSec = (s: Sekme) => {
     setSekme(s);
     setBenSayfa(null);
@@ -208,6 +277,7 @@ export function Uygulama() {
             setGorulenAy(ayi(tarihtenBugun()));
             sekmeSec('mucadeleler');
           }}
+          etkinlik={() => etkinlikAc('ana')}
         />
       )}
       {ekran === 'sekmeler' && sekme === 'mucadeleler' && (
@@ -224,9 +294,13 @@ export function Uygulama() {
           })()}
           secimDegistir={gunlukSecimDegistir}
           oyna={gunlukOyna}
+          etkinlikAc={() => etkinlikAc('mucadeleler')}
         />
       )}
       {ekran === 'sekmeler' && sekme === 'ben' && <Ben sayfa={benSayfa} sayfaAc={setBenSayfa} ayarAc={ayarAc} ozelAc={ozelAc} />}
+      {ekran === 'etkinlik' && (
+        <EtkinlikEkrani geri={() => sekmeSec(etkinlikGeri)} oyna={etkinlikOyna} deste={ayarlar.deste} kullan={arkaKullan} />
+      )}
       {ekran === 'secim' && (
         <OyunSecimi
           renk={secim.renk}
@@ -252,10 +326,15 @@ export function Uygulama() {
       {ekran === 'spider' && (
         <Masa
           key={elNo}
-          renk={gunluk ? (gunluk.zorluk as SonSecim['renk']) : secim.renk}
+          renk={etkinlik && etkinlikKare ? (etkinlikKare.oyunZorluk as SonSecim['renk']) : gunluk ? (gunluk.zorluk as SonSecim['renk']) : secim.renk}
           anaEkran={anaEkranaDon}
-          oyunSecimi={gunluk ? takvimeDon : () => setEkran('secim')}
+          oyunSecimi={etkinlik ? etkinligeDon : gunluk ? takvimeDon : () => setEkran('secim')}
           gunluk={gunluk}
+          etkinlik={etkinlik}
+          arkaKullan={(no) => {
+            arkaKullan(no);
+            etkinligeDon();
+          }}
           ayarlar={ayarlar}
           ayarAc={ayarAc}
           ozelAc={ozelAc}
@@ -266,10 +345,15 @@ export function Uygulama() {
       {ekran === 'klasik' && (
         <KlondikeMasa
           key={elNo}
-          cekme={gunluk ? (gunluk.zorluk as SonSecim['cekme']) : secim.cekme}
+          cekme={etkinlik && etkinlikKare ? (etkinlikKare.oyunZorluk as SonSecim['cekme']) : gunluk ? (gunluk.zorluk as SonSecim['cekme']) : secim.cekme}
           anaEkran={anaEkranaDon}
-          oyunSecimi={gunluk ? takvimeDon : () => setEkran('secim')}
+          oyunSecimi={etkinlik ? etkinligeDon : gunluk ? takvimeDon : () => setEkran('secim')}
           gunluk={gunluk}
+          etkinlik={etkinlik}
+          arkaKullan={(no) => {
+            arkaKullan(no);
+            etkinligeDon();
+          }}
           ayarlar={ayarlar}
           ayarAc={ayarAc}
           ozelAc={ozelAc}
@@ -277,10 +361,11 @@ export function Uygulama() {
           baslangic={deneme?.oyun === 'klasik' && elNo === 0 ? deneme.masa : undefined}
         />
       )}
-      {!masada && ekran !== 'acilis' && (
+      {!masada && ekran !== 'acilis' && ekran !== 'etkinlik' && (
         <SekmeCubugu secili={ekran === 'secim' ? 'ana' : sekme} sec={sekmeSec} />
       )}
       {birakSoru && <ElBirakmaSorusu evet={eliBirak} hayir={() => setBirakSoru(false)} />}
+      {etkinlikBirak && <ElBirakmaSorusu evet={etkinlikEliBirak} hayir={() => setEtkinlikBirak(null)} />}
       {gunlukBirak && <ElBirakmaSorusu evet={gunlukEliBirak} hayir={() => setGunlukBirak(null)} />}
       {ayarAcik && <Ayarlar ayarlar={ayarlar} degistir={ayarDegistir} kapat={() => setAyarAcik(false)} ozelAc={ozelAc} />}
       {ozelAcik && <Ozellestirme ayarlar={ayarlar} degistir={ayarDegistir} kapat={() => setOzelAcik(false)} />}
