@@ -6,7 +6,8 @@ import type { YarimEl } from '../oyun/yarimEl';
 import { GununKarti } from './Gunluk';
 
 // Ana ekran (yol haritası 7; belge 2 ve 8.4; Kemal, 15 Kasım):
-// üstte günlük mücadele (8. paket: bugünün tarihi ve "Oyna"; kazanıldıysa yıldız) ve kartpostal
+// üstte günlük mücadele (8. paket: bugünün tarihi ve "Oyna"; kazanıldıysa yıldız; dokununca takvim,
+// 1 Aralık) ve kartpostal
 // etkinliği ("yakında"; 9. paket), ortada oyunun adı (Düzada Cards Club) ve seçili oyunun en iyi puanı, altta "Oyuna devam et" (yarım
 // el yoksa soluk) ve "Yeni oyun" (oyun seçimine gider; yarım el varken önce eli bırakma sorusu).
 
@@ -15,14 +16,13 @@ interface Ozellik {
   yarimEl: YarimEl | null;
   devamEt: () => void;
   yeniOyun: () => void;
-  gunlukOyna: () => void; // bugünün günlük eli (8. paket)
-  takvim: () => void; // Mücadeleler sekmesi
+  takvim: () => void; // Mücadeleler sekmesi, bugün seçili (günlük kart ve "Oyna")
 }
 
 export const oyunAdi = (oyun: 'spider' | 'klasik', zorluk: number) =>
   oyun === 'spider' ? m('oyun.spiderZorluk', zorluk) : m('oyun.klasikZorluk', zorluk);
 
-export function AnaEkran({ secim, yarimEl, devamEt, yeniOyun, gunlukOyna, takvim }: Ozellik) {
+export function AnaEkran({ secim, yarimEl, devamEt, yeniOyun, takvim }: Ozellik) {
   const oyun = yarimEl?.oyun ?? secim.oyun;
   const zorluk = yarimEl?.zorluk ?? (oyun === 'spider' ? secim.renk : secim.cekme);
   const enIyi = enIyiOku(kayitOku(localStorage), puanAnahtari(oyun, zorluk));
@@ -30,7 +30,7 @@ export function AnaEkran({ secim, yarimEl, devamEt, yeniOyun, gunlukOyna, takvim
   return (
     <main className="sekme-ekrani ana-ekran">
       <section className="ana-kartlar">
-        <GununKarti oyna={gunlukOyna} takvim={takvim} />
+        <GununKarti takvim={takvim} />
         <div className="ana-kart kapali" aria-disabled="true">
           <span className="ana-kart-ad">{m('ana.etkinlik')}</span>
           <small>{m('ana.yakinda')}</small>

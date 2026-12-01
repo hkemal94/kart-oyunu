@@ -193,6 +193,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran-goruntuleri/deneme-papaz-*.png`.
 - Sırada: 9. paket (kartpostal etkinliği); pul görselleri tasarlandıkça tek tek.
+- 1 Aralık 2026 (öneri; `ajans/gunluk-mucadele-takvim`; Kemal): ana ekrandaki "Günlük mücadele"
+  kartına ya da üstündeki "Oyna"ya dokununca oyun doğrudan açılmıyor; Mücadeleler sekmesindeki
+  takvim bugün seçili açılıyor, el oradan "Oyna" ile başlıyor (DK Lite'taki "Günlük Bölüm" gibi).
+  Takvim ekranının kendisi değişmedi. Kemal'in daha önce gönderdiği takvim referans görüntüleri
+  depoda bulunamadı (belge 8: örnek oyunun görseli depoya girmez). Bilgisayarda 390x844 boyutunda
+  denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/takvim-*.png`.
 - 1 Aralık 2026 (öneri; `ajans/onayli-pullar`; Kemal: "pulları oyunlara taşıma hemen başlasın"):
   Kemal'in onayladığı 12 pul oyuna girdi (2026 Ocak–Mart ve büyük pulu; 2026 Ekim–Aralık ve büyük
   pulu; 2027 Ocak–Mart ve büyük pulu). Kazanılmış pul kendi resmiyle, dişli kenarı resmin içinde;
@@ -398,8 +404,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   "Ay tamamlandı · [YER TUTUCU: ayın ödülü]". Altta seçili günün tarihi, oyun (Spider / Klasik
   solitaire) ve zorluk (1/2/4 renk; 1/3 kart çekme) ve "Oyna" (yarım el varsa "Devam et",
   kazanılmış günde "Yeniden oyna"). Gelecek gün seçilemez. Ana ekranda "Günlük mücadele" kartı:
-  bugünün tarihi ve "Oyna" (bugünün yarım eli varsa onu açar, yoksa son günlük seçimle bugünün
-  elini); bugün kazanıldıysa tarihin yanında yıldız ve "Takvim". Masada başlığın yanında küçük
+  bugünün tarihi ve "Oyna"; bugün kazanıldıysa tarihin yanında yıldız ve "Takvim". 1 Aralık'tan beri
+  karta dokununca takvim bugün seçili açılır, el oradan oynanır (`ajans/gunluk-mucadele-takvim`). Masada başlığın yanında küçük
   yıldızlı tarih işareti. Kazanınca oyun sonu kutusunda "Günün yıldızı" ve tarih; ay o an
   tamamlandıysa bir satır daha; tek düğme "Takvime dön". Ben → Ödüller → Aylık ödüller'de her
   tamamlanan ay için "[YER TUTUCU: ayın ödülü]" rozeti.
@@ -484,6 +490,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   (`ajans/yer-tutucular`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
 - Onaylı 12 pulun görseli oyunda: kazanılmış pul artık kendi resmiyle görünür; kazanılmamış ve gelecek
   pullar eskisi gibi yer tutucu (`ajans/onayli-pullar`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
+- Günlük mücadele kartı ve "Oyna" takvimi bugün seçili açar (`ajans/gunluk-mucadele-takvim`, 1 Aralık
+  2026; Kemal birleştirince kesinleşir).
 - `?deneme=klasik-kazan` kupa papazı şüphesi denetlendi, hata yok; simge testi eklendi (`ajans/deneme-kupa-papazi`,
   30 Kasım 2026; Kemal birleştirince kesinleşir).
 - Ayarlar'daki koyulaştırma açıklaması iki oyunu anlatır; klasik eski kuralda kalır (`ajans/ayar-aciklamasi`,
