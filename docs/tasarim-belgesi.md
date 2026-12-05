@@ -33,6 +33,22 @@ En yeni üstte.
   işler. Kulüp etkinliğiyle açılan kart arkaları deneme modunda açılmaz (ödül; Kemal'e soru). Kod tek yerde:
   `src/oyun/ayarlar.json` → `deneme` → `kod` (DENEME; KKM'nin Ayarlar sekmesinde görünür). Mağaza sürümünden önce kalkar
   (yol haritası, "Sonra: telefon uygulaması"). Öneri `ajans/deneme-anahtari`.
+- **5 Aralık (Kemal'in dört isteği; öneri `ajans/kart-acilisi-otomatik-coz`):** (1) **Kart açılışı:**
+  "pat diye açılıyor, makul bir kart açılışı olsun". Kapalı kart açılan her yerde (Spider ve klasikte üstteki
+  kart kalkınca, klasikte desteden çekilince) kart kendi dikey ekseninde döner: önce arka yüz yana döner,
+  sonra ön yüz gelir; toplam 0,3 saniye (DENEME, ayar dosyası `hareket → acilis`). Telefonda "hareketi
+  azalt" açıksa dönmez, yalnız yumuşakça belirir. (2) **Otomatik çöz:** klasik solitaire'deki "Bitir"
+  düğmesinin adı "Otomatik çöz" oldu (İngilizcesi "Auto-solve"); koşul aynı (bütün kartlar açık, deste ve
+  açılanlar boş). Bu koşulda el her zaman kazanılır (1.3); düğme artık yalnız çözümün adımları kazanılmış
+  elde bittiğinde çıkar. İki kart arası kendi süresi var: 90 milisaniye (DENEME, `hareket → cozum`).
+  Spider'a konmadı: Spider'da bütün kartlar dağıtılmış ve açık olsa da el kilitlenebilir (çözüm kesin
+  değil); Kemal 15 Kasım'da da "Spider'da Bitir olmasın" demişti (soru 15); yeniden soruldu (soru 16, 17). (3) **Masa rengi:** daha
+  önce seçim yoktu (masa hep düz lacivert; Özelleştirme → Masa'da tek seçenek). Dört renk: lacivert
+  (varsayılan), uygulama ikonunun yeşil çuhası, Derin Çam Yeşili ve Şehir Grisi (son ikisi marka kitinin
+  ikincil renkleri). Ayarlar → Masa'da renk örnekleriyle ve Özelleştirme → Masa'da seçilir; ad yok,
+  telefonda saklanır. Krem ve Sessiz Bej gibi açık renkler konmadı: kartlar ve masadaki yazılar krem.
+  (4) **Puan şeridi:** süre, hamle, aşama puanın altında kendi satırında, aralarında geniş boşlukla;
+  "En iyi" puanın hizasında sağda (8.3).
 - **1 Aralık (Kulüp etkinliği; Kemal'in 8 cevabı ve süre kuralı):** kartpostal etkinliğinin yerine
   kart arkası açan **Kulüp etkinliği** / "Club event" geldi (8.2). Önce yedi kartpostal yeri (belgedeki
   sırayla), sonra 12 paket deste etkinliklere girer. Izgara 4×5 = 20 kare; etkinlik günlük değil,
@@ -322,6 +338,12 @@ kalır.
   günlük mücadele yıldızı normal kazanç gibi işler. Bitirme tek geri al adımıdır (öneri: daha sade;
   el zaten kazanılmış olur). Kurallar `src/kart/klondike.ts` (`bitirilebilirMi`, `bitirmeAdimlari`),
   testleri `testler/bitirme.test.ts`. Spider'da yok (Kemal 15 Kasım: Spider'da "Bitir" olmasın).
+  **5 Aralık (Kemal: "otomatik çöz butonu olsun, hızlandırılmış şekilde otomatik bitirsin"):** düğmenin adı
+  "Otomatik çöz"; iki kart arası kendi süresiyle (90 ms, DENEME; `hareket → cozum`). Neden kesin: deste ve
+  açılanlar boşken bütün kartlar sütunlarda ve açıksa her sütun kurala uygun dizilmiştir (büyükten küçüğe,
+  ters renk); kalan en küçük kart hep bir sütunun en üstündedir ve kendi temeline gider; bu her adımda
+  tekrarlar. Düğme yalnız adımlar gerçekten kazanılmış elde bitiyorsa çıkar; test rastgele 2000 bitiş
+  masasında dener. Spider'da bu kesinlik yok (bütün kartlar açık ve dağıtılmış olsa da el kilitlenebilir).
 - **Kaldığı yerden devam:** uygulama kapanınca oyun kaybolmaz; ana ekranda "devam et" çıkar.
   **Yapılan (7. paket):** en az bir hamle yapılmış, kazanılmamış el telefonun tarayıcısında
   saklanır (her hamlede, telefon başka uygulamaya geçince ve masadan çıkınca). Saklananlar: oyun ve
@@ -462,7 +484,7 @@ bırakılır (öneri).
 - **Özelleştirme (Kemal, 1 Aralık; referans karşılaştırması soru 10):** masadaki küçük düğmeden, Ben
   sekmesinden ve Ayarlar'daki "Deste" kısayolundan açılan tek sayfa. Üç sekme: Masa · Kartın önü ·
   Kartın arkası; her sekmede önizlemeli ızgara, seçilende kiremit çerçeve ve işaret. Yalnız oyunda
-  olan seçenekler: masa tek (düz lacivert), kartın önü tek (sade), kartın arkası Sürek Kulübü destesi ve
+  olan seçenekler: masa tek (düz lacivert; 5 Aralık'tan beri dört renk, 0. bölümdeki geçmiş), kartın önü tek (sade), kartın arkası Sürek Kulübü destesi ve
   sade deste. Paketler (13. paket) bu sayfanın içinde açılacak; şimdilik "Yakında". Seçenek listesi
   `src/oyun/ozellestirme.ts`'te; her seçenek bir kilit durumu taşıyabilir. **1 Aralık (Kemal; 8.2):**
   Kartın arkası sekmesinde Sürek ve sade destenin ardından 19 kulüp etkinliğinin arkası gelir; ızgarası
@@ -1073,3 +1095,11 @@ Açık kalanlar sayı ya da seçim; web denemesinde ve ilgili paket gelince soru
    dağıtır, şu anki davranış kalır (Kemal 15 Kasım).
 15. Kart oyunu: Spider'da da "Bitir" düğmesi olsun mu? **Cevaplandı:** olmasın; önerilen hâl
    kalıcı (Kemal 15 Kasım).
+16. Kart oyunu: Spider'da da "Otomatik çöz" olsun mu (Kemal 5 Aralık: "çözüm artık kesinse")? Neden:
+   Spider'da bütün kartlar dağıtılmış ve açık olsa da el kilitlenebilir; düğme ancak oyun çözümü önceden
+   bulursa çıkabilir. Adaylar: Spider'da yok, 15 Kasım kararı kalır (önerilen, şu anki) · oyun son
+   hâlde çözümü arasın, bulursa düğme çıksın (daha büyük iş, ayrı PR).
+17. Kart oyunu: Klasik 1 kart çekmede deste bitmeden de "Otomatik çöz" çıksın mı? Neden: 1 kart çekmede
+   sütunlardaki bütün kartlar açıksa deste dolu olsa da el her zaman çözülür (her kart sırayla gelir); 3
+   kart çekmede bu kesin değil. Adaylar: hayır, deste ve açılanlar bitince (önerilen, şu anki; Kemal'in
+   "tüm kartlar dağıtılmış ve açıksa" sözü) · evet, 1 kart çekmede deste dolu iken de.

@@ -461,7 +461,6 @@ export function BilgiSatiri(o: {
           <span aria-hidden="true" />
           <div className="masa-puan">
             {puan && <strong aria-label={m('masa.puan', sayi(o.puan))}>{sayi(o.puan)}</strong>}
-            {alt.length > 0 && <span>{alt.join(' · ')}</span>}
           </div>
           {puan ? (
             <span className="masa-en-iyi">
@@ -470,6 +469,15 @@ export function BilgiSatiri(o: {
             </span>
           ) : (
             <span aria-hidden="true" />
+          )}
+          {/* Süre, hamle, aşama (Kemal, 5 Aralık: "skor sayıları sıkışık"): puanın altında, tam genişlikte
+              kendi satırında, aralarında geniş boşluk; "En iyi"nin altına sıkışmaz */}
+          {alt.length > 0 && (
+            <div className="masa-sayaclar">
+              {alt.map((y) => (
+                <span key={y}>{y}</span>
+              ))}
+            </div>
           )}
         </div>
       )}

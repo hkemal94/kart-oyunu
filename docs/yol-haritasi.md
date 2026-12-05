@@ -267,6 +267,20 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   değilse test düşer. Zorluk Kemal'in seçtiği gibi: klasik 3 kart ortadan zora geçti (orta yalnız
   Spider 2 renk); kare seçiminde ve (i) "Nasıl çalışır"daki renk listesinde oyun karşılığı yazar. İki
   kat gösterimi A kesinleşti. Gerçek telefonda denenmedi.
+- 5 Aralık 2026 (öneri; `ajans/kart-acilisi-otomatik-coz`; Kemal'in dört isteği): (1) **Kart açılışı:** kapalı
+  kart açılırken artık pat diye değil, kendi ekseninde dönerek açılır (önce arka yüz yana döner, sonra ön yüz
+  gelir; 0,3 saniye, DENEME). Spider'da ve klasikte üstteki kart kalkınca, klasikte desteden çekilince de.
+  Telefonda "hareketi azalt" açıksa dönmez, yumuşakça belirir. (2) **Otomatik çöz:** klasik solitaire'deki
+  "Bitir" düğmesi "Otomatik çöz" oldu; bütün kartlar açık, deste ve açılanlar boşken çıkar (bu durumda el her
+  zaman kazanılır; düğme yalnız çözüm gerçekten bitiyorsa görünür). Basınca kartlar biraz daha ağır, izlenir
+  hızda (iki kart arası 0,09 saniye, DENEME) temellere gider; puan, istatistik, günlük yıldız normal kazanç
+  gibi. Spider'a konmadı (orada çözüm kesin değil; Kemal'e soru, belge 7 soru 16). (3) **Masa rengi:** daha
+  önce seçim yoktu. Ayarlar → Masa'da renk örnekleri ve Özelleştirme → Masa'da dört renk: lacivert
+  (varsayılan), ikonun çuha yeşili, Derin Çam Yeşili, Şehir Grisi (marka kiti); ad yok, telefonda saklanır.
+  (4) **Puan şeridi:** süre, hamle, aşama puanın altında kendi satırında, aralarında geniş boşluk; "En iyi"
+  puan hizasında sağda, artık sayaçlara sıkışmıyor. Bilgisayarda 390x844 ve 360x640 boyutunda denendi;
+  gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/kac-*`, `coz-*`, `masarenk-*`,
+  `skor-*`.
 - Sırada: 10. paket (kart arkası görselleri; Kemal'in onayıyla tek tek).
 
 ## Paketler
@@ -374,7 +388,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   yıldız normal kazanç gibi. Tek geri al adımı. Kurallar `src/kart/klondike.ts`, testleri
   `testler/bitirme.test.ts`. Deneme yolu (yalnız geliştirmede): `?deneme=klasik-bitir`. Spider'da
   yok: tam diziler zaten kendiliğinden kalkıyor; Kemal 15 Kasım: Spider'da "Bitir" olmasın
-  (belge 7, soru 15 kapandı).
+  (belge 7, soru 15 kapandı). 5 Aralık (öneri, `ajans/kart-acilisi-otomatik-coz`): adı "Otomatik çöz",
+  iki kart arası kendi süresiyle (`hareket → cozum`, DENEME).
 - **Bekliyor:** oyun sonu ekranında istatistik (öneri). Süre ve hamle sayacı
   2. pakette geldi; ayardan kapatma 5. pakette.
 - Neye bağlı: 2. ve 3. paket.

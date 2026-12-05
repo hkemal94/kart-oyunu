@@ -38,3 +38,9 @@ test('her seçeneğin adı iki dil dosyasında var', () => {
       assert.ok(s.ad in en, `en: ${s.ad}`);
     }
 });
+
+test('masa: her renk bir seçenek, seçili olan ayardaki renk (5 Aralık)', () => {
+  assert.deepEqual(OZEL_SECENEKLER.masa.map((s) => s.id), ['lacivert', 'cuha', 'cam', 'gri']);
+  assert.equal(seciliId('masa', 'surek', 'gri'), 'gri');
+  assert.equal(secilirMi('masa', 'cuha'), true);
+});

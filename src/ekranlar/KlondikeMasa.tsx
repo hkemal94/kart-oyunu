@@ -10,9 +10,8 @@ import { useEtkinlikKaresi } from './Etkinlik';
 import { tarihYazisi, useGunlukYildiz } from './Gunluk';
 import { ekranaGoreAralik, kartOlcusu, sutunKonumlari } from '../kart/duzen';
 import { TAKIM_SIMGESI, type Kart } from '../kart/kart';
-import { AKIS_ADIMI, DAGITIM_ADIMI, HAREKET } from '../kart/hareket';
+import { DAGITIM_ADIMI, HAREKET } from '../kart/hareket';
 import {
-  bitirilebilirMi,
   bitirmeAdimlari,
   cek,
   cekmeDurumu,
@@ -64,8 +63,10 @@ import { klondikeOzeti } from '../kart/puan';
 // oynanamayan açık kartlar biraz koyu (ayardan kapanır; Kemal'in telefon yorumları, 15 Kasım).
 // Not: Spider 26 Kasım'dan beri farklı çalışır (yalnız sırası bozulan dizinin altındakiler koyu); klasik bu kuralda kalır.
 // Kendiliğinden bitirme (4. paket; Kemal, 15 Kasım): bütün kartlar açık, deste ve açılanlar boşken
-// masada "Bitir" düğmesi çıkar; basınca kartlar en küçükten birer birer temellere kayar (akan sıra
-// hızıyla). Bitirme tek geri al adımıdır; sürerken masaya dokununca hemen biter.
+// masada "Otomatik çöz" düğmesi çıkar (5 Aralık'a kadar adı "Bitir"di; Kemal: "otomatik çöz butonu olsun,
+// hızlandırılmış şekilde otomatik bitirsin"); basınca kartlar en küçükten birer birer temellere kayar
+// (iki kart arası ayar dosyasında: hareket → cozum, DENEME). Bitirme tek geri al adımıdır; sürerken masaya
+// dokununca hemen biter. Bu durumda el her zaman kazanılır (src/kart/klondike.ts → bitirilebilirMi).
 
 const ARALIK = 4; // sütunlar arası boşluk (piksel)
 const UST_ARALIK = 12; // üst sıra ile sütunlar arası boşluk
@@ -162,6 +163,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   const koyulasacak = useMemo(() => koyulasacakKartlar(masa), [masa]);
   // Kendiliğinden bitirmede sırası gelen masalar (her biri bir kart daha temelde); boşsa bitirme yok
   const [bitirme, setBitirme] = useState<KlondikeMasasi[]>([]);
+  // Otomatik çözün adımları: düğme yalnız bu dizi gerçekten kazanılmış elde bitiyorsa çıkar (kesin çözüm)
+  const cozumAdimlari = useMemo(() => bitirmeAdimlari(masa), [masa]);
 
   const kazandi = kazandiMi(masa);
   const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye);
@@ -299,10 +302,10 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
     setIpucu((o) => ({ ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
   };
 
-  // "Bitir": önceki masa geçmişe bir kez girer (tek geri al adımı); kartlar birer birer temele gider
+  // "Otomatik çöz": önceki masa geçmişe bir kez girer (tek geri al adımı); kartlar birer birer temele gider
   const bitirBas = () => {
     setSecim(null);
-    const adimlar = bitirmeAdimlari(masa);
+    const adimlar = cozumAdimlari;
     if (adimlar.length === 0) return;
     setGecmis((g) => [...g, masa]);
     if (hareketAzMi()) {
@@ -324,7 +327,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
       kayan.isaretle(yerler(masa), yerler(siradaki));
       setMasa(siradaki);
       setBitirme(kalan);
-    }, AKIS_ADIMI);
+    }, HAREKET.cozum);
     return () => clearTimeout(z);
   }, [bitirme]);
 
@@ -537,7 +540,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
                   onPointerCancel={() => setSurukleme(null)}
                 >
                   {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir */}
-                  <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={c.k} genislik={kartEn} />
+                  <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={c.k} genislik={kartEn} cevir />
                 </div>
               );
             })}
@@ -555,13 +558,13 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
         />
 
         {/* Kendiliğinden bitirme: yalnız el bitirilebilirken görünür; oyun kendisi başlatmaz */}
-        {bitirilebilirMi(masa) && bitirme.length === 0 && !hareket.kilitli && (
+        {cozumAdimlari.length > 0 && bitirme.length === 0 && !hareket.kilitli && !kazandi && (
           <button
             className="dugme ana bitir-dugmesi"
             onPointerUp={(e) => e.stopPropagation()}
             onClick={bitirBas}
           >
-            {m('masa.bitir')}
+            {m('masa.otomatikCoz')}
           </button>
         )}
 
