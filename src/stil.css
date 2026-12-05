@@ -9,6 +9,8 @@
   --kiremit: #f26b6f;
   --kart-kirmizi: #b8383d;
   --kart-siyah: #1b1b1f;
+  --kart-mavi: #2a5aa8; /* dört renkli ön yüzde karo (DENEME) */
+  --kart-yesil: #2b5c4e; /* dört renkli ön yüzde sinek (DENEME; Derin Çam Yeşili'nin koyusu) */
   font-family: 'Poppins', system-ui, sans-serif;
   color: var(--lacivert);
   -webkit-tap-highlight-color: transparent;
@@ -32,6 +34,13 @@ button:disabled { cursor: default; }
 .kart.yuz { background: var(--krem); border: 1px solid rgba(14, 28, 79, 0.25); }
 .kart.kirmizi { color: var(--kart-kirmizi); }
 .kart.siyah { color: var(--kart-siyah); }
+/* Dört renkli ön yüz (5 Aralık; Özelleştirme → Kartın önü): maça siyah, kupa kırmızı, karo mavi, sinek yeşil.
+   Mavi ve yeşil öneri (DENEME, Kemal seçer): yeşil marka kitinin Derin Çam Yeşili'nin koyusu, mavi kitte
+   olmadığı için lacivertten ayrılan orta mavi. */
+.kart.dort-renk.takim-maca { color: var(--kart-siyah); }
+.kart.dort-renk.takim-kupa { color: var(--kart-kirmizi); }
+.kart.dort-renk.takim-karo { color: var(--kart-mavi); }
+.kart.dort-renk.takim-sinek { color: var(--kart-yesil); }
 .kart.arka { background: var(--kiremit); border: 2px solid var(--krem); }
 /* Sürek Kulübü destesinin arka yüzü (görsel KartYuzu.tsx'ten gelir); ince krem kenar üst üste binen kartları ayırır */
 .kart.arka.surek { background-color: var(--lacivert); background-size: cover; background-position: center; border: 1px solid var(--krem); }

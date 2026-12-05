@@ -1,5 +1,5 @@
 // Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): ses, mahalle sesi, titreşim, sol el
-// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi. Telefonun tarayıcısında saklanır.
+// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi, kartın önü. Telefonun tarayıcısında saklanır.
 // Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya hiçbir şey içe almaz.
 
 export type Dil = 'tr' | 'en';
@@ -31,6 +31,12 @@ export const MASA_RENKLERI: Record<MasaRengi, string> = {
 };
 export const MASALAR = Object.keys(MASA_RENKLERI) as MasaRengi[];
 export const masaMi = (d: unknown): d is MasaRengi => typeof d === 'string' && MASALAR.includes(d as MasaRengi);
+// Kartın önü (Kemal, 5 Aralık: kozmetik sırası "hepsi"; belge 4.2 öneri a ve b): sade ön yüzün üç çeşidi,
+// hepsi kodla çizilir ve hep açık (renk ayrımı ve küçük ekran için; erişilebilirlik). Dört renkli: her takım
+// kendi renginde. İri köşeli: köşedeki değer ve simge daha büyük (Spider'ın dar sütunları için).
+export type KartOnu = 'sade' | 'dortRenk' | 'iriKose' | 'dortRenkIri';
+export const KART_ONLERI: KartOnu[] = ['sade', 'dortRenk', 'iriKose', 'dortRenkIri'];
+export const kartOnuMu = (d: unknown): d is KartOnu => typeof d === 'string' && KART_ONLERI.includes(d as KartOnu);
 // Sürek destesi gelmeden önce saklanan "sade" bir seçim değildi (tek seçenekti). Bu sürüm
 // işaretiyle saklanmamış kayıtta deste varsayılana (Sürek) döner.
 const DESTE_SURUMU = 2;
@@ -46,6 +52,7 @@ export interface OyuncuAyarlari {
   dil: Dil | null; // null: henüz seçilmedi, telefonun diline göre açılır
   deste: Deste; // kart arka yüzü bu desteden (ön yüzler şimdilik iki destede de sade)
   masa: MasaRengi; // masanın rengi (5 Aralık)
+  on: KartOnu; // kartın ön yüzü (5 Aralık)
 }
 
 // Varsayılanlar (öneri): sesler açık, sağ el, sayaçlar ve puan görünür. Oynanamayan kartları
@@ -61,6 +68,7 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   dil: null,
   deste: 'surek',
   masa: 'lacivert',
+  on: 'sade',
 };
 
 export interface Depo {
@@ -90,6 +98,7 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
       deste:
         v.desteSurumu === DESTE_SURUMU && desteMi(v.deste) ? v.deste : VARSAYILAN_AYARLAR.deste,
       masa: masaMi(v.masa) ? v.masa : VARSAYILAN_AYARLAR.masa,
+      on: kartOnuMu(v.on) ? v.on : VARSAYILAN_AYARLAR.on,
     };
   } catch {
     return { ...VARSAYILAN_AYARLAR };

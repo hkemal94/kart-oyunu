@@ -38,7 +38,7 @@ import { yarimElOku, yarimElSil, type YarimEl } from './oyun/yarimEl';
 import { Ayarlar } from './ekranlar/Ayarlar';
 import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
-import { desteSec } from './kart/KartYuzu';
+import { desteSec, onYuzSec } from './kart/KartYuzu';
 import { ayarlariOku, ayarlariYaz, ilkDil, MASA_RENKLERI, type MasaRengi, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
 
 // Masa rengi (Kemal, 5 Aralık): masa ekranı (stil.css → .masa) bu değişkeni okur; seçim anında görünür
@@ -88,6 +88,7 @@ function ilkAyarlar(): OyuncuAyarlari {
   const a = { ...okunan, deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))) };
   dilSec(ilkDil(location.search, a.dil, navigator.language));
   desteSec(a.deste);
+  onYuzSec(a.on);
   masaRengiSec(a.masa);
   return a;
 }
@@ -104,6 +105,7 @@ export function Uygulama() {
     if (yeni.dil) dilSec(yeni.dil); // bütün yazılar anında değişir
     if (yeni.deste) desteSec(yeni.deste); // kapalı kartların arka yüzü anında değişir
     if (yeni.masa) masaRengiSec(yeni.masa);
+    if (yeni.on) onYuzSec(yeni.on); // açık kartların ön yüzü anında değişir
     ayarlariYaz(localStorage, a);
     setAyarlar(a);
   };

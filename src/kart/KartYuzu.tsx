@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { HAREKET } from './hareket';
 import { m, type MetinAnahtari } from '../metinler';
-import { etkinlikNo, type Deste } from '../oyun/oyuncuAyarlari';
+import { etkinlikNo, type Deste, type KartOnu } from '../oyun/oyuncuAyarlari';
 import { EtkinlikArkasi } from './etkinlikArkalari';
 import { KIRMIZI_TAKIMLAR, TAKIM_SIMGESI, kartSeti, type Kart, type KartSeti } from './kart';
 import surekArka1 from '../assets/surek-arka-1.webp';
@@ -22,6 +22,18 @@ export function desteSec(yeni: Deste): void {
   deste = yeni;
 }
 
+// Seçili ön yüz (5 Aralık; Özelleştirme → Kartın önü): desteSec gibi açılışta ve seçim değişince ayarlanır.
+// Dört renkli çeşitte her takımın kendi rengi var (stil.css → .kart.dort-renk); iri köşeli çeşitte köşedeki
+// değer ve simge büyür, ortadaki simge biraz küçülür.
+let onYuz: KartOnu = 'sade';
+export function onYuzSec(yeni: KartOnu): void {
+  onYuz = yeni;
+}
+const dortRenkMi = (o: KartOnu) => o === 'dortRenk' || o === 'dortRenkIri';
+const iriKoseMi = (o: KartOnu) => o === 'iriKose' || o === 'dortRenkIri';
+// Köşe yazısının kart enine oranı: [iki haneli değer (10), tek haneli]. İri köşede ~%20 büyük (DENEME).
+const KOSE_ORANI = { sade: [0.34, 0.4], iri: [0.41, 0.48] } as const;
+
 export function degerYazisi(deger: number): string {
   if (deger === 1 || deger > 10) return m(`kart.deger.${deger}` as MetinAnahtari);
   return String(deger);
@@ -34,6 +46,7 @@ interface Ozellik {
   stil?: CSSProperties;
   sinif?: string;
   arka?: Deste; // verilirse arka yüz seçili desteden değil bundan (Özelleştirme önizlemesi)
+  on?: KartOnu; // verilirse ön yüz seçili çeşitten değil bundan (Özelleştirme önizlemesi)
   cevir?: boolean; // masada: kapalıyken açılan kart kendi ekseninde döner (aşağıda)
 }
 
@@ -63,7 +76,7 @@ function useCevirme(acik: boolean, cevir: boolean): Evre {
   return evre;
 }
 
-export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif: ekSinif, arka, cevir = false }: Ozellik) {
+export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif: ekSinif, arka, on: onSecim, cevir = false }: Ozellik) {
   const evre = useCevirme(kart.acik, cevir);
   const kutu: CSSProperties = {
     width: genislik,
@@ -92,10 +105,13 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
   const kirmizi = KIRMIZI_TAKIMLAR.includes(kart.takim);
   const simge = TAKIM_SIMGESI[kart.takim];
   const deger = degerYazisi(kart.deger);
-  const kose = genislik * (deger.length > 1 ? 0.34 : 0.4);
+  const cesit = onSecim ?? onYuz;
+  const iri = iriKoseMi(cesit);
+  const kose = genislik * KOSE_ORANI[iri ? 'iri' : 'sade'][deger.length > 1 ? 0 : 1];
+  const renk = dortRenkMi(cesit) ? `dort-renk takim-${kart.takim}` : kirmizi ? 'kirmizi' : 'siyah';
   return (
     <div
-      className={`kart yuz ${kirmizi ? 'kirmizi' : 'siyah'} ${sinif ?? ''}`}
+      className={`kart yuz ${renk} ${sinif ?? ''}`}
       style={kutu}
       aria-label={`${deger} ${m(`kart.takim.${kart.takim}` as MetinAnahtari)}`}
     >
@@ -105,7 +121,7 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
           {simge}
         </span>
       </div>
-      <div className="orta-simge" style={{ fontSize: genislik * 0.62 }}>
+      <div className="orta-simge" style={{ fontSize: genislik * (iri ? 0.52 : 0.62) }}>
         {simge}
       </div>
     </div>

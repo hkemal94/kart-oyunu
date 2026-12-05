@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
-import { MASA_RENKLERI, type Deste, type MasaRengi, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { MASA_RENKLERI, type Deste, type KartOnu, type MasaRengi, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import { acikMi, OZEL_TURLER, secenekler, seciliId, type OzelSecenek, type OzelTur } from '../oyun/ozellestirme';
 import { acilanArkalar, acilanKareler, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinlik';
 
@@ -37,8 +37,8 @@ function Onizleme({ tur, s }: { tur: OzelTur; s: OzelSecenek }) {
   if (tur === 'on')
     return (
       <span className="ozel-ikili" aria-hidden="true">
-        <KartYuzu kart={on('kupa', 13)} genislik={44} />
-        <KartYuzu kart={on('maca', 9)} genislik={44} />
+        <KartYuzu kart={on('karo', 13)} genislik={44} on={s.id as KartOnu} />
+        <KartYuzu kart={on('sinek', 10)} genislik={44} on={s.id as KartOnu} />
       </span>
     );
   // Kartın arkası: iki setin arka yüzü yan yana (Sürek destesinde iki renk; sade destede aynı)
@@ -52,7 +52,7 @@ function Onizleme({ tur, s }: { tur: OzelTur; s: OzelSecenek }) {
 
 export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
   const [sekme, setSekme] = useState<OzelTur>('arka');
-  const secili = seciliId(sekme, ayarlar.deste, ayarlar.masa);
+  const secili = seciliId(sekme, ayarlar.deste, ayarlar.masa, ayarlar.on);
   const kayit = etkinlikOku(localStorage);
   const etkin = takvim(kayit, Date.now()).etkin;
   const liste = secenekler(sekme, acilanArkalar(kayit));
@@ -60,7 +60,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
     if (!acikMi(s)) return;
     if (sekme === 'arka') degistir({ deste: s.id as Deste });
     if (sekme === 'masa') degistir({ masa: s.id as MasaRengi });
-    // Kartın önünde şimdilik tek seçenek var; ikincisi gelince ayara yazılır
+    if (sekme === 'on') degistir({ on: s.id as KartOnu });
   };
 
   return (

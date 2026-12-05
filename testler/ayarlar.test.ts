@@ -155,3 +155,12 @@ test('masa rengi: varsayılan lacivert, seçilen saklanır, bozuk değer laciver
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ masa: 'mor', desteSurumu: 2 }));
   assert.equal(ayarlariOku(depo).masa, 'lacivert');
 });
+
+test('kartın önü: varsayılan sade; seçilen çeşit saklanır, bilinmeyen değer sadeye döner (5 Aralık)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.on, 'sade');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, on: 'dortRenk' });
+  assert.equal(ayarlariOku(depo).on, 'dortRenk');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ on: 'altin' }));
+  assert.equal(ayarlariOku(depo).on, 'sade');
+});

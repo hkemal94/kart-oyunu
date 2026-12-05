@@ -44,3 +44,11 @@ test('masa: her renk bir seçenek, seçili olan ayardaki renk (5 Aralık)', () =
   assert.equal(seciliId('masa', 'surek', 'gri'), 'gri');
   assert.equal(secilirMi('masa', 'cuha'), true);
 });
+
+test('kartın önü: sade ön yüzün dört çeşidi, hepsi açık; seçili olan ayardaki çeşit (5 Aralık)', () => {
+  assert.deepEqual(OZEL_SECENEKLER.on.map((s) => s.id), ['sade', 'dortRenk', 'iriKose', 'dortRenkIri']);
+  assert.ok(OZEL_SECENEKLER.on.every(acikMi));
+  assert.equal(seciliId('on', 'surek'), 'sade');
+  assert.equal(seciliId('on', 'surek', 'lacivert', 'dortRenkIri'), 'dortRenkIri');
+  assert.equal(secilirMi('on', 'iriKose'), true);
+});
