@@ -19,7 +19,8 @@ import {
   type EtkinlikEli,
   type Kare,
 } from './oyun/etkinlik';
-import { gecerliDeste } from './oyun/ozellestirme';
+import { gecerliDeste, gecerliDoku, gecerliHareket, kilitDurumuOku } from './oyun/ozellestirme';
+import { kazanmaSec } from './ekranlar/KazanmaHareketi';
 import { etkinlikDenemesi } from './kart/deneme';
 import {
   ayniElMi,
@@ -38,12 +39,17 @@ import { yarimElOku, yarimElSil, type YarimEl } from './oyun/yarimEl';
 import { Ayarlar } from './ekranlar/Ayarlar';
 import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
-import { desteSec } from './kart/KartYuzu';
-import { ayarlariOku, ayarlariYaz, ilkDil, MASA_RENKLERI, type MasaRengi, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
+import { desteSec, onYuzSec, surekSec } from './kart/KartYuzu';
+import { ayarlariOku, ayarlariYaz, ilkDil, MASA_RENKLERI, type MasaDokusu, type MasaRengi, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
+import { MASA_DOKU_GORSELI } from './ekranlar/masaDokulari';
 
 // Masa rengi (Kemal, 5 Aralık): masa ekranı (stil.css → .masa) bu değişkeni okur; seçim anında görünür
 function masaRengiSec(r: MasaRengi) {
   document.documentElement.style.setProperty('--masa', MASA_RENKLERI[r]);
+}
+// Masa dokusu (5 Aralık): rengin üstüne binen yüzey; aynı yoldan
+function masaDokusuSec(d: MasaDokusu) {
+  document.documentElement.style.setProperty('--masa-doku', MASA_DOKU_GORSELI[d]);
 }
 import { denemeMasasi, gunlukDenemesi, klondikeDenemesi, onayliPulDenemesi, pulDenemesi, type DenemeTuru, type KlondikeDenemeTuru } from './kart/deneme';
 
@@ -85,10 +91,21 @@ function ilkAyarlar(): OyuncuAyarlari {
   if (ek.ilk === null) etkinlikYaz(localStorage, ilkAcilis(ek, Date.now()));
   const okunan = ayarlariOku(localStorage);
   // Açılmamış bir etkinlik arkası seçili kalmışsa (ör. kayıt silindi) Sürek destesine dönülür
-  const a = { ...okunan, deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))) };
+  // Açılmamış (ya da deneme anahtarı kapanınca yeniden kilitlenen) doku seçili kalmışsa düz masaya dönülür
+  const kilit = kilitDurumuOku(localStorage, tarihtenBugun());
+  const a = {
+    ...okunan,
+    deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))),
+    doku: gecerliDoku(okunan.doku, kilit),
+    kazanma: gecerliHareket(okunan.kazanma, kilit),
+  };
   dilSec(ilkDil(location.search, a.dil, navigator.language));
   desteSec(a.deste);
+  onYuzSec(a.on);
+  surekSec(a.surekDesen, a.surekRenk);
   masaRengiSec(a.masa);
+  masaDokusuSec(a.doku);
+  kazanmaSec(a.kazanma);
   return a;
 }
 
@@ -104,6 +121,10 @@ export function Uygulama() {
     if (yeni.dil) dilSec(yeni.dil); // bütün yazılar anında değişir
     if (yeni.deste) desteSec(yeni.deste); // kapalı kartların arka yüzü anında değişir
     if (yeni.masa) masaRengiSec(yeni.masa);
+    if (yeni.doku) masaDokusuSec(yeni.doku);
+    if (yeni.kazanma) kazanmaSec(yeni.kazanma);
+    if (yeni.on) onYuzSec(yeni.on);
+    if (yeni.surekDesen || yeni.surekRenk) surekSec(a.surekDesen, a.surekRenk); // kapalı kartların deseni anında değişir // açık kartların ön yüzü anında değişir
     ayarlariYaz(localStorage, a);
     setAyarlar(a);
   };

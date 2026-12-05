@@ -155,3 +155,43 @@ test('masa rengi: varsayılan lacivert, seçilen saklanır, bozuk değer laciver
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ masa: 'mor', desteSurumu: 2 }));
   assert.equal(ayarlariOku(depo).masa, 'lacivert');
 });
+
+test('kartın önü: varsayılan sade; seçilen çeşit saklanır, bilinmeyen değer sadeye döner (5 Aralık)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.on, 'sade');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, on: 'dortRenk' });
+  assert.equal(ayarlariOku(depo).on, 'dortRenk');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ on: 'altin' }));
+  assert.equal(ayarlariOku(depo).on, 'sade');
+});
+
+test('masa dokusu: varsayılan düz; seçilen saklanır, bilinmeyen düz olur (5 Aralık)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.doku, 'duz');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, doku: 'ahsap' });
+  assert.equal(ayarlariOku(depo).doku, 'ahsap');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ doku: 'mermer' }));
+  assert.equal(ayarlariOku(depo).doku, 'duz');
+});
+
+test('kazanma hareketi: varsayılan yelpaze; seçilen saklanır, bilinmeyen yelpaze olur (5 Aralık)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.kazanma, 'yelpaze');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, kazanma: 'yok' });
+  assert.equal(ayarlariOku(depo).kazanma, 'yok');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ kazanma: 'havai-fisek' }));
+  assert.equal(ayarlariOku(depo).kazanma, 'yelpaze');
+});
+
+test('Sürek deseni ve rengi: varsayılan V3 lacivert-kiremit; olmayan hücre desenin ilk rengine döner (5 Aralık)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.surekDesen, 'v3');
+  assert.equal(VARSAYILAN_AYARLAR.surekRenk, 'lacivert-kiremit');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, surekDesen: 'e3', surekRenk: 'yesil-bal' });
+  assert.equal(ayarlariOku(depo).surekDesen, 'e3');
+  assert.equal(ayarlariOku(depo).surekRenk, 'yesil-bal');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ surekDesen: 'v3', surekRenk: 'lacivert-mercan' }));
+  assert.equal(ayarlariOku(depo).surekRenk, 'lacivert-kiremit');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ surekDesen: 'z9', surekRenk: 'mor' }));
+  assert.equal(ayarlariOku(depo).surekDesen, 'v3');
+});

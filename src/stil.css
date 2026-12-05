@@ -5,10 +5,13 @@
   --lacivert: #0e1c4f;
   --lacivert-acik: #1a2a63;
   --masa: var(--lacivert); /* masa rengi: oyuncu seçer (Ayarlar, Özelleştirme → Masa; 5 Aralık) */
+  --masa-doku: none; /* masa dokusu: kodla çizilen yüzey (Özelleştirme → Masa → Doku; src/ekranlar/masaDokulari.ts) */
   --krem: #f3efe8;
   --kiremit: #f26b6f;
   --kart-kirmizi: #b8383d;
   --kart-siyah: #1b1b1f;
+  --kart-mavi: #2a5aa8; /* dört renkli ön yüzde karo (DENEME) */
+  --kart-yesil: #2b5c4e; /* dört renkli ön yüzde sinek (DENEME; Derin Çam Yeşili'nin koyusu) */
   font-family: 'Poppins', system-ui, sans-serif;
   color: var(--lacivert);
   -webkit-tap-highlight-color: transparent;
@@ -32,6 +35,13 @@ button:disabled { cursor: default; }
 .kart.yuz { background: var(--krem); border: 1px solid rgba(14, 28, 79, 0.25); }
 .kart.kirmizi { color: var(--kart-kirmizi); }
 .kart.siyah { color: var(--kart-siyah); }
+/* Dört renkli ön yüz (5 Aralık; Özelleştirme → Kartın önü): maça siyah, kupa kırmızı, karo mavi, sinek yeşil.
+   Mavi ve yeşil öneri (DENEME, Kemal seçer): yeşil marka kitinin Derin Çam Yeşili'nin koyusu, mavi kitte
+   olmadığı için lacivertten ayrılan orta mavi. */
+.kart.dort-renk.takim-maca { color: var(--kart-siyah); }
+.kart.dort-renk.takim-kupa { color: var(--kart-kirmizi); }
+.kart.dort-renk.takim-karo { color: var(--kart-mavi); }
+.kart.dort-renk.takim-sinek { color: var(--kart-yesil); }
 .kart.arka { background: var(--kiremit); border: 2px solid var(--krem); }
 /* Sürek Kulübü destesinin arka yüzü (görsel KartYuzu.tsx'ten gelir); ince krem kenar üst üste binen kartları ayırır */
 .kart.arka.surek { background-color: var(--lacivert); background-size: cover; background-position: center; border: 1px solid var(--krem); }
@@ -71,7 +81,7 @@ button:disabled { cursor: default; }
 .secim-alt small { font-size: 10px; }
 
 /* Masa: düz renkli yer tutucu (kulüp evi görseli 11. pakette) */
-.masa { height: 100%; display: flex; flex-direction: column; background: var(--masa, var(--lacivert)); color: var(--krem); padding: calc(6px + env(safe-area-inset-top)) 6px calc(8px + env(safe-area-inset-bottom)); touch-action: none; position: relative; }
+.masa { height: 100%; display: flex; flex-direction: column; background: var(--masa, var(--lacivert)); background-image: var(--masa-doku, none); color: var(--krem); padding: calc(6px + env(safe-area-inset-top)) 6px calc(8px + env(safe-area-inset-bottom)); touch-action: none; position: relative; }
 /* Üstte ince bilgi satırı: süre, oyun, hamle (belge 2) */
 .masa-bilgi { display: flex; align-items: center; justify-content: space-between; gap: 3px; padding: 0 4px 8px; font-size: clamp(10.5px, 3vw, 12px); font-variant-numeric: tabular-nums; opacity: 0.85; }
 .masa-bilgi-baslik { text-align: center; font-weight: 600; opacity: 0.75; }
@@ -452,6 +462,10 @@ button:disabled { cursor: default; }
 .ozel-ikili { display: flex; gap: 6px; padding: 2px 0; }
 .ozel-masa { display: grid; grid-template-columns: repeat(6, 18px); gap: 3px; padding: 10px 8px 22px; border-radius: 8px; background: var(--lacivert); box-shadow: inset 0 0 0 1px rgba(243, 239, 232, 0.25); }
 .ozel-masa .kart { box-shadow: none; }
+/* Masa sekmesinde iki bölüm: renk ve doku (5 Aralık) */
+.ozel-doku { display: flex; align-items: flex-end; justify-content: flex-end; width: 100%; height: 52px; padding: 6px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(243, 239, 232, 0.25); }
+.ozel-doku .kart { box-shadow: none; }
+.ozel-bolum { margin: 2px 0 -2px; font-size: 12px; font-weight: 600; opacity: 0.7; }
 .ozel-isaret { position: absolute; right: 6px; top: 6px; width: 20px; height: 20px; }
 .ozel-isaret circle { fill: var(--kiremit); }
 .ozel-isaret path { fill: none; stroke: var(--krem); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -560,3 +574,47 @@ button:disabled { cursor: default; }
 .deneme-giris { width: 130px; font: inherit; font-size: 20px; letter-spacing: 8px; text-align: center; padding: 6px; border: 1.5px solid var(--lacivert); border-radius: 10px; background: #fff; color: var(--lacivert); }
 .deneme-hata { min-height: 16px; font-size: 12px; color: var(--kiremit); }
 .deneme-dugmeler { display: flex; gap: 8px; }
+
+/* Kazanma hareketi (Kemal, 5 Aralık; src/ekranlar/KazanmaHareketi.tsx). Süre --kazanma (ayarlar.json →
+   hareket.kazanma, DENEME). Sakin: konfeti, parlama yok. "Hareketi azalt" açıksa hiç oynamaz (kodda). */
+.kazanma-katmani { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.12); }
+.kazanma { position: relative; display: block; width: 1px; height: 1px; }
+.kazanma > * { position: absolute; left: 0; top: 0; }
+.kazanma .kart { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+.yelpaze-kart { transform-origin: 50% 120%; translate: -50% -50%; animation: yelpaze var(--kazanma) ease-in-out both; }
+@keyframes yelpaze {
+  0% { transform: translateY(40px) rotate(0deg); opacity: 0; }
+  18% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  45%, 72% { transform: rotate(calc(var(--i) * 15deg)); opacity: 1; }
+  92% { transform: rotate(0deg); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0; }
+}
+.kazanma.yelpaze.durgun .yelpaze-kart { animation: none; transform: rotate(calc(var(--i) * 15deg)); }
+.akis-kart { translate: -50% -50%; animation: akis var(--kazanma) ease-out both; animation-delay: calc(var(--i) * var(--kazanma) * 0.05); }
+@keyframes akis {
+  0% { transform: translate(var(--x), 45vh) rotate(calc(var(--i) * 9deg)); opacity: 0; }
+  12% { opacity: 1; }
+  45%, 80% { transform: translate(0, calc(var(--i) * -1.5px)) rotate(calc((var(--i) - 3.5) * 1.5deg)); opacity: 1; }
+  100% { transform: translate(0, -8px) rotate(0deg); opacity: 0; }
+}
+.kazanma.akis.durgun .akis-kart { animation: none; transform: translate(calc(var(--x) * 0.35), calc(var(--i) * -3px)) rotate(calc((var(--i) - 3.5) * 5deg)); }
+.damga-hareketi .damga { translate: -50% -50%; animation: damga var(--kazanma) ease-out both; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)); }
+@keyframes damga {
+  0% { transform: scale(1.8) rotate(-14deg); opacity: 0; }
+  22% { transform: scale(0.96) rotate(-6deg); opacity: 1; }
+  30%, 75% { transform: scale(1) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 0; }
+}
+.kazanma.damga-hareketi.durgun .damga { animation: none; transform: rotate(-6deg); }
+/* Özelleştirme önizlemesi: hareketin ortasındaki duruş */
+.ozel-hareket { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 72px; border-radius: 8px; background: var(--masa, var(--lacivert)); background-image: var(--masa-doku, none); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(243, 239, 232, 0.25); }
+.ozel-hareket .kazanma { top: 4px; }
+.ozel-hareket-yok { width: 22px; height: 31px; border-radius: 3px; border: 1px dashed rgba(243, 239, 232, 0.5); }
+
+/* Sürek destesinin deseni ve rengi (5 Aralık): beş sütunlu sıkı ızgara, küçük kart, altında kod ve betim */
+.ozel-izgara.surek-izgara { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.surek-izgara .ozel-secenek { min-width: 0; gap: 3px; padding: 7px 2px 6px; border-radius: 10px; }
+.surek-izgara .ozel-ad { font-size: 11px; line-height: 1; }
+.ozel-betim { font-size: 9px; line-height: 1.15; text-align: center; opacity: 0.8; overflow-wrap: anywhere; }
+.surek-izgara .ozel-isaret { right: 3px; top: 3px; width: 15px; height: 15px; }
+.ozel-not { margin: -4px 0 0; font-size: 11px; opacity: 0.7; }
