@@ -240,5 +240,13 @@
   "ben.arkalar": "Card backs",
   "ben.arkalarSayi": "{0} card backs unlocked",
   "ben.arkalarBos": "None unlocked yet",
-  "ben.arkalarNot": "Each club event unlocks a card back. Unlocked backs are in Customize → Card back."
+  "ben.arkalarNot": "Each club event unlocks a card back. Unlocked backs are in Customize → Card back.",
+  "ayar.surum": "Version",
+  "deneme.kodBaslik": "Test code",
+  "deneme.kodNot": "Enter the code to make this phone a test phone.",
+  "deneme.ac": "Unlock",
+  "deneme.vazgec": "Cancel",
+  "deneme.yanlis": "Wrong code.",
+  "deneme.acik": "Test mode on",
+  "deneme.kapat": "Turn off"
 }

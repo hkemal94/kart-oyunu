@@ -24,6 +24,15 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **5 Aralık (gizli deneme anahtarı; Kemal, telefon haftası):** "deneme sürecinde bana tüm bölümler açık olsun, ben
+  olduğumu anla"; seçimi gizli deneme anahtarı, dört oyunda aynı. Ayarlar'ın altında yeni **Sürüm** satırı ("Deneme sürümü");
+  ona 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 sn) küçük **Deneme kodu** penceresi açılır. Doğru 4 haneli kodla
+  o telefon "deneme" olur, telefonda hatırlanır; Ayarlar'da "Deneme modu açık · Kapat" satırı görünür. Bu oyunda bugün
+  kilitli oyun ya da masa yok (Spider ve klasik solitaire açık; Sade Meyhane masası henüz oyunda değil, 3.2), bu yüzden deneme
+  modu şimdilik yalnız işarettir; kilitli masa gelince deneme telefonunda açık olur. Puan, istatistik, pul, etkinlik normal
+  işler. Kulüp etkinliğiyle açılan kart arkaları deneme modunda açılmaz (ödül; Kemal'e soru). Kod tek yerde:
+  `src/oyun/ayarlar.json` → `deneme` → `kod` (DENEME; KKM'nin Ayarlar sekmesinde görünür). Mağaza sürümünden önce kalkar
+  (yol haritası, "Sonra: telefon uygulaması"). Öneri `ajans/deneme-anahtari`.
 - **1 Aralık (Kulüp etkinliği; Kemal'in 8 cevabı ve süre kuralı):** kartpostal etkinliğinin yerine
   kart arkası açan **Kulüp etkinliği** / "Club event" geldi (8.2). Önce yedi kartpostal yeri (belgedeki
   sırayla), sonra 12 paket deste etkinliklere girer. Izgara 4×5 = 20 kare; etkinlik günlük değil,
