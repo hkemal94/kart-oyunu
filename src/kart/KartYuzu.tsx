@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { HAREKET } from './hareket';
 import { m, type MetinAnahtari } from '../metinler';
 import { etkinlikNo, type Deste } from '../oyun/oyuncuAyarlari';
 import { EtkinlikArkasi } from './etkinlikArkalari';
@@ -33,16 +34,46 @@ interface Ozellik {
   stil?: CSSProperties;
   sinif?: string;
   arka?: Deste; // verilirse arka yüz seçili desteden değil bundan (Özelleştirme önizlemesi)
+  cevir?: boolean; // masada: kapalıyken açılan kart kendi ekseninde döner (aşağıda)
 }
 
-export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif, arka }: Ozellik) {
+// Kart açılışı (Kemal, 5 Aralık: "pat diye açılıyor, makul bir kart açılışı olsun"): masada kapalı kart
+// açılınca (üstündeki kart kalkınca, desteden çekilince) kendi dikey ekseninde döner: ilk yarıda arka
+// yüz yan döner, ikinci yarıda ön yüz gelir. Süre ayar dosyasında (hareket → acilis; DENEME). Telefonda
+// "hareketi azalt" açıksa dönmez, yalnız yumuşak geçişle belirir. Kart ilk çizildiğinde (dağıtım, kaldığı
+// yerden devam) ve kapanırken (geri al) dönme yok.
+type Evre = 'yok' | 'arka' | 'on' | 'soluk';
+const hareketAz = () =>
+  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function useCevirme(acik: boolean, cevir: boolean): Evre {
+  const [onceki, setOnceki] = useState(acik);
+  const [evre, setEvre] = useState<Evre>('yok');
+  if (onceki !== acik) {
+    // Önceki çizime göre değişti: açıldıysa dönme başlar, kapandıysa hemen kapalı
+    setOnceki(acik);
+    setEvre(acik && cevir && HAREKET.acilis > 0 ? (hareketAz() ? 'soluk' : 'arka') : 'yok');
+  }
+  useEffect(() => {
+    if (evre === 'yok') return;
+    const sure = evre === 'soluk' ? HAREKET.acilis : HAREKET.acilis / 2;
+    const z = setTimeout(() => setEvre(evre === 'arka' ? 'on' : 'yok'), sure);
+    return () => clearTimeout(z);
+  }, [evre]);
+  return evre;
+}
+
+export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif: ekSinif, arka, cevir = false }: Ozellik) {
+  const evre = useCevirme(kart.acik, cevir);
   const kutu: CSSProperties = {
     width: genislik,
     height: yukseklik,
     borderRadius: Math.max(3, genislik * 0.1),
+    ...(evre === 'yok' ? {} : { '--cevir': `${evre === 'soluk' ? HAREKET.acilis : HAREKET.acilis / 2}ms` }),
     ...stil,
-  };
-  if (!kart.acik) {
+  } as CSSProperties;
+  const sinif = evre === 'yok' ? ekSinif : `${ekSinif ?? ''} cevir-${evre}`;
+  if (!kart.acik || evre === 'arka') {
     // Kulüp etkinliğiyle açılan arka (1 Aralık 2026): görseli gelene kadar kodla çizilen yer tutucu
     const etkinlik = etkinlikNo(arka ?? deste);
     if (etkinlik !== null) return <EtkinlikArkasi no={etkinlik} sinif={sinif} stil={kutu} />;

@@ -7,7 +7,7 @@
 // Etkinlik kilidi web denemesinde de gerçek çalışır (12 paket destenin "web'de hepsi açık" kararı
 // etkinlik arkaları için değişti; Kemal, 1 Aralık).
 
-import { DESTELER, etkinlikArkasi, etkinlikNo, type Deste } from './oyuncuAyarlari.ts';
+import { DESTELER, MASALAR, etkinlikArkasi, etkinlikNo, type Deste, type MasaRengi } from './oyuncuAyarlari.ts';
 import { ETKINLIKLER } from './etkinlik.ts';
 
 export type OzelTur = 'masa' | 'on' | 'arka';
@@ -24,8 +24,9 @@ export interface OzelSecenek {
 }
 
 export const OZEL_SECENEKLER: Record<OzelTur, OzelSecenek[]> = {
-  // Masa: oyunda tek masa var, düz lacivert (kulüp evi görseli 11. pakette)
-  masa: [{ id: 'lacivert', ad: 'ozel.masa.lacivert', kilit: null }],
+  // Masa: düz renkler (Kemal, 5 Aralık; src/oyun/oyuncuAyarlari.ts → MASA_RENKLERI). Ad yok: ekranda yalnız
+  // renk örneği; "Masa rengi 1" gibi sıra yalnız ekran okuyucu için. Kulüp evi görseli 11. pakette.
+  masa: MASALAR.map((r, i) => ({ id: r, ad: 'ozel.masa.renk', adDeger: i + 1, kilit: null })),
   // Kartın önü: iki destede de sade ön yüz (Sürek destesinin ön yüzleri bekliyor)
   on: [{ id: 'sade', ad: 'ozel.on.sade', kilit: null }],
   // Kartın arkası: desteler (Ayarlar'daki deste seçimi buraya taşındı); etkinlik arkaları aşağıda eklenir
@@ -47,9 +48,10 @@ export function secenekler(tur: OzelTur, acilanlar: number[] = []): OzelSecenek[
 
 export const acikMi = (s: OzelSecenek) => s.kilit === null;
 
-// Seçili seçenek: masa ve ön yüz tek; kartın arkası ayarlardaki deste
-export function seciliId(tur: OzelTur, deste: Deste): string {
+// Seçili seçenek: kartın arkası ayarlardaki deste, masa ayarlardaki renk; ön yüz tek
+export function seciliId(tur: OzelTur, deste: Deste, masa: MasaRengi = 'lacivert'): string {
   if (tur === 'arka') return deste;
+  if (tur === 'masa') return masa;
   return OZEL_SECENEKLER[tur][0].id;
 }
 

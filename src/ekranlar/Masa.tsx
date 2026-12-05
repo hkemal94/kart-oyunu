@@ -503,7 +503,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
                   onPointerCancel={() => setSurukleme(null)}
                 >
                   {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir */}
-                  <KartYuzu key={ipucuMu(c, i) ? `ip-${ipucu?.sayi}` : 'k'} kart={k} genislik={kartEn} yukseklik={kartBoy} />
+                  <KartYuzu key={ipucuMu(c, i) ? `ip-${ipucu?.sayi}` : 'k'} kart={k} genislik={kartEn} yukseklik={kartBoy} cevir />
                 </div>
               );
             })}
