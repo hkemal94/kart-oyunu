@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
-import type { Deste, OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { MASA_RENKLERI, type Deste, type MasaRengi, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import { acikMi, OZEL_TURLER, secenekler, seciliId, type OzelSecenek, type OzelTur } from '../oyun/ozellestirme';
 import { acilanArkalar, acilanKareler, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinlik';
 
@@ -27,7 +27,7 @@ const on = (takim: Kart['takim'], deger: number) => ({ takim, deger, acik: true 
 function Onizleme({ tur, s }: { tur: OzelTur; s: OzelSecenek }) {
   if (tur === 'masa')
     return (
-      <span className="ozel-masa" aria-hidden="true">
+      <span className="ozel-masa" aria-hidden="true" style={{ background: MASA_RENKLERI[s.id as MasaRengi] }}>
         {[0, 1, 2, 3, 4].map((i) => (
           <KartYuzu key={i} kart={{ takim: 'maca', deger: 1, acik: false }} genislik={18} sinif="ozel-mini" />
         ))}
@@ -52,14 +52,15 @@ function Onizleme({ tur, s }: { tur: OzelTur; s: OzelSecenek }) {
 
 export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
   const [sekme, setSekme] = useState<OzelTur>('arka');
-  const secili = seciliId(sekme, ayarlar.deste);
+  const secili = seciliId(sekme, ayarlar.deste, ayarlar.masa);
   const kayit = etkinlikOku(localStorage);
   const etkin = takvim(kayit, Date.now()).etkin;
   const liste = secenekler(sekme, acilanArkalar(kayit));
   const sec = (s: OzelSecenek) => {
     if (!acikMi(s)) return;
     if (sekme === 'arka') degistir({ deste: s.id as Deste });
-    // Masa ve kartın önünde şimdilik tek seçenek var; ikincisi gelince ayara yazılır
+    if (sekme === 'masa') degistir({ masa: s.id as MasaRengi });
+    // Kartın önünde şimdilik tek seçenek var; ikincisi gelince ayara yazılır
   };
 
   return (
@@ -84,6 +85,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
           {liste.map((s) => {
             const kilitli = !acikMi(s);
             const seciliMi = s.id === secili;
+            const ad = s.adDeger === undefined ? m(s.ad as MetinAnahtari) : m(s.ad as MetinAnahtari, s.adDeger);
             return (
               <button
                 key={s.id}
@@ -91,9 +93,11 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
                 onClick={() => sec(s)}
                 disabled={kilitli}
                 aria-pressed={seciliMi}
+                aria-label={sekme === 'masa' ? ad : undefined}
               >
                 <Onizleme tur={sekme} s={s} />
-                <span className="ozel-ad">{s.adDeger === undefined ? m(s.ad as MetinAnahtari) : m(s.ad as MetinAnahtari, s.adDeger)}</span>
+                {/* Masa renklerinin adı yok (Kemal'in); yalnız renk örneği */}
+                {sekme !== 'masa' && <span className="ozel-ad">{ad}</span>}
                 {s.kilit && (
                   <small className="ozel-kilit-yazi">
                     {etkin?.no === s.kilit.no

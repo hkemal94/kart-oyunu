@@ -17,6 +17,8 @@ export const HAREKET = {
   kayma: sure('kayma', 240), // taşınan kartın yerine kayması (çift dokunuş dahil)
   akis: sure('akis', 700), // tamamlanan 13 kartın "Tamamlanan diziler"e akışının toplamı
   akisUcusu: sure('akisUcusu', 220), // akışta bir kartın uçuşu
+  acilis: sure('acilis', 300), // kapalı kartın açılırken dönmesi (Kemal, 5 Aralık; DENEME)
+  cozum: sure('cozum', 90), // otomatik çözde iki kart arası (Kemal, 5 Aralık; DENEME)
 };
 
 export const SPIDER_ILK_DAGITIM = 54; // ilk dördüne altışar, kalan altısına beşer

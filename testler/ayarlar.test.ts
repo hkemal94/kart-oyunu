@@ -142,3 +142,16 @@ test('kartın seti: Spider\'da ilk dört dizi 1. set, son dördü 2. set; klasik
   assert.equal(kartSeti('kupa-13'), 1);
   assert.equal(kartSeti(undefined), 1);
 });
+
+// Masa rengi (Kemal, 5 Aralık): varsayılan bugünkü lacivert; seçilen renk saklanır; bilinmeyen değer varsayılana döner
+test('masa rengi: varsayılan lacivert, seçilen saklanır, bozuk değer lacivert olur', async () => {
+  const { MASALAR, MASA_RENKLERI } = await import('../src/oyun/oyuncuAyarlari.ts');
+  assert.equal(VARSAYILAN_AYARLAR.masa, 'lacivert');
+  assert.equal(MASA_RENKLERI.lacivert, '#0e1c4f');
+  assert.ok(MASALAR.length >= 2 && MASALAR.length <= 5);
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, masa: 'cuha' });
+  assert.equal(ayarlariOku(depo).masa, 'cuha');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ masa: 'mor', desteSurumu: 2 }));
+  assert.equal(ayarlariOku(depo).masa, 'lacivert');
+});

@@ -277,7 +277,7 @@ export function koyulasacakKartlar(masa: KlondikeMasasi): Set<string> {
 
 // ---------------------------------------------------------------------------------------------
 // Kendiliğinden bitirme (yol haritası 4. paket; Kemal, 15 Kasım). Ekrandan ayrı; testleri
-// testler/bitirme.test.ts. Oyun bunu kendisi başlatmaz: masada "Bitir" düğmesi çıkar, basınca kartlar
+// testler/bitirme.test.ts. Oyun bunu kendisi başlatmaz: masada "Otomatik çöz" düğmesi çıkar (5 Aralık öncesi "Bitir"), basınca kartlar
 // birer birer temellere gider.
 
 // Bitirilebilir mi: el bitmemiş, deste ve açılan kartlar boş, sütunlardaki bütün kartlar açık. Bu

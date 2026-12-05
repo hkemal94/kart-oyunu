@@ -1,5 +1,5 @@
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
-import { DILLER, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { DILLER, MASALAR, MASA_RENKLERI, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 
 // Ayarlar (yol haritası 5; belge 2, "Ayarlar"). Oyun seçiminden ve masadaki küçük düğmeden açılır;
 // masanın üstüne gelir, kapanınca el kaldığı yerden sürer. Değişiklik anında geçerli olur ve
@@ -59,6 +59,26 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
           {satir('sayaclariGizle', 'ayar.sayaclariGizle.aciklama')}
           {satir('puaniGoster', 'ayar.puaniGoster.aciklama')}
           {satir('koyulastir', 'ayar.koyulastir.aciklama')}
+          {/* Masa rengi (Kemal, 5 Aralık): yalnız renk örnekleri, ad yok; Özelleştirme → Masa'da da aynı seçim */}
+          <div className="ayar-satiri masa-rengi">
+            <span className="ayar-yazi">
+              <span>{m('ayar.masaRengi')}</span>
+              <small>{m('ayar.masaRengi.aciklama')}</small>
+            </span>
+            <div className="renk-ornekleri" role="radiogroup" aria-label={m('ayar.masaRengi')}>
+              {MASALAR.map((r, i) => (
+                <button
+                  key={r}
+                  role="radio"
+                  aria-checked={ayarlar.masa === r}
+                  aria-label={m('ozel.masa.renk', i + 1)}
+                  className={`renk-ornegi ${ayarlar.masa === r ? 'secili' : ''}`}
+                  style={{ background: MASA_RENKLERI[r] }}
+                  onClick={() => degistir({ masa: r })}
+                />
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="ayar-bolum">

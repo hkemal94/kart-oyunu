@@ -39,7 +39,12 @@ import { Ayarlar } from './ekranlar/Ayarlar';
 import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
 import { desteSec } from './kart/KartYuzu';
-import { ayarlariOku, ayarlariYaz, ilkDil, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
+import { ayarlariOku, ayarlariYaz, ilkDil, MASA_RENKLERI, type MasaRengi, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
+
+// Masa rengi (Kemal, 5 Aralık): masa ekranı (stil.css → .masa) bu değişkeni okur; seçim anında görünür
+function masaRengiSec(r: MasaRengi) {
+  document.documentElement.style.setProperty('--masa', MASA_RENKLERI[r]);
+}
 import { denemeMasasi, gunlukDenemesi, klondikeDenemesi, onayliPulDenemesi, pulDenemesi, type DenemeTuru, type KlondikeDenemeTuru } from './kart/deneme';
 
 type Ekran = 'acilis' | 'sekmeler' | 'secim' | 'spider' | 'klasik' | 'etkinlik';
@@ -83,6 +88,7 @@ function ilkAyarlar(): OyuncuAyarlari {
   const a = { ...okunan, deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))) };
   dilSec(ilkDil(location.search, a.dil, navigator.language));
   desteSec(a.deste);
+  masaRengiSec(a.masa);
   return a;
 }
 
@@ -97,6 +103,7 @@ export function Uygulama() {
     const a = { ...ayarlar, ...yeni };
     if (yeni.dil) dilSec(yeni.dil); // bütün yazılar anında değişir
     if (yeni.deste) desteSec(yeni.deste); // kapalı kartların arka yüzü anında değişir
+    if (yeni.masa) masaRengiSec(yeni.masa);
     ayarlariYaz(localStorage, a);
     setAyarlar(a);
   };

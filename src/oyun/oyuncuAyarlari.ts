@@ -1,5 +1,5 @@
 // Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): ses, mahalle sesi, titreşim, sol el
-// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste. Telefonun tarayıcısında saklanır.
+// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi. Telefonun tarayıcısında saklanır.
 // Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya hiçbir şey içe almaz.
 
 export type Dil = 'tr' | 'en';
@@ -18,6 +18,19 @@ export function etkinlikNo(d: string): number | null {
 }
 export const desteMi = (d: unknown): d is Deste =>
   typeof d === 'string' && (DESTELER.includes(d as Deste) || etkinlikNo(d) !== null);
+// Masa rengi (Kemal, 5 Aralık: "arka plan renkleri getir"). Daha önce seçim yoktu: masa hep düz lacivertti
+// (yol haritası 1. paket; Özelleştirme → Masa tek seçenek). Renkler marka kitinden (KKM docs/02-marka-kiti.md)
+// ve oyunun onaylı ikonundaki çuhadan; ad konmaz, ekranda yalnız renk örneği görünür. Krem ve Sessiz Bej
+// gibi açık renkler yok: kartlar ve masadaki yazılar krem, açık masada okunmaz. Varsayılan lacivert.
+export type MasaRengi = 'lacivert' | 'cuha' | 'cam' | 'gri';
+export const MASA_RENKLERI: Record<MasaRengi, string> = {
+  lacivert: '#0e1c4f', // Kolej Laciverti (marka kiti); bugüne kadarki masa
+  cuha: '#1d4b2f', // uygulama ikonunun yeşil çuhası (Kemal onayladı, 30 Kasım)
+  cam: '#336659', // Derin Çam Yeşili (marka kiti, ikincil)
+  gri: '#525252', // Şehir Grisi (marka kiti, ikincil)
+};
+export const MASALAR = Object.keys(MASA_RENKLERI) as MasaRengi[];
+export const masaMi = (d: unknown): d is MasaRengi => typeof d === 'string' && MASALAR.includes(d as MasaRengi);
 // Sürek destesi gelmeden önce saklanan "sade" bir seçim değildi (tek seçenekti). Bu sürüm
 // işaretiyle saklanmamış kayıtta deste varsayılana (Sürek) döner.
 const DESTE_SURUMU = 2;
@@ -32,6 +45,7 @@ export interface OyuncuAyarlari {
   koyulastir: boolean; // o an oynanamayan açık kartlar bir iki ton koyu (Kemal, 15 Kasım); Spider 26 Kasım'dan beri farklı: yalnız sırası bozulan dizinin altındakiler
   dil: Dil | null; // null: henüz seçilmedi, telefonun diline göre açılır
   deste: Deste; // kart arka yüzü bu desteden (ön yüzler şimdilik iki destede de sade)
+  masa: MasaRengi; // masanın rengi (5 Aralık)
 }
 
 // Varsayılanlar (öneri): sesler açık, sağ el, sayaçlar ve puan görünür. Oynanamayan kartları
@@ -46,6 +60,7 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   koyulastir: true,
   dil: null,
   deste: 'surek',
+  masa: 'lacivert',
 };
 
 export interface Depo {
@@ -74,6 +89,7 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
       dil: DILLER.includes(v.dil as Dil) ? (v.dil as Dil) : null,
       deste:
         v.desteSurumu === DESTE_SURUMU && desteMi(v.deste) ? v.deste : VARSAYILAN_AYARLAR.deste,
+      masa: masaMi(v.masa) ? v.masa : VARSAYILAN_AYARLAR.masa,
     };
   } catch {
     return { ...VARSAYILAN_AYARLAR };

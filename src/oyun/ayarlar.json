@@ -25,13 +25,15 @@
     },
     "hareket": {
       "ad": "Kart hareketleri",
-      "aciklama": "Teker teker dağıtma, çift dokunuşta kayma, tamamlanan sıranın akışı (Kemal'in telefon yorumları, 15 Kasım). Telefonda 'hareketi azalt' açıksa hareketler atlanır.",
+      "aciklama": "Teker teker dağıtma, çift dokunuşta kayma, tamamlanan sıranın akışı (Kemal'in telefon yorumları, 15 Kasım). Telefonda 'hareketi azalt' açıksa hareketler atlanır; kart açılışı yalnız yumuşak geçiş olur.",
       "ayarlar": {
         "dagitim": { "ad": "Spider açılış dağıtımının toplam süresi (54 kart, teker teker)", "deger": 1800, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar. 1800 = 1,8 saniye (1,5-2 saniye arası önerildi). 'Dağıt'taki 10 kart ve klasik solitaire'in açılışı aynı hızla gider." },
         "ucus": { "ad": "Bir kartın desteden yerine uçuşu", "deger": 240, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar" },
         "kayma": { "ad": "Taşınan kartın yerine kayması (çift dokunuş dahil)", "deger": 240, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar" },
         "akis": { "ad": "Tamamlanan sıranın (13 kart) akışının toplam süresi", "deger": 700, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar. 700 = 0,7 saniye (0,6-0,8 saniye arası önerildi)" },
-        "akisUcusu": { "ad": "Akışta bir kartın uçuşu", "deger": 220, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar" }
+        "akisUcusu": { "ad": "Akışta bir kartın uçuşu", "deger": 220, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar" },
+        "acilis": { "ad": "Kapalı kartın açılışı (kendi ekseninde dönme)", "deger": 300, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: 'pat diye açılıyor'; 0,25-0,35 saniye arası önerildi). 'Hareketi azalt' açıksa dönmez, bu sürede yumuşakça belirir. 0 yazılırsa eskisi gibi hemen açılır." },
+        "cozum": { "ad": "Otomatik çözde iki kart arası", "deger": 90, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: 'hızlandırılmış şekilde otomatik bitirsin'). 52 kartın hepsi kalmışsa yaklaşık 4,8 saniye; masaya dokununca hemen biter." }
       }
     },
     "etkinlik": {

@@ -46,3 +46,44 @@ test('Bitirme: kartlar en küçükten birer birer temele gider, her biri bir ham
   assert.equal(ilk.sutunlar[0].length, 1); // Q♠ soldaki sütundan önce gider
   assert.ok(adimlar.slice(0, -1).every((a) => !klondike.kazandiMi(a)));
 });
+
+// Otomatik çöz (Kemal, 5 Aralık): düğme çıkan her elde çözüm kesin mi? Kurala uygun kurulabilecek
+// rastgele bitiş masaları (her takımın temeli bir yerde, kalan kartlar sütunlarda büyükten küçüğe, ters
+// renk; sütunun en altı herhangi bir kart olabilir, dağıtımda olduğu gibi) üretilir; her birinde otomatik
+// çöz kazanılmış elle biter.
+test('Otomatik çöz: kurala uygun her bitiş masasında el kazanılır (rastgele 2000 masa)', () => {
+  let tohum = 12345;
+  const rastgele = () => ((tohum = (tohum * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const kirmizi = (t: Takim) => t === 'kupa' || t === 'karo';
+  let denenen = 0;
+  for (let n = 0; n < 2000; n++) {
+    const ust = {} as Record<Takim, number>;
+    for (const t of klondike.TEMEL_TAKIMLARI) ust[t] = Math.floor(rastgele() * 14);
+    const kalan: Kart[] = [];
+    for (const t of klondike.TEMEL_TAKIMLARI) for (let d = ust[t] + 1; d <= 13; d++) kalan.push(k(t, d));
+    if (kalan.length === 0) continue;
+    // Büyükten küçüğe: her kart uyan bir sütunun üstüne ya da boş sütuna gider
+    kalan.sort((a, b) => b.deger - a.deger || (rastgele() < 0.5 ? -1 : 1));
+    const sutunlar: Kart[][] = Array.from({ length: 7 }, () => []);
+    let olmadi = false;
+    for (const kart of kalan) {
+      const uyan = sutunlar.filter((s) => {
+        const u = s[s.length - 1];
+        return u ? u.deger === kart.deger + 1 && kirmizi(u.takim) !== kirmizi(kart.takim) : true;
+      });
+      if (uyan.length === 0) {
+        olmadi = true;
+        break;
+      }
+      uyan[Math.floor(rastgele() * uyan.length)].push(kart);
+    }
+    if (olmadi) continue;
+    denenen++;
+    const m0 = masa(sutunlar, { temeller: temeller(ust) });
+    assert.equal(klondike.bitirilebilirMi(m0), true);
+    const adimlar = klondike.bitirmeAdimlari(m0);
+    assert.equal(adimlar.length, kalan.length);
+    assert.equal(klondike.kazandiMi(adimlar[adimlar.length - 1]), true);
+  }
+  assert.ok(denenen > 200, `${denenen}`);
+});
