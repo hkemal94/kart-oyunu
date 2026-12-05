@@ -1,3 +1,4 @@
+import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as TepkiOlayi } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
@@ -484,6 +485,9 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
   const alanR = alanRef.current?.getBoundingClientRect();
   const destedenKalan = masa.deste.length / SPIDER_SUTUN_SAYISI;
 
+  // Kazanma hareketi (5 Aralık): el kazanılınca, öbür hareketler bitince; sonra oyun sonu kutusu
+  const kutlama = useKazanmaHareketi(kazandi && !hareket.kilitli && kuyruk.length === 0);
+
   return (
     <main className="masa" ref={masaRef}>
       <div className="masa-blok" ref={blokRef} style={masaPayi(kartBoy)}>
@@ -654,7 +658,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
 
       {geriAlHak.kutu && <ReklamKutusu kapat={geriAlHak.kutuyuKapat} hakAl={geriAlHak.reklamlaAl} />}
 
-      {kazandi && (
+      {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
+      {kazandi && !kutlama.goster && (
         <OyunSonu altBaslik={m('masa.baslik', renk)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
       )}
     </main>

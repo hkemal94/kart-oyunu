@@ -1,7 +1,7 @@
 // Özelleştirme seçeneklerinin testleri (1 Aralık 2026). Çalıştırma: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DOKU_KILITLERI, OZEL_SECENEKLER, OZEL_TURLER, acikMi, gecerliDeste, gecerliDoku, kilitAcikMi, kilitDurumuOku, secenekler, seciliId, secilirMi } from '../src/oyun/ozellestirme.ts';
+import { HAREKET_KILITLERI, gecerliHareket, DOKU_KILITLERI, OZEL_SECENEKLER, OZEL_TURLER, acikMi, gecerliDeste, gecerliDoku, kilitAcikMi, kilitDurumuOku, secenekler, seciliId, secilirMi } from '../src/oyun/ozellestirme.ts';
 import { gunlukYaz, tarihYaz, ayinGunSayisi } from '../src/oyun/gunluk.ts';
 import { DENEME_ANAHTARI } from '../src/oyun/deneme.ts';
 import { ETKINLIK_SAYISI } from '../src/oyun/etkinlik.ts';
@@ -11,7 +11,7 @@ import en from '../src/metinler/en.json' with { type: 'json' };
 
 test('kartın arkası: desteler hep açık, ardından kulüp etkinliklerinin arkaları kilitli', () => {
   assert.deepEqual(OZEL_SECENEKLER.arka.map((s) => s.id), DESTELER);
-  for (const t of OZEL_TURLER) if (t !== 'doku') for (const s of OZEL_SECENEKLER[t]) assert.ok(acikMi(s), `${t}/${s.id}`);
+  for (const t of OZEL_TURLER) if (t !== 'doku' && t !== 'hareket') for (const s of OZEL_SECENEKLER[t]) assert.ok(acikMi(s), `${t}/${s.id}`);
   const arka = secenekler('arka');
   assert.equal(arka.length, DESTELER.length + ETKINLIK_SAYISI);
   assert.ok(arka.slice(DESTELER.length).every((s) => !acikMi(s) && s.kilit?.tur === 'etkinlik'));
@@ -93,4 +93,16 @@ test('kilit durumu telefonun kayıtlarından okunur: büyük pul günlük mücad
   const d = kilitDurumuOku(depo, '2026-12-05');
   assert.equal(d.buyukPul, 1);
   assert.equal(d.deneme, true);
+});
+
+test('kazanma hareketi: yelpaze ve "yok" açık; akış etkinlikle, damga büyük pulla (5 Aralık, DENEME)', () => {
+  assert.deepEqual(OZEL_SECENEKLER.hareket.map((s) => s.id), ['yelpaze', 'akis', 'damga', 'yok']);
+  assert.equal(HAREKET_KILITLERI.yelpaze, null);
+  assert.equal(HAREKET_KILITLERI.yok, null);
+  assert.equal(secilirMi('hareket', 'akis'), false);
+  assert.equal(secilirMi('hareket', 'akis', [2]), true);
+  assert.equal(secilirMi('hareket', 'damga', { buyukPul: 1 }), true);
+  assert.ok(secenekler('hareket', { deneme: true }).every(acikMi));
+  assert.equal(gecerliHareket('damga', {}), 'yelpaze');
+  assert.equal(seciliId('hareket', 'surek', 'lacivert', 'sade', 'duz', 'akis'), 'akis');
 });

@@ -19,7 +19,8 @@ import {
   type EtkinlikEli,
   type Kare,
 } from './oyun/etkinlik';
-import { gecerliDeste, gecerliDoku, kilitDurumuOku } from './oyun/ozellestirme';
+import { gecerliDeste, gecerliDoku, gecerliHareket, kilitDurumuOku } from './oyun/ozellestirme';
+import { kazanmaSec } from './ekranlar/KazanmaHareketi';
 import { etkinlikDenemesi } from './kart/deneme';
 import {
   ayniElMi,
@@ -96,12 +97,14 @@ function ilkAyarlar(): OyuncuAyarlari {
     ...okunan,
     deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))),
     doku: gecerliDoku(okunan.doku, kilit),
+    kazanma: gecerliHareket(okunan.kazanma, kilit),
   };
   dilSec(ilkDil(location.search, a.dil, navigator.language));
   desteSec(a.deste);
   onYuzSec(a.on);
   masaRengiSec(a.masa);
   masaDokusuSec(a.doku);
+  kazanmaSec(a.kazanma);
   return a;
 }
 
@@ -118,6 +121,7 @@ export function Uygulama() {
     if (yeni.deste) desteSec(yeni.deste); // kapalı kartların arka yüzü anında değişir
     if (yeni.masa) masaRengiSec(yeni.masa);
     if (yeni.doku) masaDokusuSec(yeni.doku);
+    if (yeni.kazanma) kazanmaSec(yeni.kazanma);
     if (yeni.on) onYuzSec(yeni.on); // açık kartların ön yüzü anında değişir
     ayarlariYaz(localStorage, a);
     setAyarlar(a);

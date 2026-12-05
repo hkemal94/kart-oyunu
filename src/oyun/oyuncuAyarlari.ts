@@ -1,5 +1,5 @@
 // Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): ses, mahalle sesi, titreşim, sol el
-// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi, masa dokusu, kartın önü. Telefonun tarayıcısında saklanır.
+// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi, masa dokusu, kartın önü, kazanma hareketi. Telefonun tarayıcısında saklanır.
 // Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya hiçbir şey içe almaz.
 
 export type Dil = 'tr' | 'en';
@@ -43,6 +43,13 @@ export const kartOnuMu = (d: unknown): d is KartOnu => typeof d === 'string' && 
 export type MasaDokusu = 'duz' | 'cuha' | 'ahsap' | 'tas' | 'keten';
 export const MASA_DOKULARI: MasaDokusu[] = ['duz', 'cuha', 'ahsap', 'tas', 'keten'];
 export const dokuMu = (d: unknown): d is MasaDokusu => typeof d === 'string' && MASA_DOKULARI.includes(d as MasaDokusu);
+// Kazanma hareketi (Kemal, 5 Aralık): el kazanılınca oyun sonu kutusundan önce kısa, sakin bir hareket
+// (src/ekranlar/KazanmaHareketi.tsx). Yelpaze varsayılan ve açık; "yok" hareketi kapatır. Akış ve damga
+// kilitli (src/oyun/ozellestirme.ts → HAREKET_KILITLERI, DENEME). Telefonda "hareketi azalt" açıksa oynamaz.
+export type KazanmaHareketi = 'yelpaze' | 'akis' | 'damga' | 'yok';
+export const KAZANMA_HAREKETLERI: KazanmaHareketi[] = ['yelpaze', 'akis', 'damga', 'yok'];
+export const kazanmaMi = (d: unknown): d is KazanmaHareketi =>
+  typeof d === 'string' && KAZANMA_HAREKETLERI.includes(d as KazanmaHareketi);
 // Sürek destesi gelmeden önce saklanan "sade" bir seçim değildi (tek seçenekti). Bu sürüm
 // işaretiyle saklanmamış kayıtta deste varsayılana (Sürek) döner.
 const DESTE_SURUMU = 2;
@@ -60,6 +67,7 @@ export interface OyuncuAyarlari {
   masa: MasaRengi; // masanın rengi (5 Aralık)
   on: KartOnu; // kartın ön yüzü (5 Aralık)
   doku: MasaDokusu; // masanın dokusu (5 Aralık)
+  kazanma: KazanmaHareketi; // el kazanılınca oynayan hareket (5 Aralık)
 }
 
 // Varsayılanlar (öneri): sesler açık, sağ el, sayaçlar ve puan görünür. Oynanamayan kartları
@@ -77,6 +85,7 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   masa: 'lacivert',
   on: 'sade',
   doku: 'duz',
+  kazanma: 'yelpaze',
 };
 
 export interface Depo {
@@ -108,6 +117,7 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
       masa: masaMi(v.masa) ? v.masa : VARSAYILAN_AYARLAR.masa,
       on: kartOnuMu(v.on) ? v.on : VARSAYILAN_AYARLAR.on,
       doku: dokuMu(v.doku) ? v.doku : VARSAYILAN_AYARLAR.doku,
+      kazanma: kazanmaMi(v.kazanma) ? v.kazanma : VARSAYILAN_AYARLAR.kazanma,
     };
   } catch {
     return { ...VARSAYILAN_AYARLAR };

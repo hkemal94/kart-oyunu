@@ -1,3 +1,4 @@
+import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as TepkiOlayi } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
@@ -459,6 +460,9 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   // Sürüklenen dizinin ilk kartının konumu (öbürleri ona göre kayar)
   const surukIlk = surukleme?.basladi ? cizimler.find((c) => c.yer && icindeMi(c.yer, surukleme.yer) && icindeMi(surukleme.yer, c.yer)) : undefined;
 
+  // Kazanma hareketi (5 Aralık): el kazanılınca, öbür hareketler bitince; sonra oyun sonu kutusu
+  const kutlama = useKazanmaHareketi(kazandi && !hareket.kilitli && bitirme.length === 0);
+
   return (
     <main className="masa" ref={masaRef}>
       <div className="masa-blok" ref={blokRef} style={masaPayi(kartBoy)}>
@@ -597,7 +601,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
 
       {geriAlHak.kutu && <ReklamKutusu kapat={geriAlHak.kutuyuKapat} hakAl={geriAlHak.reklamlaAl} />}
 
-      {kazandi && (
+      {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
+      {kazandi && !kutlama.goster && (
         <OyunSonu altBaslik={m('masa.baslikKlasik', masa.cekme)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
       )}
     </main>

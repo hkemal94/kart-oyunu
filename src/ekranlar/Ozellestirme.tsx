@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
-import { MASA_RENKLERI, type Deste, type KartOnu, type MasaDokusu, type MasaRengi, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { MASA_RENKLERI, type Deste, type KartOnu, type KazanmaHareketi, type MasaDokusu, type MasaRengi, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import {
   acikMi,
   kilitDurumuOku,
@@ -16,9 +16,10 @@ import {
 import { acilanKareler, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinlik';
 import { tarihtenBugun } from '../oyun/gunluk';
 import { MASA_DOKU_GORSELI } from './masaDokulari';
+import { KazanmaGosterisi } from './KazanmaHareketi';
 
 // Özelleştirme (Kemal, 1 Aralık 2026; referans karşılaştırması soru 10): masadan, Ben'den ve
-// Ayarlar'daki kısayoldan açılan tek sayfa. Üç sekme: Masa · Kartın önü · Kartın arkası. Her sekmede
+// Ayarlar'daki kısayoldan açılan tek sayfa. Dört sekme: Masa · Kartın önü · Kartın arkası · Kazanınca (5 Aralık). Her sekmede
 // önizlemeli ızgara, seçilende kiremit çerçeve ve işaret. Deste seçimi Ayarlar'dan buraya taşındı.
 // Kulüp etkinliğiyle açılan kart arkaları (1 Aralık 2026) etkinliğin ızgarası bitene kadar soluk ve kilitli;
 // altında "Etkinlikle açılır", süren etkinliğinkinde açılan kare sayısı. Bitince seçilebilir.
@@ -32,7 +33,7 @@ interface Ozellik {
   kapat: () => void;
 }
 
-const SEKME_ADI: Record<OzelSekme, MetinAnahtari> = { masa: 'ozel.masa', on: 'ozel.on', arka: 'ozel.arka' };
+const SEKME_ADI: Record<OzelSekme, MetinAnahtari> = { masa: 'ozel.masa', on: 'ozel.on', arka: 'ozel.arka', hareket: 'ozel.hareket' };
 
 const on = (takim: Kart['takim'], deger: number) => ({ takim, deger, acik: true });
 
@@ -49,7 +50,19 @@ function MasaOrnegi({ renk, doku }: { renk: MasaRengi; doku: MasaDokusu }) {
 
 function Onizleme({ tur, s, ayarlar }: { tur: OzelTur; s: OzelSecenek; ayarlar: OyuncuAyarlari }) {
   if (tur === 'masa') return <MasaOrnegi renk={s.id as MasaRengi} doku={ayarlar.doku} />;
-  if (tur === 'doku') return <MasaOrnegi renk={ayarlar.masa} doku={s.id as MasaDokusu} />;
+  // Doku: seçili masa renginde geniş bir yüzey parçası ve tek küçük kart (dokunun kendisi görünsün)
+  if (tur === 'doku')
+    return (
+      <span className="ozel-doku" aria-hidden="true" style={{ background: MASA_RENKLERI[ayarlar.masa], backgroundImage: MASA_DOKU_GORSELI[s.id as MasaDokusu] }}>
+        <KartYuzu kart={on('kupa', 13)} genislik={18} sinif="ozel-mini" />
+      </span>
+    );
+  if (tur === 'hareket')
+    return (
+      <span className="ozel-hareket" aria-hidden="true">
+        {s.id === 'yok' ? <span className="ozel-hareket-yok" /> : <KazanmaGosterisi tur={s.id as KazanmaHareketi} durgun olcek={0.42} />}
+      </span>
+    );
   if (tur === 'on')
     return (
       <span className="ozel-ikili" aria-hidden="true">
@@ -77,6 +90,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
     if (tur === 'masa') degistir({ masa: s.id as MasaRengi });
     if (tur === 'doku') degistir({ doku: s.id as MasaDokusu });
     if (tur === 'on') degistir({ on: s.id as KartOnu });
+    if (tur === 'hareket') degistir({ kazanma: s.id as KazanmaHareketi });
   };
 
   // Kilitli seçeneğin altındaki yazı: süren etkinlikte açılan kare sayısı, yoksa açılma yolu
@@ -88,7 +102,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
 
   const izgara = (tur: OzelTur) => {
     const liste = secenekler(tur, kilit);
-    const secili = seciliId(tur, ayarlar.deste, ayarlar.masa, ayarlar.on, ayarlar.doku);
+    const secili = seciliId(tur, ayarlar.deste, ayarlar.masa, ayarlar.on, ayarlar.doku, ayarlar.kazanma);
     return (
       <div className={`ozel-izgara ${liste.length > 4 ? 'cok' : ''}`} role="tabpanel">
         {liste.map((s) => {

@@ -33,6 +33,7 @@
         "akis": { "ad": "Tamamlanan sıranın (13 kart) akışının toplam süresi", "deger": 700, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar. 700 = 0,7 saniye (0,6-0,8 saniye arası önerildi)" },
         "akisUcusu": { "ad": "Akışta bir kartın uçuşu", "deger": 220, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar" },
         "acilis": { "ad": "Kapalı kartın açılışı (kendi ekseninde dönme)", "deger": 300, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: 'pat diye açılıyor'; 0,25-0,35 saniye arası önerildi). 'Hareketi azalt' açıksa dönmez, bu sürede yumuşakça belirir. 0 yazılırsa eskisi gibi hemen açılır." },
+        "kazanma": { "ad": "El kazanılınca oynayan hareketin süresi", "deger": 1600, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: kazanma hareketi). Hareket bitince oyun sonu kutusu gelir; masaya dokununca hemen geçer. 0 yazılırsa hareket oynamaz. 'Hareketi azalt' açıksa oynamaz." },
         "cozum": { "ad": "Otomatik çözde iki kart arası", "deger": 90, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: 'hızlandırılmış şekilde otomatik bitirsin'). 52 kartın hepsi kalmışsa yaklaşık 4,8 saniye; masaya dokununca hemen biter." }
       }
     },

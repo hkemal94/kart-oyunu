@@ -18,6 +18,7 @@ export const HAREKET = {
   akis: sure('akis', 700), // tamamlanan 13 kartın "Tamamlanan diziler"e akışının toplamı
   akisUcusu: sure('akisUcusu', 220), // akışta bir kartın uçuşu
   acilis: sure('acilis', 300), // kapalı kartın açılırken dönmesi (Kemal, 5 Aralık; DENEME)
+  kazanma: sure('kazanma', 1600), // el kazanılınca oynayan hareket (Kemal, 5 Aralık; DENEME)
   cozum: sure('cozum', 90), // otomatik çözde iki kart arası (Kemal, 5 Aralık; DENEME)
 };
 

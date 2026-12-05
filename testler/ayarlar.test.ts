@@ -173,3 +173,12 @@ test('masa dokusu: varsayılan düz; seçilen saklanır, bilinmeyen düz olur (5
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ doku: 'mermer' }));
   assert.equal(ayarlariOku(depo).doku, 'duz');
 });
+
+test('kazanma hareketi: varsayılan yelpaze; seçilen saklanır, bilinmeyen yelpaze olur (5 Aralık)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.kazanma, 'yelpaze');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, kazanma: 'yok' });
+  assert.equal(ayarlariOku(depo).kazanma, 'yok');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ kazanma: 'havai-fisek' }));
+  assert.equal(ayarlariOku(depo).kazanma, 'yelpaze');
+});
