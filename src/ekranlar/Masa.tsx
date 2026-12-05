@@ -7,6 +7,7 @@ import {
   BilgiSatiri,
   ElBirakmaSorusu,
   HareketKalkani,
+  hareketAzMi,
   konumYazisi,
   MasaDugmeleri,
   OyunSonu,
@@ -50,6 +51,7 @@ import {
   type Ipucu,
   type SpiderMasasi,
 } from '../kart/spider';
+import { cozumAranirMi, cozumuOyna, spiderCozumu, type CozumHamlesi } from '../kart/spiderCoz';
 
 // Masa (yol haritası, 2. paket): Spider kurallarıyla oynanır (kurallar src/kart/spider.ts).
 // Üstte ince bilgi satırı (süre, hamle), ortada kartlar, altta tamamlanan diziler ve deste,
@@ -57,6 +59,10 @@ import {
 // kart yerine döner ve hafifçe sallanır. Altta "Geri al" ve "İpucu" (4. paket): geri al son
 // hamleyi geri getirir; her elde sınırlı hak var, bitince "reklam yerine" kutusu bir hak daha verir
 // (src/kart/geriAlHakki.ts). İpucu bir hamleyi kısa süre parlatır, arka arkaya basınca sıradaki gelir.
+// Otomatik çöz (Kemal, 5 Aralık; belge 1.3, soru 16): deste bitmiş ve bütün kartlar açıkken oyun o masada
+// kazanan bir hamle dizisi arar (src/kart/spiderCoz.ts, sınırlı arama); bulursa masanın altında "Otomatik
+// çöz" düğmesi çıkar, basınca o dizi iki hamle arası kısa beklemeyle oynanır (hareket → cozum). Tek geri
+// al adımıdır; sürerken masaya dokununca hemen biter. Bulamazsa düğme çıkmaz.
 // Kemal'in telefon yorumları (15 Kasım): karta çift dokununca gidebileceği yere kayar (yer yoksa
 // sallanır); yeni elde ve "Dağıt"ta kartlar desteden teker teker uçar; tamamlanan sıra astan papaza
 // teker teker "Tamamlanan diziler"e akar; o an oynanamayan açık kartlar biraz koyu (ayardan kapanır).
@@ -150,6 +156,9 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
   const { masaRef, blokRef, alanRef, alan } = useMasaBlogu();
   const hareket = useHareket(alanRef);
   const koyulasacak = useMemo(() => koyulasacakKartlar(masa), [masa]);
+  // Otomatik çöz: bulunan çözüm (hangi masa için bulunduğuyla) ve oynanmakta olan hamleleri
+  const [cozum, setCozum] = useState<{ masa: SpiderMasasi; hamleler: CozumHamlesi[] } | null>(null);
+  const [kuyruk, setKuyruk] = useState<CozumHamlesi[]>([]);
 
   const kazandi = kazandiMi(masa);
   // Süre: el başında başlar, kazanınca durur
@@ -224,8 +233,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
 
   // Her hamlede önceki masa geçmişe girer. ara: toparlanmadan önceki hâl; bir dizi tamamlandıysa
   // kartları oradaki yerlerinden akar. dagitilan: desteden teker teker gelen kartlar.
-  const hamleYap = (yeni: SpiderMasasi, ara?: SpiderMasasi | null, dagitilan: string[] = []) => {
-    setGecmis((g) => [...g, masa]);
+  const hamleYap = (yeni: SpiderMasasi, ara?: SpiderMasasi | null, dagitilan: string[] = [], gecmiseYaz = true) => {
+    if (gecmiseYaz) setGecmis((g) => [...g, masa]);
     kayan.isaretle(yerler(masa), yerler(yeni));
     let akan: Akan[] = [];
     if (ara && yeni.tamamlanan.length > masa.tamamlanan.length) {
@@ -281,6 +290,53 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
     });
   }, [istek?.no]);
 
+  // Çözüm araması: koşul tutunca, ekran çizildikten hemen sonra (arama sınırlı; src/kart/spiderCoz.ts)
+  useEffect(() => {
+    setCozum(null);
+    if (kuyruk.length > 0 || !cozumAranirMi(masa)) return;
+    const z = setTimeout(() => {
+      const hamleler = spiderCozumu(masa);
+      if (hamleler) setCozum({ masa, hamleler });
+    }, 0);
+    return () => clearTimeout(z);
+  }, [masa]);
+
+  // "Otomatik çöz": önceki masa geçmişe bir kez girer; hamleler sırayla oynanır
+  const cozBas = () => {
+    if (!cozum || cozum.masa !== masa) return;
+    setSecim(null);
+    setGecmis((g) => [...g, masa]);
+    if (hareketAzMi()) {
+      const adimlar = cozumuOyna(masa, cozum.hamleler);
+      if (adimlar?.length) setMasa(adimlar[adimlar.length - 1]);
+      return;
+    }
+    setKuyruk(cozum.hamleler);
+  };
+  useEffect(() => {
+    if (kuyruk.length === 0 || hareket.kilitli) return; // tamamlanan sıra akarken bekler
+    const z = setTimeout(() => {
+      const [h, ...kalan] = kuyruk;
+      const sonuc = tasi(masa, h.kaynak, h.sira, h.hedef);
+      if (!sonuc) {
+        setKuyruk([]);
+        return;
+      }
+      hamleYap(sonuc, tasiToparlamadan(masa, h.kaynak, h.sira, h.hedef), [], false);
+      setKuyruk(kalan);
+    }, HAREKET.cozum);
+    return () => clearTimeout(z);
+  }, [kuyruk, hareket.kilitli]);
+  // Sürerken masaya dokununca kalan hamleler hemen oynanır
+  const cozumuBitir = () => {
+    hareket.bitir();
+    if (kuyruk.length === 0) return;
+    const adimlar = cozumuOyna(masa, kuyruk);
+    setAkanlar([]);
+    if (adimlar?.length) setMasa(adimlar[adimlar.length - 1]);
+    setKuyruk([]);
+  };
+
   const geriAlBas = () => {
     setSecim(null);
     const sonuc = geriAl(masa, gecmis);
@@ -306,6 +362,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
 
   const yeniEl = () => {
     hareket.bitir();
+    setKuyruk([]);
     setAkanlar([]);
     setMasa(dagitim());
     setEl((e) => e + 1);
@@ -508,6 +565,13 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
               );
             })}
         </div>
+
+        {/* Otomatik çöz: yalnız oyun bu masada kazanan diziyi bulduysa görünür; oyun kendisi başlatmaz */}
+        {cozum && cozum.masa === masa && kuyruk.length === 0 && !hareket.kilitli && !kazandi && (
+          <button className="dugme ana bitir-dugmesi" onPointerUp={(e) => e.stopPropagation()} onClick={cozBas}>
+            {m('masa.otomatikCoz')}
+          </button>
+        )}
       </div>
 
       {/* Alt şerit (Kemal, 15 Kasım): solda tamamlanan diziler, sağda deste; ikisi de dar yelpaze.
@@ -584,6 +648,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
 
       {/* Dağıtım ve akış sürerken dokunma kapalı; masaya tek dokunuş hareketi hemen bitirir */}
       {hareket.kilitli && <HareketKalkani bitir={hareket.bitir} />}
+      {kuyruk.length > 0 && <HareketKalkani bitir={cozumuBitir} />}
 
       {birakma.soruAcik && <ElBirakmaSorusu evet={birakma.evet} hayir={birakma.hayir} />}
 

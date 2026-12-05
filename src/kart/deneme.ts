@@ -14,7 +14,9 @@
 //   yığının K♠ olması doğru (testler/kart.test.ts).
 // - klasik-orta: klasik solitaire, 3 kart çekme; hep aynı el, ipucunun ilk önerisiyle 40 hamle oynanmış.
 // - klasik-bitir: klasik solitaire, bitmeye yakın el (4. paket, kendiliğinden bitirme): deste ve açılan
-//   kartlar boş, sütunlardaki 30 kartın hepsi açık; masada "Bitir" düğmesi görünür.
+//   kartlar boş, sütunlardaki 30 kartın hepsi açık; masada "Otomatik çöz" düğmesi görünür.
+// - klasik-coz1: klasik-bitir'in 1 kart çekmeli hâli; 9 kart destede ve açılanlarda (Kemal, 5 Aralık, soru 17).
+// - coz: Spider, 2 renk, kalan üç dizi karışık ve hepsi açık, deste boş; "Otomatik çöz" çıkar (5 Aralık).
 // - takvim, gunluk-kazan: günlük mücadele için hazır yıldızlar (aşağıda gunlukDenemesi).
 // - pullar: pul koleksiyonu için hazır yıldızlar (aşağıda pulDenemesi).
 
@@ -24,7 +26,7 @@ import { cek, ipuclari, klondikeDagit, tasi, TEMEL_TAKIMLARI, type KlondikeMasas
 import { ayinGunSayisi, oncekiAy, tarihOku, tarihYaz, type GunlukKaydi } from '../oyun/gunluk.ts';
 import { GUN_MS, kareler, type EtkinlikEli, type EtkinlikKaydi } from '../oyun/etkinlik.ts';
 
-export type DenemeTuru = 'kazan' | 'dizi' | 'uzun' | 'cift';
+export type DenemeTuru = 'kazan' | 'dizi' | 'uzun' | 'cift' | 'coz';
 
 // Her seferinde aynı eli veren basit sayı üreteci
 function sabitRastgele(tohum: number): () => number {
@@ -41,6 +43,15 @@ const dizisi = (kartlar: Kart[], d: number) =>
   kartlar.filter((k) => k.id.startsWith(`${d}-`)).sort((a, b) => b.deger - a.deger);
 
 export function denemeMasasi(tur: DenemeTuru): { renk: RenkSayisi; masa: SpiderMasasi } {
+  if (tur === 'coz') {
+    // Otomatik çöz (Kemal, 5 Aralık): 2 renk, beş dizi tamam, kalan üç dizinin 39 kartı karışık ama hepsi
+    // açık, deste boş. Oyun bu masada çözümü bulur, "Otomatik çöz" düğmesi çıkar (testler/spiderCoz.test.ts).
+    const r = sabitRastgele(2);
+    const kartlar = karistir(spiderKartlari(2).slice(0, 39), r).map(ac);
+    const sutunlar: Kart[][] = Array.from({ length: 10 }, () => []);
+    kartlar.forEach((k, i) => sutunlar[i < 10 ? i : Math.floor(r() * 10)].push(k));
+    return { renk: 2, masa: { sutunlar, deste: [], tamamlanan: ['maca', 'kupa', 'maca', 'kupa', 'kupa'], hamle: 0 } };
+  }
   if (tur === 'cift') {
     const havuz = karistir(spiderKartlari(2), sabitRastgele(3));
     const al = (takim: Kart['takim'], deger: number) => {
@@ -98,7 +109,7 @@ export function denemeMasasi(tur: DenemeTuru): { renk: RenkSayisi; masa: SpiderM
   return { renk: 2, masa: { sutunlar, deste, tamamlanan: ['kupa'], hamle: 0 } };
 }
 
-export type KlondikeDenemeTuru = 'klasik-kazan' | 'klasik-orta' | 'klasik-bitir';
+export type KlondikeDenemeTuru = 'klasik-kazan' | 'klasik-orta' | 'klasik-bitir' | 'klasik-coz1';
 
 export function klondikeDenemesi(tur: KlondikeDenemeTuru): { masa: KlondikeMasasi } {
   if (tur === 'klasik-kazan') {
@@ -109,7 +120,7 @@ export function klondikeDenemesi(tur: KlondikeDenemeTuru): { masa: KlondikeMasas
     sutunlar[0] = [{ id: 'kupa-13', takim: 'kupa', deger: 13, acik: true }];
     return { masa: { sutunlar, temeller, deste: [], acilan: [], cekme: 1, hamle: 0 } };
   }
-  if (tur === 'klasik-bitir') {
+  if (tur === 'klasik-bitir' || tur === 'klasik-coz1') {
     // Temelde maça ve karo altıya, kupa ve sinek beşe kadar; kalan 30 kart sütunlarda, ters renk sıralı
     const ust: Record<string, number> = { maca: 6, kupa: 5, karo: 6, sinek: 5 };
     const kart = (takim: Kart['takim'], deger: number): Kart => ({ id: `${takim}-${deger}`, takim, deger, acik: true });
@@ -125,7 +136,13 @@ export function klondikeDenemesi(tur: KlondikeDenemeTuru): { masa: KlondikeMasas
       dizi(9, ['kupa', 'maca'], 3), // 9♥ 8♠ 7♥
       dizi(9, ['sinek', 'karo'], 3), // 9♣ 8♦ 7♣
     ];
-    return { masa: { sutunlar, temeller, deste: [], acilan: [], cekme: 1, hamle: 0 } };
+    if (tur === 'klasik-bitir') return { masa: { sutunlar, temeller, deste: [], acilan: [], cekme: 1, hamle: 0 } };
+    // klasik-coz1 (Kemal, 5 Aralık, soru 17): 1 kart çekme; son üç sütunun 9 kartı destede (6) ve
+    // açılanlarda (3). Sütunlardaki bütün kartlar açık olduğu için "Otomatik çöz" deste doluyken de çıkar.
+    const desteye = sutunlar.splice(4, 3).flat();
+    const acilan = desteye.splice(0, 3);
+    const deste = desteye.map((k) => ({ ...k, acik: false }));
+    return { masa: { sutunlar: [...sutunlar, [], [], []], temeller, deste, acilan, cekme: 1, hamle: 0 } };
   }
   let masa = klondikeDagit(3, sabitRastgele(11));
   for (let i = 0; i < 40; i++) {

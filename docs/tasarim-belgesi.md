@@ -24,6 +24,15 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **5 Aralık (Kemal'in iki cevabı; öneri `ajans/otomatik-coz-spider`):** (1) **Soru 16, Spider'da Otomatik
+  çöz:** Kemal: "Hayır, çözüm kesine yakınsa konsun". 15 Kasım'daki "Spider'da Bitir olmasın" kararı bununla
+  değişti. Spider'da deste bitmiş ve bütün kartlar açıkken oyun o masada kazanan bir hamle dizisi arar; bulursa
+  "Otomatik çöz" düğmesi çıkar ve düğme bulunan diziyi oynar. Bulamazsa ya da arama sınırı dolarsa düğme
+  çıkmaz (oyun "kesin" diyemediği masada düğme göstermez). Arama telefonu dondurmasın diye sınırlı: en çok
+  5000 masa durumu, en çok 0,15 saniye (DENEME, ayar dosyası `otomatikCoz`). (2) **Soru 17, klasik 1 kart
+  çekme:** Kemal: "Evet, erken çıksın". 1 kart çekmede sütunlardaki bütün kartlar açık olduğu anda, deste ve
+  açılan kartlar dolu olsa da düğme çıkar; basınca desteyi de kendisi oynayıp eli bitirir. 3 kart çekmede
+  eski koşul kalır (deste ve açılanlar bitince), çünkü orada kesin değil. Ayrıntı 1.3.
 - **5 Aralık (gizli deneme anahtarı; Kemal, telefon haftası):** "deneme sürecinde bana tüm bölümler açık olsun, ben
   olduğumu anla"; seçimi gizli deneme anahtarı, dört oyunda aynı. Ayarlar'ın altında yeni **Sürüm** satırı ("Deneme sürümü");
   ona 7 kez art arda dokununca (dokunuşlar arası en çok 1,5 sn) küçük **Deneme kodu** penceresi açılır. Doğru 4 haneli kodla
@@ -337,13 +346,36 @@ kalır.
   yerine geçer. Her kart bir hamle sayılır (elle bitirmekle aynı puan; öneri); puan, istatistik ve
   günlük mücadele yıldızı normal kazanç gibi işler. Bitirme tek geri al adımıdır (öneri: daha sade;
   el zaten kazanılmış olur). Kurallar `src/kart/klondike.ts` (`bitirilebilirMi`, `bitirmeAdimlari`),
-  testleri `testler/bitirme.test.ts`. Spider'da yok (Kemal 15 Kasım: Spider'da "Bitir" olmasın).
+  testleri `testler/bitirme.test.ts`. Spider'da yok (Kemal 15 Kasım: Spider'da "Bitir" olmasın; 5 Aralık'ta değişti, aşağıda).
   **5 Aralık (Kemal: "otomatik çöz butonu olsun, hızlandırılmış şekilde otomatik bitirsin"):** düğmenin adı
   "Otomatik çöz"; iki kart arası kendi süresiyle (90 ms, DENEME; `hareket → cozum`). Neden kesin: deste ve
   açılanlar boşken bütün kartlar sütunlarda ve açıksa her sütun kurala uygun dizilmiştir (büyükten küçüğe,
   ters renk); kalan en küçük kart hep bir sütunun en üstündedir ve kendi temeline gider; bu her adımda
   tekrarlar. Düğme yalnız adımlar gerçekten kazanılmış elde bitiyorsa çıkar; test rastgele 2000 bitiş
   masasında dener. Spider'da bu kesinlik yok (bütün kartlar açık ve dağıtılmış olsa da el kilitlenebilir).
+  **5 Aralık, ikinci karar (soru 17, Kemal: "Evet, erken çıksın"):** klasik 1 kart çekmede düğme sütunlardaki
+  bütün kartlar açık olduğu anda çıkar, deste ve açılanlar dolu olsa da. Neden kesin: sütunlar büyükten
+  küçüğe dizili; temele sırası gelen kartların en küçüğü ya bir sütunun en üstündedir ya da destede /
+  açılanlardadır (bir sütunda altta kalsaydı üstündeki daha küçük kartın takımında daha küçük bir kart sırada
+  olurdu); 1 kart çekmede deste döne döne her kartı tek tek açtığı için o kart mutlaka gelir. Basınca: temele
+  gidebilen en küçük kart gider, gidemiyorsa desteden bir kart çekilir (deste bitince açılanlar döner);
+  çekmeler de hamle sayılır. Ekranda kart başına bir adım beklenir (çekmeler arada). 3 kart çekmede kart
+  üçlünün altında kalabildiği için eski koşul kalır. Test: sütunları açık, destesi dolu rastgele masalarda el
+  kazanılır (`testler/bitirme.test.ts`). Deneme yolu (yalnız geliştirmede): `?deneme=klasik-coz1`.
+  Not: bu kesinlik destenin sınırsız dönmesine dayanır (bugünkü hâl; dönüş sınırı 7. bölümde açık soru).
+  Kemal dönüşe sınır koyarsa bu koşul yeniden ele alınır.
+  **5 Aralık, Spider (soru 16, Kemal: "Hayır, çözüm kesine yakınsa konsun"):** Spider'da da "Otomatik çöz"
+  var, ama yalnız oyun çözümü bulursa. Deste bitmiş ve bütün kartlar açıkken oyun o masada kazanan bir hamle
+  dizisi arar (ekran çizildikten hemen sonra, her hamlede yeniden); bulursa masanın altında düğme çıkar.
+  Basınca bulunan dizi oynanır: iki hamle arası `hareket → cozum` (0,09 saniye, DENEME), tamamlanan sıra
+  "Tamamlanan diziler"e akarken bekler; masaya dokununca kalan hamleler hemen oynanır; tek geri al adımı;
+  telefonda "hareketi azalt" açıksa el hemen biter. Her hamle sayılır (elle oynamakla aynı puan). Bulamazsa
+  ya da arama sınırı dolarsa düğme çıkmaz. Sınır: en çok 5000 masa durumu ve en çok 0,15 saniye; hangisi
+  önce dolarsa (DENEME, ayar dosyası `otomatikCoz → spiderAramaSiniri`, `spiderAramaSuresi`). Bilgisayarda
+  2-4 dizi kalmış karışık masaların çoğunda bulunur; 6 dizi kalmış masalarda çoğu zaman bulunamaz; yavaş
+  telefonda süre sınırı daha erken dolabilir (denenmedi). Bulunan çözüm her zaman kazandırır (kurallar aynı
+  kodla oynanır); bulunamaması elin çözümsüz olduğu anlamına gelmez. Kurallar `src/kart/spiderCoz.ts`, testleri
+  `testler/spiderCoz.test.ts`. Deneme yolu (yalnız geliştirmede): `?deneme=coz`.
 - **Kaldığı yerden devam:** uygulama kapanınca oyun kaybolmaz; ana ekranda "devam et" çıkar.
   **Yapılan (7. paket):** en az bir hamle yapılmış, kazanılmamış el telefonun tarayıcısında
   saklanır (her hamlede, telefon başka uygulamaya geçince ve masadan çıkınca). Saklananlar: oyun ve
@@ -839,7 +871,8 @@ Açık kalanlar:
 - **Günlük elde "Yeni el":** aynı günün elini baştan dağıtır (eli bırakma sorusuyla). Kemal
   15 Kasım: şu anki davranış kalır. Kapandı.
 - **Spider'da kendiliğinden bitirme:** Spider'da "Bitir" yok; tam diziler zaten kendiliğinden
-  kalkıyor. Kemal 15 Kasım: önerilen hâl kalıcı. Kapandı.
+  kalkıyor. Kemal 15 Kasım: önerilen hâl kalıcı. Kapandı. 5 Aralık'ta değişti (soru 16): Spider'da
+  "Otomatik çöz" var, yalnız oyun çözümü bulursa (1.3).
 - **Kart köşesindeki harfler:** dile göre değişsin mi (öneri: değişir). İskelette iki dilde de
   A, J, Q, K; harfler metin dosyasında, karar gelince yalnız orası değişir. 5. pakette de böyle
   kaldı (Türkçe harfler belgede yazılı değil). Değişirse hangi harfler: [Kemal].
@@ -1095,11 +1128,15 @@ Açık kalanlar sayı ya da seçim; web denemesinde ve ilgili paket gelince soru
    dağıtır, şu anki davranış kalır (Kemal 15 Kasım).
 15. Kart oyunu: Spider'da da "Bitir" düğmesi olsun mu? **Cevaplandı:** olmasın; önerilen hâl
    kalıcı (Kemal 15 Kasım).
-16. Kart oyunu: Spider'da da "Otomatik çöz" olsun mu (Kemal 5 Aralık: "çözüm artık kesinse")? Neden:
+16. Kart oyunu: Spider'da da "Otomatik çöz" olsun mu (Kemal 5 Aralık: "çözüm artık kesinse")?
+   **Cevaplandı** (Kemal 5 Aralık: "Hayır, çözüm kesine yakınsa konsun"): oyun çözümü bulursa düğme çıkar
+   (1.3). Soru şuydu:
    Spider'da bütün kartlar dağıtılmış ve açık olsa da el kilitlenebilir; düğme ancak oyun çözümü önceden
    bulursa çıkabilir. Adaylar: Spider'da yok, 15 Kasım kararı kalır (önerilen, şu anki) · oyun son
    hâlde çözümü arasın, bulursa düğme çıksın (daha büyük iş, ayrı PR).
-17. Kart oyunu: Klasik 1 kart çekmede deste bitmeden de "Otomatik çöz" çıksın mı? Neden: 1 kart çekmede
+17. Kart oyunu: Klasik 1 kart çekmede deste bitmeden de "Otomatik çöz" çıksın mı? **Cevaplandı** (Kemal
+   5 Aralık: "Evet, erken çıksın"): 1 kart çekmede sütunlar açılınca çıkar; 3 kart çekmede eski koşul (1.3).
+   Soru şuydu: 1 kart çekmede
    sütunlardaki bütün kartlar açıksa deste dolu olsa da el her zaman çözülür (her kart sırayla gelir); 3
    kart çekmede bu kesin değil. Adaylar: hayır, deste ve açılanlar bitince (önerilen, şu anki; Kemal'in
    "tüm kartlar dağıtılmış ve açıksa" sözü) · evet, 1 kart çekmede deste dolu iken de.

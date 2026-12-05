@@ -36,6 +36,14 @@
         "cozum": { "ad": "Otomatik çözde iki kart arası", "deger": 90, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: 'hızlandırılmış şekilde otomatik bitirsin'). 52 kartın hepsi kalmışsa yaklaşık 4,8 saniye; masaya dokununca hemen biter." }
       }
     },
+    "otomatikCoz": {
+      "ad": "Spider'da otomatik çöz",
+      "aciklama": "Kemal, 5 Aralık: 'çözüm kesine yakınsa konsun'. Deste bitmiş ve bütün kartlar açıkken oyun o masada kazanan bir hamle dizisi arar; bulursa 'Otomatik çöz' düğmesi çıkar. Arama sınırlı: iki sınırdan hangisi önce dolarsa arama durur, düğme çıkmaz. Sınır büyüdükçe daha çok masada düğme çıkar ama telefon kısa süre daha uzun bekleyebilir.",
+      "ayarlar": {
+        "spiderAramaSiniri": { "ad": "En çok kaç masa durumuna bakılır", "deger": 5000, "birim": "durum", "not": "DENEME, Kemal ayarlar. Bilgisayarda 5000 durum yaklaşık 0,1-0,15 saniye; telefonda denenmedi." },
+        "spiderAramaSuresi": { "ad": "Aramanın en uzun süresi", "deger": 150, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar. Yavaş telefonda arama bu sürede kesilir; o masada düğme çıkmaz." }
+      }
+    },
     "etkinlik": {
       "ad": "Kulüp etkinliği",
       "aciklama": "Kart arkası açan süreli etkinlik (Kemal, 1 Aralık; belge 8.2). Izgara 4×5 = 20 kare (Kemal); kolay + orta + zor toplamı 20 olmalı. Zorluk ↔ oyun (Kemal, 1 Aralık): kolay Spider 1 renk ya da klasik 1 kart, orta Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart. İlk etkinlik oyuncu oyunu ilk açtığında başlar (DENEME kuralı, Kemal onaylamadı).",

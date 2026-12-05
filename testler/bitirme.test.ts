@@ -20,12 +20,13 @@ test('Bitirme: bütün kartlar açık, deste ve açılanlar boşken olur', () =>
   assert.equal(klondike.bitirilebilirMi(ornek()), true);
 });
 
-test('Bitirme: kapalı kart, deste ya da açılan kart varken olmaz', () => {
+test('Bitirme: kapalı kart varken olmaz; 3 kart çekmede deste ya da açılan kart varken de olmaz', () => {
   const kapali = ornek();
   kapali.sutunlar[2] = [k('karo', 13, false)];
   assert.equal(klondike.bitirilebilirMi(kapali), false);
-  assert.equal(klondike.bitirilebilirMi({ ...ornek(), deste: [k('sinek', 1, false)] }), false);
-  assert.equal(klondike.bitirilebilirMi({ ...ornek(), acilan: [k('sinek', 1)] }), false);
+  assert.equal(klondike.bitirilebilirMi({ ...kapali, cekme: 3 }), false);
+  assert.equal(klondike.bitirilebilirMi({ ...ornek(), cekme: 3, deste: [k('sinek', 1, false)] }), false);
+  assert.equal(klondike.bitirilebilirMi({ ...ornek(), cekme: 3, acilan: [k('sinek', 1)] }), false);
   assert.deepEqual(klondike.bitirmeAdimlari(kapali), []);
 });
 
@@ -86,4 +87,80 @@ test('Otomatik çöz: kurala uygun her bitiş masasında el kazanılır (rastgel
     assert.equal(klondike.kazandiMi(adimlar[adimlar.length - 1]), true);
   }
   assert.ok(denenen > 200, `${denenen}`);
+});
+
+// Kemal, 5 Aralık (soru 17: "Evet, erken çıksın"): 1 kart çekmede sütunlardaki bütün kartlar açık olduğu
+// anda, deste ve açılan kartlar dolu olsa da otomatik çöz çıkar; desteyi de kendisi oynayıp eli bitirir.
+test('Otomatik çöz (1 kart çekme): deste ve açılanlar doluyken de çıkar, desteyi oynayıp eli bitirir', () => {
+  // Temelde maça 9, kupa 9, karo 10, sinek 10 (ornek'ten iki kart eksik); kalanlar sütunda ve destede
+  const m0 = masa([[k('kupa', 13), k('maca', 12)], [k('maca', 13), k('kupa', 12)], [k('karo', 13)], [k('sinek', 13)]], {
+    temeller: temeller({ maca: 9, kupa: 9, karo: 10, sinek: 10 }),
+    deste: [k('maca', 11, false), k('karo', 12, false), k('kupa', 10, false), k('sinek', 11, false)],
+    acilan: [k('kupa', 11), k('maca', 10), k('karo', 11), k('sinek', 12)],
+  });
+  assert.equal(klondike.bitirilebilirMi(m0), true);
+  assert.equal(klondike.bitirilebilirMi({ ...m0, cekme: 3 }), false); // 3 kart çekmede eski koşul
+  const adimlar = klondike.bitirmeAdimlari(m0);
+  const son = adimlar[adimlar.length - 1];
+  assert.equal(klondike.kazandiMi(son), true);
+  assert.equal(son.hamle, m0.hamle + adimlar.length);
+  assert.ok(adimlar.slice(0, -1).every((a) => !klondike.kazandiMi(a)));
+  // Her adım ya bir kart temele gider ya da desteden çekilir / deste döner
+  const temelde = (x: klondike.KlondikeMasasi) => x.temeller.reduce((t, y) => t + y.length, 0);
+  let once = m0;
+  for (const a of adimlar) {
+    const fark = temelde(a) - temelde(once);
+    if (fark === 0) assert.deepEqual(a, klondike.cek(once));
+    else assert.equal(fark, 1);
+    once = a;
+  }
+  // Ekranda yalnız temele giden adımlar beklenir: kalan kart sayısı kadar, sonuncusu kazanılmış el
+  const gorunen = klondike.temeleGidenAdimlar(m0, adimlar);
+  assert.equal(gorunen.length, 52 - 38);
+  assert.equal(gorunen[gorunen.length - 1], son);
+});
+
+test('Otomatik çöz (1 kart çekme): sütunları açık rastgele 2000 masada deste doluyken de el kazanılır', () => {
+  let tohum = 777;
+  const rastgele = () => ((tohum = (tohum * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const kirmizi = (t: Takim) => t === 'kupa' || t === 'karo';
+  let denenen = 0;
+  let desteli = 0;
+  for (let n = 0; n < 2000; n++) {
+    const ust = {} as Record<Takim, number>;
+    for (const t of klondike.TEMEL_TAKIMLARI) ust[t] = Math.floor(rastgele() * 14);
+    const kalan: Kart[] = [];
+    for (const t of klondike.TEMEL_TAKIMLARI) for (let d = ust[t] + 1; d <= 13; d++) kalan.push(k(t, d));
+    if (kalan.length === 0) continue;
+    // Kalanların bir kısmı deste ve açılanlara (karışık sırayla), gerisi sütunlara (kurala uygun, açık)
+    const karisik = [...kalan].sort(() => rastgele() - 0.5);
+    const desteSayisi = Math.floor(rastgele() * Math.min(24, karisik.length + 1));
+    const desteyeGiden = karisik.slice(0, desteSayisi);
+    const sutunaGiden = karisik.slice(desteSayisi).sort((a, b) => b.deger - a.deger || (rastgele() < 0.5 ? -1 : 1));
+    const sutunlar: Kart[][] = Array.from({ length: 7 }, () => []);
+    let olmadi = false;
+    for (const kart of sutunaGiden) {
+      const uyan = sutunlar.filter((s) => {
+        const u = s[s.length - 1];
+        return u ? u.deger === kart.deger + 1 && kirmizi(u.takim) !== kirmizi(kart.takim) : true;
+      });
+      if (uyan.length === 0) {
+        olmadi = true;
+        break;
+      }
+      uyan[Math.floor(rastgele() * uyan.length)].push(kart);
+    }
+    if (olmadi) continue;
+    const ayrim = Math.floor(rastgele() * (desteyeGiden.length + 1));
+    const deste = desteyeGiden.slice(0, ayrim).map((x) => ({ ...x, acik: false }));
+    const acilan = desteyeGiden.slice(ayrim).map((x) => ({ ...x, acik: true }));
+    denenen++;
+    if (deste.length + acilan.length > 0) desteli++;
+    const m0 = masa(sutunlar, { temeller: temeller(ust), deste, acilan, cekme: 1 });
+    assert.equal(klondike.bitirilebilirMi(m0), true);
+    const adimlar = klondike.bitirmeAdimlari(m0);
+    assert.ok(adimlar.length >= kalan.length, `masa ${n}: çözüm bulunamadı`);
+    assert.equal(klondike.kazandiMi(adimlar[adimlar.length - 1]), true);
+  }
+  assert.ok(denenen > 200 && desteli > 200, `${denenen} / ${desteli}`);
 });

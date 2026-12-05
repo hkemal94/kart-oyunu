@@ -280,38 +280,55 @@ export function koyulasacakKartlar(masa: KlondikeMasasi): Set<string> {
 // testler/bitirme.test.ts. Oyun bunu kendisi başlatmaz: masada "Otomatik çöz" düğmesi çıkar (5 Aralık öncesi "Bitir"), basınca kartlar
 // birer birer temellere gider.
 
-// Bitirilebilir mi: el bitmemiş, deste ve açılan kartlar boş, sütunlardaki bütün kartlar açık. Bu
-// durumda el her zaman biter: sütunlardaki açık kartlar sıralı olduğu için kalan en küçük kart hep
-// bir sütunun en üstündedir ve kendi temeline gider.
+// Bitirilebilir mi: el bitmemiş ve sütunlardaki bütün kartlar açık; 3 kart çekmede ayrıca deste ve
+// açılan kartlar boş. Bu durumda el her zaman biter: sütunlardaki açık kartlar büyükten küçüğe dizili
+// olduğu için temele sırası gelen kartların en küçüğü ya bir sütunun en üstündedir ya da destede /
+// açılanlardadır (üstündeki her kart ondan küçük olurdu, o kartın takımında daha küçük bir kart sırada
+// olurdu). 1 kart çekmede deste döne döne her kartı tek tek açtığı için o kart mutlaka gelir (Kemal,
+// 5 Aralık, soru 17: "Evet, erken çıksın"). 3 kart çekmede bu kesin değil (kart üçlünün altında kalabilir).
+// Bu, destenin sınırsız dönmesine dayanır (belge 7: dönüş sınırı açık soru); sınır gelirse yeniden bakılır.
 export function bitirilebilirMi(masa: KlondikeMasasi): boolean {
-  return (
-    !kazandiMi(masa) &&
-    masa.deste.length === 0 &&
-    masa.acilan.length === 0 &&
-    masa.sutunlar.every((s) => s.every((k) => k.acik))
-  );
+  if (kazandiMi(masa) || !masa.sutunlar.every((s) => s.every((k) => k.acik))) return false;
+  return masa.cekme === 1 || (masa.deste.length === 0 && masa.acilan.length === 0);
 }
 
-// Bitirmenin adımları: her adımda değeri en küçük olan üst kart (eşitse soldaki sütun) temele gider.
-// Her adım bir hamle sayılır (elle bitirmekle aynı puan). Dizinin son masası kazanılmış eldir.
-// Bitirilemiyorsa boş liste.
+// Bitirmenin adımları: her adımda temele gidebilen en küçük kart gider (sütunların ve açılanların en
+// üstündekiler; eşitse soldaki sütun, açılan kart en sonda); gidebilen kart yoksa desteden bir kart
+// çekilir (deste bitince açılanlar geri döner). Her adım bir hamle sayılır (elle bitirmekle aynı puan).
+// Dizinin son masası kazanılmış eldir. Bitirilemiyorsa boş liste.
 export function bitirmeAdimlari(masa: KlondikeMasasi): KlondikeMasasi[] {
   if (!bitirilebilirMi(masa)) return [];
   const adimlar: KlondikeMasasi[] = [];
   let simdiki = masa;
+  // Güvenlik sınırı: her kart için desteyi bir kez baştan sona dolaşmaktan fazlası gerekmez
+  const enCok = KLONDIKE_KART_SAYISI * (masa.deste.length + masa.acilan.length + 2) + KLONDIKE_KART_SAYISI;
+  const siradaMi = (k: Kart | undefined) => !!k && k.deger === simdiki.temeller[temelNo(k.takim)].length + 1;
   while (!kazandiMi(simdiki)) {
-    let no = -1;
+    if (adimlar.length > enCok) return []; // olmaması gerekir; olursa hiç başlamaz
+    let yer: Yer | null = null;
+    let enKucuk = Infinity;
     for (let c = 0; c < simdiki.sutunlar.length; c++) {
       const s = simdiki.sutunlar[c];
       const ust = s[s.length - 1];
-      if (!ust || ust.deger !== simdiki.temeller[temelNo(ust.takim)].length + 1) continue;
-      if (no < 0 || ust.deger < simdiki.sutunlar[no][simdiki.sutunlar[no].length - 1].deger) no = c;
+      if (siradaMi(ust) && ust.deger < enKucuk) {
+        yer = { tur: 'sutun', no: c, sira: s.length - 1 };
+        enKucuk = ust.deger;
+      }
     }
-    if (no < 0) return []; // olmaması gerekir; olursa hiç başlamaz
-    const yeni = tasi(simdiki, { tur: 'sutun', no, sira: simdiki.sutunlar[no].length - 1 }, { tur: 'temel' });
+    const acilanUst = simdiki.acilan[simdiki.acilan.length - 1];
+    if (siradaMi(acilanUst) && acilanUst.deger < enKucuk) yer = { tur: 'acilan' };
+    const yeni = yer ? tasi(simdiki, yer, { tur: 'temel' }) : cek(simdiki);
     if (!yeni) return [];
     adimlar.push(yeni);
     simdiki = yeni;
   }
   return adimlar;
+}
+
+// Ekranda gösterilecek bitirme adımları: yalnız bir kartın temele gittiği masalar (desteden çekmeler
+// aradaki adımlarda kalır, ekranda ayrıca beklenmez). Böylece 1 kart çekmede deste uzunken de otomatik
+// çöz kart başına bir adımda biter; hamle sayısı çekmeleri de sayar (son masa aynı).
+export function temeleGidenAdimlar(masa: KlondikeMasasi, adimlar: KlondikeMasasi[]): KlondikeMasasi[] {
+  const temelde = (m: KlondikeMasasi) => m.temeller.reduce((t, y) => t + y.length, 0);
+  return adimlar.filter((a, i) => temelde(a) > temelde(i === 0 ? masa : adimlar[i - 1]));
 }
