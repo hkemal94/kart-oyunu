@@ -31,8 +31,8 @@ En yeni üstte.
   (4.3). (3) **Kazanma hareketi:** yelpaze, akış, damga, hareket yok (4.3). Açılma yolu DENEME: çuha kulüp etkinliği 1, taş
   etkinlik 3, akış etkinlik 2; ahşap ve damga 1. büyük pul, keten 2. büyük pul; yelpaze, düz ve "hareket yok" baştan açık.
   Gizli deneme anahtarı açıkken bunların hepsi açık (etkinlik arkaları yine etkinlikle). Yeni ödül türü değil: var olan iki
-  kapı bir kozmetik daha açar. (4) **Onaylı kart arkaları:** ajans kayıtlarında oyunda olmayan, Kemal'in onayı kesin yazılmış
-  bir kart arkası bulunmadı; oyuna yeni arka eklenmedi (onaylı tek arka Sürek destesinin iki seti, 24 Kasım'dan beri oyunda).
+  kapı bir kozmetik daha açar. (4) **Onaylı kart arkaları** (Kemal: "Canva masasındaki seçtiklerim"): Sürek destesinin 24
+  Kasım'da seçilen 15 deseni × 5 rengi oyuna girdi (4.1).
 - **5 Aralık (Kemal'in iki cevabı; öneri `ajans/otomatik-coz-spider`):** (1) **Soru 16, Spider'da Otomatik
   çöz:** Kemal: "Hayır, çözüm kesine yakınsa konsun". 15 Kasım'daki "Spider'da Bitir olmasın" kararı bununla
   değişti. Spider'da deste bitmiş ve bütün kartlar açıkken oyun o masada kazanan bir hamle dizisi arar; bulursa
@@ -666,6 +666,14 @@ birden çok deste seçilebilir; biri Kems'in satacağı fiziksel deste.
   olsun"): ince dikey şerit, ortada krem oval içinde siyah Kangal. Klasik iskambildeki iki deste gibi
   iki set: 1. set lacivert-kiremit, 2. set ege-kırmızı. Spider iki seti birlikte, klasik solitaire
   yalnız 1. seti kullanır. Oyuncu set seçmez; set kartın kendisinden gelir.
+- **Desen ve renk seçimi** (Kemal, 5 Aralık: "Canva masasındaki seçtiklerim" oyuna girsin): Canva masasındaki "Bütün kart
+  arkaları · Sürek V3 (devam)" sayfalarında 24 Kasım'da seçilen 15 desen (V3 sade şerit; D2, D3, D6, D7 şerit düzenleri;
+  E1 çapraz kulüp şeridi, E2 dama, E3 harlequin, E4 tavla, E5 Ege meander bordür, E6 ekose, E7 güneş ışını, E8 bandana,
+  E9 dalga, E10 çini karo) × 5 renk (lacivert-kiremit, yeşil-bal, ege-kırmızı, kestane-safran, lacivert-mercan; V3'ün
+  lacivert-mercanı yok). Özelleştirme → Kartın arkası'nda Sürek seçiliyken desen ve renk seçilir; hepsi açık, varsayılan
+  V3 lacivert-kiremit. Spider'ın 2. seti aynı desen, eş renk (DENEME): lacivert-kiremit ↔ ege-kırmızı, yeşil-bal ↔
+  kestane-safran, lacivert-mercan → ege-kırmızı. Kodlar ve betimler Canva sayfasındaki gibi; ad değil. Sayfadaki not:
+  "taslak; baskıya girmeden onaylanacak" (fiziksel deste için).
 - **Renkler:** kulüp paleti bu deste için esner, daha renkli ve şovlu (Kemal).
 - **Oyundaki yeri:** fiziksel destenin oyundaki eşi; oyun destenin vitrini olur. **Ücretsiz ve
   varsayılan deste** (Kemal, 14 Kasım): oyuncu oyunu ilk açtığında bu desteyle oynar.

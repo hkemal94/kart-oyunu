@@ -182,3 +182,16 @@ test('kazanma hareketi: varsayılan yelpaze; seçilen saklanır, bilinmeyen yelp
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ kazanma: 'havai-fisek' }));
   assert.equal(ayarlariOku(depo).kazanma, 'yelpaze');
 });
+
+test('Sürek deseni ve rengi: varsayılan V3 lacivert-kiremit; olmayan hücre desenin ilk rengine döner (5 Aralık)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.surekDesen, 'v3');
+  assert.equal(VARSAYILAN_AYARLAR.surekRenk, 'lacivert-kiremit');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, surekDesen: 'e3', surekRenk: 'yesil-bal' });
+  assert.equal(ayarlariOku(depo).surekDesen, 'e3');
+  assert.equal(ayarlariOku(depo).surekRenk, 'yesil-bal');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ surekDesen: 'v3', surekRenk: 'lacivert-mercan' }));
+  assert.equal(ayarlariOku(depo).surekRenk, 'lacivert-kiremit');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ surekDesen: 'z9', surekRenk: 'mor' }));
+  assert.equal(ayarlariOku(depo).surekDesen, 'v3');
+});

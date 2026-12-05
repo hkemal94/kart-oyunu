@@ -610,3 +610,11 @@ button:disabled { cursor: default; }
 .ozel-hareket { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 72px; border-radius: 8px; background: var(--masa, var(--lacivert)); background-image: var(--masa-doku, none); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(243, 239, 232, 0.25); }
 .ozel-hareket .kazanma { top: 4px; }
 .ozel-hareket-yok { width: 22px; height: 31px; border-radius: 3px; border: 1px dashed rgba(243, 239, 232, 0.5); }
+
+/* Sürek destesinin deseni ve rengi (5 Aralık): beş sütunlu sıkı ızgara, küçük kart, altında kod ve betim */
+.ozel-izgara.surek-izgara { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.surek-izgara .ozel-secenek { min-width: 0; gap: 3px; padding: 7px 2px 6px; border-radius: 10px; }
+.surek-izgara .ozel-ad { font-size: 11px; line-height: 1; }
+.ozel-betim { font-size: 9px; line-height: 1.15; text-align: center; opacity: 0.8; overflow-wrap: anywhere; }
+.surek-izgara .ozel-isaret { right: 3px; top: 3px; width: 15px; height: 15px; }
+.ozel-not { margin: -4px 0 0; font-size: 11px; opacity: 0.7; }

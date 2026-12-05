@@ -3,9 +3,9 @@ import { HAREKET } from './hareket';
 import { m, type MetinAnahtari } from '../metinler';
 import { etkinlikNo, type Deste, type KartOnu } from '../oyun/oyuncuAyarlari';
 import { EtkinlikArkasi } from './etkinlikArkalari';
-import { KIRMIZI_TAKIMLAR, TAKIM_SIMGESI, kartSeti, type Kart, type KartSeti } from './kart';
-import surekArka1 from '../assets/surek-arka-1.webp';
-import surekArka2 from '../assets/surek-arka-2.webp';
+import { KIRMIZI_TAKIMLAR, TAKIM_SIMGESI, kartSeti, type Kart } from './kart';
+import { surekArkaAdresi } from './surekArkalari';
+import { ikinciRenk, VARSAYILAN_DESEN, VARSAYILAN_RENK, type SurekDesen, type SurekRenk } from '../oyun/surekDesenleri';
 
 // Kod ile çizilen yer tutucu kart (yol haritası, 1. paket; belge 4.2 sade deste).
 // Köşede büyük değer ve takım simgesi; kırmızı ve siyah. Sade destenin arka yüzü düz renk.
@@ -13,7 +13,12 @@ import surekArka2 from '../assets/surek-arka-2.webp';
 // otomatik ata, farklı renklerde aynı desende olsun"): 1. set lacivert-kiremit, 2. set
 // ege-kırmızı. Ön yüz şimdilik iki destede de sade. Görseller gelince yalnız bu dosya değişir.
 
-const SUREK_ARKA: Record<KartSeti, string> = { 1: surekArka1, 2: surekArka2 };
+// Sürek destesinin deseni ve rengi (5 Aralık; Özelleştirme → Kartın arkası): 1. set seçilen renk, 2. set aynı
+// desenin eş rengi (src/oyun/surekDesenleri.ts → ikinciRenk). Açılışta ve seçim değişince ayarlanır.
+let surek: { desen: SurekDesen; renk: SurekRenk } = { desen: VARSAYILAN_DESEN, renk: VARSAYILAN_RENK };
+export function surekSec(desen: SurekDesen, renk: SurekRenk): void {
+  surek = { desen, renk };
+}
 
 // Seçili deste: açılışta Uygulama ayarlardan belirler; ayarlardan değişince desteSec çağrılır ve
 // ekran yeniden çizilir (dil gibi; src/metinler).
@@ -47,6 +52,7 @@ interface Ozellik {
   sinif?: string;
   arka?: Deste; // verilirse arka yüz seçili desteden değil bundan (Özelleştirme önizlemesi)
   on?: KartOnu; // verilirse ön yüz seçili çeşitten değil bundan (Özelleştirme önizlemesi)
+  surekSecimi?: { desen: SurekDesen; renk: SurekRenk }; // verilirse Sürek arkası bundan (Özelleştirme önizlemesi)
   cevir?: boolean; // masada: kapalıyken açılan kart kendi ekseninde döner (aşağıda)
 }
 
@@ -76,7 +82,7 @@ function useCevirme(acik: boolean, cevir: boolean): Evre {
   return evre;
 }
 
-export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif: ekSinif, arka, on: onSecim, cevir = false }: Ozellik) {
+export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif: ekSinif, arka, on: onSecim, surekSecimi, cevir = false }: Ozellik) {
   const evre = useCevirme(kart.acik, cevir);
   const kutu: CSSProperties = {
     width: genislik,
@@ -92,10 +98,12 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
     if (etkinlik !== null) return <EtkinlikArkasi no={etkinlik} sinif={sinif} stil={kutu} />;
     if ((arka ?? deste) === 'surek') {
       const set = kartSeti(kart.id);
+      const sk = surekSecimi ?? surek;
+      const adres = surekArkaAdresi(sk.desen, set === 1 ? sk.renk : ikinciRenk(sk.desen, sk.renk));
       return (
         <div
           className={`kart arka surek set-${set} ${sinif ?? ''}`}
-          style={{ ...kutu, backgroundImage: `url(${SUREK_ARKA[set]})` }}
+          style={{ ...kutu, backgroundImage: `url(${adres})` }}
           aria-label={m('kart.kapali')}
         />
       );

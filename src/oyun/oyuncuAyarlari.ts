@@ -1,6 +1,8 @@
 // Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): ses, mahalle sesi, titreşim, sol el
 // düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi, masa dokusu, kartın önü, kazanma hareketi. Telefonun tarayıcısında saklanır.
-// Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya hiçbir şey içe almaz.
+// Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya yalnız Sürek desenlerinin listesini içe alır.
+
+import { gecerliRenk, surekDesenMi, surekRenkMi, VARSAYILAN_DESEN, VARSAYILAN_RENK, type SurekDesen, type SurekRenk } from './surekDesenleri.ts';
 
 export type Dil = 'tr' | 'en';
 export const DILLER: Dil[] = ['tr', 'en'];
@@ -68,6 +70,8 @@ export interface OyuncuAyarlari {
   on: KartOnu; // kartın ön yüzü (5 Aralık)
   doku: MasaDokusu; // masanın dokusu (5 Aralık)
   kazanma: KazanmaHareketi; // el kazanılınca oynayan hareket (5 Aralık)
+  surekDesen: SurekDesen; // Sürek destesinin arka deseni (5 Aralık; Kemal'in 24 Kasım seçimi)
+  surekRenk: SurekRenk; // Sürek destesinin rengi; 2. set aynı desenin eş rengi
 }
 
 // Varsayılanlar (öneri): sesler açık, sağ el, sayaçlar ve puan görünür. Oynanamayan kartları
@@ -86,6 +90,8 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   on: 'sade',
   doku: 'duz',
   kazanma: 'yelpaze',
+  surekDesen: VARSAYILAN_DESEN,
+  surekRenk: VARSAYILAN_RENK,
 };
 
 export interface Depo {
@@ -118,10 +124,17 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
       on: kartOnuMu(v.on) ? v.on : VARSAYILAN_AYARLAR.on,
       doku: dokuMu(v.doku) ? v.doku : VARSAYILAN_AYARLAR.doku,
       kazanma: kazanmaMi(v.kazanma) ? v.kazanma : VARSAYILAN_AYARLAR.kazanma,
+      ...surekOku(v.surekDesen, v.surekRenk),
     };
   } catch {
     return { ...VARSAYILAN_AYARLAR };
   }
+}
+
+// Sürek deseni ve rengi: bilinmeyen desen varsayılana, o desende olmayan renk desenin ilk rengine döner
+function surekOku(d: unknown, r: unknown): { surekDesen: SurekDesen; surekRenk: SurekRenk } {
+  const desen = surekDesenMi(d) ? d : VARSAYILAN_DESEN;
+  return { surekDesen: desen, surekRenk: gecerliRenk(desen, surekRenkMi(r) ? r : VARSAYILAN_RENK) };
 }
 
 export function ayarlariYaz(depo: Depo, a: OyuncuAyarlari): void {

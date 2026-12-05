@@ -17,8 +17,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   **Doku**: Düz, Çuha, Ahşap, Taş, Keten; kodla çizilir. (3) Yeni sekme **Kazanınca**: el kazanılınca oyun sonundan önce kısa
   hareket; Yelpaze (varsayılan), Akış, Damga, Hareket yok; dokununca geçer, "hareketi azalt" açıksa oynamaz. Açılma (DENEME):
   çuha etkinlik 1, akış etkinlik 2, taş etkinlik 3; ahşap ve damga 1. büyük pul, keten 2. büyük pul; deneme anahtarıyla hepsi
-  açık. (4) Onaylı kart arkaları: kayıtlarda oyunda olmayan, onayı kesin bir arka bulunmadı; yeni arka eklenmedi. Belge 4.2,
-  4.3. Denendi: `npm test` (162 test) ve `npm run build` temiz; bot tarayıcıda 390 × 844'te ekranlar, üç hareket ve "hareketi
+  açık. (4) Onaylı kart arkaları (Kemal: "Canva masasındaki seçtiklerim"): Kartın arkası'nda Sürek seçiliyken **desen**
+  (15: V3, D2, D3, D6, D7, E1–E10) ve **renk** (5) seçimi; 74 görsel, hepsi açık; Spider'ın 2. seti aynı desen, eş renk
+  (DENEME). Belge 4.1, 4.2, 4.3. Denendi: `npm test` (166 test) ve `npm run build` temiz; bot tarayıcıda 390 × 844'te ekranlar, üç hareket ve "hareketi
   azalt" (`docs/ekran-goruntuleri/kozm-*.png`). Gerçek telefonda denenmedi.
 - 5 Aralık 2026 (öneri, `ajans/deneme-anahtari`; Kemal, telefon haftası): **gizli deneme anahtarı.** Ayarlar'ın altında
   yeni "Sürüm · Deneme sürümü" satırı; 7 kez art arda dokununca küçük "Deneme kodu" penceresi (Vazgeç · Aç; yanlışta "Kod
@@ -567,7 +568,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - Arka yüz, 52 ön yüz ve 2 joker; merch destesiyle aynı tasarım (belge 4.1). Oyuna girince
   varsayılan deste olur.
 - Yapılan (24 Kasım): arka yüz, iki set iki renkte aynı desen (1. set lacivert-kiremit, 2. set
-  ege-kırmızı; Kemal: "iki desteyi otomatik ata"). Görseller `src/assets/surek-arka-*.webp`; kartın
+  ege-kırmızı; Kemal: "iki desteyi otomatik ata"). Görseller `src/assets/surek/` (5 Aralık'tan beri; eski adı `surek-arka-*.webp`); kartın
   hangi setten olduğu `src/kart/kart.ts` → `kartSeti`. Ayarlarda deste seçimi açıldı, varsayılan
   Sürek Kulübü destesi.
 - Bu adımda yok: ön yüzler ve jokerler (çizim stili Kemal'de).
@@ -586,8 +587,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 ### 17. Kozmetikler (Kemal, 5 Aralık) · öneri (`ajans/kozmetik`)
 
 - Dört renkli ve iri köşeli sade ön yüz; masa dokuları; kazanma hareketi; açılma yolları DENEME (belge 4.2, 4.3).
-- Sona kalan: dokuların ve hareketlerin açılma yolunu, dört renkli destenin mavi ve yeşilini Kemal onaylar; onaylı
-  kart arkası görselleri geldikçe 10. paket yolundan girer.
+- Sürek destesinin 15 desen × 5 renk arka yüzü (Kemal'in 24 Kasım seçimi), Kartın arkası'nda desen ve renk seçimi.
+- Sona kalan: dokuların ve hareketlerin açılma yolunu, dört renkli destenin mavi ve yeşilini, Spider'ın eş renklerini
+  Kemal onaylar. Görseller Canva sayfasının resminden kırpıldı; kodu bulunamadığı için yüksek çözünürlüklü yeniden
+  üretilmedi.
 
 ### Sonra: telefon uygulaması
 
