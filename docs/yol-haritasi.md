@@ -545,6 +545,13 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Bitenler
 
+- 9. Kulüp etkinliği: 20 karelik ızgara, kazanılan el kare açar, ızgara bitince kart arkası açılır
+  (`ajans/kulup-etkinligi`; birleşti #36, 1 Aralık 2026); kare dağılımı ve zorluk düzeltmesi
+  (`ajans/etkinlik-duzeltme`; birleşti #37, 1 Aralık 2026).
+- Kazanılmamış pulda kenar ve kâğıt net, yalnız resim soluk; pul kazanılınca bir kez sakin açılış
+  (`ajans/pul-gorunum-animasyon`; birleşti #35, 1 Aralık 2026).
+- Uygulama ikonu: tarayıcı sekmesinde ve "Ana ekrana ekle"de Kemal'in onayladığı yeşil çuha ikonu
+  (`ajans/uygulama-ikonu`; birleşti #27, 30 Kasım 2026).
 - Takvimin başında ayın pulu, yuvarlak günler, tek satır oyun seçimi; ana ekranda simgeli kartlar ve
   başparmak hizasında düğmeler; pulların altında ay adı ve ilerleme (`ajans/takvim-ana-ekran`; birleşti #33, 1 Aralık 2026).
 - Ana ekranın üstündeki boşluk kalktı; açılışa kulüp izi konmayacak (`ajans/ana-ekran-ust-bosluk`; birleşti #32, 1 Aralık 2026).
