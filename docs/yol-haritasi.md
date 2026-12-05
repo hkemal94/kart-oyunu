@@ -261,7 +261,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   değilse test düşer. Zorluk Kemal'in seçtiği gibi: klasik 3 kart ortadan zora geçti (orta yalnız
   Spider 2 renk); kare seçiminde ve (i) "Nasıl çalışır"daki renk listesinde oyun karşılığı yazar. İki
   kat gösterimi A kesinleşti. Gerçek telefonda denenmedi.
-- 5 Aralık 2026 (öneri; `ajans/kart-acilisi-otomatik-coz`; Kemal'in dört isteği): (1) **Kart açılışı:** kapalı
+- 5 Aralık 2026 (birleşti #39; `ajans/kart-acilisi-otomatik-coz`; Kemal'in dört isteği): (1) **Kart açılışı:** kapalı
   kart açılırken artık pat diye değil, kendi ekseninde dönerek açılır (önce arka yüz yana döner, sonra ön yüz
   gelir; 0,3 saniye, DENEME). Spider'da ve klasikte üstteki kart kalkınca, klasikte desteden çekilince de.
   Telefonda "hareketi azalt" açıksa dönmez, yumuşakça belirir. (2) **Otomatik çöz:** klasik solitaire'deki
@@ -275,6 +275,22 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   puan hizasında sağda, artık sayaçlara sıkışmıyor. Bilgisayarda 390x844 ve 360x640 boyutunda denendi;
   gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/kac-*`, `coz-*`, `masarenk-*`,
   `skor-*`.
+- 5 Aralık 2026 (öneri; `ajans/otomatik-coz-spider`; Kemal'in iki cevabı): (1) **Spider'da Otomatik çöz**
+  (soru 16, Kemal: "Hayır, çözüm kesine yakınsa konsun"): deste bitmiş ve bütün kartlar açıkken oyun o masada
+  kazanan bir hamle dizisi arar; bulursa masanın altında "Otomatik çöz" düğmesi çıkar, basınca bulunan dizi
+  izlenir hızda oynanır (iki hamle arası 0,09 saniye; tamamlanan sıra akarken bekler) ve el kazanılır.
+  Bulamazsa ya da arama sınırı dolarsa düğme çıkmaz. Arama sınırlı, telefon donmasın diye: en çok 5000 masa
+  durumu ve en çok 0,15 saniye (ikisi de DENEME, ayar dosyası `otomatikCoz`). Bilgisayarda 2-4 dizi kalmış
+  masaların çoğunda bulur; 6 dizi kalmış karışık masalarda çoğu zaman bulamaz (düğme çıkmaz). 15 Kasım'daki
+  "Spider'da Bitir olmasın" kararı bununla değişti. (2) **Klasik 1 kart çekmede erken çıkar** (soru 17, Kemal:
+  "Evet, erken çıksın"): sütunlardaki bütün kartlar açık olduğu anda, deste ve açılan kartlar dolu olsa da
+  düğme çıkar; basınca desteyi de kendisi çeker, kartlar birer birer temele gider (ekranda kart başına bir
+  adım; çekmeler de hamle sayılır). 3 kart çekmede eski koşul kalır (deste ve açılanlar bitince). Testler:
+  bulunan Spider çözümü oynanınca el kazanılır (elle kurulmuş masa ve 100'ü aşkın rastgele masa), çözümü
+  olmayan kilitli masada ve arama sınırı dolunca düğme çıkmaz; 1 kart çekmede deste doluyken rastgele
+  masalarda el kazanılır. Deneme yolları (yalnız geliştirmede): `?deneme=coz`, `?deneme=klasik-coz1`.
+  Bilgisayarda 390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
+  `docs/ekran-goruntuleri/cozs-*`.
 - Sırada: 10. paket (kart arkası görselleri; Kemal'in onayıyla tek tek).
 
 ## Paketler
@@ -383,7 +399,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   `testler/bitirme.test.ts`. Deneme yolu (yalnız geliştirmede): `?deneme=klasik-bitir`. Spider'da
   yok: tam diziler zaten kendiliğinden kalkıyor; Kemal 15 Kasım: Spider'da "Bitir" olmasın
   (belge 7, soru 15 kapandı). 5 Aralık (öneri, `ajans/kart-acilisi-otomatik-coz`): adı "Otomatik çöz",
-  iki kart arası kendi süresiyle (`hareket → cozum`, DENEME).
+  iki kart arası kendi süresiyle (`hareket → cozum`, DENEME). 5 Aralık (öneri, `ajans/otomatik-coz-spider`):
+  Spider'a da geldi, yalnız oyun çözümü bulursa (Kemal: "çözüm kesine yakınsa konsun"; soru 16 kapandı;
+  `src/kart/spiderCoz.ts`, testleri `testler/spiderCoz.test.ts`, arama sınırı `otomatikCoz`, DENEME);
+  klasik 1 kart çekmede sütunlar açılınca deste doluyken de çıkar (soru 17 kapandı).
 - **Bekliyor:** oyun sonu ekranında istatistik (öneri). Süre ve hamle sayacı
   2. pakette geldi; ayardan kapatma 5. pakette.
 - Neye bağlı: 2. ve 3. paket.

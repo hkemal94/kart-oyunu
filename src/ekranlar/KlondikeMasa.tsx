@@ -13,6 +13,7 @@ import { TAKIM_SIMGESI, type Kart } from '../kart/kart';
 import { DAGITIM_ADIMI, HAREKET } from '../kart/hareket';
 import {
   bitirmeAdimlari,
+  temeleGidenAdimlar,
   cek,
   cekmeDurumu,
   ciftDokunusHedefi,
@@ -63,7 +64,7 @@ import { klondikeOzeti } from '../kart/puan';
 // oynanamayan açık kartlar biraz koyu (ayardan kapanır; Kemal'in telefon yorumları, 15 Kasım).
 // Not: Spider 26 Kasım'dan beri farklı çalışır (yalnız sırası bozulan dizinin altındakiler koyu); klasik bu kuralda kalır.
 // Kendiliğinden bitirme (4. paket; Kemal, 15 Kasım): bütün kartlar açık, deste ve açılanlar boşken
-// masada "Otomatik çöz" düğmesi çıkar (5 Aralık'a kadar adı "Bitir"di; Kemal: "otomatik çöz butonu olsun,
+// (1 kart çekmede 5 Aralık'tan beri yalnız sütunlardaki kartlar açıkken; Kemal: "Evet, erken çıksın") masada "Otomatik çöz" düğmesi çıkar (5 Aralık'a kadar adı "Bitir"di; Kemal: "otomatik çöz butonu olsun,
 // hızlandırılmış şekilde otomatik bitirsin"); basınca kartlar en küçükten birer birer temellere kayar
 // (iki kart arası ayar dosyasında: hareket → cozum, DENEME). Bitirme tek geri al adımıdır; sürerken masaya
 // dokununca hemen biter. Bu durumda el her zaman kazanılır (src/kart/klondike.ts → bitirilebilirMi).
@@ -164,7 +165,9 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   // Kendiliğinden bitirmede sırası gelen masalar (her biri bir kart daha temelde); boşsa bitirme yok
   const [bitirme, setBitirme] = useState<KlondikeMasasi[]>([]);
   // Otomatik çözün adımları: düğme yalnız bu dizi gerçekten kazanılmış elde bitiyorsa çıkar (kesin çözüm)
-  const cozumAdimlari = useMemo(() => bitirmeAdimlari(masa), [masa]);
+  // 1 kart çekmede deste doluyken de çıkar (Kemal, 5 Aralık, soru 17); desteden çekmeler arada kalır,
+  // ekranda kart başına bir adım beklenir (temeleGidenAdimlar)
+  const cozumAdimlari = useMemo(() => temeleGidenAdimlar(masa, bitirmeAdimlari(masa)), [masa]);
 
   const kazandi = kazandiMi(masa);
   const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye);

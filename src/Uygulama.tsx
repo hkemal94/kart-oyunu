@@ -50,7 +50,7 @@ import { denemeMasasi, gunlukDenemesi, klondikeDenemesi, onayliPulDenemesi, pulD
 type Ekran = 'acilis' | 'sekmeler' | 'secim' | 'spider' | 'klasik' | 'etkinlik';
 
 // Yalnız geliştirmede: adres sonuna ?deneme=kazan, ?deneme=dizi, ?deneme=uzun, ?deneme=cift, ?deneme=klasik-kazan ya da
-// ?deneme=klasik-orta (ya da ?deneme=klasik-bitir: bitmeye yakın el, 4. paket) yazılınca hazır bir el doğrudan masada açılır (ekran görüntüsü ve elle
+// ?deneme=klasik-orta (ya da ?deneme=klasik-bitir: bitmeye yakın el, 4. paket; ?deneme=klasik-coz1 ve ?deneme=coz: otomatik çöz, 5 Aralık) yazılınca hazır bir el doğrudan masada açılır (ekran görüntüsü ve elle
 // deneme için). ?deneme=gunluk-kazan bugünün günlük eli olarak bir hamlede biten Spider'ı açar;
 // ?deneme=takvim takvime hazır yıldızlar koyar (8. paket); ?deneme=pullar pul koleksiyonu için
 // hazır yıldızlar koyar (Ben → Ödüller → Pul koleksiyonu); ?deneme=pullar-onayli görseli olan 12 pulun
@@ -71,8 +71,8 @@ function denemeOku() {
     return null;
   }
   if (tur === 'gunluk-kazan') return { oyun: 'spider' as const, gunluk: true, ...denemeMasasi('kazan') };
-  if (tur === 'kazan' || tur === 'dizi' || tur === 'uzun' || tur === 'cift') return { oyun: 'spider' as const, ...denemeMasasi(tur as DenemeTuru) };
-  if (tur === 'klasik-kazan' || tur === 'klasik-orta' || tur === 'klasik-bitir') {
+  if (tur === 'kazan' || tur === 'dizi' || tur === 'uzun' || tur === 'cift' || tur === 'coz') return { oyun: 'spider' as const, ...denemeMasasi(tur as DenemeTuru) };
+  if (tur === 'klasik-kazan' || tur === 'klasik-orta' || tur === 'klasik-bitir' || tur === 'klasik-coz1') {
     return { oyun: 'klasik' as const, ...klondikeDenemesi(tur as KlondikeDenemeTuru) };
   }
   return null;
