@@ -24,6 +24,15 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **5 Aralık (kozmetikler; Kemal'in cevapları, öneri `ajans/kozmetik`):** Kemal: kozmetik sırası "hepsi"; masa dokusu
+  ve kazanma hareketi "kulüp etkinlikleriyle ve çeyreğin büyük pulu kazanılınca" ("1, 2"); "olan arkaların onaylılarını da
+  yükle oyuna"; yeni oyun şimdilik yok. Yapılan: (1) **Kartın önü** dört seçenek: sade, dört renkli, iri köşeli, ikisi birden;
+  hepsi kodla çizilir, hepsi açık (4.2). (2) **Masa dokuları:** düz, çuha, ahşap, taş, keten; kodla çizilir, rengin üstüne biner
+  (4.3). (3) **Kazanma hareketi:** yelpaze, akış, damga, hareket yok (4.3). Açılma yolu DENEME: çuha kulüp etkinliği 1, taş
+  etkinlik 3, akış etkinlik 2; ahşap ve damga 1. büyük pul, keten 2. büyük pul; yelpaze, düz ve "hareket yok" baştan açık.
+  Gizli deneme anahtarı açıkken bunların hepsi açık (etkinlik arkaları yine etkinlikle). Yeni ödül türü değil: var olan iki
+  kapı bir kozmetik daha açar. (4) **Onaylı kart arkaları:** ajans kayıtlarında oyunda olmayan, Kemal'in onayı kesin yazılmış
+  bir kart arkası bulunmadı; oyuna yeni arka eklenmedi (onaylı tek arka Sürek destesinin iki seti, 24 Kasım'dan beri oyunda).
 - **5 Aralık (Kemal'in iki cevabı; öneri `ajans/otomatik-coz-spider`):** (1) **Soru 16, Spider'da Otomatik
   çöz:** Kemal: "Hayır, çözüm kesine yakınsa konsun". 15 Kasım'daki "Spider'da Bitir olmasın" kararı bununla
   değişti. Spider'da deste bitmiş ve bütün kartlar açıkken oyun o masada kazanan bir hamle dizisi arar; bulursa
@@ -670,7 +679,12 @@ birden çok deste seçilebilir; biri Kems'in satacağı fiziksel deste.
    okunaklısı. Sürek Kulübü destesinin çizimleri bitmeden de oyun bununla oynanabilir. Arka yüzünde
    yalnız minik bir kulüp ya da Kems izi olabilir (öneri).
 2. **Sade destenin dört renkli hâli:** her takım ayrı renk (ayarlarda seçenek); renk ayrımı zor
-   olan oyuncu için. Erişilebilirlik ayarı olduğu için kilitlenmez (öneri).
+   olan oyuncu için. Erişilebilirlik ayarı olduğu için kilitlenmez (öneri). **Oyunda (5 Aralık):**
+   Özelleştirme → Kartın önü'nde dört seçenek: Sade · Dört renkli · İri köşeli · Dört renkli, iri köşeli.
+   Dört renkli: maça siyah, kupa kırmızı, karo mavi, sinek yeşil (mavi ve yeşil DENEME, Kemal seçer; yeşil
+   Derin Çam Yeşili'nin koyusu, mavi kitte olmadığı için lacivertten ayrılan orta mavi). İri köşeli: köşedeki
+   değer ve simge yaklaşık %20 büyük, ortadaki simge biraz küçük (Spider'ın dar sütunları için). Hepsi açık.
+   Ön yüz ile arka yüz ayrı seçilir; Sürek destesinin resimli ön yüzleri gelince bu listeye satır olarak girer.
 3. **Paket desteler: 12 deste** (Kemal, 15 Kasım akşam):
    - **Mahalle desteleri (10):** Liman, İskele, Çiftlik, Merkez ve Stadyum için ikişer deste. Her
      mahallenin iki destesi bir seri.
@@ -692,6 +706,36 @@ birden çok deste seçilebilir; biri Kems'in satacağı fiziksel deste.
 şovlu renk ve illüstrasyon kartın gövdesinde (öneri, Sürek Kulübü destesi için de). Dikey ekranda
 kart küçük göründüğü için bu öneri öncekinden daha önemli. Kart köşesindeki harfler (papaz, kız,
 vale) Türkçe ve İngilizcede farklıdır; dile göre değişip değişmeyeceği açık (öneri: değişir).
+
+### 4.3 Masa dokuları ve kazanma hareketi (Kemal, 5 Aralık)
+
+Kemal'in cevabı: ikisi de "kulüp etkinlikleriyle ve çeyreğin büyük pulu kazanılınca" açılır. Yeni ödül türü
+değil (pul kuralı, 15 Kasım): aynı iki kapı (kulüp etkinliği ızgarası, çeyreğin büyük pulu) bir kozmetik daha açar.
+Hangisinin hangi kapıdan açıldığı **DENEME** (Kemal onaylamadı; `src/oyun/ozellestirme.ts`). Gizli deneme anahtarı
+açıkken hepsi açık. Kilitli seçeneğin altında açılma yolu yazar ("Kulüp etkinliği 3 ile açılır", "1. büyük pulla
+açılır"; süren etkinliğinkinde açılan kare sayısı). Açılmamış bir doku ya da hareket seçili kalırsa (deneme
+kapandı, kayıt silindi) oyun açılışta varsayılana döner.
+
+- **Masa dokuları** (Özelleştirme → Masa → Doku; rengin altında): masa renginin üstüne binen ince, düşük
+  kontrastlı yüzey; dört masa renginin hepsinde çalışır. Kodla çizilir (SVG gürültü filtresi, CSS çizgileri),
+  dosya ve lisans yok. Adlar betimleyici, kozmetiğin adı değil.
+  - Düz: doku yok (bugünkü masa), açık, varsayılan.
+  - Çuha: ince keçe beneği, kenarlarda hafif gölge. Kulüp etkinliği 1 (DENEME).
+  - Ahşap: dikey tahtalar, damar. 1. büyük pul (DENEME).
+  - Taş: yarım kaydırmalı kesme taş derzi. Kulüp etkinliği 3 (DENEME).
+  - Keten: sık dokuma. 2. büyük pul (DENEME).
+  - Düzada bağı (çıkarım, künyeyle tutarlı; Oyun Tasarımcısı planı): çuha ikonun yeşil çuhası, ahşap ve taş
+    Çiftlik'in taş avlulu evleri ve Merkez'in taş çeşmesi. Kemal isterse dokular değişir ya da çoğalır.
+- **Kazanma hareketi** (Özelleştirme → Kazanınca): el kazanılınca oyun sonu kutusundan önce masanın ortasında kısa,
+  sakin bir hareket; konfeti, parlama, ses yok. Spider'da son dizinin akışı, klasikte kendiliğinden bitirme
+  bittikten sonra başlar. Masaya dokununca hemen biter. Süre ayar dosyasında (`hareket` → `kazanma`, 1600 ms,
+  DENEME). Telefonda "hareketi azalt" açıksa hiç oynamaz, oyun sonu hemen gelir.
+  - Yelpaze: dört papaz üst üste gelir, yelpaze olup açılır, kapanıp söner. Açık, varsayılan.
+  - Akış: sekiz kart aşağıdan sırayla ortadaki desteye akar. Kulüp etkinliği 2 (DENEME).
+  - Damga: yazısız bir pul damgası (dişli kenar, ince lacivert çerçeve, dört takım simgesi) masaya bir kez iner,
+    sonra solar. Pul görüntüsü olduğu için 1. büyük pula bağlandı (DENEME); pul ödülü değildir.
+  - Hareket yok: oyun sonu hemen gelir. Hep açık (hareketi kapatmak kilitlenmez).
+  - Önerilip yapılmayan: Sürek jokeri (Kangal) beliren hareket; jokerin çizimi yok (4.1).
 
 ## 5. Para modeli
 

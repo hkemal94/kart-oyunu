@@ -12,6 +12,14 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 5 Aralık 2026 (öneri, `ajans/kozmetik`; Kemal: kozmetik sırası "hepsi"): **kozmetikler.** (1) Özelleştirme → Kartın önü'nde
+  dört seçenek: Sade, Dört renkli, İri köşeli, Dört renkli ve iri köşeli (hepsi açık). (2) Masa sekmesinde rengin altında
+  **Doku**: Düz, Çuha, Ahşap, Taş, Keten; kodla çizilir. (3) Yeni sekme **Kazanınca**: el kazanılınca oyun sonundan önce kısa
+  hareket; Yelpaze (varsayılan), Akış, Damga, Hareket yok; dokununca geçer, "hareketi azalt" açıksa oynamaz. Açılma (DENEME):
+  çuha etkinlik 1, akış etkinlik 2, taş etkinlik 3; ahşap ve damga 1. büyük pul, keten 2. büyük pul; deneme anahtarıyla hepsi
+  açık. (4) Onaylı kart arkaları: kayıtlarda oyunda olmayan, onayı kesin bir arka bulunmadı; yeni arka eklenmedi. Belge 4.2,
+  4.3. Denendi: `npm test` (162 test) ve `npm run build` temiz; bot tarayıcıda 390 × 844'te ekranlar, üç hareket ve "hareketi
+  azalt" (`docs/ekran-goruntuleri/kozm-*.png`). Gerçek telefonda denenmedi.
 - 5 Aralık 2026 (öneri, `ajans/deneme-anahtari`; Kemal, telefon haftası): **gizli deneme anahtarı.** Ayarlar'ın altında
   yeni "Sürüm · Deneme sürümü" satırı; 7 kez art arda dokununca küçük "Deneme kodu" penceresi (Vazgeç · Aç; yanlışta "Kod
   yanlış."). Doğru kodla telefon deneme olur ve hatırlanır; Ayarlar'da "Deneme modu açık · Kapat". Bugün kilitli oyun ya da
@@ -574,6 +582,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 - Bütün ekranlar küçük ve büyük telefonda denenir; Kemal ve yakın çevresi bağlantıdan oynar;
   geri bildirimler küçük paketler olur.
+
+### 17. Kozmetikler (Kemal, 5 Aralık) · öneri (`ajans/kozmetik`)
+
+- Dört renkli ve iri köşeli sade ön yüz; masa dokuları; kazanma hareketi; açılma yolları DENEME (belge 4.2, 4.3).
+- Sona kalan: dokuların ve hareketlerin açılma yolunu, dört renkli destenin mavi ve yeşilini Kemal onaylar; onaylı
+  kart arkası görselleri geldikçe 10. paket yolundan girer.
 
 ### Sonra: telefon uygulaması
 
