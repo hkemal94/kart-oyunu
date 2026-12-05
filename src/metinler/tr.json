@@ -242,5 +242,13 @@
   "ben.arkalar": "Kart arkaları",
   "ben.arkalarSayi": "{0} kart arkası açıldı",
   "ben.arkalarBos": "Henüz açılmadı",
-  "ben.arkalarNot": "Her kulüp etkinliği bir kart arkası açar. Açılan arkalar Özelleştirme → Kartın arkası'nda."
+  "ben.arkalarNot": "Her kulüp etkinliği bir kart arkası açar. Açılan arkalar Özelleştirme → Kartın arkası'nda.",
+  "ayar.surum": "Sürüm",
+  "deneme.kodBaslik": "Deneme kodu",
+  "deneme.kodNot": "Kodu girince bu telefon deneme telefonu olur.",
+  "deneme.ac": "Aç",
+  "deneme.vazgec": "Vazgeç",
+  "deneme.yanlis": "Kod yanlış.",
+  "deneme.acik": "Deneme modu açık",
+  "deneme.kapat": "Kapat"
 }

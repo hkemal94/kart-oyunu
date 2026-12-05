@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
+import { denemeAcikMi, denemeAyarla, denemeKoduDene, dokunusSayaci } from '../oyun/deneme';
 import { DILLER, MASALAR, MASA_RENKLERI, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 
 // Ayarlar (yol haritası 5; belge 2, "Ayarlar"). Oyun seçiminden ve masadaki küçük düğmeden açılır;
@@ -35,6 +37,10 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
     );
   };
   const dil = seciliDil();
+  // Gizli deneme anahtarı (Kemal, 5 Aralık 2026; src/oyun/deneme.ts)
+  const [deneme, setDeneme] = useState(() => denemeAcikMi(localStorage));
+  const [kodAcik, setKodAcik] = useState(false);
+  const [dokun] = useState(dokunusSayaci);
 
   return (
     <div className="ayarlar-katman" onClick={kapat}>
@@ -104,7 +110,98 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
             </svg>
           </button>
         </section>
+
+        {/* Sürüm satırı: 7 kez art arda dokununca gizli deneme kodu penceresi */}
+        <section className="ayar-bolum">
+          <div
+            className="ayar-satiri surum-satiri"
+            data-deneme="surum-satiri"
+            onClick={() => {
+              if (dokun() && !deneme) setKodAcik(true);
+            }}
+          >
+            <span className="ayar-yazi">
+              <span>{m('ayar.surum')}</span>
+            </span>
+            <b>{m('acilis.surum')}</b>
+          </div>
+          {deneme && (
+            <div className="ayar-satiri deneme-satiri" data-deneme="deneme-acik">
+              <span className="ayar-yazi">
+                <span>{m('deneme.acik')}</span>
+              </span>
+              <button
+                className="dugme deneme-kapat"
+                onClick={() => {
+                  denemeAyarla(localStorage, false);
+                  setDeneme(false);
+                }}
+              >
+                {m('deneme.kapat')}
+              </button>
+            </div>
+          )}
+        </section>
       </main>
+      {kodAcik && (
+        <DenemeKodu
+          kapat={() => setKodAcik(false)}
+          acildi={() => {
+            setKodAcik(false);
+            setDeneme(true);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+// Küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
+function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
+  const [kod, setKod] = useState('');
+  const [yanlis, setYanlis] = useState(false);
+  const dene = () => {
+    if (denemeKoduDene(localStorage, kod)) acildi();
+    else {
+      setYanlis(true);
+      setKod('');
+    }
+  };
+  return (
+    <div
+      className="deneme-ortu"
+      onClick={(e) => {
+        e.stopPropagation();
+        kapat();
+      }}
+    >
+      <div className="deneme-kutu" role="dialog" aria-label={m('deneme.kodBaslik')} onClick={(e) => e.stopPropagation()}>
+        <h2>{m('deneme.kodBaslik')}</h2>
+        <p>{m('deneme.kodNot')}</p>
+        <input
+          className="deneme-giris"
+          type="password"
+          inputMode="numeric"
+          maxLength={4}
+          autoComplete="off"
+          autoFocus
+          aria-label={m('deneme.kodBaslik')}
+          value={kod}
+          onChange={(e) => setKod(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') dene();
+          }}
+        />
+        <div className="deneme-hata">{yanlis ? m('deneme.yanlis') : ''}</div>
+        <div className="deneme-dugmeler">
+          <button className="dugme" onClick={kapat}>
+            {m('deneme.vazgec')}
+          </button>
+          <button className="dugme ana" onClick={dene}>
+            {m('deneme.ac')}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
