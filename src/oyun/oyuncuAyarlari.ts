@@ -1,5 +1,5 @@
 // Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): ses, mahalle sesi, titreşim, sol el
-// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi, kartın önü. Telefonun tarayıcısında saklanır.
+// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi, masa dokusu, kartın önü. Telefonun tarayıcısında saklanır.
 // Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya hiçbir şey içe almaz.
 
 export type Dil = 'tr' | 'en';
@@ -37,6 +37,12 @@ export const masaMi = (d: unknown): d is MasaRengi => typeof d === 'string' && M
 export type KartOnu = 'sade' | 'dortRenk' | 'iriKose' | 'dortRenkIri';
 export const KART_ONLERI: KartOnu[] = ['sade', 'dortRenk', 'iriKose', 'dortRenkIri'];
 export const kartOnuMu = (d: unknown): d is KartOnu => typeof d === 'string' && KART_ONLERI.includes(d as KartOnu);
+// Masa dokusu (Kemal, 5 Aralık: kozmetik sırası "hepsi"): masa renginin üstüne ince, kodla çizilen bir yüzey.
+// Görsel dosya yok (src/ekranlar/masaDokulari.ts). Düz: doku yok (bugünkü masa). Öbürleri kilitli; hangisinin
+// hangi yoldan açıldığı src/oyun/ozellestirme.ts → DOKU_KILITLERI (DENEME).
+export type MasaDokusu = 'duz' | 'cuha' | 'ahsap' | 'tas' | 'keten';
+export const MASA_DOKULARI: MasaDokusu[] = ['duz', 'cuha', 'ahsap', 'tas', 'keten'];
+export const dokuMu = (d: unknown): d is MasaDokusu => typeof d === 'string' && MASA_DOKULARI.includes(d as MasaDokusu);
 // Sürek destesi gelmeden önce saklanan "sade" bir seçim değildi (tek seçenekti). Bu sürüm
 // işaretiyle saklanmamış kayıtta deste varsayılana (Sürek) döner.
 const DESTE_SURUMU = 2;
@@ -53,6 +59,7 @@ export interface OyuncuAyarlari {
   deste: Deste; // kart arka yüzü bu desteden (ön yüzler şimdilik iki destede de sade)
   masa: MasaRengi; // masanın rengi (5 Aralık)
   on: KartOnu; // kartın ön yüzü (5 Aralık)
+  doku: MasaDokusu; // masanın dokusu (5 Aralık)
 }
 
 // Varsayılanlar (öneri): sesler açık, sağ el, sayaçlar ve puan görünür. Oynanamayan kartları
@@ -69,6 +76,7 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   deste: 'surek',
   masa: 'lacivert',
   on: 'sade',
+  doku: 'duz',
 };
 
 export interface Depo {
@@ -99,6 +107,7 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
         v.desteSurumu === DESTE_SURUMU && desteMi(v.deste) ? v.deste : VARSAYILAN_AYARLAR.deste,
       masa: masaMi(v.masa) ? v.masa : VARSAYILAN_AYARLAR.masa,
       on: kartOnuMu(v.on) ? v.on : VARSAYILAN_AYARLAR.on,
+      doku: dokuMu(v.doku) ? v.doku : VARSAYILAN_AYARLAR.doku,
     };
   } catch {
     return { ...VARSAYILAN_AYARLAR };

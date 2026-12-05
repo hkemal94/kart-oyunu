@@ -6,15 +6,39 @@
 // etkinliğin ızgarası bitene kadar kilitli; bitince seçilebilir. Sürek ve sade deste hep açık.
 // Etkinlik kilidi web denemesinde de gerçek çalışır (12 paket destenin "web'de hepsi açık" kararı
 // etkinlik arkaları için değişti; Kemal, 1 Aralık).
+//
+// Masa dokuları (Kemal, 5 Aralık: "1, 2"): kulüp etkinlikleriyle VE çeyreğin büyük pulu kazanılınca açılır.
+// Yeni ödül türü değil: aynı iki kapı (etkinlik ızgarası, büyük pul) bir kozmetiği daha açar. Hangisinin hangi
+// yoldan açıldığı aşağıda (DENEME, Kemal onaylamadı). Gizli deneme anahtarı açıkken (src/oyun/deneme.ts) bu
+// yeni kilitlerin hepsi açık; kulüp etkinliği arkaları yine etkinlikle açılır (deneme onları açmaz).
 
-import { DESTELER, KART_ONLERI, MASALAR, etkinlikArkasi, etkinlikNo, type Deste, type KartOnu, type MasaRengi } from './oyuncuAyarlari.ts';
-import { ETKINLIKLER } from './etkinlik.ts';
+import {
+  DESTELER,
+  KART_ONLERI,
+  MASALAR,
+  MASA_DOKULARI,
+  etkinlikArkasi,
+  etkinlikNo,
+  type Depo,
+  type Deste,
+  type KartOnu,
+  type MasaDokusu,
+  type MasaRengi,
+} from './oyuncuAyarlari.ts';
+import { ETKINLIKLER, acilanArkalar, etkinlikOku } from './etkinlik.ts';
+import { TAKVIM_ILK_AY, gunlukOku, tamamlananAylar } from './gunluk.ts';
+import { denemeAcikMi } from './deneme.ts';
+import { pulDurumu } from '../pul/seri.ts';
 
-export type OzelTur = 'masa' | 'on' | 'arka';
-export const OZEL_TURLER: OzelTur[] = ['masa', 'on', 'arka'];
+export type OzelTur = 'masa' | 'doku' | 'on' | 'arka';
+export const OZEL_TURLER: OzelTur[] = ['masa', 'doku', 'on', 'arka'];
+// Ekrandaki sekmeler: doku, Masa sekmesinde rengin altında durur
+export type OzelSekme = 'masa' | 'on' | 'arka';
+export const OZEL_SEKMELER: OzelSekme[] = ['masa', 'on', 'arka'];
 
-// Kilit: null ise açık. "etkinlik": o numaralı kulüp etkinliğinin ızgarası bitince açılır.
-export type OzelKilit = null | { tur: 'etkinlik'; no: number };
+// Kilit: null ise açık. "etkinlik": o numaralı kulüp etkinliğinin ızgarası bitince açılır. "pul": oyuncu o
+// kadar büyük pul (çeyreğin 4. pulu) kazanınca açılır.
+export type OzelKilit = null | { tur: 'etkinlik'; no: number } | { tur: 'pul'; sayi: number };
 
 export interface OzelSecenek {
   id: string;
@@ -23,41 +47,78 @@ export interface OzelSecenek {
   kilit: OzelKilit;
 }
 
+// Kilitlerin o anki durumu: biten kulüp etkinlikleri, kazanılan büyük pul sayısı, deneme anahtarı
+export interface KilitDurumu {
+  etkinlikler: number[];
+  buyukPul: number;
+  deneme: boolean;
+}
+// Eski çağrılar yalnız biten etkinliklerin listesini verir
+type KilitGirdisi = number[] | Partial<KilitDurumu>;
+function durumu(g: KilitGirdisi = []): KilitDurumu {
+  const d = Array.isArray(g) ? { etkinlikler: g } : g;
+  return { etkinlikler: d.etkinlikler ?? [], buyukPul: d.buyukPul ?? 0, deneme: d.deneme ?? false };
+}
+
+// DENEME (Kemal onaylamadı): masa dokularının açılma yolu. İkisi etkinlikle, ikisi büyük pulla. İlk etkinlik
+// oyuncu oyunu açınca başladığı için çuha en erken gelir; ilk büyük pul en erken bir çeyrek (üç ay) sürer.
+export const DOKU_KILITLERI: Record<MasaDokusu, OzelKilit> = {
+  duz: null,
+  cuha: { tur: 'etkinlik', no: 1 },
+  ahsap: { tur: 'pul', sayi: 1 },
+  tas: { tur: 'etkinlik', no: 3 },
+  keten: { tur: 'pul', sayi: 2 },
+};
+
 export const OZEL_SECENEKLER: Record<OzelTur, OzelSecenek[]> = {
   // Masa: düz renkler (Kemal, 5 Aralık; src/oyun/oyuncuAyarlari.ts → MASA_RENKLERI). Ad yok: ekranda yalnız
   // renk örneği; "Masa rengi 1" gibi sıra yalnız ekran okuyucu için. Kulüp evi görseli 11. pakette.
   masa: MASALAR.map((r, i) => ({ id: r, ad: 'ozel.masa.renk', adDeger: i + 1, kilit: null })),
+  // Masa dokusu: kodla çizilen yüzeyler; adları betimleyici (çuha, ahşap…), kozmetiğin adı değil
+  doku: MASA_DOKULARI.map((d) => ({ id: d, ad: `ozel.doku.${d}`, kilit: DOKU_KILITLERI[d] })),
   // Kartın önü: sade ön yüzün dört çeşidi, hepsi açık (5 Aralık; Sürek destesinin ön yüzleri bekliyor)
   on: KART_ONLERI.map((o) => ({ id: o, ad: `ozel.on.${o}`, kilit: null })),
   // Kartın arkası: desteler (Ayarlar'daki deste seçimi buraya taşındı); etkinlik arkaları aşağıda eklenir
   arka: DESTELER.map((d) => ({ id: d, ad: `ayar.deste.${d}`, kilit: null })),
 };
 
-// Bir sekmenin seçenekleri. Kartın arkasında desteleri kulüp etkinliklerinin arkaları izler; açılanlar
-// (acilanlar: etkinlik numaraları) kilitsiz gelir.
-export function secenekler(tur: OzelTur, acilanlar: number[] = []): OzelSecenek[] {
-  if (tur !== 'arka') return OZEL_SECENEKLER[tur];
-  const etkinlik = ETKINLIKLER.map((e) => ({
-    id: etkinlikArkasi(e.no),
-    ad: 'ozel.arka.etkinlik',
-    adDeger: e.no,
-    kilit: acilanlar.includes(e.no) ? null : ({ tur: 'etkinlik', no: e.no } as const),
-  }));
-  return [...OZEL_SECENEKLER.arka, ...etkinlik];
+// Kilit bugünkü duruma göre açıldı mı
+export function kilitAcikMi(k: OzelKilit, g: KilitGirdisi = []): boolean {
+  if (k === null) return true;
+  const d = durumu(g);
+  if (k.tur === 'etkinlik') return d.etkinlikler.includes(k.no);
+  return d.buyukPul >= k.sayi;
+}
+
+// Bir sekmenin seçenekleri, kilitleri bugünkü duruma göre. Kartın arkasında desteleri kulüp etkinliklerinin
+// arkaları izler (deneme bunları açmaz); doku kilitleri açılınca ya da deneme anahtarı açıkken kilitsiz gelir.
+export function secenekler(tur: OzelTur, g: KilitGirdisi = []): OzelSecenek[] {
+  const d = durumu(g);
+  if (tur === 'arka') {
+    const etkinlik = ETKINLIKLER.map((e) => ({
+      id: etkinlikArkasi(e.no),
+      ad: 'ozel.arka.etkinlik',
+      adDeger: e.no,
+      kilit: d.etkinlikler.includes(e.no) ? null : ({ tur: 'etkinlik', no: e.no } as const),
+    }));
+    return [...OZEL_SECENEKLER.arka, ...etkinlik];
+  }
+  return OZEL_SECENEKLER[tur].map((s) => (d.deneme || kilitAcikMi(s.kilit, d) ? { ...s, kilit: null } : s));
 }
 
 export const acikMi = (s: OzelSecenek) => s.kilit === null;
 
-// Seçili seçenek: kartın arkası ayarlardaki deste, masa ayarlardaki renk, ön yüz ayardaki çeşit
-export function seciliId(tur: OzelTur, deste: Deste, masa: MasaRengi = 'lacivert', on: KartOnu = 'sade'): string {
+// Seçili seçenek: kartın arkası ayarlardaki deste, masa ayarlardaki renk, doku ayardaki doku, ön yüz ayardaki çeşit
+export function seciliId(tur: OzelTur, deste: Deste, masa: MasaRengi = 'lacivert', on: KartOnu = 'sade', doku: MasaDokusu = 'duz'): string {
   if (tur === 'arka') return deste;
   if (tur === 'masa') return masa;
+  if (tur === 'doku') return doku;
   return on;
 }
 
 // Seçilebilir mi: kilitli seçenek seçilmez
-export function secilirMi(tur: OzelTur, id: string, acilanlar: number[] = []): boolean {
-  const s = secenekler(tur, acilanlar).find((x) => x.id === id);
+export function secilirMi(tur: OzelTur, id: string, g: KilitGirdisi = []): boolean {
+  const s = secenekler(tur, g).find((x) => x.id === id);
   return !!s && acikMi(s);
 }
 
@@ -65,4 +126,18 @@ export function secilirMi(tur: OzelTur, id: string, acilanlar: number[] = []): b
 export function gecerliDeste(d: Deste, acilanlar: number[]): Deste {
   const no = etkinlikNo(d);
   return no === null || acilanlar.includes(no) ? d : 'surek';
+}
+
+// Kayıtlı doku kilitliyse (ör. deneme anahtarı kapandı, kayıt silindi) düz masaya döner
+export const gecerliDoku = (d: MasaDokusu, g: KilitGirdisi): MasaDokusu => (secilirMi('doku', d, g) ? d : 'duz');
+
+// Kilitlerin bugünkü durumu telefonun kayıtlarından: biten etkinlikler, kazanılan büyük pullar
+// (günlük mücadelenin tamamlanan aylarından, src/pul), deneme anahtarı
+export function kilitDurumuOku(depo: Depo, bugun: string): KilitDurumu {
+  const aylar = tamamlananAylar(gunlukOku(depo));
+  return {
+    etkinlikler: acilanArkalar(etkinlikOku(depo)),
+    buyukPul: pulDurumu(aylar, bugun, TAKVIM_ILK_AY.yil).buyukPul,
+    deneme: denemeAcikMi(depo),
+  };
 }

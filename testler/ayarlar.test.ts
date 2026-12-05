@@ -164,3 +164,12 @@ test('kartın önü: varsayılan sade; seçilen çeşit saklanır, bilinmeyen de
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ on: 'altin' }));
   assert.equal(ayarlariOku(depo).on, 'sade');
 });
+
+test('masa dokusu: varsayılan düz; seçilen saklanır, bilinmeyen düz olur (5 Aralık)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.doku, 'duz');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, doku: 'ahsap' });
+  assert.equal(ayarlariOku(depo).doku, 'ahsap');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ doku: 'mermer' }));
+  assert.equal(ayarlariOku(depo).doku, 'duz');
+});

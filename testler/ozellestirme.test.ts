@@ -1,7 +1,9 @@
 // Özelleştirme seçeneklerinin testleri (1 Aralık 2026). Çalıştırma: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OZEL_SECENEKLER, OZEL_TURLER, acikMi, gecerliDeste, secenekler, seciliId, secilirMi } from '../src/oyun/ozellestirme.ts';
+import { DOKU_KILITLERI, OZEL_SECENEKLER, OZEL_TURLER, acikMi, gecerliDeste, gecerliDoku, kilitAcikMi, kilitDurumuOku, secenekler, seciliId, secilirMi } from '../src/oyun/ozellestirme.ts';
+import { gunlukYaz, tarihYaz, ayinGunSayisi } from '../src/oyun/gunluk.ts';
+import { DENEME_ANAHTARI } from '../src/oyun/deneme.ts';
 import { ETKINLIK_SAYISI } from '../src/oyun/etkinlik.ts';
 import { DESTELER } from '../src/oyun/oyuncuAyarlari.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
@@ -9,7 +11,7 @@ import en from '../src/metinler/en.json' with { type: 'json' };
 
 test('kartın arkası: desteler hep açık, ardından kulüp etkinliklerinin arkaları kilitli', () => {
   assert.deepEqual(OZEL_SECENEKLER.arka.map((s) => s.id), DESTELER);
-  for (const t of OZEL_TURLER) for (const s of OZEL_SECENEKLER[t]) assert.ok(acikMi(s), `${t}/${s.id}`);
+  for (const t of OZEL_TURLER) if (t !== 'doku') for (const s of OZEL_SECENEKLER[t]) assert.ok(acikMi(s), `${t}/${s.id}`);
   const arka = secenekler('arka');
   assert.equal(arka.length, DESTELER.length + ETKINLIK_SAYISI);
   assert.ok(arka.slice(DESTELER.length).every((s) => !acikMi(s) && s.kilit?.tur === 'etkinlik'));
@@ -51,4 +53,44 @@ test('kartın önü: sade ön yüzün dört çeşidi, hepsi açık; seçili olan
   assert.equal(seciliId('on', 'surek'), 'sade');
   assert.equal(seciliId('on', 'surek', 'lacivert', 'dortRenkIri'), 'dortRenkIri');
   assert.equal(secilirMi('on', 'iriKose'), true);
+});
+
+// Bellekte saklama (telefonun tarayıcısı yerine)
+const bellek = () => {
+  const veri = new Map<string, string>();
+  return { getItem: (k: string) => veri.get(k) ?? null, setItem: (k: string, v: string) => void veri.set(k, v) };
+};
+
+test('masa dokusu: düz açık; öbürleri etkinlikle ya da büyük pulla açılır, ikisi de kullanılır (5 Aralık, DENEME)', () => {
+  assert.deepEqual(OZEL_SECENEKLER.doku.map((s) => s.id), ['duz', 'cuha', 'ahsap', 'tas', 'keten']);
+  assert.equal(DOKU_KILITLERI.duz, null);
+  const turler = new Set(Object.values(DOKU_KILITLERI).filter((k) => k !== null).map((k) => k!.tur));
+  assert.deepEqual([...turler].sort(), ['etkinlik', 'pul']);
+  assert.equal(secilirMi('doku', 'duz'), true);
+  assert.equal(secilirMi('doku', 'cuha'), false);
+  assert.equal(secilirMi('doku', 'cuha', [1]), true);
+  assert.equal(secilirMi('doku', 'ahsap', { buyukPul: 0 }), false);
+  assert.equal(secilirMi('doku', 'ahsap', { buyukPul: 1 }), true);
+  assert.equal(secilirMi('doku', 'keten', { buyukPul: 1 }), false);
+  assert.equal(kilitAcikMi({ tur: 'pul', sayi: 2 }, { buyukPul: 3 }), true);
+  assert.equal(seciliId('doku', 'surek', 'lacivert', 'sade', 'tas'), 'tas');
+});
+
+test('deneme anahtarı açıkken bütün dokular açık; kart arkaları yine etkinlikle', () => {
+  assert.ok(secenekler('doku', { deneme: true }).every(acikMi));
+  assert.ok(secenekler('arka', { deneme: true }).some((s) => !acikMi(s)));
+  assert.equal(gecerliDoku('keten', { deneme: true }), 'keten');
+  assert.equal(gecerliDoku('keten', {}), 'duz');
+});
+
+test('kilit durumu telefonun kayıtlarından okunur: büyük pul günlük mücadelenin tamamlanan çeyreğinden', () => {
+  const depo = bellek();
+  assert.deepEqual(kilitDurumuOku(depo, '2026-12-05'), { etkinlikler: [], buyukPul: 0, deneme: false });
+  const yildizlar: string[] = [];
+  for (const ay of [1, 2, 3]) for (let g = 1; g <= ayinGunSayisi(2026, ay); g++) yildizlar.push(tarihYaz(2026, ay, g));
+  gunlukYaz(depo, { yildizlar });
+  depo.setItem(DENEME_ANAHTARI, '1');
+  const d = kilitDurumuOku(depo, '2026-12-05');
+  assert.equal(d.buyukPul, 1);
+  assert.equal(d.deneme, true);
 });

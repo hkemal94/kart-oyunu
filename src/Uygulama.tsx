@@ -19,7 +19,7 @@ import {
   type EtkinlikEli,
   type Kare,
 } from './oyun/etkinlik';
-import { gecerliDeste } from './oyun/ozellestirme';
+import { gecerliDeste, gecerliDoku, kilitDurumuOku } from './oyun/ozellestirme';
 import { etkinlikDenemesi } from './kart/deneme';
 import {
   ayniElMi,
@@ -39,11 +39,16 @@ import { Ayarlar } from './ekranlar/Ayarlar';
 import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
 import { desteSec, onYuzSec } from './kart/KartYuzu';
-import { ayarlariOku, ayarlariYaz, ilkDil, MASA_RENKLERI, type MasaRengi, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
+import { ayarlariOku, ayarlariYaz, ilkDil, MASA_RENKLERI, type MasaDokusu, type MasaRengi, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
+import { MASA_DOKU_GORSELI } from './ekranlar/masaDokulari';
 
 // Masa rengi (Kemal, 5 Aralık): masa ekranı (stil.css → .masa) bu değişkeni okur; seçim anında görünür
 function masaRengiSec(r: MasaRengi) {
   document.documentElement.style.setProperty('--masa', MASA_RENKLERI[r]);
+}
+// Masa dokusu (5 Aralık): rengin üstüne binen yüzey; aynı yoldan
+function masaDokusuSec(d: MasaDokusu) {
+  document.documentElement.style.setProperty('--masa-doku', MASA_DOKU_GORSELI[d]);
 }
 import { denemeMasasi, gunlukDenemesi, klondikeDenemesi, onayliPulDenemesi, pulDenemesi, type DenemeTuru, type KlondikeDenemeTuru } from './kart/deneme';
 
@@ -85,11 +90,18 @@ function ilkAyarlar(): OyuncuAyarlari {
   if (ek.ilk === null) etkinlikYaz(localStorage, ilkAcilis(ek, Date.now()));
   const okunan = ayarlariOku(localStorage);
   // Açılmamış bir etkinlik arkası seçili kalmışsa (ör. kayıt silindi) Sürek destesine dönülür
-  const a = { ...okunan, deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))) };
+  // Açılmamış (ya da deneme anahtarı kapanınca yeniden kilitlenen) doku seçili kalmışsa düz masaya dönülür
+  const kilit = kilitDurumuOku(localStorage, tarihtenBugun());
+  const a = {
+    ...okunan,
+    deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))),
+    doku: gecerliDoku(okunan.doku, kilit),
+  };
   dilSec(ilkDil(location.search, a.dil, navigator.language));
   desteSec(a.deste);
   onYuzSec(a.on);
   masaRengiSec(a.masa);
+  masaDokusuSec(a.doku);
   return a;
 }
 
@@ -105,6 +117,7 @@ export function Uygulama() {
     if (yeni.dil) dilSec(yeni.dil); // bütün yazılar anında değişir
     if (yeni.deste) desteSec(yeni.deste); // kapalı kartların arka yüzü anında değişir
     if (yeni.masa) masaRengiSec(yeni.masa);
+    if (yeni.doku) masaDokusuSec(yeni.doku);
     if (yeni.on) onYuzSec(yeni.on); // açık kartların ön yüzü anında değişir
     ayarlariYaz(localStorage, a);
     setAyarlar(a);
