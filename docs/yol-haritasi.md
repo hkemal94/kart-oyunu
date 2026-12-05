@@ -18,45 +18,45 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   her sütuna birer kart geliyor. Kural kontrolü yok. Yazılar yer tutucu; oyunun adı [Kemal].
   Ekran görüntüleri: `docs/ekran-goruntuleri/`. Bilgisayarda telefon boyutunda denendi; gerçek
   telefonda denenmedi.
-- 15 Kasım 2026 (öneri; `ajans/ornek-oyun-kararlari`): yalnız belge. Kemal'in gösterdiği örnek
+- 15 Kasım 2026 (birleşti #2; `ajans/ornek-oyun-kararlari`): yalnız belge. Kemal'in gösterdiği örnek
   Spider oyunundan gelen kararlar belgeye (8. bölüm) ve buraya işlendi; oyunda bir şey değişmedi.
 - 15 Kasım 2026 (ana dalda, PR #3): 2. paket, Spider kuralları. Kurala uymayan
   taşıma reddedilir, kart yerine döner; tamamlanan dizi kalkar; boş sütun varken dağıtma uyarısı;
   üstte süre ve hamle; 8 dizide oyun sonu ekranı. Bilgisayarda telefon boyutunda denendi; gerçek
   telefonda denenmedi.
-- 15 Kasım 2026 (öneri; `ajans/geri-al-ipucu`): 4. paketin ilk iki maddesi, geri al ve ipucu
+- 15 Kasım 2026 (birleşti #5; `ajans/geri-al-ipucu`): 4. paketin ilk iki maddesi, geri al ve ipucu
   (Kemal: "Geri al ve ipucunu yap"). Masanın altında tek satır: Geri al, İpucu, Yeni el, Oyun
   seçimi. Bilgisayarda telefon boyutunda denendi; gerçek telefonda denenmedi.
-- 15 Kasım 2026 (aynı öneri, soru turu sonrası): Kemal'in 15 Kasım soru turu işlendi (kayıt
+- 15 Kasım 2026 (aynı dal `ajans/geri-al-ipucu`, soru turu sonrası): Kemal'in 15 Kasım soru turu işlendi (kayıt
   `docs/soru-cevap/kart-oyunu-1.md`). Geri al artık her elde sınırlı hakla; haklar bitince
   "reklam yerine" kutusu bir hak verir. İpucunda diziyi tamamlayan hamle önce gelir. Belge 1.3, 5,
   7, 8.1–8.3 güncellendi.
-- 15 Kasım 2026 (öneri; `ajans/klasik-solitaire`, `ajans/geri-al-ipucu`'nun üstünde): 3. paket,
+- 15 Kasım 2026 (birleşti #6; `ajans/klasik-solitaire`, `ajans/geri-al-ipucu`'nun üstünde): 3. paket,
   klasik solitaire (Kemal: "klasik solitaire'e başla"). Oyun seçiminde ikinci kart açıldı (1 ya da
   3 kart çekme). Masada üstte dört temel yığın, açılan kartlar ve deste; altında yedi sütun; en
   altta aynı düğmeler (geri al hakla, ipucu, yeni el, oyun seçimi). Belgeye Kemal'in soru turu 2.
   set kararları da işlendi (kartpostal yerleri, yazısız kartpostal, aylık ödül adayları).
   Bilgisayarda telefon boyutunda denendi; gerçek telefonda denenmedi.
-- 15 Kasım 2026 (öneri; `ajans/puan`): 6. paket, puan ve en iyi puan (Kemal: "Puanla devam et").
+- 15 Kasım 2026 (birleşti #7; `ajans/puan`): 6. paket, puan ve en iyi puan (Kemal: "Puanla devam et").
   Masanın üst satırında puan ve aşama; oyun sonunda bu elin puanı, seri puanı, yeni aşama ve "Yeni
   en iyi"; oyun seçiminde her kartın altında en iyi puan; el yarımken "Yeni el" ya da "Oyun
   seçimi"ne basınca eli bırakma sorusu. Formül için üç aday (a, b, c; `?puan=b`); Kemal seçecek.
   Bilgisayarda telefon boyutunda denendi; gerçek telefonda denenmedi.
-- 15 Kasım 2026 (öneri; `ajans/spider-duzen`): Spider düzeni (Kemal 15 Kasım). Spider'da kartlar
+- 15 Kasım 2026 (birleşti #8; `ajans/spider-duzen`): Spider düzeni (Kemal 15 Kasım). Spider'da kartlar
   biraz uzadı, kartlar arası aralık ekranın yüksekliğine göre açıldı; elin başında masa daha dolu.
   Sütun uzadıkça aralık kendiliğinden sıkışır (önce kapalı kartlar), alt şeritle çakışmaz. Alt
   şeritte tamamlanan diziler ve deste dar yelpaze (kartlar birbirinin üstüne yarı biner); boş dizi
   yuvası yok, yalnız "2/8" sayacı. Klasik solitaire'de aralık da ekrana göre; düzeni aynı.
   Bilgisayarda 320x640, 390x844 ve 430x932 boyutlarında denendi (taşma yok); gerçek telefonda
   denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/duzen-*.png`.
-- 15 Kasım 2026 (öneri; `ajans/ayarlar-dil`, `ajans/spider-duzen`'in üstünde): 5. paket, ayarlar
+- 15 Kasım 2026 (birleşti #9; `ajans/ayarlar-dil`, `ajans/spider-duzen`'in üstünde): 5. paket, ayarlar
   ve iki dil. Oyun seçimindeki "Ayarlar" açıldı, masada küçük ayar düğmesi; ses, mahalle sesi ve
   titreşim anahtarları (ses paketi gelince), sol el düzeni, sayaçları gizle, her hamlede puanı
   göster, dil (Türkçe / English), deste (sade). Dil anında değişir, ayarlar saklanır. KKM için
   `docs/ekran-goruntuleri/liste.json` ve `src/oyun/ayarlar.json` (geri al hakkı, puan adayı ve
   adayların sayıları; oyun bu dosyadan okur). Bilgisayarda telefon boyutunda denendi; gerçek
   telefonda denenmedi.
-- 15 Kasım 2026 (öneri; `ajans/ana-ekran`): 7. paket, ana ekran ve Ben sekmesi (Kemal: "Ana
+- 15 Kasım 2026 (birleşti #10; `ajans/ana-ekran`): 7. paket, ana ekran ve Ben sekmesi (Kemal: "Ana
   ekran ve Ben sekmesiyle devam et"); 4. paketten kaldığı yerden devam ve basit istatistik de geldi.
   Altta üç sekme (Ana ekran · Mücadeleler · Ben); masada sekmeler gizli. Ana ekranda "Yakında"
   kartları (günlük mücadele, kartpostal etkinliği), oyunun adı [Kemal], en iyi puan, "Oyuna devam
@@ -64,32 +64,32 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   ayarlar, nasıl oynanır (taslak), yardım, oyun hakkında, gizlilik (yer tutucu). Masadaki dördüncü
   düğme "Ana ekran" oldu. Bilgisayarda telefon boyutunda denendi; gerçek telefonda denenmedi.
   Ekran görüntüleri: `docs/ekran-goruntuleri/ana-*.png`.
-- 15 Kasım 2026 (aynı öneri, `ajans/ana-ekran`; Kemal: "Çerçeve + içerik ortada toplansın"): bütün
+- 15 Kasım 2026 (aynı dal, `ajans/ana-ekran`; Kemal: "Çerçeve + içerik ortada toplansın"): bütün
   ekranlarda ortak kenar payı; menü ekranlarında içerik ortada; masa ince çerçeveli tek blok, dikeyde
   ortada, sütunlar uzayınca büyür. Kart boyu değişmedi. 320x640, 390x844 ve 430x932'de denendi
   (taşma yok); gerçek telefonda denenmedi. Ekran görüntüleri: `ana-8-spider-dagitim.png`,
   `ana-9-klasik-dagitim.png`.
-- 15 Kasım 2026 (öneri; `ajans/gunluk-mucadele`): 8. paket, günlük mücadele (Kemal: "Günlük
+- 15 Kasım 2026 (birleşti #12; `ajans/gunluk-mucadele`): 8. paket, günlük mücadele (Kemal: "Günlük
   mücadeleye başla"). Mücadeleler sekmesinde takvim (Pazartesi'den başlar, kazanılan günde yıldız,
   bugün vurgulu, gelecek günler soluk ve kilitli, önceki aylara ok), altta seçili günün oyunu,
   zorluğu ve "Oyna". Ana ekrandaki "Günlük mücadele" kartı açıldı (bugünün tarihi ve "Oyna";
   kazanıldıysa yıldız). Masada üst satırda günün tarihi işareti; kazanınca oyun sonunda "Günün
   yıldızı". Ayın bütün günleri yıldızlanınca Ben → Ödüller → Aylık ödüller'de yer tutucu rozet
   (görsel Kemal'de). Bilgisayarda telefon boyutunda denendi; gerçek telefonda denenmedi. Ekran
-  görüntüleri: `docs/ekran-goruntuleri/gunluk-*.png`. Bu öneri birleşince sıradaki iş: 4. paketten kalan
+  görüntüleri: `docs/ekran-goruntuleri/gunluk-*.png`. Bundan sonraki iş: 4. paketten kalan
   kendiliğinden bitirme, sonra 9. paket (kartpostal etkinliği).
-- 15 Kasım 2026 (aynı öneri, `ajans/ana-ekran`; Kemal: "İnce kenar, masa ekranı doldursun", örnek
+- 15 Kasım 2026 (aynı dal, `ajans/ana-ekran`; Kemal: "İnce kenar, masa ekranı doldursun", örnek
   ekran için "Bu uygun işte"): çerçeve kalktı, kenar payı inceldi (8-12 piksel); masa ekranın tamamını
   kaplar, kartlar ekran enini doldurur, kapalı kartlar sık; bilgi satırı iki satır ve büyük yazı;
   düğmeler başparmak boyunda. 320x640, 390x844 ve 430x932'de denendi (taşma yok); gerçek telefonda
   denenmedi. Ekran görüntüleri: `ana-*.png` yenilendi.
-- 15 Kasım 2026 (öneri; `ajans/ust-alt-pay`; Kemal: "Altlı üstlü birer kart boyu kadar artırır mısın
+- 15 Kasım 2026 (birleşti #11; `ajans/ust-alt-pay`; Kemal: "Altlı üstlü birer kart boyu kadar artırır mısın
   sayfa kenarını"): iki masada bilgi satırının üstüne ve düğmelerin altına birer kart boyu boşluk
   (Spider ve klasikte kendi kart boyu). Kart eni ve boyu, yan paylar değişmedi; kartların alanı bu pay
   kadar kısaldı, uzun Spider sütunu yine alt şeride değmez. Menü ekranları değişmedi. 320x640,
   390x844 ve 430x932'de denendi (taşma yok); gerçek telefonda denenmedi. Ekran görüntüleri:
   `pay-*.png`.
-- 15 Kasım 2026 (öneri; `ajans/telefon-yorumlari-1`; Kemal telefonda denedi, beş yorum): (1) karta
+- 15 Kasım 2026 (birleşti #13; `ajans/telefon-yorumlari-1`; Kemal telefonda denedi, beş yorum): (1) karta
   çift dokununca gidebileceği yere kısa bir kaymayla gider (klasikte önce temel, yoksa uygun sütun;
   Spider'da önce aynı takımın bir büyüğü, sonra başka takımın bir büyüğü, en son boş sütun); yer
   yoksa kart sallanır; hamle sayılır, geri alınır. (2) Yeni elde kartlar desteden teker teker uçarak
@@ -100,7 +100,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   dosyasında (`src/oyun/ayarlar.json` → hareket; öneri, Kemal ayarlar). Telefonda "hareketi azalt"
   açıksa hareketler atlanır. Bilgisayarda telefon boyutunda (390x844) denendi; gerçek telefonda
   denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/yorum-*.png`.
-- 15 Kasım 2026 (öneri; `ajans/kendiliginden-bitirme`; Kemal: sıradaki adım kendiliğinden bitirme):
+- 15 Kasım 2026 (birleşti #14; `ajans/kendiliginden-bitirme`; Kemal: sıradaki adım kendiliğinden bitirme):
   4. paketten kalan kendiliğinden bitirme. Klasik solitaire'de bütün kartlar açık, deste ve açılan
   kartlar boşken masanın altında "Bitir" düğmesi çıkar; basınca kartlar en küçükten birer birer
   temellere kayar, el kazanılır (puan, istatistik, günlük yıldız normal). Bitirme tek geri al adımı;
@@ -108,17 +108,17 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Günlük elde "Yeni el" günün elini baştan dağıtır: Kemal "şu anki kalsın" dedi, belgeye karar
   olarak yazıldı. Bilgisayarda telefon boyutunda (390x844) denendi; gerçek telefonda denenmedi.
   Ekran görüntüleri: `docs/ekran-goruntuleri/bitir-*.png`.
-- 15 Kasım 2026 (öneri; `ajans/spider-bitir-karari`): yalnız belge. Kemal: Spider'da "Bitir"
+- 15 Kasım 2026 (birleşti #15; `ajans/spider-bitir-karari`): yalnız belge. Kemal: Spider'da "Bitir"
   olmasın, önerilen hâl kalıcı (belge 7, soru 15 kapandı). Oyunda değişen bir şey yok.
-- 15 Kasım 2026 (öneri; `ajans/kilitli-deste-kararlari`): yalnız belge. Kemal'in deste kararları:
+- 15 Kasım 2026 (birleşti #16; `ajans/kilitli-deste-kararlari`): yalnız belge. Kemal'in deste kararları:
   12 paket deste (beş mahallenin her biri için ikişer, 2 renk destesi; ikişerli seriler), bir süre
   yalnız arka yüzler (günlük görsel işine de girer), masa ve deste ayrı paketler, web denemesinde
   hepsi açık. Oyunda değişen bir şey yok.
-- 15 Kasım 2026 (öneri; `ajans/pul-koleksiyonu-karari`): yalnız belge. Kemal: aylık rozet yerine
+- 15 Kasım 2026 (birleşti #17; `ajans/pul-koleksiyonu-karari`): yalnız belge. Kemal: aylık rozet yerine
   pul koleksiyonu. Her ay bir pul; çeyreğin üç pulu toplanınca büyük bir 4. pul ("3+1"). Her pul
   ayrı tasarlanır, yazısız; Ben → Ödüller'de kart ve ayrı sayfa. Oyunda değişen bir şey yok; kodu
   sonraki pakette (pullar tasarlanınca görseller girer, o zamana kadar yer tutucu).
-- 15 Kasım 2026 (öneri; `ajans/pul-koleksiyonu`; Kemal: "başla"): pul koleksiyonu paketi. Ben →
+- 15 Kasım 2026 (birleşti #18; `ajans/pul-koleksiyonu`; Kemal: "başla"): pul koleksiyonu paketi. Ben →
   Ödüller'de "Aylık ödüller" yerine "Pul koleksiyonu" kartı (son üç pul ve kaç pul toplandığı);
   dokununca ayrı sayfa: yıl başına bir bölüm, her çeyrekte üç aylık pul ve yanında büyük 4. pul,
   altında çeyrek ve yıl ("Ocak–Mart 2026"). Pullar kodla çizilmiş yer tutucu: tırtıklı kenar, krem
@@ -129,7 +129,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   `src/pul/` klasöründe; görseller `src/pul/pullar.ts`'e tek tek eklenir. Bilgisayarda telefon
   boyutunda (390x844) denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran-goruntuleri/pul-*.png`.
-- 15 Kasım 2026 gece (öneri; `ajans/kemal-notlari-15-11`; Kemal'in gece notları): (1) Oyunun adı
+- 15 Kasım 2026 gece (birleşti #19, 16 Kasım 2026; `ajans/kemal-notlari-15-11`; Kemal'in gece notları): (1) Oyunun adı
   geldi (Kemal seçti): **Düzada Cards Club**, altındaki tanıtıcı satır "Solitaire · Spider" (İngilizcede
   de aynen). Açılışta, ana ekranda, oyun seçiminde, Ben → Oyun hakkında'da ve tarayıcı sekmesinin
   başlığında bu ad. Açılış ekranı ortada derli toplu; uzun telefonda kart yelpazesi biraz büyür. Depo
@@ -138,27 +138,27 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   açık kartlar koyulaşır (Spider ve klasik; klasikte açılanların ve temellerin en üstteki kartı da
   koyu olmaz). Bilgisayarda telefon boyutunda (390x844) denendi; gerçek telefonda denenmedi. Ekran
   görüntüleri: `docs/ekran-goruntuleri/ad-*.png`.
-- 16 Kasım 2026 (öneri; `ajans/ben-ust-bosluk`; Kemal: "Yap"): Ben sekmesinde ve bütün alt
+- 16 Kasım 2026 (birleşti #20; `ajans/ben-ust-bosluk`; Kemal: "Yap"): Ben sekmesinde ve bütün alt
   sayfalarında (Pul koleksiyonu, İstatistik, Nasıl oynanır, Yardım, Oyun hakkında, Gizlilik) içerik
   artık ekranın ortasına inmiyor; başlığın hemen altından başlıyor, üstte boşluk kalmıyor. Ayarlar
   zaten ekranın üstüne açılan kutu, değişmedi. Ana ekran, Mücadeleler, oyun seçimi ve masa
   değişmedi. Bilgisayarda iPhone 13 boyutunda denendi; gerçek telefonda denenmedi. Ekran
   görüntüleri: `docs/ekran/ben-ust-bosluk/` (önce-sonra). Bu iş bitti.
-- 16 Kasım 2026 (öneri; `ajans/mucadeleler-ust-bosluk`; Kemal onayladı): aynı düzeltme Mücadeleler
+- 16 Kasım 2026 (birleşti #21; `ajans/mucadeleler-ust-bosluk`; Kemal onayladı): aynı düzeltme Mücadeleler
   sekmesine ve oyun seçimine. İçerik artık ekranın ortasına inmiyor; başlığın hemen altından
   başlıyor, kalan boşluk altta. Kural genelleşti: menü ekranları arasında yalnız Ana ekran ortalı
   kalıyor. Ana ekran ve masa değişmedi. Fark içeriğin ekrandan kısa kaldığı uzun ekranlarda görünür
   (bilgisayarda iPad Mini boyutunda denendi); iPhone 13 boyutunda içerik ekrandan uzun olduğu için
   görüntü önce ve sonra aynı. Gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran/mucadeleler-ust-bosluk/` (önce-sonra).
-- 16 Kasım 2026 (öneri; `ajans/puan-a`; Kemal kararı): puan formülü kesinleşti, **a · çarpanlı
+- 16 Kasım 2026 (birleşti #22; `ajans/puan-a`; Kemal kararı): puan formülü kesinleşti, **a · çarpanlı
   taban (aşama çarpanlı)**. b ve c adayları ve adresle aday denemesi kalktı; adres sonundaki
   `?puan=` artık bir şey yapmaz. Ekranda değişen yok: puan zaten a ile hesaplanıyordu. Deneme
   günlerinde a ile toplanan seri ve en iyi puan korunur; b ve c ile toplananlar okunmaz. Sayılar
   (2000 taban, hamle başı 2, dakikada 30, en az 200) deneme varsayılanı, Kemal onaylamadı; KKM →
   Oyunlar → Ayarlar'da "Puan · a · çarpanlı taban" bölümünde. Bilgisayarda iPhone 13 boyutunda
   denendi; gerçek telefonda denenmedi. Ekran görüntüsü: `docs/ekran/puan-a/` (sonra).
-- 24 Kasım 2026 (öneri; `ajans/surek-deste-arkalari`; Kemal: "iki desteyi otomatik ata, farklı
+- 24 Kasım 2026 (birleşti #23; `ajans/surek-deste-arkalari`; Kemal: "iki desteyi otomatik ata, farklı
   renklerde aynı desende olsun"): 14. paketin ilk adımı, Sürek Kulübü destesinin arka yüzü. Desen
   ince dikey şerit, ortada krem oval içinde siyah Kangal; iki set iki renkte (klasik iskambildeki iki
   deste gibi): 1. set lacivert-kiremit, 2. set ege-kırmızı. Spider iki desteyle oynandığı için kapalı
@@ -167,24 +167,24 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   kiremit arka yüz) seçilir. Ön yüzler iki destede de şimdilik sade. Daha önce saklanan "sade"
   seçimi seçim sayılmadı (tek seçenekti); herkes Sürek destesiyle açar. Bilgisayarda iPhone 13
   boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/surek-*.png`.
-- 26 Kasım 2026 (öneri; `ajans/spider-gri-kural`; Kemal: "Sıralı dizideyse gri olmasın"): Spider'da
+- 26 Kasım 2026 (birleşti #24; `ajans/spider-gri-kural`; Kemal: "Sıralı dizideyse gri olmasın"): Spider'da
   gri kural değişti. Aynı takımdan, birer birer küçülerek giden dizinin her kartı açık renkte kalır,
   o an gidecek yeri olmasa da (ör. K-Q-J-10♠'nin dördü de açık). Yalnız sırayı bozan bir kartın
   altında kalıp taşınamayan açık kartlar gri (ör. 7♠ üstünde 6♥ varsa 7♠ gri). En öndeki kart yine
   hiç griye dönmez; klasik solitaire değişmedi. Bilgisayarda 390x844 boyutunda denendi; gerçek
   telefonda denenmedi. Ekran görüntüsü: `docs/ekran-goruntuleri/gri-1-spider-sirali-dizi.png`.
-  Aynı öneride (Kemal, 26 Kasım) Ayarlar'daki açıklama: "Sırası bozulan dizinin altında kalan kartlar
+  Aynı dalda (Kemal, 26 Kasım) Ayarlar'daki açıklama: "Sırası bozulan dizinin altında kalan kartlar
   biraz koyu görünür" (İngilizcesi de).
-- 26 Kasım 2026 (öneri; `ajans/ayar-aciklamasi`; Kemal: "Klasik eski kurala dönsün"): yalnız
+- 26 Kasım 2026 (birleşti #26; `ajans/ayar-aciklamasi`; Kemal: "Klasik eski kurala dönsün"): yalnız
   Ayarlar'daki açıklama yazısı değişti, iki oyunu da anlatıyor: "Spider'da sırası bozulan dizinin
   altındaki, klasik solitaire'de hiçbir yere gidemeyen kartlar koyu" (İngilizcesi de; telefon
   boyutunda iki satıra sığsın diye kısaldı). Klasikte koyulaştırma eski kuralda kalır; oyunda başka bir şey değişmedi. Ekran görüntüsü:
   `docs/ekran-goruntuleri/aciklama-1-ayarlar.png`.
-- 1 Aralık 2026 (öneri; `ajans/uygulama-ikonu`; Kemal 30 Kasım: "uygun görünüyor, kullanabiliriz"): uygulama
+- 1 Aralık 2026 (birleşti #27, 30 Kasım 2026; `ajans/uygulama-ikonu`; Kemal 30 Kasım: "uygun görünüyor, kullanabiliriz"): uygulama
   ikonu. Tarayıcı sekmesinde ve telefonda "Ana ekrana ekle"de Kemal'in onayladığı yeşil çuha ikonu görünür
   (`public/ikon/`, `public/manifest.webmanifest`). Görsele dokunulmadı, yalnız boyutlandırıldı; iPhone
   boyunda köşeler kenar rengiyle dolu. Oyunda başka bir şey değişmedi.
-- 30 Kasım 2026 (öneri; `ajans/deneme-kupa-papazi`; Kemal onayladı): 16 Kasım'da `?deneme=klasik-kazan`
+- 30 Kasım 2026 (birleşti #28; `ajans/deneme-kupa-papazi`; Kemal onayladı): 16 Kasım'da `?deneme=klasik-kazan`
   elinde kupa papazının yerinde maça göründüğü şüphesi denetlendi. Hata yok: ne deneme elinin verisinde
   ne kart çiziminde. Temel yığınlar soldan maça, kupa, karo, sinek; kupa yığını kızda (Q♥) durur, kupa
   papazı (K♥) 1. sütundadır; soldaki ilk yığının K♠ olması doğru. Bütün deneme ellerindeki (klasik ve
@@ -193,7 +193,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran-goruntuleri/deneme-papaz-*.png`.
 - Sırada: 9. paket (kartpostal etkinliği); pul görselleri tasarlandıkça tek tek.
-- 1 Aralık 2026 (öneri; `ajans/pul-gorunum-animasyon`; Kemal: "pul deseni gidiyor pullarda"):
+- 1 Aralık 2026 (birleşti #35; `ajans/pul-gorunum-animasyon`; Kemal: "pul deseni gidiyor pullarda"):
   kazanılmamış pulda tırtıklı kenar ve kâğıt artık her durumda tam ve net; soluk olan yalnız resim:
   neredeyse tek renk, çok düşük kontrastlı, hafif bulanık bir siluet (ne olduğu anlaşılmaz). Görseli
   olmayan kazanılmamış pul da aynı kâğıtla, içi düz siluet renginde. Pul kazanılınca onu ilk gösteren
@@ -202,13 +202,13 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   yalnız yumuşak geçiş. Tekrar açılışta oynamaz; güncellemeden önce kazanılmış pullarda oynamaz.
   Aynı görünüm ve açılış DK Lite ve Dondurmacı Kızlar'da da. Bilgisayarda 390x844 ve 360x640
   boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/pa-*.png`.
-- 1 Aralık 2026 (öneri; `ajans/ana-ekran-ust-bosluk`; Kemal: ana ekranın üstünde boşluk var): Ana
+- 1 Aralık 2026 (birleşti #32; `ajans/ana-ekran-ust-bosluk`; Kemal: ana ekranın üstünde boşluk var): Ana
   ekranın üstündeki boşluk kalktı. Ekran dikeyde ortalandığı için içerik kısa kalınca üstte (390x844'te
   yaklaşık 85 piksel) boşluk açılıyordu; artık kartlar üstten, telefonun çentik payının hemen altından
   başlıyor, kalan boşluk altta (Mücadeleler ve Ben gibi). Açılışa Sürek Kulübü izi konmayacak (Kemal);
   belgedeki soru kapandı. Bilgisayarda 390x844 ve 360x640 boyutunda denendi; gerçek telefonda
   denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/bosluk-*.png`.
-- 1 Aralık 2026 (öneri; `ajans/takvim-ana-ekran`; Kemal, referans karşılaştırmasında soru 1–7 önerilen):
+- 1 Aralık 2026 (birleşti #33; `ajans/takvim-ana-ekran`; Kemal, referans karşılaştırmasında soru 1–7 önerilen):
   Mücadeleler'de takvimin başında ayın pulu (ay tamamlanmadıysa soluk), yuvarlak günler (kazanılan gün
   krem daire içinde kiremit yıldız, bugün kiremit dolu daire), altta oyun ve zorluk tek satır ve tam
   genişlik "Oyna". Ana ekranda kartlara küçük simge, en iyi puan kutusuz, düğmeler başparmak hizasında;
@@ -216,26 +216,26 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Pul koleksiyonunda pulların altında ay adı, süren ayda ilerleme çizgisi. Kartpostal etkinliği ekranı
   (8. soru) bu işte yok. Bilgisayarda 390x844 ve 360x640 boyutunda denendi; gerçek telefonda
   denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/ta-*.png`.
-- 1 Aralık 2026 (öneri; `ajans/gunluk-mucadele-takvim`; Kemal): ana ekrandaki "Günlük mücadele"
+- 1 Aralık 2026 (birleşti #31; `ajans/gunluk-mucadele-takvim`; Kemal): ana ekrandaki "Günlük mücadele"
   kartına ya da üstündeki "Oyna"ya dokununca oyun doğrudan açılmıyor; Mücadeleler sekmesindeki
   takvim bugün seçili açılıyor, el oradan "Oyna" ile başlıyor (DK Lite'taki "Günlük Bölüm" gibi).
   Takvim ekranının kendisi değişmedi. Kemal'in daha önce gönderdiği takvim referans görüntüleri
   depoda bulunamadı (belge 8: örnek oyunun görseli depoya girmez). Bilgisayarda 390x844 boyutunda
   denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/takvim-*.png`.
-- 1 Aralık 2026 (öneri; `ajans/masa-puan-ozellestirme`; Kemal, referans karşılaştırmasında soru 9 ve 10
+- 1 Aralık 2026 (birleşti #34; `ajans/masa-puan-ozellestirme`; Kemal, referans karşılaştırmasında soru 9 ve 10
   önerilen): masanın üstünde puan ortada büyük, altında süre, hamle ve aşama, sağda küçük "En iyi".
   Yeni Özelleştirme sayfası (Masa · Kartın önü · Kartın arkası; önizlemeli ızgara, seçilene işaret):
   masadaki küçük düğmeden, Ben'den ve Ayarlar'daki "Deste" satırından açılır. Deste seçimi Ayarlar'dan
   buraya taşındı. Yalnız oyunda olan seçenekler; seçenekler ileride kilitli olabilecek biçimde (bugün
   hepsi açık). Paketler bu sayfada "Yakında". Bilgisayarda 390x844 ve 360x640 boyutunda denendi; gerçek
   telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/oz-*.png`.
-- 1 Aralık 2026 (öneri; `ajans/onayli-pullar`; Kemal: "pulları oyunlara taşıma hemen başlasın"):
+- 1 Aralık 2026 (birleşti #29; `ajans/onayli-pullar`; Kemal: "pulları oyunlara taşıma hemen başlasın"):
   Kemal'in onayladığı 12 pul oyuna girdi (2026 Ocak–Mart ve büyük pulu; 2026 Ekim–Aralık ve büyük
   pulu; 2027 Ocak–Mart ve büyük pulu). Kazanılmış pul kendi resmiyle, dişli kenarı resmin içinde;
   kazanılmamış pul soluk yer tutucu, gelecek ay kilitli (kural değişmedi). Henüz çizilmemiş ya da
   onaylanmamış ayların pulu kazanılınca yer tutucu çerçeve görünür. Bilgisayarda telefon boyutunda
   denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/pul-3-*.png`.
-- 1 Aralık 2026 (öneri; `ajans/yer-tutucular`; Kemal: ekrana "[YER TUTUCU: …]" yazıları çıkıyor):
+- 1 Aralık 2026 (birleşti #30; `ajans/yer-tutucular`; Kemal: ekrana "[YER TUTUCU: …]" yazıları çıkıyor):
   ekranlardaki yer tutucu yazılar kalktı. Düz metin olanlar yazıldı (Türkçe ve İngilizce): oyun
   seçimindeki iki oyunun kısa anlatımı (standart kurallar), eli bırakma sorusu, geri alma hakları
   bitince çıkan kutudaki satır ("deneme sürümünde reklam yok"), Kartpostal koleksiyonunun "Henüz boş"u,
@@ -245,7 +245,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Derleme artık iki dil dosyasında yer tutucu kalırsa uyarı yazar (durdurmaz); testi de var.
   Bilgisayarda 390x844 boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri:
   `docs/ekran-goruntuleri/yt-*.png`.
-- 1 Aralık 2026 (öneri; `ajans/kulup-etkinligi`; Kemal'in 8 cevabı ve süre kuralı): 9. paket, **Kulüp
+- 1 Aralık 2026 (birleşti #36; `ajans/kulup-etkinligi`; Kemal'in 8 cevabı ve süre kuralı): 9. paket, **Kulüp
   etkinliği** (kartpostal etkinliğinin yerine; belge 8.2). Ana ekrandaki ve Mücadeleler'deki "Yakında"
   kartı Kulüp etkinliği kartı oldu (kalan gün, açılan kare x/20, "Oyna"); dokununca etkinlik ekranı:
   yana kaydırılan kartlar (bitmiş etkinlik "Kullan", süren etkinlik 4×5 kilitli renkli kare, süresi
@@ -256,7 +256,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   (görseller İllüstratör ve Kemal'de). DENEME: ilk etkinlik oyunun ilk açılışında başlar; kare dağılımı;
   destelerin sırası. Bilgisayarda 390x844 ve 360x640
   boyutunda denendi; gerçek telefonda denenmedi. Ekran görüntüleri: `docs/ekran-goruntuleri/etk-*.png`.
-- 1 Aralık 2026 (öneri; `ajans/etkinlik-duzeltme`; Kemal'in iki düzeltmesi ve A seçimi): kare dağılımı
+- 1 Aralık 2026 (birleşti #37; `ajans/etkinlik-duzeltme`; Kemal'in iki düzeltmesi ve A seçimi): kare dağılımı
   ızgaraya uydu: 10 kolay, 6 orta, 4 zor = 20 (DENEME; eskiden 8 + 4 + 12 = 24 yazıyordu); toplam 20
   değilse test düşer. Zorluk Kemal'in seçtiği gibi: klasik 3 kart ortadan zora geçti (orta yalnız
   Spider 2 renk); kare seçiminde ve (i) "Nasıl çalışır"daki renk listesinde oyun karşılığı yazar. İki
@@ -301,7 +301,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   gider (Merch Tasarımcısı'na not). Kemal küçük telefonda dener.
 - Neye bağlı: 1. paket.
 
-### 3. Klasik solitaire · bitti (`ajans/klasik-solitaire`; Kemal birleştirince kesinleşir)
+### 3. Klasik solitaire · bitti (`ajans/klasik-solitaire`; birleşti #6, 15 Kasım 2026)
 
 - Standart kurallar (belge 1.1), 1 ve 3 kart çekme, kazanma, oyun sonu ekranı. Oyun seçiminde
   ikinci kart açılır.
@@ -327,7 +327,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - Bu pakette yok: kendiliğinden bitirme (4. paket), puan (6. paket).
 - Neye bağlı: 2. paket.
 
-### 4. Yardımcılar · bitti (kendiliğinden bitirme `ajans/kendiliginden-bitirme`; Kemal birleştirince kesinleşir)
+### 4. Yardımcılar · bitti (kendiliğinden bitirme `ajans/kendiliginden-bitirme`; birleşti #14, 15 Kasım 2026)
 
 - Geri al, ipucu, kendiliğinden bitirme, kaldığı yerden devam (telefonun tarayıcısında saklanır),
   süre ve hamle sayacı, basit istatistik. Alt şeritte geri al, ipucu, yeni el, menü; üstte ince
@@ -373,7 +373,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   2. pakette geldi; ayardan kapatma 5. pakette.
 - Neye bağlı: 2. ve 3. paket.
 
-### 5. Ayarlar ve iki dil · bitti (`ajans/ayarlar-dil`; Kemal birleştirince kesinleşir)
+### 5. Ayarlar ve iki dil · bitti (`ajans/ayarlar-dil`; birleşti #9, 15 Kasım 2026)
 
 - Ayarlar ekranı (ses ve mahalle sesi ayrı, dil, sol el düzeni, sayaçları gizle, deste seçimi).
   Dil seçimi ekrandan (şimdilik telefonun diline göre). Sade destenin dört renkli hâli (öneri).
@@ -394,7 +394,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   sonra), kart köşesindeki harflerin dile göre değişmesi (Kemal'e soru; şimdilik iki dilde A, J,
   Q, K), seslerin kendisi (12. paket).
 
-### 6. Puan ve en iyi puan (Kemal, 15 Kasım; örnek oyun) · bitti (formül a, Kemal 16 Kasım; `ajans/puan`, `ajans/puan-a`)
+### 6. Puan ve en iyi puan (Kemal, 15 Kasım; örnek oyun) · bitti (formül a, Kemal 16 Kasım; `ajans/puan` birleşti #7, 15 Kasım 2026; `ajans/puan-a` birleşti #22, 16 Kasım 2026)
 
 - Süre ve hamleye göre çarpanlı puan, "tüm zamanların en iyisi"; oyun sonu ekranında ve ayar açıksa
   masanın bilgi satırında (belge 8.3).
@@ -415,7 +415,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Kemal'e soru), ayardaki "her hamlede puanı göster" (5. paket).
 - Neye bağlı: 4. paket (süre ve hamle sayacı), Kemal'in formül kararı (16 Kasım: a).
 
-### 7. Ana ekran ve Ben sekmesi (Kemal, 15 Kasım; örnek oyun) · bitti (`ajans/ana-ekran`; Kemal birleştirince kesinleşir)
+### 7. Ana ekran ve Ben sekmesi (Kemal, 15 Kasım; örnek oyun) · bitti (`ajans/ana-ekran`; birleşti #10, 15 Kasım 2026)
 
 - Altta üç sekme: ana ekran, mücadeleler, ben. Ana ekranda üstte günlük mücadele ve etkinlik
   kartları (yer tutucu), ortada oyunun adı (Düzada Cards Club, 15 Kasım gece) ve en iyi puan, altta "devam et" ve "yeni oyun"
@@ -435,7 +435,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   yardım, oyun hakkında ve gizlilik metinleri (Kemal'in).
 - Neye bağlı: 5. ve 6. paket.
 
-### 8. Günlük mücadele (Kemal, 15 Kasım; örnek oyun) · bitti (ödül görseli Kemal'de; `ajans/gunluk-mucadele`)
+### 8. Günlük mücadele (Kemal, 15 Kasım; örnek oyun) · bitti (ödül görseli Kemal'de; `ajans/gunluk-mucadele`; birleşti #12, 15 Kasım 2026)
 
 - Her gün bir el; kazanınca takvimde o güne yıldız; ay dolunca o ayın pulu, çeyrek dolunca büyük pul (belge 8.1; pul koleksiyonu, `ajans/pul-koleksiyonu`). Takvim
   Mücadeleler sekmesinde.
@@ -469,7 +469,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Spider). Ekran görüntüleri: `docs/ekran-goruntuleri/gunluk-*.png`.
 - Neye bağlı: 7. paket.
 
-### 9. Kulüp etkinliği (Kemal, 15 Kasım; 1 Aralık'ta kart arkasına döndü) · öneri (`ajans/kulup-etkinligi`)
+### 9. Kulüp etkinliği (Kemal, 15 Kasım; 1 Aralık'ta kart arkasına döndü) · bitti (`ajans/kulup-etkinligi`, birleşti #36, 1 Aralık 2026; düzeltme `ajans/etkinlik-duzeltme`, birleşti #37, 1 Aralık 2026; görseller 10. pakette)
 
 - Eski adı "Kartpostal etkinliği". Kemal'in 1 Aralık cevaplarıyla: süreli etkinlik kart arkası açar;
   4×5 = 20 kare, kazanılan her el bir kare; renk = zorluk (kolay krem, orta Sessiz Bej, zor kiremit;
@@ -514,7 +514,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   tutucu kart. "Aç" ve "reklam izle, bir el dene" görünür ama web'de gerçek değildir.
 - Sade Meyhane bu pakette yok (Kemal, 15 Kasım: görseli gelince karar).
 
-### 14. Sürek Kulübü destesi (görseller) · arka yüz bitti (`ajans/surek-deste-arkalari`; Kemal birleştirince kesinleşir), ön yüzler bekliyor
+### 14. Sürek Kulübü destesi (görseller) · arka yüz bitti (`ajans/surek-deste-arkalari`; birleşti #23, 24 Kasım 2026), ön yüzler bekliyor
 
 - Arka yüz, 52 ön yüz ve 2 joker; merch destesiyle aynı tasarım (belge 4.1). Oyuna girince
   varsayılan deste olur.
@@ -546,52 +546,40 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 ## Bitenler
 
 - Takvimin başında ayın pulu, yuvarlak günler, tek satır oyun seçimi; ana ekranda simgeli kartlar ve
-  başparmak hizasında düğmeler; pulların altında ay adı ve ilerleme (`ajans/takvim-ana-ekran`,
-  1 Aralık 2026; Kemal birleştirince kesinleşir).
-- Ana ekranın üstündeki boşluk kalktı; açılışa kulüp izi konmayacak (`ajans/ana-ekran-ust-bosluk`,
-  1 Aralık 2026; Kemal birleştirince kesinleşir).
+  başparmak hizasında düğmeler; pulların altında ay adı ve ilerleme (`ajans/takvim-ana-ekran`; birleşti #33, 1 Aralık 2026).
+- Ana ekranın üstündeki boşluk kalktı; açılışa kulüp izi konmayacak (`ajans/ana-ekran-ust-bosluk`; birleşti #32, 1 Aralık 2026).
 - Masada puan ortada büyük ve "En iyi"; Özelleştirme sayfası, deste seçimi oraya taşındı
-  (`ajans/masa-puan-ozellestirme`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
+  (`ajans/masa-puan-ozellestirme`; birleşti #34, 1 Aralık 2026).
 - Ekranlardaki yer tutucu yazılar kalktı; düz metinler yazıldı, kulüp izi Kemal'in kararında
-  (`ajans/yer-tutucular`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
+  (`ajans/yer-tutucular`; birleşti #30, 1 Aralık 2026).
 - Onaylı 12 pulun görseli oyunda: kazanılmış pul artık kendi resmiyle görünür; kazanılmamış ve gelecek
-  pullar eskisi gibi yer tutucu (`ajans/onayli-pullar`, 1 Aralık 2026; Kemal birleştirince kesinleşir).
-- Günlük mücadele kartı ve "Oyna" takvimi bugün seçili açar (`ajans/gunluk-mucadele-takvim`, 1 Aralık
-  2026; Kemal birleştirince kesinleşir).
-- `?deneme=klasik-kazan` kupa papazı şüphesi denetlendi, hata yok; simge testi eklendi (`ajans/deneme-kupa-papazi`,
-  30 Kasım 2026; Kemal birleştirince kesinleşir).
-- Ayarlar'daki koyulaştırma açıklaması iki oyunu anlatır; klasik eski kuralda kalır (`ajans/ayar-aciklamasi`,
-  26 Kasım 2026; Kemal birleştirince kesinleşir).
-- Spider gri kuralı: sıralı dizi gri olmaz (`ajans/spider-gri-kural`, 26 Kasım 2026; Kemal
-  birleştirince kesinleşir).
-- 14. paketin ilk adımı: Sürek Kulübü destesinin arka yüzü, iki set iki renkte (`ajans/surek-deste-arkalari`,
-  24 Kasım 2026; Kemal birleştirince kesinleşir).
-- Mücadeleler ve oyun seçiminde içerik başlığın hemen altından başlar (`ajans/mucadeleler-ust-bosluk`,
-  16 Kasım 2026; Kemal birleştirince kesinleşir).
-- Oyunun adı (Düzada Cards Club) ve en öndeki kartın koyu olmaması (`ajans/kemal-notlari-15-11`,
-  15 Kasım 2026 gece; Kemal birleştirince kesinleşir).
-- Pul koleksiyonu, yer tutucu pullarla (`ajans/pul-koleksiyonu`, 15 Kasım 2026; pul görselleri
-  sonra tek tek; Kemal birleştirince kesinleşir).
-- 4. Yardımcılar: kendiliğinden bitirme, klasik solitaire (`ajans/kendiliginden-bitirme`, 15 Kasım
-  2026; Kemal birleştirince kesinleşir). 4. paketin bütün maddeleri bitti.
+  pullar eskisi gibi yer tutucu (`ajans/onayli-pullar`; birleşti #29, 1 Aralık 2026).
+- Günlük mücadele kartı ve "Oyna" takvimi bugün seçili açar (`ajans/gunluk-mucadele-takvim`;
+  birleşti #31, 1 Aralık 2026).
+- `?deneme=klasik-kazan` kupa papazı şüphesi denetlendi, hata yok; simge testi eklendi (`ajans/deneme-kupa-papazi`; birleşti #28, 30 Kasım 2026).
+- Ayarlar'daki koyulaştırma açıklaması iki oyunu anlatır; klasik eski kuralda kalır (`ajans/ayar-aciklamasi`; birleşti #26, 26 Kasım 2026).
+- Spider gri kuralı: sıralı dizi gri olmaz (`ajans/spider-gri-kural`; birleşti #24, 26 Kasım 2026).
+- 14. paketin ilk adımı: Sürek Kulübü destesinin arka yüzü, iki set iki renkte (`ajans/surek-deste-arkalari`; birleşti #23, 24 Kasım 2026).
+- Mücadeleler ve oyun seçiminde içerik başlığın hemen altından başlar (`ajans/mucadeleler-ust-bosluk`; birleşti #21, 16 Kasım 2026).
+- Oyunun adı (Düzada Cards Club) ve en öndeki kartın koyu olmaması (`ajans/kemal-notlari-15-11`; birleşti #19, 16 Kasım 2026).
+- Pul koleksiyonu, yer tutucu pullarla (`ajans/pul-koleksiyonu`; birleşti #18, 15 Kasım 2026;
+  pul görselleri sonra tek tek).
+- 4. Yardımcılar: kendiliğinden bitirme, klasik solitaire (`ajans/kendiliginden-bitirme`;
+  birleşti #14, 15 Kasım 2026). 4. paketin bütün maddeleri bitti.
 - Kemal'in telefon yorumları (15 Kasım): çift dokunuşla hızlı yerleştirme, teker teker dağıtma,
   oynanamayan kartları koyulaştırma (ayarla), tamamlanan sıranın akışı, takvimin Ocak 2026 sınırı
-  (`ajans/telefon-yorumlari-1`, 15 Kasım 2026; Kemal birleştirince kesinleşir).
+  (`ajans/telefon-yorumlari-1`; birleşti #13, 15 Kasım 2026).
 
-- 8. Günlük mücadele (`ajans/gunluk-mucadele`, 15 Kasım 2026; ödül görseli Kemal'de; Kemal
-  birleştirince kesinleşir).
+- 8. Günlük mücadele (`ajans/gunluk-mucadele`; birleşti #12, 15 Kasım 2026; ödül görseli Kemal'de).
 - 7. Ana ekran ve Ben sekmesi; 4. paketten kaldığı yerden devam ve basit istatistik
-  (`ajans/ana-ekran`, 15 Kasım 2026; Kemal birleştirince kesinleşir).
-- 5. Ayarlar ve iki dil, KKM ayar dosyası ve ekran görüntüsü listesiyle (`ajans/ayarlar-dil`,
-  15 Kasım 2026; önce `ajans/spider-duzen`, sonra bu birleşince kesinleşir).
+  (`ajans/ana-ekran`; birleşti #10, 15 Kasım 2026).
+- 5. Ayarlar ve iki dil, KKM ayar dosyası ve ekran görüntüsü listesiyle (`ajans/ayarlar-dil`;
+  birleşti #9, 15 Kasım 2026).
 - Spider düzeni (Kemal 15 Kasım): büyüyen kartlar, ekrana göre aralık, dar yelpaze alt şerit;
-  klasik solitaire'de ekrana göre aralık (`ajans/spider-duzen`, 15 Kasım 2026; Kemal birleştirince
-  kesinleşir).
+  klasik solitaire'de ekrana göre aralık (`ajans/spider-duzen`; birleşti #8, 15 Kasım 2026).
 - 0. Depo ve iskelet ve 1. Kart ve masa (PR #1, 15 Kasım 2026).
 - 2. Spider kuralları (PR #3, 15 Kasım 2026).
-- 4. Yardımcılar: geri al ve ipucu, Spider (`ajans/geri-al-ipucu`, 15 Kasım 2026; Kemal
-  birleştirince kesinleşir).
-- 3. Klasik solitaire, geri al ve ipucuyla (`ajans/klasik-solitaire`, 15 Kasım 2026; önce
-  `ajans/geri-al-ipucu`, sonra bu birleşince kesinleşir).
-- 6. Puan ve en iyi puan (`ajans/puan`, 15 Kasım 2026); formül a, b ve c kalktı (`ajans/puan-a`,
-  16 Kasım 2026; Kemal birleştirince kesinleşir).
+- 4. Yardımcılar: geri al ve ipucu, Spider (`ajans/geri-al-ipucu`; birleşti #5, 15 Kasım 2026).
+- 3. Klasik solitaire, geri al ve ipucuyla (`ajans/klasik-solitaire`;
+  birleşti #6, 15 Kasım 2026).
+- 6. Puan ve en iyi puan (`ajans/puan`; birleşti #7, 15 Kasım 2026); formül a, b ve c kalktı (`ajans/puan-a`; birleşti #22, 16 Kasım 2026).
