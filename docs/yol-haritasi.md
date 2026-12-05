@@ -12,6 +12,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 5 Aralık 2026 (öneri, `ajans/deneme-anahtari`; Kemal, telefon haftası): **gizli deneme anahtarı.** Ayarlar'ın altında
+  yeni "Sürüm · Deneme sürümü" satırı; 7 kez art arda dokununca küçük "Deneme kodu" penceresi (Vazgeç · Aç; yanlışta "Kod
+  yanlış."). Doğru kodla telefon deneme olur ve hatırlanır; Ayarlar'da "Deneme modu açık · Kapat". Bugün kilitli oyun ya da
+  masa olmadığı için oyunda açılan bir şey yok; ileride kilitli masa (Sade Meyhane) gelince deneme telefonunda açık olur. Kod
+  `src/oyun/ayarlar.json` → `deneme` → `kod` (DENEME). Testler `testler/deneme.test.ts`. Denendi: `npm test` (143 test) ve
+  `npm run build` temiz; bot tarayıcıda 390 × 844'te 7 dokunuş, yanlış ve doğru kod, Kapat. Gerçek telefonda denenmedi.
 - 15 Kasım 2026 (ana dalda, PR #1): 0. ve 1. paket. Dikey açılış ekranı, oyun seçimi
   (Spider açık, klasik solitaire "yakında"), düz lacivert masa, kodla çizilen kartlar. Spider
   eli dağıtılıyor (1, 2, 4 renk); kart dokunarak ya da sürükleyerek taşınıyor; desteye dokununca
@@ -576,6 +582,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   kalkar; ödüllü reklamla kilitli masa ya da deste denemesi (reklam sıklığı ve fiyat [Kemal]);
   mağaza sayfaları, gizlilik metni. Mağaza ve
   reklam hesapları Kemal'in hesabıyla açılır.
+- Yayından önce: gizli deneme anahtarı (Ayarlar → Sürüm satırına 7 dokunuş, `deneme.kod`) mağaza sürümünden önce kalkar.
 
 ## Bitenler
 
