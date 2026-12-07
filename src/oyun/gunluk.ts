@@ -5,7 +5,8 @@
 // - Her gün bir el. Kazanınca takvimde o güne yıldız konur.
 // - Oyunu ve zorluğu oyuncu seçer (Spider 1/2/4 renk, klasik solitaire 1/3 kart).
 // - Geçmiş günler sonradan oynanabilir; kazanılınca o güne de yıldız gelir. Gelecek günler kilitli.
-// - Ayın bütün günleri yıldızlanınca o ayın pulu gelir (pul koleksiyonu, src/pul; 15 Kasım akşam).
+// - Ayın bütün günleri yıldızlanınca o ayın pulu gelir (pul koleksiyonu, src/pul; 15 Kasım akşam). Pullar
+//   Ocak 2027 ile başlar (Kemal, 7 Aralık 2026; PUL_ILK_YIL).
 // - Günlük el puan serisine sayılır: puan anahtarı normal elinkiyle aynıdır (src/kart/puan.ts).
 //
 // Belgedeki öneri (Kemal "bunu yap" dedi): aynı gün, aynı oyun ve zorlukta herkese aynı dağıtım.
@@ -141,7 +142,7 @@ export const aydakiYildizlar = (k: GunlukKaydi, yil: number, ay: number) =>
 export const ayTamamMi = (k: GunlukKaydi, yil: number, ay: number) =>
   aydakiYildizlar(k, yil, ay) === ayinGunSayisi(yil, ay);
 
-// Bütün günleri yıldızlanan aylar ("2026-11" biçiminde, eskiden yeniye): her biri bir pul (src/pul girdisi)
+// Bütün günleri yıldızlanan aylar ("2026-11" biçiminde, eskiden yeniye). 2027'den başlayanlar birer pul (pulAylari)
 export function tamamlananAylar(k: GunlukKaydi): string[] {
   const aylar = [...new Set(k.yildizlar.map((t) => t.slice(0, 7)))].sort();
   return aylar.filter((a) => {
@@ -149,6 +150,14 @@ export function tamamlananAylar(k: GunlukKaydi): string[] {
     return ayTamamMi(k, yil, ay);
   });
 }
+
+// Pul koleksiyonu Ocak 2027 ile başlar (Kemal, 7 Aralık 2026). Takvim yine Ocak 2026'ya kadar geri gider ve
+// 2026'nın günlerine yıldız konur; ama 2026'da bir ayı tamamlamak pul getirmez. Eski telefonlarda 2026 ayları
+// tamamlanmış olabilir: yıldızlar durur, yalnız pul sayılmaz (koleksiyon 2027'den başladığı için hiçbir şey bozulmaz).
+export const PUL_ILK_YIL = 2027;
+export const pulAyiMi = (ay: string) => Number(ay.slice(0, 4)) >= PUL_ILK_YIL;
+// Pul getiren tamamlanmış aylar (src/pul girdisi)
+export const pulAylari = (k: GunlukKaydi): string[] => tamamlananAylar(k).filter(pulAyiMi);
 
 export interface YildizSonucu {
   kayit: GunlukKaydi;

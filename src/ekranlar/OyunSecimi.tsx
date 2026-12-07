@@ -102,10 +102,6 @@ export function OyunSecimi({ renk, renkSec, spiderBasla, cekme, cekmeSec, klasik
         <button className="acik" onClick={istatistikAc}>
           <span>{m('secim.istatistik')}</span>
         </button>
-        <button disabled>
-          <span>{m('secim.paketler')}</span>
-          <small>{m('secim.yakinda')}</small>
-        </button>
       </nav>
     </main>
   );

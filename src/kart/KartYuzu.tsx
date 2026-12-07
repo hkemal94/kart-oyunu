@@ -36,7 +36,7 @@ export function onYuzSec(yeni: KartOnu): void {
 }
 const dortRenkMi = (o: KartOnu) => o === 'dortRenk' || o === 'dortRenkIri';
 const iriKoseMi = (o: KartOnu) => o === 'iriKose' || o === 'dortRenkIri';
-// Köşe yazısının kart enine oranı: [iki haneli değer (10), tek haneli]. İri köşede ~%20 büyük (DENEME).
+// Köşe yazısının kart enine oranı: [iki haneli değer (10), tek haneli]. İri köşede ~%20 büyük (onaylı 7 Aralık).
 const KOSE_ORANI = { sade: [0.34, 0.4], iri: [0.41, 0.48] } as const;
 
 export function degerYazisi(deger: number): string {
@@ -58,7 +58,7 @@ interface Ozellik {
 
 // Kart açılışı (Kemal, 5 Aralık: "pat diye açılıyor, makul bir kart açılışı olsun"): masada kapalı kart
 // açılınca (üstündeki kart kalkınca, desteden çekilince) kendi dikey ekseninde döner: ilk yarıda arka
-// yüz yan döner, ikinci yarıda ön yüz gelir. Süre ayar dosyasında (hareket → acilis; DENEME). Telefonda
+// yüz yan döner, ikinci yarıda ön yüz gelir. Süre ayar dosyasında (hareket → acilis; onaylı 7 Aralık). Telefonda
 // "hareketi azalt" açıksa dönmez, yalnız yumuşak geçişle belirir. Kart ilk çizildiğinde (dağıtım, kaldığı
 // yerden devam) ve kapanırken (geri al) dönme yok.
 type Evre = 'yok' | 'arka' | 'on' | 'soluk';

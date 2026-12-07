@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { Kart, Takim } from '../src/kart/kart.ts';
 import { destedenDagit, geriAl, ipuclari, tasi, type SpiderMasasi } from '../src/kart/spider.ts';
 import {
-  GERI_AL_HAK_DENEME_VARSAYILANI,
+  GERI_AL_HAK_VARSAYILANI,
   geriAlHakSayisi,
   hakBaslat,
   hakKullan,
@@ -152,12 +152,12 @@ test('ipucu: zaten uygun kartın üstündeki as da diziyi tamamlıyorsa önerili
   assert.deepEqual(liste[0], { tur: 'tasi', kaynak: 1, sira: 1, hedef: 0 });
 });
 
-test('geri al hakkı: adresten okunur; yoksa ya da bozuksa deneme varsayılanı', () => {
+test('geri al hakkı: adresten okunur; yoksa ya da bozuksa varsayılan', () => {
   assert.equal(geriAlHakSayisi('?geriAlHak=5'), 5);
   assert.equal(geriAlHakSayisi('?dil=en&geriAlHak=0'), 0);
-  assert.equal(geriAlHakSayisi(''), GERI_AL_HAK_DENEME_VARSAYILANI);
-  assert.equal(geriAlHakSayisi('?geriAlHak=-2'), GERI_AL_HAK_DENEME_VARSAYILANI);
-  assert.equal(geriAlHakSayisi('?geriAlHak=iki'), GERI_AL_HAK_DENEME_VARSAYILANI);
+  assert.equal(geriAlHakSayisi(''), GERI_AL_HAK_VARSAYILANI);
+  assert.equal(geriAlHakSayisi('?geriAlHak=-2'), GERI_AL_HAK_VARSAYILANI);
+  assert.equal(geriAlHakSayisi('?geriAlHak=iki'), GERI_AL_HAK_VARSAYILANI);
 });
 
 test('geri al hakkı: haklar biter, reklam yerine verilen hak eklenir, yeni elde baştan başlar', () => {

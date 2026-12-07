@@ -228,11 +228,6 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
         ) : (
           izgara(sekme)
         )}
-
-        <div className="ozel-paketler" aria-disabled="true">
-          <span>{m('ozel.paketler')}</span>
-          <small>{m('ana.yakinda')}</small>
-        </div>
       </main>
     </div>
   );

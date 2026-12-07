@@ -12,7 +12,7 @@
 //   kazanınca elKazanildi, kaybedince ya da bırakınca seriBitir. Burada ayrıca bir şey gerekmez.
 //
 // Formül Kemal'in (16 Kasım): a · çarpanlı taban (aşama çarpanlı). b ve c adayları kalktı.
-// Formül onaylı; aşağıdaki SAYILAR DENEME VARSAYILANI, Kemal sayıları onaylamadı.
+// Formül onaylı; sayılar da Kemal onaylı (7 Aralık 2026, 1.0).
 // Sayılar src/oyun/ayarlar.json → puan bölümünden gelir (KKM → Oyunlar → Ayarlar); buradaki
 // sayılar yalnız dosyada değer yoksa kullanılan yedektir.
 
@@ -43,15 +43,15 @@ export function klondikeOzeti(masa: KlondikeMasasi, saniye: number): ElOzeti {
 // Formül a · Çarpanlı taban (Kemal onaylı formül, 16 Kasım): her el sabit bir tabanla başlar; her
 // hamle ve geçen süre tabandan düşer (bir alt sınırın altına inmez); sonuç aşama sayısıyla çarpılır
 // (Aşama 2'de iki katı). Masada gösterilen puan "şimdi bitse" değeridir; el kazanılınca aynı
-// hesap kesin puan olur. Sayılar DENEME VARSAYILANI, Kemal onaylamadı.
+// hesap kesin puan olur. Sayılar Kemal onaylı (7 Aralık 2026).
 
 const sayi = (anahtar: string, yedek: number) => ayarSayisi('puan', anahtar, yedek);
 
 export const PUAN_SAYILARI = {
-  taban: sayi('taban', 2000), // DENEME VARSAYILANI
-  hamleBasi: sayi('hamleBasi', 2), // her hamle tabandan düşer. DENEME VARSAYILANI
-  saniyeBasi: sayi('saniyeBasi', 0.5), // her saniye tabandan düşer (dakikada 30). DENEME VARSAYILANI
-  enAz: sayi('enAz', 200), // kazanılan el en az bu kadar getirir. DENEME VARSAYILANI
+  taban: sayi('taban', 2000), // onaylı 7 Aralık
+  hamleBasi: sayi('hamleBasi', 2), // her hamle tabandan düşer. Onaylı 7 Aralık
+  saniyeBasi: sayi('saniyeBasi', 0.5), // her saniye tabandan düşer (dakikada 30). Onaylı 7 Aralık
+  enAz: sayi('enAz', 200), // kazanılan el en az bu kadar getirir. Onaylı 7 Aralık
 };
 
 export function elPuani(o: ElOzeti, asama: number): number {

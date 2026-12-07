@@ -22,7 +22,7 @@ export const surekDesenMi = (v: unknown): v is SurekDesen => typeof v === 'strin
 export const surekRenkMi = (v: unknown): v is SurekRenk => typeof v === 'string' && (SUREK_RENKLERI as readonly string[]).includes(v);
 
 // İkinci set (Kemal, 24 Kasım: "iki desteyi otomatik ata, farklı renklerde aynı desende olsun"): Spider iki seti
-// karışık kullanır; 2. set aynı desen, eş renk. Eşler DENEME (Kemal onaylamadı): lacivert-kiremit ↔ ege-kırmızı
+// karışık kullanır; 2. set aynı desen, eş renk. Eşler Kemal onaylı (7 Aralık 2026): lacivert-kiremit ↔ ege-kırmızı
 // (bugüne kadarki iki set), yeşil-bal ↔ kestane-safran, lacivert-mercan → ege-kırmızı. Eş yoksa sıradaki renk.
 const ES: Record<SurekRenk, SurekRenk> = {
   'lacivert-kiremit': 'ege-kirmizi',

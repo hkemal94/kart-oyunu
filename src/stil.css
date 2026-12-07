@@ -10,8 +10,8 @@
   --kiremit: #f26b6f;
   --kart-kirmizi: #b8383d;
   --kart-siyah: #1b1b1f;
-  --kart-mavi: #2a5aa8; /* dört renkli ön yüzde karo (DENEME) */
-  --kart-yesil: #2b5c4e; /* dört renkli ön yüzde sinek (DENEME; Derin Çam Yeşili'nin koyusu) */
+  --kart-mavi: #2a5aa8; /* dört renkli ön yüzde karo (onaylı 7 Aralık) */
+  --kart-yesil: #2b5c4e; /* dört renkli ön yüzde sinek (onaylı 7 Aralık; Derin Çam Yeşili'nin koyusu) */
   font-family: 'Poppins', system-ui, sans-serif;
   color: var(--lacivert);
   -webkit-tap-highlight-color: transparent;
@@ -36,7 +36,7 @@ button:disabled { cursor: default; }
 .kart.kirmizi { color: var(--kart-kirmizi); }
 .kart.siyah { color: var(--kart-siyah); }
 /* Dört renkli ön yüz (5 Aralık; Özelleştirme → Kartın önü): maça siyah, kupa kırmızı, karo mavi, sinek yeşil.
-   Mavi ve yeşil öneri (DENEME, Kemal seçer): yeşil marka kitinin Derin Çam Yeşili'nin koyusu, mavi kitte
+   Mavi ve yeşil Kemal onaylı (7 Aralık 2026): yeşil marka kitinin Derin Çam Yeşili'nin koyusu, mavi kitte
    olmadığı için lacivertten ayrılan orta mavi. */
 .kart.dort-renk.takim-maca { color: var(--kart-siyah); }
 .kart.dort-renk.takim-kupa { color: var(--kart-kirmizi); }
@@ -78,7 +78,6 @@ button:disabled { cursor: default; }
 .secenekler button.secili { background: var(--krem); color: var(--lacivert); font-weight: 600; border-color: var(--krem); }
 .secim-alt { display: flex; gap: 8px; }
 .secim-alt button { flex: 1; display: flex; flex-direction: column; align-items: center; border: 1px solid rgba(14, 28, 79, 0.2); background: transparent; border-radius: 12px; padding: 10px 4px; color: var(--lacivert); opacity: 0.55; font-size: 13px; }
-.secim-alt small { font-size: 10px; }
 
 /* Masa: düz renkli yer tutucu (kulüp evi görseli 11. pakette) */
 .masa { height: 100%; display: flex; flex-direction: column; background: var(--masa, var(--lacivert)); background-image: var(--masa-doku, none); color: var(--krem); padding: calc(6px + env(safe-area-inset-top)) 6px calc(8px + env(safe-area-inset-bottom)); touch-action: none; position: relative; }
@@ -470,8 +469,6 @@ button:disabled { cursor: default; }
 .ozel-isaret circle { fill: var(--kiremit); }
 .ozel-isaret path { fill: none; stroke: var(--krem); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ozel-kilit { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; transform: translate(-50%, -60%); fill: none; stroke: var(--krem); stroke-width: 1.3; }
-.ozel-paketler { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 12px; border: 1px dashed rgba(14, 28, 79, 0.3); font-size: 14px; font-weight: 600; opacity: 0.7; }
-.ozel-paketler small { font-size: 11px; background: rgba(14, 28, 79, 0.1); padding: 2px 8px; border-radius: 999px; }
 .ayar-kisayol { border: none; background: transparent; color: inherit; font: inherit; text-align: left; width: 100%; }
 .ayar-kisayol .simge { flex: none; width: 16px; height: 16px; opacity: 0.6; }
 
@@ -576,7 +573,7 @@ button:disabled { cursor: default; }
 .deneme-dugmeler { display: flex; gap: 8px; }
 
 /* Kazanma hareketi (Kemal, 5 Aralık; src/ekranlar/KazanmaHareketi.tsx). Süre --kazanma (ayarlar.json →
-   hareket.kazanma, DENEME). Sakin: konfeti, parlama yok. "Hareketi azalt" açıksa hiç oynamaz (kodda). */
+   hareket.kazanma, onaylı 7 Aralık). Sakin: konfeti, parlama yok. "Hareketi azalt" açıksa hiç oynamaz (kodda). */
 .kazanma-katmani { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.12); }
 .kazanma { position: relative; display: block; width: 1px; height: 1px; }
 .kazanma > * { position: absolute; left: 0; top: 0; }

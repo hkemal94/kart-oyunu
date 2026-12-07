@@ -61,7 +61,7 @@ const bellek = () => {
   return { getItem: (k: string) => veri.get(k) ?? null, setItem: (k: string, v: string) => void veri.set(k, v) };
 };
 
-test('masa dokusu: düz açık; öbürleri etkinlikle ya da büyük pulla açılır, ikisi de kullanılır (5 Aralık, DENEME)', () => {
+test('masa dokusu: düz açık; öbürleri etkinlikle ya da büyük pulla açılır, ikisi de kullanılır (5 Aralık, onaylı 7 Aralık)', () => {
   assert.deepEqual(OZEL_SECENEKLER.doku.map((s) => s.id), ['duz', 'cuha', 'ahsap', 'tas', 'keten']);
   assert.equal(DOKU_KILITLERI.duz, null);
   const turler = new Set(Object.values(DOKU_KILITLERI).filter((k) => k !== null).map((k) => k!.tur));
@@ -87,15 +87,19 @@ test('kilit durumu telefonun kayıtlarından okunur: büyük pul günlük mücad
   const depo = bellek();
   assert.deepEqual(kilitDurumuOku(depo, '2026-12-05'), { etkinlikler: [], buyukPul: 0, deneme: false });
   const yildizlar: string[] = [];
+  // 2026'nın çeyreği pul getirmez (pullar Ocak 2027 ile başlar; Kemal, 7 Aralık 2026)
   for (const ay of [1, 2, 3]) for (let g = 1; g <= ayinGunSayisi(2026, ay); g++) yildizlar.push(tarihYaz(2026, ay, g));
   gunlukYaz(depo, { yildizlar });
+  assert.equal(kilitDurumuOku(depo, '2026-12-05').buyukPul, 0);
+  for (const ay of [1, 2, 3]) for (let g = 1; g <= ayinGunSayisi(2027, ay); g++) yildizlar.push(tarihYaz(2027, ay, g));
+  gunlukYaz(depo, { yildizlar });
   depo.setItem(DENEME_ANAHTARI, '1');
-  const d = kilitDurumuOku(depo, '2026-12-05');
+  const d = kilitDurumuOku(depo, '2027-04-05');
   assert.equal(d.buyukPul, 1);
   assert.equal(d.deneme, true);
 });
 
-test('kazanma hareketi: yelpaze ve "yok" açık; akış etkinlikle, damga büyük pulla (5 Aralık, DENEME)', () => {
+test('kazanma hareketi: yelpaze ve "yok" açık; akış etkinlikle, damga büyük pulla (5 Aralık, onaylı 7 Aralık)', () => {
   assert.deepEqual(OZEL_SECENEKLER.hareket.map((s) => s.id), ['yelpaze', 'akis', 'damga', 'yok']);
   assert.equal(HAREKET_KILITLERI.yelpaze, null);
   assert.equal(HAREKET_KILITLERI.yok, null);

@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Kart oyunu ayar dosyası. Oyundaki ayarlanabilir sayılar burada; oyun bu dosyayı okur. Yalnız 'deger' alanları değiştirilir; 'ad', 'birim' ve 'not' KKM'deki Ayarlar sekmesinde görünür. Bütün sayılar deneme varsayılanı: Kemal seçecek. Deneme için adres sonuna ?geriAlHak=5 yazılınca bu dosyadaki geri al hakkı o açılışta geçersiz kalır.",
+  "_aciklama": "Kart oyunu ayar dosyası. Oyundaki ayarlanabilir sayılar burada; oyun bu dosyayı okur. Yalnız 'deger' alanları değiştirilir; 'ad', 'birim' ve 'not' KKM'deki Ayarlar sekmesinde görünür. Sayılar Kemal onaylı (7 Aralık 2026, 1.0); değişirse yalnız 'deger' değişir. Deneme için adres sonuna ?geriAlHak=5 yazılınca bu dosyadaki geri al hakkı o açılışta geçersiz kalır.",
   "bolumler": {
     "yardimcilar": {
       "ad": "Yardımcılar",
@@ -9,57 +9,57 @@
           "ad": "Bir elde ücretsiz geri al hakkı",
           "deger": 3,
           "birim": "hak",
-          "not": "Deneme varsayılanı, Kemal seçecek. Haklar bitince telefon uygulamasında reklamla bir hak daha gelir; web'de 'reklam yerine' kutusu verir."
+          "not": "Kemal onaylı (7 Aralık 2026). Haklar bitince telefon uygulamasında reklamla bir hak daha gelir; web'de 'reklam yerine' kutusu verir."
         }
       }
     },
     "puan": {
       "ad": "Puan · a · çarpanlı taban",
-      "aciklama": "Kemal onaylı formül (16 Kasım, belge 8.3): her el sabit tabanla başlar; hamle ve süre tabandan düşer; sonuç aşamayla çarpılır (Aşama 2'de iki katı). Sayılar deneme varsayılanı, Kemal onaylamadı.",
+      "aciklama": "Kemal onaylı formül (16 Kasım, belge 8.3): her el sabit tabanla başlar; hamle ve süre tabandan düşer; sonuç aşamayla çarpılır (Aşama 2'de iki katı). Sayılar Kemal onaylı (7 Aralık 2026).",
       "ayarlar": {
-        "taban": { "ad": "Taban puan", "deger": 2000, "birim": "puan", "not": "Kemal onaylı formül, sayı deneme varsayılanı; Kemal seçecek" },
-        "hamleBasi": { "ad": "Her hamlede düşen", "deger": 2, "birim": "puan", "not": "Kemal onaylı formül, sayı deneme varsayılanı; Kemal seçecek" },
-        "saniyeBasi": { "ad": "Her saniyede düşen", "deger": 0.5, "birim": "puan", "not": "Kemal onaylı formül, sayı deneme varsayılanı; Kemal seçecek. 0,5 = dakikada 30 puan" },
-        "enAz": { "ad": "Kazanılan elin en az puanı", "deger": 200, "birim": "puan", "not": "Kemal onaylı formül, sayı deneme varsayılanı; Kemal seçecek" }
+        "taban": { "ad": "Taban puan", "deger": 2000, "birim": "puan", "not": "Kemal onaylı formül ve sayı (7 Aralık 2026)" },
+        "hamleBasi": { "ad": "Her hamlede düşen", "deger": 2, "birim": "puan", "not": "Kemal onaylı formül ve sayı (7 Aralık 2026)" },
+        "saniyeBasi": { "ad": "Her saniyede düşen", "deger": 0.5, "birim": "puan", "not": "Kemal onaylı formül ve sayı (7 Aralık 2026). 0,5 = dakikada 30 puan" },
+        "enAz": { "ad": "Kazanılan elin en az puanı", "deger": 200, "birim": "puan", "not": "Kemal onaylı formül ve sayı (7 Aralık 2026)" }
       }
     },
     "hareket": {
       "ad": "Kart hareketleri",
       "aciklama": "Teker teker dağıtma, çift dokunuşta kayma, tamamlanan sıranın akışı (Kemal'in telefon yorumları, 15 Kasım). Telefonda 'hareketi azalt' açıksa hareketler atlanır; kart açılışı yalnız yumuşak geçiş olur.",
       "ayarlar": {
-        "dagitim": { "ad": "Spider açılış dağıtımının toplam süresi (54 kart, teker teker)", "deger": 1800, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar. 1800 = 1,8 saniye (1,5-2 saniye arası önerildi). 'Dağıt'taki 10 kart ve klasik solitaire'in açılışı aynı hızla gider." },
-        "ucus": { "ad": "Bir kartın desteden yerine uçuşu", "deger": 240, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar" },
-        "kayma": { "ad": "Taşınan kartın yerine kayması (çift dokunuş dahil)", "deger": 240, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar" },
-        "akis": { "ad": "Tamamlanan sıranın (13 kart) akışının toplam süresi", "deger": 700, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar. 700 = 0,7 saniye (0,6-0,8 saniye arası önerildi)" },
-        "akisUcusu": { "ad": "Akışta bir kartın uçuşu", "deger": 220, "birim": "milisaniye", "not": "ÖNERİ, Kemal ayarlar" },
-        "acilis": { "ad": "Kapalı kartın açılışı (kendi ekseninde dönme)", "deger": 300, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: 'pat diye açılıyor'; 0,25-0,35 saniye arası önerildi). 'Hareketi azalt' açıksa dönmez, bu sürede yumuşakça belirir. 0 yazılırsa eskisi gibi hemen açılır." },
-        "kazanma": { "ad": "El kazanılınca oynayan hareketin süresi", "deger": 1600, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: kazanma hareketi). Hareket bitince oyun sonu kutusu gelir; masaya dokununca hemen geçer. 0 yazılırsa hareket oynamaz. 'Hareketi azalt' açıksa oynamaz." },
-        "cozum": { "ad": "Otomatik çözde iki kart arası", "deger": 90, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar (5 Aralık: 'hızlandırılmış şekilde otomatik bitirsin'). 52 kartın hepsi kalmışsa yaklaşık 4,8 saniye; masaya dokununca hemen biter." }
+        "dagitim": { "ad": "Spider açılış dağıtımının toplam süresi (54 kart, teker teker)", "deger": 1800, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026). 1800 = 1,8 saniye (1,5-2 saniye arası önerildi). 'Dağıt'taki 10 kart ve klasik solitaire'in açılışı aynı hızla gider." },
+        "ucus": { "ad": "Bir kartın desteden yerine uçuşu", "deger": 240, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026)" },
+        "kayma": { "ad": "Taşınan kartın yerine kayması (çift dokunuş dahil)", "deger": 240, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026)" },
+        "akis": { "ad": "Tamamlanan sıranın (13 kart) akışının toplam süresi", "deger": 700, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026). 700 = 0,7 saniye (0,6-0,8 saniye arası önerildi)" },
+        "akisUcusu": { "ad": "Akışta bir kartın uçuşu", "deger": 220, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026)" },
+        "acilis": { "ad": "Kapalı kartın açılışı (kendi ekseninde dönme)", "deger": 300, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026; 5 Aralık: 'pat diye açılıyor'; 0,25-0,35 saniye arası önerildi). 'Hareketi azalt' açıksa dönmez, bu sürede yumuşakça belirir. 0 yazılırsa eskisi gibi hemen açılır." },
+        "kazanma": { "ad": "El kazanılınca oynayan hareketin süresi", "deger": 1600, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026; 5 Aralık: kazanma hareketi). Hareket bitince oyun sonu kutusu gelir; masaya dokununca hemen geçer. 0 yazılırsa hareket oynamaz. 'Hareketi azalt' açıksa oynamaz." },
+        "cozum": { "ad": "Otomatik çözde iki kart arası", "deger": 90, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026; 5 Aralık: 'hızlandırılmış şekilde otomatik bitirsin'). 52 kartın hepsi kalmışsa yaklaşık 4,8 saniye; masaya dokununca hemen biter." }
       }
     },
     "otomatikCoz": {
       "ad": "Spider'da otomatik çöz",
       "aciklama": "Kemal, 5 Aralık: 'çözüm kesine yakınsa konsun'. Deste bitmiş ve bütün kartlar açıkken oyun o masada kazanan bir hamle dizisi arar; bulursa 'Otomatik çöz' düğmesi çıkar. Arama sınırlı: iki sınırdan hangisi önce dolarsa arama durur, düğme çıkmaz. Sınır büyüdükçe daha çok masada düğme çıkar ama telefon kısa süre daha uzun bekleyebilir.",
       "ayarlar": {
-        "spiderAramaSiniri": { "ad": "En çok kaç masa durumuna bakılır", "deger": 5000, "birim": "durum", "not": "DENEME, Kemal ayarlar. Bilgisayarda 5000 durum yaklaşık 0,1-0,15 saniye; telefonda denenmedi." },
-        "spiderAramaSuresi": { "ad": "Aramanın en uzun süresi", "deger": 150, "birim": "milisaniye", "not": "DENEME, Kemal ayarlar. Yavaş telefonda arama bu sürede kesilir; o masada düğme çıkmaz." }
+        "spiderAramaSiniri": { "ad": "En çok kaç masa durumuna bakılır", "deger": 5000, "birim": "durum", "not": "Kemal onaylı (7 Aralık 2026). Bilgisayarda 5000 durum yaklaşık 0,1-0,15 saniye; telefonda denenmedi." },
+        "spiderAramaSuresi": { "ad": "Aramanın en uzun süresi", "deger": 150, "birim": "milisaniye", "not": "Kemal onaylı (7 Aralık 2026). Yavaş telefonda arama bu sürede kesilir; o masada düğme çıkmaz." }
       }
     },
     "etkinlik": {
       "ad": "Kulüp etkinliği",
-      "aciklama": "Kart arkası açan süreli etkinlik (Kemal, 1 Aralık; belge 8.2). Izgara 4×5 = 20 kare (Kemal); kolay + orta + zor toplamı 20 olmalı. Zorluk ↔ oyun (Kemal, 1 Aralık): kolay Spider 1 renk ya da klasik 1 kart, orta Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart. İlk etkinlik oyuncu oyunu ilk açtığında başlar (DENEME kuralı, Kemal onaylamadı).",
+      "aciklama": "Kart arkası açan süreli etkinlik (Kemal, 1 Aralık; belge 8.2). Izgara 4×5 = 20 kare (Kemal); kolay + orta + zor toplamı 20 olmalı. Zorluk ↔ oyun (Kemal, 1 Aralık): kolay Spider 1 renk ya da klasik 1 kart, orta Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart. İlk etkinlik oyuncu oyunu ilk açtığında başlar (Kemal onaylı, 7 Aralık 2026).",
       "ayarlar": {
         "gun": { "ad": "Bir etkinliğin süresi", "deger": 14, "birim": "gün", "not": "Kemal, 1 Aralık" },
-        "kolay": { "ad": "Izgarada kolay (krem) kare", "deger": 10, "birim": "kare", "not": "DENEME varsayılanı, Kemal seçecek. Oyun kalan kareleri kolay sayar: 20 - orta - zor" },
-        "orta": { "ad": "Izgarada orta (Sessiz Bej) kare", "deger": 6, "birim": "kare", "not": "DENEME varsayılanı, Kemal seçecek" },
-        "zor": { "ad": "Izgarada zor (kiremit) kare", "deger": 4, "birim": "kare", "not": "DENEME varsayılanı, Kemal seçecek. Kiremit az kullanılır: zor kareler azınlıkta" }
+        "kolay": { "ad": "Izgarada kolay (krem) kare", "deger": 10, "birim": "kare", "not": "Kemal onaylı (7 Aralık 2026). Oyun kalan kareleri kolay sayar: 20 - orta - zor" },
+        "orta": { "ad": "Izgarada orta (Sessiz Bej) kare", "deger": 6, "birim": "kare", "not": "Kemal onaylı (7 Aralık 2026)" },
+        "zor": { "ad": "Izgarada zor (kiremit) kare", "deger": 4, "birim": "kare", "not": "Kemal onaylı (7 Aralık 2026). Kiremit az kullanılır: zor kareler azınlıkta" }
       }
     },
     "deneme": {
       "ad": "Gizli deneme anahtarı",
       "aciklama": "Kemal, 5 Aralık 2026: Ayarlar'daki Sürüm satırına 7 kez art arda dokununca bu kod sorulur; doğruysa o telefon deneme olur. Dört oyunda aynı kod. Mağaza sürümünden önce kalkar.",
       "ayarlar": {
-        "kod": { "ad": "Deneme kodu (4 hane)", "deger": 4815, "birim": "kod", "not": "DENEME; mağaza sürümünden önce kalkar" }
+        "kod": { "ad": "Deneme kodu (4 hane)", "deger": 4815, "birim": "kod", "not": "Web 1.0'da kalır (7 Aralık 2026); mağaza sürümünden önce kalkar" }
       }
     }
   }

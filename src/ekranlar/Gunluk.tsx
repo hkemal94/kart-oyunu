@@ -18,8 +18,9 @@ import {
   oncekiAyaGidilirMi,
   sonrakiAy,
   takvimHucreleri,
-  TAKVIM_ILK_AY,
-  tamamlananAylar,
+  PUL_ILK_YIL,
+  pulAyiMi,
+  pulAylari,
   tarihOku,
   tarihtenBugun,
   tarihYaz,
@@ -67,8 +68,10 @@ export function useGunlukYildiz(gunluk: GunlukEl | undefined, kazandi: boolean) 
     yazildi.current = true;
     const s = yildizEkle(gunlukOku(localStorage), gunluk.tarih, tarihtenBugun());
     if (s.yeniYildiz) gunlukYaz(localStorage, s.kayit);
-    const ceyrekTamam = s.ayTamam && ceyrekTamamMi(tamamlananAylar(s.kayit), gunluk.tarih.slice(0, 7));
-    setSonuc({ tarih: tarihYazisi(gunluk.tarih, true), ayTamam: s.ayTamam, ceyrekTamam });
+    // 2026'nın ayları pul getirmez (pullar Ocak 2027 ile başlar; Kemal, 7 Aralık 2026)
+    const pulAyi = s.ayTamam && pulAyiMi(gunluk.tarih.slice(0, 7));
+    const ceyrekTamam = pulAyi && ceyrekTamamMi(pulAylari(s.kayit), gunluk.tarih.slice(0, 7));
+    setSonuc({ tarih: tarihYazisi(gunluk.tarih, true), ayTamam: pulAyi, ceyrekTamam });
   }, [kazandi]);
   return sonuc;
 }
@@ -109,8 +112,11 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
   const kazanildi = yildizVarMi(kayit, seciliGun);
   const [secimAcik, setSecimAcik] = useState(false);
   const ayTamam = ayTamamMi(kayit, yil, ay);
-  const pulDurum = ayTamam ? 'kazanildi' : 'eksik';
-  acilisKurulumu(tamamlananAylar(kayit)); // pulun açılışı yalnız bundan sonra kazanılan pulda (acilis.ts)
+  // Pullar Ocak 2027 ile başlar (Kemal, 7 Aralık 2026): 2026'nın aylarında takvimin üstündeki pul kilitli
+  // ve boş çerçevedir; ay tamamlansa da pul gelmez.
+  const pulVar = yil >= PUL_ILK_YIL;
+  const pulDurum: PulDurumu = !pulVar ? 'gelecek' : ayTamam ? 'kazanildi' : 'eksik';
+  acilisKurulumu(pulAylari(kayit)); // pulun açılışı yalnız bundan sonra kazanılan pulda (acilis.ts)
 
   const zorlukDegistir = (z: number) =>
     secimDegistir(secim.oyun === 'spider' ? { renk: z as SonSecim['renk'] } : { cekme: z as SonSecim['cekme'] });
@@ -138,7 +144,7 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
               durum={pulDurum}
               onizleme
               acilabilir
-              etiket={m('pul.ayEtiketi', ayAdi(ay), yil, m(ayTamam ? 'pul.kazanildi' : 'pul.eksik'))}
+              etiket={m('pul.ayEtiketi', ayAdi(ay), yil, durumYazisi(pulDurum))}
             />
           </div>
           <button
@@ -190,8 +196,9 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
         </div>
         {ayTamam && (
           <p className="takvim-odul">
-            {m('gunluk.ayTamam')} · {m('gunluk.ayinPulu')}
-            {ceyrekTamamMi(tamamlananAylar(kayit), tarihYaz(yil, ay, 1).slice(0, 7)) && (
+            {m('gunluk.ayTamam')}
+            {pulVar && <> · {m('gunluk.ayinPulu')}</>}
+            {pulVar && ceyrekTamamMi(pulAylari(kayit), tarihYaz(yil, ay, 1).slice(0, 7)) && (
               <>
                 <br />
                 {m('gunluk.buyukPul')}
@@ -301,7 +308,7 @@ export function GununKarti({ takvim }: { takvim: () => void }) {
 // Ben → Ödüller → Pul koleksiyonu (Kemal, 15 Kasım akşam; aylık rozetin yerine). Pullar ortak pul
 // klasöründen (src/pul); bu oyuna özgü tek girdi kazanılan aylar: bütün günleri yıldızlanan aylar.
 // Ayrı bir kayıt yok: eski aylık rozetler de bu listeden geldiği için hiçbiri kaybolmaz.
-// Koleksiyon takvimle aynı yıldan başlar (Ocak 2026).
+// Koleksiyon Ocak 2027'den başlar (Kemal, 7 Aralık 2026); takvim Ocak 2026'ya kadar geri gider ama 2026 ayları pul getirmez.
 
 const durumYazisi = (d: PulDurumu) => m(d === 'kazanildi' ? 'pul.kazanildi' : d === 'eksik' ? 'pul.eksik' : 'pul.gelecek');
 const ceyrekYazisi = (yil: number, ilk: number, son: number) => m('pul.ceyrek', ayAdi(ilk), ayAdi(son), yil);
@@ -325,12 +332,12 @@ function pulGirdisi() {
   const kayit = gunlukOku(localStorage);
   const bugun = tarihtenBugun();
   const { yil, ay } = tarihOku(bugun);
-  acilisKurulumu(tamamlananAylar(kayit));
+  acilisKurulumu(pulAylari(kayit));
   return {
-    kazanilanAylar: tamamlananAylar(kayit),
+    kazanilanAylar: pulAylari(kayit),
     ilerleme: { ay: ayAnahtari(yil, ay), yapilan: aydakiYildizlar(kayit, yil, ay), toplam: ayinGunSayisi(yil, ay) },
     bugun,
-    ilkYil: TAKVIM_ILK_AY.yil,
+    ilkYil: PUL_ILK_YIL,
     yazilar: pulYazilari(),
   };
 }
