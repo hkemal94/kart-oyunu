@@ -1,6 +1,6 @@
 // Kart hareketlerinin süreleri (Kemal'in telefon yorumları, 15 Kasım 2026): teker teker dağıtma,
 // çift dokunuşta kayma, tamamlanan sıranın akışı. Sayılar tek yerde: src/oyun/ayarlar.json →
-// "hareket" (KKM → Oyunlar → Ayarlar). Hepsi ÖNERİ, Kemal ayarlar. Hesap burada, çizim ekranda
+// "hareket" (KKM → Oyunlar → Ayarlar). Hepsi Kemal onaylı (7 Aralık 2026, 1.0); telefon turunda takılan olursa yalnız o değişir. Hesap burada, çizim ekranda
 // (src/ekranlar/masaOrtak.tsx). Testleri: testler/hareket.test.ts.
 
 import { ayarSayisi } from '../oyun/ayarOku.ts';
@@ -10,16 +10,16 @@ const sure = (anahtar: string, yedek: number) => {
   return d >= 0 ? d : yedek;
 };
 
-// Milisaniye. ÖNERİ, Kemal ayarlar.
+// Milisaniye. Onaylı 7 Aralık.
 export const HAREKET = {
   dagitim: sure('dagitim', 1800), // Spider açılış dağıtımının toplamı (54 kart)
   ucus: sure('ucus', 240), // bir kartın desteden yerine uçuşu
   kayma: sure('kayma', 240), // taşınan kartın yerine kayması (çift dokunuş dahil)
   akis: sure('akis', 700), // tamamlanan 13 kartın "Tamamlanan diziler"e akışının toplamı
   akisUcusu: sure('akisUcusu', 220), // akışta bir kartın uçuşu
-  acilis: sure('acilis', 300), // kapalı kartın açılırken dönmesi (Kemal, 5 Aralık; DENEME)
-  kazanma: sure('kazanma', 1600), // el kazanılınca oynayan hareket (Kemal, 5 Aralık; DENEME)
-  cozum: sure('cozum', 90), // otomatik çözde iki kart arası (Kemal, 5 Aralık; DENEME)
+  acilis: sure('acilis', 300), // kapalı kartın açılırken dönmesi (Kemal, 5 Aralık; onaylı 7 Aralık)
+  kazanma: sure('kazanma', 1600), // el kazanılınca oynayan hareket (Kemal, 5 Aralık; onaylı 7 Aralık)
+  cozum: sure('cozum', 90), // otomatik çözde iki kart arası (Kemal, 5 Aralık; onaylı 7 Aralık)
 };
 
 export const SPIDER_ILK_DAGITIM = 54; // ilk dördüne altışar, kalan altısına beşer

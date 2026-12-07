@@ -41,13 +41,13 @@ export const KART_ONLERI: KartOnu[] = ['sade', 'dortRenk', 'iriKose', 'dortRenkI
 export const kartOnuMu = (d: unknown): d is KartOnu => typeof d === 'string' && KART_ONLERI.includes(d as KartOnu);
 // Masa dokusu (Kemal, 5 Aralık: kozmetik sırası "hepsi"): masa renginin üstüne ince, kodla çizilen bir yüzey.
 // Görsel dosya yok (src/ekranlar/masaDokulari.ts). Düz: doku yok (bugünkü masa). Öbürleri kilitli; hangisinin
-// hangi yoldan açıldığı src/oyun/ozellestirme.ts → DOKU_KILITLERI (DENEME).
+// hangi yoldan açıldığı src/oyun/ozellestirme.ts → DOKU_KILITLERI (onaylı 7 Aralık).
 export type MasaDokusu = 'duz' | 'cuha' | 'ahsap' | 'tas' | 'keten';
 export const MASA_DOKULARI: MasaDokusu[] = ['duz', 'cuha', 'ahsap', 'tas', 'keten'];
 export const dokuMu = (d: unknown): d is MasaDokusu => typeof d === 'string' && MASA_DOKULARI.includes(d as MasaDokusu);
 // Kazanma hareketi (Kemal, 5 Aralık): el kazanılınca oyun sonu kutusundan önce kısa, sakin bir hareket
 // (src/ekranlar/KazanmaHareketi.tsx). Yelpaze varsayılan ve açık; "yok" hareketi kapatır. Akış ve damga
-// kilitli (src/oyun/ozellestirme.ts → HAREKET_KILITLERI, DENEME). Telefonda "hareketi azalt" açıksa oynamaz.
+// kilitli (src/oyun/ozellestirme.ts → HAREKET_KILITLERI, onaylı 7 Aralık). Telefonda "hareketi azalt" açıksa oynamaz.
 export type KazanmaHareketi = 'yelpaze' | 'akis' | 'damga' | 'yok';
 export const KAZANMA_HAREKETLERI: KazanmaHareketi[] = ['yelpaze', 'akis', 'damga', 'yok'];
 export const kazanmaMi = (d: unknown): d is KazanmaHareketi =>

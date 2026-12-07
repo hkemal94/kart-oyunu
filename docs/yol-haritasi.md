@@ -12,6 +12,17 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 7 Aralık 2026 (öneri, `ajans/surum-1-0`; Kemal'in 7 Aralık onayları): **1.0 (web sürümü).** (1) Açılışta "Deneme sürümü"
+  yerine "Sürüm 1.0", Ayarlar'ın altında "Sürüm · 1.0" (7 dokunuşla gizli deneme anahtarı yerinde). (2) Oyun seçiminde ve
+  Özelleştirme'de "Paketler · Yakında" kalktı. (3) Ayarlar'da çalışmayan Ses, Mahalle sesi ve Titreşim anahtarları görünmez
+  (kodu duruyor). (4) Geri al kutusu, Oyun hakkında ve Gizlilik'teki "deneme" cümleleri "web sürümü" oldu (TR ve EN). (5) 26
+  onaysız değer ve kulüp etkinliğinin 10/6/4 karesi ile ilk açılış kuralı onaylı: değerler değişmedi, "DENEME" işaretleri
+  kalktı. (6) **Pullar Ocak 2027 ile başlar:** onaylı 12 pulun görseli aynı, yıl bir ileri (2026 → 2027, 2027 → 2028);
+  koleksiyon 2027'den; 2026 ayları pul getirmez (takvim yine Ocak 2026'ya kadar). Belge 7. bölümde 1.0 için açık 12 konu
+  kapandı. Denendi: `npm test` (167 test) ve `npm run build` temiz; bot tarayıcıda 390 × 844'te açılış, oyun seçimi,
+  Ayarlar, pul koleksiyonu (bugün ve saat 2 Nisan 2028'e alınmış hâli), Aralık 2026 takvimi
+  (`docs/ekran-goruntuleri/surum-1-0-*.png`). Gerçek telefonda denenmedi. **Kalan: Kemal'in telefon turu** (envanterdeki
+  12 madde, 15–20 dakika); 7 etkinlik kart arkası ve eksik pullar İllüstratör'de, ayrı iş.
 - 5 Aralık 2026 (öneri, `ajans/kozmetik`; Kemal: kozmetik sırası "hepsi"): **kozmetikler.** (1) Özelleştirme → Kartın önü'nde
   dört seçenek: Sade, Dört renkli, İri köşeli, Dört renkli ve iri köşeli (hepsi açık). (2) Masa sekmesinde rengin altında
   **Doku**: Düz, Çuha, Ahşap, Taş, Keten; kodla çizilir. (3) Yeni sekme **Kazanınca**: el kazanılınca oyun sonundan önce kısa
@@ -588,9 +599,18 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 - Dört renkli ve iri köşeli sade ön yüz; masa dokuları; kazanma hareketi; açılma yolları DENEME (belge 4.2, 4.3).
 - Sürek destesinin 15 desen × 5 renk arka yüzü (Kemal'in 24 Kasım seçimi), Kartın arkası'nda desen ve renk seçimi.
-- Sona kalan: dokuların ve hareketlerin açılma yolunu, dört renkli destenin mavi ve yeşilini, Spider'ın eş renklerini
-  Kemal onaylar. Görseller Canva sayfasının resminden kırpıldı; kodu bulunamadığı için yüksek çözünürlüklü yeniden
+- Dokuların ve hareketlerin açılma yolu, dört renkli destenin mavi ve yeşili, Spider'ın eş renkleri Kemal onaylı (7 Aralık 2026). Görseller Canva sayfasının resminden kırpıldı; kodu bulunamadığı için yüksek çözünürlüklü yeniden
   üretilmedi.
+
+### 1.0 · web sürümü (Kemal, 7 Aralık 2026) · öneri (`ajans/surum-1-0`)
+
+- Bitti (bu PR): onaysız 26 değer ve kulüp etkinliği sayıları onaylı; 1.0 için açık 12 konu kapandı (belge 7. bölüm);
+  "Deneme sürümü" → "1.0"; "Paketler · Yakında" kalktı; Ses, Mahalle sesi, Titreşim gizli; metinlerde "web sürümü";
+  pullar Ocak 2027 ile başlar (onaylı 12 pul bir yıl ileri).
+- Kalan: **Kemal'in telefon turu** (envanterin 4. bölümü, 12 madde; deneme kodunu girmeden). Takılan değer olursa yalnız o
+  değişir.
+- Ayrı iş (İllüstratör): ilk 7 kulüp etkinliğinin kart arkası (şimdilik kodla çizilen yer tutucu) ve eksik pullar.
+- Mağaza ve telefon uygulaması 1.0'dan sonra (aşağıda).
 
 ### Sonra: telefon uygulaması
 

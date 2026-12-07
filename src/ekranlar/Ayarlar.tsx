@@ -6,7 +6,10 @@ import { DILLER, MASALAR, MASA_RENKLERI, type OyuncuAyarlari } from '../oyun/oyu
 // Ayarlar (yol haritası 5; belge 2, "Ayarlar"). Oyun seçiminden ve masadaki küçük düğmeden açılır;
 // masanın üstüne gelir, kapanınca el kaldığı yerden sürer. Değişiklik anında geçerli olur ve
 // telefonun tarayıcısında saklanır (src/oyun/oyuncuAyarlari.ts). Ses ve titreşim ses paketiyle
-// (12. paket) çalışacak; anahtarları şimdiden duruyor, yanında "ses paketi gelince" yazıyor.
+// (12. paket) çalışacak. 1.0'da (Kemal, 7 Aralık 2026) Ses, Mahalle sesi ve Titreşim anahtarları ekranda
+// görünmez; kodu ve kaydı duruyor, ses gelince SES_GORUNUR true yapılır.
+
+const SES_GORUNUR = false;
 
 type Anahtar = 'ses' | 'mahalleSesi' | 'titresim' | 'solEl' | 'sayaclariGizle' | 'puaniGoster' | 'koyulastir';
 
@@ -52,12 +55,14 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
           </button>
         </header>
 
-        <section className="ayar-bolum">
-          <h2>{m('ayar.bolum.ses')}</h2>
-          {satir('ses', 'ayar.sesPaketi')}
-          {satir('mahalleSesi', 'ayar.sesPaketi')}
-          {satir('titresim', 'ayar.sesPaketi')}
-        </section>
+        {SES_GORUNUR && (
+          <section className="ayar-bolum">
+            <h2>{m('ayar.bolum.ses')}</h2>
+            {satir('ses', 'ayar.sesPaketi')}
+            {satir('mahalleSesi', 'ayar.sesPaketi')}
+            {satir('titresim', 'ayar.sesPaketi')}
+          </section>
+        )}
 
         <section className="ayar-bolum">
           <h2>{m('ayar.bolum.masa')}</h2>
@@ -123,7 +128,7 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
             <span className="ayar-yazi">
               <span>{m('ayar.surum')}</span>
             </span>
-            <b>{m('acilis.surum')}</b>
+            <b>{m('ayar.surumNo')}</b>
           </div>
           {deneme && (
             <div className="ayar-satiri deneme-satiri" data-deneme="deneme-acik">

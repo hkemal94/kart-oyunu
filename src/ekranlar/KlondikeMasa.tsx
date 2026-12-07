@@ -67,7 +67,7 @@ import { klondikeOzeti } from '../kart/puan';
 // Kendiliğinden bitirme (4. paket; Kemal, 15 Kasım): bütün kartlar açık, deste ve açılanlar boşken
 // (1 kart çekmede 5 Aralık'tan beri yalnız sütunlardaki kartlar açıkken; Kemal: "Evet, erken çıksın") masada "Otomatik çöz" düğmesi çıkar (5 Aralık'a kadar adı "Bitir"di; Kemal: "otomatik çöz butonu olsun,
 // hızlandırılmış şekilde otomatik bitirsin"); basınca kartlar en küçükten birer birer temellere kayar
-// (iki kart arası ayar dosyasında: hareket → cozum, DENEME). Bitirme tek geri al adımıdır; sürerken masaya
+// (iki kart arası ayar dosyasında: hareket → cozum, onaylı 7 Aralık). Bitirme tek geri al adımıdır; sürerken masaya
 // dokununca hemen biter. Bu durumda el her zaman kazanılır (src/kart/klondike.ts → bitirilebilirMi).
 
 const ARALIK = 4; // sütunlar arası boşluk (piksel)

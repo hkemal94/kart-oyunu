@@ -4,13 +4,13 @@
 // düğme o diziyi oynar. Bulamazsa ya da arama sınırı dolarsa düğme çıkmaz.
 // Ne zaman aranır: deste boş, masadaki bütün kartlar açık, el kazanılmamış. Arama sınırlıdır (en çok
 // kaç masa durumuna ve en çok kaç milisaniye bakılacağı ayar dosyasında: otomatikCoz →
-// spiderAramaSiniri, spiderAramaSuresi; ikisi de DENEME); böylece telefon donmaz. Ekrandan ayrı; testleri testler/spiderCoz.test.ts.
+// spiderAramaSiniri, spiderAramaSuresi; ikisi de Kemal onaylı, 7 Aralık 2026); böylece telefon donmaz. Ekrandan ayrı; testleri testler/spiderCoz.test.ts.
 
 import type { Kart } from './kart';
 import { birakilabilirMi, kazandiMi, tasi, tasinabilirMi, type SpiderMasasi } from './spider.ts';
 import { ayarSayisi } from '../oyun/ayarOku.ts';
 
-// En çok kaç masa durumuna, en çok kaç milisaniye bakılır (DENEME, Kemal ayarlar). Hangisi önce dolarsa
+// En çok kaç masa durumuna, en çok kaç milisaniye bakılır (Kemal onaylı, 7 Aralık 2026). Hangisi önce dolarsa
 // arama durur ve çözüm "yok" sayılır.
 export const SPIDER_ARAMA_SINIRI = Math.max(0, ayarSayisi('otomatikCoz', 'spiderAramaSiniri', 5000));
 export const SPIDER_ARAMA_SURESI = Math.max(0, ayarSayisi('otomatikCoz', 'spiderAramaSuresi', 150));

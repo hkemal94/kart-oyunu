@@ -12,7 +12,7 @@ import { hareketAzMi } from './masaOrtak';
 // - akis: sekiz kart aşağıdan sırayla ortadaki desteye akar, deste söner (kulüp etkinliğiyle açılır)
 // - damga: yazısız bir pul damgası masaya bir kez iner, sonra solar (büyük pulla açılır; pul ödülü değil)
 // - yok: hareket oynamaz, oyun sonu hemen gelir.
-// Süre ayar dosyasında (hareket → kazanma; DENEME). Telefonda "hareketi azalt" açıksa hiç oynamaz. Masaya
+// Süre ayar dosyasında (hareket → kazanma; onaylı 7 Aralık). Telefonda "hareketi azalt" açıksa hiç oynamaz. Masaya
 // dokununca hareket hemen biter. Kartlar ve damga kodla çizilir; görsel dosya yok.
 
 let secili: KazanmaHareketi = 'yelpaze';

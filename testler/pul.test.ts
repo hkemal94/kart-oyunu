@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { ceyrekTamamMi, pulDurumu } from '../src/pul/seri.ts';
 import { existsSync } from 'node:fs';
 import { PUL_GORSELLERI, pulGorseli } from '../src/pul/pullar.ts';
-import { tamamlananAylar, ayinGunSayisi, tarihYaz } from '../src/oyun/gunluk.ts';
+import { tamamlananAylar, ayinGunSayisi, tarihYaz, pulAylari, pulAyiMi, PUL_ILK_YIL } from '../src/oyun/gunluk.ts';
 
 const tumAy = (yil: number, ay: number) => Array.from({ length: ayinGunSayisi(yil, ay) }, (_, i) => tarihYaz(yil, ay, i + 1));
 
@@ -55,14 +55,35 @@ test('kart oyununun girdisi: yıldızlı günlerden kazanılan aylar; eski rozet
 });
 
 test('görseli olmayan pul yer tutucuyla çizilir', () => {
-  assert.equal(pulGorseli('2026-04'), null);
-  assert.equal(pulGorseli('2026-Q2'), null);
+  assert.equal(pulGorseli('2027-04'), null);
+  assert.equal(pulGorseli('2027-Q2'), null);
 });
 
-test('onaylı 12 pulun görseli kayıtta ve dosyası var', () => {
-  assert.equal(pulGorseli('2026-01'), 'pullar/2026-01.webp');
-  assert.equal(pulGorseli('2027-Q1'), 'pullar/2027-Q1.webp');
+test('onaylı 12 pulun görseli kayıtta ve dosyası var; bir yıl ileri alındı (Kemal, 7 Aralık 2026)', () => {
+  assert.equal(pulGorseli('2027-01'), 'pullar/2027-01.webp');
+  assert.equal(pulGorseli('2027-Q4'), 'pullar/2027-Q4.webp');
+  assert.equal(pulGorseli('2028-Q1'), 'pullar/2028-Q1.webp');
+  assert.ok(Object.keys(PUL_GORSELLERI).every((a) => a >= '2027'), '2026 anahtarı kalmadı');
   const yollar = Object.values(PUL_GORSELLERI).filter((y): y is string => !!y);
   assert.equal(yollar.length, 12);
   for (const y of yollar) assert.ok(existsSync(new URL(`../public/${y}`, import.meta.url)), y);
+});
+
+test('pullar Ocak 2027 ile başlar: 2026 ayları pul getirmez, yıldızları durur (Kemal, 7 Aralık 2026)', () => {
+  assert.equal(PUL_ILK_YIL, 2027);
+  assert.equal(pulAyiMi('2026-12'), false);
+  assert.equal(pulAyiMi('2027-01'), true);
+  // Eski telefon: 2026'nın ilk çeyreği tamam (eskiden üç pul ve büyük pul). Bozulmaz; pul sayılmaz.
+  const yildizlar = [...tumAy(2026, 1), ...tumAy(2026, 2), ...tumAy(2026, 3), ...tumAy(2027, 1)];
+  assert.deepEqual(tamamlananAylar({ yildizlar }), ['2026-01', '2026-02', '2026-03', '2027-01']);
+  assert.deepEqual(pulAylari({ yildizlar }), ['2027-01']);
+  // Bugün (7 Aralık 2026): koleksiyon 2027'yi gösterir, hepsi kilitli, sayaç sıfır
+  const bugun = pulDurumu(pulAylari({ yildizlar: tumAy(2026, 1) }), '2026-12-07', PUL_ILK_YIL);
+  assert.deepEqual(bugun.yillar.map((y) => y.yil), [2027]);
+  assert.equal(bugun.ayPulu + bugun.buyukPul, 0);
+  assert.ok(bugun.yillar[0].ceyrekler.every((c) => c.aylar.every((a) => a.durum === 'gelecek')));
+  // Şubat 2027: Ocak 2027 tamamsa ilk pul gelir
+  const sonra = pulDurumu(pulAylari({ yildizlar }), '2027-02-01', PUL_ILK_YIL);
+  assert.equal(sonra.ayPulu, 1);
+  assert.equal(sonra.yillar[0].ceyrekler[0].aylar[0].durum, 'kazanildi');
 });

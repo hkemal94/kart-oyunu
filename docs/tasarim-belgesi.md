@@ -24,6 +24,20 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **7 Aralık (1.0; Kemal'in onayları, öneri `ajans/surum-1-0`):** Oyun webde 1.0 olur (mağaza sonra). Envanter:
+  Kems Ajans, Oyun Tasarımcısı, "Cards Club 1.0 bitirme listesi" (7 Aralık). (1) "Hepsi önerildiği gibi": onaysız
+  26 değer olduğu gibi onaylı (geri al 3 hak; puan 2000 / hamle başı 2 / dakikada 30 / en az 200; sekiz hareket süresi;
+  Spider'da otomatik çöz araması 5000 durum ve 0,15 saniye; dokuların ve kazanma hareketlerinin açılma eşikleri; iri köşe
+  %20, dört rengin mavisi ve yeşili; Spider'ın 2. set renk eşleri; 12 deste etkinliğinin sırası). Kulüp etkinliğinde
+  10 kolay, 6 orta, 4 zor kare ve ilk etkinliğin oyunun ilk açılışında başlaması da onaylı. 1.0 için açık 12 konu
+  önerildiği gibi kapandı (7. bölüm). (2) Ekrandaki "Deneme sürümü" yazıları "1.0" oldu (açılışta "Sürüm 1.0",
+  Ayarlar'da "Sürüm · 1.0"); oyun seçimindeki ve Özelleştirme'deki "Paketler · Yakında" kalktı; geri al kutusu,
+  Oyun hakkında ve Gizlilik'teki "deneme" cümleleri "web sürümü" oldu. (3) Çalışmayan Ses, Mahalle sesi ve
+  Titreşim anahtarları 1.0'da ekranda görünmez (kodu ve kaydı duruyor; ses gelince geri gelir). (4) 7 etkinlik
+  kart arkası ve pullar İllüstratör'de; kart arkaları şimdilik kodla çizilen yer tutucu. (5) **Pullar Ocak 2027 ile
+  başlar** (Kemal: "çizilenler bir sene sonraya ötelenir, yalnız yıl değişsin"): onaylı 12 pulun görseli aynı, yıl
+  bir ileri: 2026 Ocak–Mart, Ekim–Aralık → 2027; 2027 Ocak–Mart → 2028. Koleksiyon 2027'den başlar; takvim yine
+  Ocak 2026'ya kadar gider, ama 2026'nın ayları pul getirmez (8.1).
 - **5 Aralık (kozmetikler; Kemal'in cevapları, öneri `ajans/kozmetik`):** Kemal: kozmetik sırası "hepsi"; masa dokusu
   ve kazanma hareketi "kulüp etkinlikleriyle ve çeyreğin büyük pulu kazanılınca" ("1, 2"); "olan arkaların onaylılarını da
   yükle oyuna"; yeni oyun şimdilik yok. Yapılan: (1) **Kartın önü** dört seçenek: sade, dört renkli, iri köşeli, ikisi birden;
@@ -337,9 +351,9 @@ kalır.
   (5. bölüm). Web denemesinde reklam yok: geri al'a basınca kısa bir kutu çıkar
   ("[YER TUTUCU: burada reklam olacak]" ve bir düğme); düğmeye dokununca bir hak gelir. Bu,
   telefon uygulamasındaki akışın denemesidir. Geri almak bir hamle sayılır (Kemal). Bir eldeki
-  hak sayısı [Kemal]: web denemesinde seçecek. Sayı kodda tek yerde tanımlı ve deneme için adres
-  sonuna `?geriAlHak=` yazılarak değişir; koddaki sayı yalnız deneme varsayılanıdır, karar değildir
-  (7. bölüm).
+  hak sayısı 3 (Kemal onaylı, 7 Aralık; 1.0). Sayı kodda tek yerde tanımlı (ayar dosyası) ve deneme için
+  adres sonuna `?geriAlHak=` yazılarak o açılışta değişir (7. bölüm). Web 1.0'da kutunun yazısı: "Web
+  sürümünde reklam yok. Dokununca bir hak gelir."
 - **İpucu:** bir sonraki olası hamleyi gösterir. Telefon uygulamasında **reklam izleyerek alınır**
   (Kemal, 15 Kasım; 5. bölüm). Web deneme sürümünde reklamsız çalışır. **Sıra (Kemal, 15 Kasım
   soru turu):** önce diziyi tamamlayan hamle (papazdan asa aynı takım diziyi kuran), sonra aynı
@@ -357,7 +371,7 @@ kalır.
   el zaten kazanılmış olur). Kurallar `src/kart/klondike.ts` (`bitirilebilirMi`, `bitirmeAdimlari`),
   testleri `testler/bitirme.test.ts`. Spider'da yok (Kemal 15 Kasım: Spider'da "Bitir" olmasın; 5 Aralık'ta değişti, aşağıda).
   **5 Aralık (Kemal: "otomatik çöz butonu olsun, hızlandırılmış şekilde otomatik bitirsin"):** düğmenin adı
-  "Otomatik çöz"; iki kart arası kendi süresiyle (90 ms, DENEME; `hareket → cozum`). Neden kesin: deste ve
+  "Otomatik çöz"; iki kart arası kendi süresiyle (90 ms, onaylı 7 Aralık; `hareket → cozum`). Neden kesin: deste ve
   açılanlar boşken bütün kartlar sütunlarda ve açıksa her sütun kurala uygun dizilmiştir (büyükten küçüğe,
   ters renk); kalan en küçük kart hep bir sütunun en üstündedir ve kendi temeline gider; bu her adımda
   tekrarlar. Düğme yalnız adımlar gerçekten kazanılmış elde bitiyorsa çıkar; test rastgele 2000 bitiş
@@ -376,11 +390,11 @@ kalır.
   **5 Aralık, Spider (soru 16, Kemal: "Hayır, çözüm kesine yakınsa konsun"):** Spider'da da "Otomatik çöz"
   var, ama yalnız oyun çözümü bulursa. Deste bitmiş ve bütün kartlar açıkken oyun o masada kazanan bir hamle
   dizisi arar (ekran çizildikten hemen sonra, her hamlede yeniden); bulursa masanın altında düğme çıkar.
-  Basınca bulunan dizi oynanır: iki hamle arası `hareket → cozum` (0,09 saniye, DENEME), tamamlanan sıra
+  Basınca bulunan dizi oynanır: iki hamle arası `hareket → cozum` (0,09 saniye, onaylı 7 Aralık), tamamlanan sıra
   "Tamamlanan diziler"e akarken bekler; masaya dokununca kalan hamleler hemen oynanır; tek geri al adımı;
   telefonda "hareketi azalt" açıksa el hemen biter. Her hamle sayılır (elle oynamakla aynı puan). Bulamazsa
   ya da arama sınırı dolarsa düğme çıkmaz. Sınır: en çok 5000 masa durumu ve en çok 0,15 saniye; hangisi
-  önce dolarsa (DENEME, ayar dosyası `otomatikCoz → spiderAramaSiniri`, `spiderAramaSuresi`). Bilgisayarda
+  önce dolarsa (onaylı 7 Aralık, ayar dosyası `otomatikCoz → spiderAramaSiniri`, `spiderAramaSuresi`). Bilgisayarda
   2-4 dizi kalmış karışık masaların çoğunda bulunur; 6 dizi kalmış masalarda çoğu zaman bulunamaz; yavaş
   telefonda süre sınırı daha erken dolabilir (denenmedi). Bulunan çözüm her zaman kazandırır (kurallar aynı
   kodla oynanır); bulunamaması elin çözümsüz olduğu anlamına gelmez. Kurallar `src/kart/spiderCoz.ts`, testleri
@@ -526,7 +540,7 @@ bırakılır (öneri).
   sekmesinden ve Ayarlar'daki "Deste" kısayolundan açılan tek sayfa. Üç sekme: Masa · Kartın önü ·
   Kartın arkası; her sekmede önizlemeli ızgara, seçilende kiremit çerçeve ve işaret. Yalnız oyunda
   olan seçenekler: masa tek (düz lacivert; 5 Aralık'tan beri dört renk, 0. bölümdeki geçmiş), kartın önü tek (sade), kartın arkası Sürek Kulübü destesi ve
-  sade deste. Paketler (13. paket) bu sayfanın içinde açılacak; şimdilik "Yakında". Seçenek listesi
+  sade deste. Paketler (13. paket) bu sayfanın içinde açılacak; 1.0'da "Paketler · Yakında" satırı yok (Kemal, 7 Aralık). Seçenek listesi
   `src/oyun/ozellestirme.ts`'te; her seçenek bir kilit durumu taşıyabilir. **1 Aralık (Kemal; 8.2):**
   Kartın arkası sekmesinde Sürek ve sade destenin ardından 19 kulüp etkinliğinin arkası gelir; ızgarası
   bitene kadar soluk ve kilitli ("Etkinlikle açılır", süren etkinlikte açılan kare sayısı), bitince
@@ -537,7 +551,7 @@ bırakılır (öneri).
   **Yapılan (5. paket, `ajans/ayarlar-dil`):** Ben sekmesi gelene kadar ayarlar oyun seçimindeki
   "Ayarlar" düğmesinden ve masanın üst satırındaki küçük düğmeden açılır; ekranın üstüne gelir,
   kapanınca el kaldığı yerden sürer. Üç bölüm: ses ve titreşim (ses, mahalle sesi, titreşim; ses
-  paketi gelince çalışır, anahtarlar şimdiden duruyor), masa (sol el düzeni, sayaçları gizle, her
+  paketi gelince çalışır; **1.0'da gizli** (Kemal, 7 Aralık): kodu ve kaydı duruyor, ekranda görünmez), masa (sol el düzeni, sayaçları gizle, her
   hamlede puanı göster; telefon yorumlarıyla "oynanamayan kartları koyulaştır", varsayılanı açık),
   dil ve deste (Türkçe / English; deste şimdilik yalnız sade deste).
   Değişiklik anında geçerli olur ve telefonun tarayıcısında saklanır. Sol el düzeninde alt şeritteki
@@ -671,7 +685,7 @@ birden çok deste seçilebilir; biri Kems'in satacağı fiziksel deste.
   E1 çapraz kulüp şeridi, E2 dama, E3 harlequin, E4 tavla, E5 Ege meander bordür, E6 ekose, E7 güneş ışını, E8 bandana,
   E9 dalga, E10 çini karo) × 5 renk (lacivert-kiremit, yeşil-bal, ege-kırmızı, kestane-safran, lacivert-mercan; V3'ün
   lacivert-mercanı yok). Özelleştirme → Kartın arkası'nda Sürek seçiliyken desen ve renk seçilir; hepsi açık, varsayılan
-  V3 lacivert-kiremit. Spider'ın 2. seti aynı desen, eş renk (DENEME): lacivert-kiremit ↔ ege-kırmızı, yeşil-bal ↔
+  V3 lacivert-kiremit. Spider'ın 2. seti aynı desen, eş renk (onaylı 7 Aralık): lacivert-kiremit ↔ ege-kırmızı, yeşil-bal ↔
   kestane-safran, lacivert-mercan → ege-kırmızı. Kodlar ve betimler Canva sayfasındaki gibi; ad değil. Sayfadaki not:
   "taslak; baskıya girmeden onaylanacak" (fiziksel deste için).
 - **Renkler:** kulüp paleti bu deste için esner, daha renkli ve şovlu (Kemal).
@@ -689,7 +703,7 @@ birden çok deste seçilebilir; biri Kems'in satacağı fiziksel deste.
 2. **Sade destenin dört renkli hâli:** her takım ayrı renk (ayarlarda seçenek); renk ayrımı zor
    olan oyuncu için. Erişilebilirlik ayarı olduğu için kilitlenmez (öneri). **Oyunda (5 Aralık):**
    Özelleştirme → Kartın önü'nde dört seçenek: Sade · Dört renkli · İri köşeli · Dört renkli, iri köşeli.
-   Dört renkli: maça siyah, kupa kırmızı, karo mavi, sinek yeşil (mavi ve yeşil DENEME, Kemal seçer; yeşil
+   Dört renkli: maça siyah, kupa kırmızı, karo mavi, sinek yeşil (mavi ve yeşil onaylı 7 Aralık; yeşil
    Derin Çam Yeşili'nin koyusu, mavi kitte olmadığı için lacivertten ayrılan orta mavi). İri köşeli: köşedeki
    değer ve simge yaklaşık %20 büyük, ortadaki simge biraz küçük (Spider'ın dar sütunları için). Hepsi açık.
    Ön yüz ile arka yüz ayrı seçilir; Sürek destesinin resimli ön yüzleri gelince bu listeye satır olarak girer.
@@ -719,7 +733,7 @@ vale) Türkçe ve İngilizcede farklıdır; dile göre değişip değişmeyeceğ
 
 Kemal'in cevabı: ikisi de "kulüp etkinlikleriyle ve çeyreğin büyük pulu kazanılınca" açılır. Yeni ödül türü
 değil (pul kuralı, 15 Kasım): aynı iki kapı (kulüp etkinliği ızgarası, çeyreğin büyük pulu) bir kozmetik daha açar.
-Hangisinin hangi kapıdan açıldığı **DENEME** (Kemal onaylamadı; `src/oyun/ozellestirme.ts`). Gizli deneme anahtarı
+Hangisinin hangi kapıdan açıldığı Kemal onaylı (7 Aralık; `src/oyun/ozellestirme.ts`). Gizli deneme anahtarı
 açıkken hepsi açık. Kilitli seçeneğin altında açılma yolu yazar ("Kulüp etkinliği 3 ile açılır", "1. büyük pulla
 açılır"; süren etkinliğinkinde açılan kare sayısı). Açılmamış bir doku ya da hareket seçili kalırsa (deneme
 kapandı, kayıt silindi) oyun açılışta varsayılana döner.
@@ -728,20 +742,20 @@ kapandı, kayıt silindi) oyun açılışta varsayılana döner.
   kontrastlı yüzey; dört masa renginin hepsinde çalışır. Kodla çizilir (SVG gürültü filtresi, CSS çizgileri),
   dosya ve lisans yok. Adlar betimleyici, kozmetiğin adı değil.
   - Düz: doku yok (bugünkü masa), açık, varsayılan.
-  - Çuha: ince keçe beneği, kenarlarda hafif gölge. Kulüp etkinliği 1 (DENEME).
-  - Ahşap: dikey tahtalar, damar. 1. büyük pul (DENEME).
-  - Taş: yarım kaydırmalı kesme taş derzi. Kulüp etkinliği 3 (DENEME).
-  - Keten: sık dokuma. 2. büyük pul (DENEME).
+  - Çuha: ince keçe beneği, kenarlarda hafif gölge. Kulüp etkinliği 1.
+  - Ahşap: dikey tahtalar, damar. 1. büyük pul.
+  - Taş: yarım kaydırmalı kesme taş derzi. Kulüp etkinliği 3.
+  - Keten: sık dokuma. 2. büyük pul.
   - Düzada bağı (çıkarım, künyeyle tutarlı; Oyun Tasarımcısı planı): çuha ikonun yeşil çuhası, ahşap ve taş
     Çiftlik'in taş avlulu evleri ve Merkez'in taş çeşmesi. Kemal isterse dokular değişir ya da çoğalır.
 - **Kazanma hareketi** (Özelleştirme → Kazanınca): el kazanılınca oyun sonu kutusundan önce masanın ortasında kısa,
   sakin bir hareket; konfeti, parlama, ses yok. Spider'da son dizinin akışı, klasikte kendiliğinden bitirme
   bittikten sonra başlar. Masaya dokununca hemen biter. Süre ayar dosyasında (`hareket` → `kazanma`, 1600 ms,
-  DENEME). Telefonda "hareketi azalt" açıksa hiç oynamaz, oyun sonu hemen gelir.
+  onaylı 7 Aralık). Telefonda "hareketi azalt" açıksa hiç oynamaz, oyun sonu hemen gelir.
   - Yelpaze: dört papaz üst üste gelir, yelpaze olup açılır, kapanıp söner. Açık, varsayılan.
-  - Akış: sekiz kart aşağıdan sırayla ortadaki desteye akar. Kulüp etkinliği 2 (DENEME).
+  - Akış: sekiz kart aşağıdan sırayla ortadaki desteye akar. Kulüp etkinliği 2.
   - Damga: yazısız bir pul damgası (dişli kenar, ince lacivert çerçeve, dört takım simgesi) masaya bir kez iner,
-    sonra solar. Pul görüntüsü olduğu için 1. büyük pula bağlandı (DENEME); pul ödülü değildir.
+    sonra solar. Pul görüntüsü olduğu için 1. büyük pula bağlandı (onaylı 7 Aralık); pul ödülü değildir.
   - Hareket yok: oyun sonu hemen gelir. Hep açık (hareketi kapatmak kilitlenmez).
   - Önerilip yapılmayan: Sürek jokeri (Kangal) beliren hareket; jokerin çizimi yok (4.1).
 
@@ -874,14 +888,24 @@ Ertelenen: kartın kırmızısı (Sürek Kulübü destesi çizilince).
 15 Kasım (soru turu 2. set) kapananlar (Kemal): kartpostal yerleri (İskele ve The Imperial Kemsköy; Liman ve Deniz Feneri; Dirlik Stadı; Küçükçetmi Çiftliği; Merkez ve Belediye; Ada Tepesi ve sırtlar (Kuzey Sırtı, Çetmi Sırtı); Sahil Yolu ve Güney Burnu), kartpostalda yazı
 (yok, yazısız).
 
+7 Aralık (1.0) kapananlar (Kemal: "hepsi önerildiği gibi"; envanter: Kems Ajans, Oyun Tasarımcısı, 7 Aralık): 1.0 için
+açık 12 konunun hepsi oyundaki şu anki hâliyle kapandı: klasikte deste dönüşü sınırsız · klasikte ipucu sırası
+(temele giden, kapalı kartı açan, öbürleri; hamle yoksa desteden çek) · geri al 3 hak · puan sayıları (2000, hamle
+başı 2, dakikada 30, en az 200) · el yalnız bırakılınca kaybedilmiş sayılır · seri her oyun ve zorlukta ayrı · eli
+bırakma sorusunun metni olduğu gibi · kart köşesinde iki dilde A, J, Q, K · kartın kırmızısı kiremidin koyusu
+(#B8383D) · 12 deste etkinliğinin sırası 4.2'deki yazılış sırası · Nasıl oynanır metni olduğu gibi · masadaki
+dördüncü düğme "Ana ekran". Ayrıca: 26 onaysız değer onaylı (Kararların geçmişi, 7 Aralık); kulüp etkinliğinde
+10 kolay, 6 orta, 4 zor kare; ilk etkinlik oyunun ilk açılışında başlar (web 1.0); Yardım, Oyun hakkında, Gizlilik
+metinleri envanterin önerdiği "web sürümü" düzeltmesiyle onaylı; Ses, Mahalle sesi ve Titreşim 1.0'da gizli; pullar
+Ocak 2027 ile başlar (8.1). Aşağıdaki listede bu konular "**kapandı (7 Aralık)**" diye işaretli.
+
 Açık kalanlar:
 - **Klasik solitaire'de deste dönüşü:** açılan kartlar destenin altına kaç kez dönebilsin? Şimdilik
   sınırsız (standart; öneri). Adaylar: sınırsız (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede
-  bir kez (bazı oyunlardaki gibi) · ayarlardan seçilsin.
-- **Klasik solitaire'de ipucu sırası:** öneri temele giden, kapalı kartı açan, öbürleri (1.3).
-- **Geri al hak sayısı:** bir elde kaç ücretsiz hak: [Kemal], web denemesinde seçecek (Kemal, 15
-  Kasım soru turu). Kodda deneme varsayılanı var, karar değil; adres sonuna `?geriAlHak=` yazılarak
-  denenir (1.3).
+  bir kez (bazı oyunlardaki gibi) · ayarlardan seçilsin. **Kapandı (7 Aralık): sınırsız.**
+- **Klasik solitaire'de ipucu sırası:** öneri temele giden, kapalı kartı açan, öbürleri (1.3). **Kapandı (7 Aralık): öneri kalır.**
+- **Geri al hak sayısı:** **kapandı (7 Aralık): bir elde 3 ücretsiz hak** (1.3); adres sonuna `?geriAlHak=`
+  yazılarak o açılışta denenir.
 - **Paket desteler:** içerik kapandı (Kemal, 15 Kasım akşam: 5 mahalle × 2 + 2 renk destesi; 4.2).
   Açık kalan: deste ve seri adları [Kemal]; yayın sürümünde hangilerinin kilitli ve satılık olacağı,
   fiyat (yayın öncesi konuşulacak).
@@ -891,30 +915,32 @@ Açık kalanlar:
   (Kemal, 15 Kasım). Künyede yalnız taş fabrika binası, koya bakan yamaç ve otelin yanı var.
 - **Kartpostal sırası:** **cevaplandı (Kemal, 1 Aralık):** belgedeki sırayla, yedi yer kulüp
   etkinliklerinin ilk yedisi (8.2). Açık kalan: 12 paket destenin etkinlik sırası (şimdilik 4.2'deki
-  yazılış sırası, DENEME).
+  yazılış sırası). **Kapandı (7 Aralık): bu sıra kalır.**
 - **Kare sayısı, etkinlik süresi, renk ve zorluk eşleşmesi:** **cevaplandı (Kemal, 1 Aralık):** 4×5 = 20
   kare, 14 gün, kolay krem · orta Sessiz Bej · zor kiremit (8.2). Zorluğun oyun karşılığı da
   **cevaplandı (Kemal, 1 Aralık):** kolay Spider 1 renk ya da klasik 1 kart, orta Spider 2 renk, zor
-  Spider 4 renk ya da klasik 3 kart. Açık kalan: bir ızgarada kaç kolay, orta, zor kare (DENEME 10 / 6 /
-  4; ayar dosyasında).
+  Spider 4 renk ya da klasik 3 kart. Bir ızgarada kaç kolay, orta, zor kare: **kapandı (7 Aralık): 10 / 6 /
+  4** (ayar dosyasında).
 - **Throwback (kaçırılan etkinliğin geri gelmesi):** **kalktı (Kemal 1 Aralık: yerine kalan×2 kuralı).**
   Süresi biten etkinlik süresiz oynanır, kalan her kare iki el ister (8.2).
 - **İki katın ızgarada gösterimi:** **cevaplandı (Kemal, 1 Aralık): A** (kare ince lacivert çizgiyle
   ikiye bölünür, her el bir yarıyı açar; sayaç "8 / 16 el · iki kat"; 8.2).
-- **İlk etkinliğin başlangıcı:** web denemesinde oyuncunun oyunu ilk açtığı an (DENEME). Yayın sürümünde
-  herkes için ortak takvim mi: [Kemal].
+- **İlk etkinliğin başlangıcı:** oyuncunun oyunu ilk açtığı an; **kapandı (7 Aralık) web 1.0 için.** Mağaza
+  sürümünde herkes için ortak takvim mi: [Kemal].
 - **Pul koleksiyonu:** kazanma, yer ve yazı kapandı (Kemal, 15 Kasım akşam; 8.1). Açık kalan: her
   pulun tasarımı (her biri ayrı çalışılır; ilk pullar hangi aylardan başlar ve konuları [Kemal]);
   4. pulun ne kadar büyük ve süslü olacağı tasarımla birlikte. Eski 18 adaylık nesne listesi düştü.
-- **Puan sayıları:** formül a seçildi (16 Kasım, 8.3); taban, hamle ve süre payı, en az puan deneme
-  varsayılanı, [Kemal] (KKM → Oyunlar → Ayarlar).
+  İlk pullar: **kapandı (Kemal, 7 Aralık): Ocak 2027'den başlar**; onaylı 12 pul bir yıl ileri alındı (8.1).
+  Eksik pulların tasarımı İllüstratör'de (sonraki iş).
+- **Puan sayıları:** formül a seçildi (16 Kasım, 8.3); **kapandı (7 Aralık):** taban 2000, hamle başı 2,
+  dakikada 30, en az 200 (KKM → Oyunlar → Ayarlar).
 - **Kaybetme:** el ne zaman kaybedilmiş sayılır? Şimdilik yalnız eli bırakınca (8.3). Adaylar:
   yalnız eli bırakınca (şu anki) · Spider ve klasik solitaire'de yapılacak hamle kalmayınca da
-  (o an "yeniden dene" kutusu çıkar).
+  (o an "yeniden dene" kutusu çıkar). **Kapandı (7 Aralık): yalnız eli bırakınca.**
 - **Seri oyun ve zorluk başına mı:** şimdilik evet (öneri; en iyi puan gibi). Aday: tek seri,
-  hangi oyun oynanırsa oynansın sürer.
+  hangi oyun oynanırsa oynansın sürer. **Kapandı (7 Aralık): ayrı.**
 - **Eli bırakma sorusunun metni:** 1 Aralık'ta yazıldı ("Bu eli bırakıp yeni oyuna geçmek istiyor
-  musun? Serin biter."); Kemal değiştirebilir (2. bölüm).
+  musun? Serin biter."); **kapandı (7 Aralık): olduğu gibi** (2. bölüm).
 - **El sonu reklamı:** birkaç elde bir (Kemal, 15 Kasım); kaç elde bir ve ilk kaç oyunda hiç
   yok: [Kemal]. Reklamsız satın alınınca ipucu reklamsız mı: [Kemal].
 - **Günlük mücadelede dağıtım:** aynı gün aynı zorlukta herkese aynı dağıtım (8.1). Kemal 15 Kasım'da
@@ -927,10 +953,10 @@ Açık kalanlar:
   "Otomatik çöz" var, yalnız oyun çözümü bulursa (1.3).
 - **Kart köşesindeki harfler:** dile göre değişsin mi (öneri: değişir). İskelette iki dilde de
   A, J, Q, K; harfler metin dosyasında, karar gelince yalnız orası değişir. 5. pakette de böyle
-  kaldı (Türkçe harfler belgede yazılı değil). Değişirse hangi harfler: [Kemal].
+  kaldı (Türkçe harfler belgede yazılı değil). **Kapandı (7 Aralık): iki dilde A, J, Q, K.**
 - **Kartın kırmızısı:** kiremit (#F26B6F) krem kartın küçük köşesinde zor okunuyor. Kemal (15 Kasım
   soru turu): Sürek Kulübü destesi çizilince karar verilecek; o zamana kadar kiremidin koyusu
-  (#B8383D) kalır.
+  (#B8383D) kalır. **Kapandı (7 Aralık) 1.0 için: #B8383D.**
 - **Reklam sayıları ve fiyat:** reklam sıklığı, bir izlemede kaç ipucu, fiyatlar: [Kemal], deneme sonrası.
 - **Oyunun adı:** **kapandı** (Kemal, 15 Kasım gece): Düzada Cards Club; tanıtıcı satır "Solitaire ·
   Spider". Oyun logosu ertelendi.
@@ -982,15 +1008,24 @@ tasarımımızdır; görsel üretimi Kemal onayıyla.
     `docs/pul-koleksiyonu.md`. Bu oyunda bir ay, ayın bütün günleri yıldızlanınca kazanılır.
   - **Yapılan (`ajans/pul-koleksiyonu`, 15 Kasım):** Ben → Ödüller'de "Pul koleksiyonu" kartı (son
     üç pul, kaç pul ve büyük pul toplandığı); dokununca sayfa: yıl başına bir bölüm (koleksiyon Ocak
-    2026'dan başlar, takvimle aynı), her çeyrekte üç aylık pul ve yanında büyük pul, altında çeyrek
+    2026'dan başlıyordu; **7 Aralık'tan beri Ocak 2027'den**, aşağıda), her çeyrekte üç aylık pul ve yanında büyük pul, altında çeyrek
     ve yıl (ay adları dile göre). Pullar kodla çizilmiş yer tutucu: tırtıklı kenar, krem zemin,
     lacivert ince çizgi, yazısız; büyük pul daha büyük, çift çerçeveli, köşeleri süslü. Kazanılmamış
     pul soluk; gelecek ayların pulu çok soluk ve kilitli. Takvimin altında ve günlük elin oyun
     sonunda "Bu ayın pulu kazanıldı", çeyrek de tamamsa "Çeyreğin büyük pulu kazanıldı". Pul kodu
     oyundan bağımsız `src/pul/` klasöründe (başka oyuna kopyalanabilir; `src/pul/BENIOKU.md`); bu
     oyuna özgü tek girdi kazanılan aylar (`src/oyun/gunluk.ts` → `tamamlananAylar`). Pul görselleri
-    `src/pul/pullar.ts`'e anahtarla eklenir: `"2026-01"` aylık pul, `"2026-Q1"` çeyreğin büyük pulu;
+    `src/pul/pullar.ts`'e anahtarla eklenir: `"2027-01"` aylık pul, `"2027-Q1"` çeyreğin büyük pulu;
     görseli olmayan pul yer tutucuyla çizilir.
+  - **Pullar Ocak 2027 ile başlar (Kemal, 7 Aralık 2026; 1.0):** "çizilenler bir sene sonraya ötelenir,
+    yalnız yıl değişsin". Onaylı 12 pulun görseli aynı, anahtarı ve dosya adı bir yıl ileri: 2026-AA →
+    2027-AA, 2026-Qn → 2027-Qn, 2027 → 2028 (`public/pullar/`). Koleksiyon sayfası 2027'den başlar;
+    7 Aralık 2026'da 2027'nin bütün pulları kilitli, ilk pul Ocak 2027'de kazanılabilir. Takvim yine Ocak
+    2026'ya kadar geri gider ve 2026 günlerine yıldız konur, ama 2026'da bir ayı tamamlamak pul getirmez:
+    takvimin üstündeki pul o aylarda kilitli boş çerçevedir, takvimin altında yalnız "Ay tamamlandı" yazar,
+    oyun sonunda pul satırı çıkmaz (`src/oyun/gunluk.ts` → `PUL_ILK_YIL`, `pulAylari`). 2026 ayı tamamlanmış
+    eski telefonlarda yıldızlar durur, o aylar pul sayılmaz; bozulan bir şey yok. Büyük pulla açılan doku ve
+    hareket (ahşap, keten, damga) da yalnız 2027'den sonraki büyük pullarla açılır.
     Soluk pul ve açılış (Kemal, 1 Aralık 2026): kazanılmamış pulda kenar (tırtık, kâğıt) her durumda
     tam ve net, soluk olan yalnız resim (neredeyse tek renk, çok düşük kontrastlı siluet; sürpriz).
     Pul kazanılınca onu ilk gösteren ekranda (takvimdeki ayın pulu ya da Pul koleksiyonu) bir kez
@@ -1031,7 +1066,7 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
 - **Sıra:** önce yedi kartpostal yeri (aşağıdaki sırayla), sonra 4.2'deki 12 paket deste (beş mahallenin
   ikişer destesi, sonra iki renk destesi). Yedi yerin adı Kemal'in 15 Kasım seçimi olduğu için etkinlik
   kartının altında küçük "konu" satırı olarak görünür; destelerin adı [Kemal], konu satırı boş. 12
-  destenin kendi sırası (şimdilik 4.2'deki yazılış sırası) DENEME.
+  destenin kendi sırası 4.2'deki yazılış sırası (onaylı 7 Aralık).
   1. İskele ve The Imperial Kemsköy
   2. Liman ve Deniz Feneri
   3. Dirlik Stadı
@@ -1046,7 +1081,7 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
   nokta da (Kemal). **Zorluğun oyun karşılığı (Kemal, 1 Aralık):** kolay Spider 1 renk ya da klasik
   1 kart, orta Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart. Etkinlik ekranında kare seçilince
   ve (i) "Nasıl çalışır"daki renk listesinde bu karşılık yazar. Bir ızgarada kaç kolay, orta, zor kare
-  olduğu DENEME (Kemal onaylamadı): 10 kolay, 6 orta, 4 zor = 20 (`src/oyun/ayarlar.json` → etkinlik,
+  olduğu Kemal onaylı (7 Aralık): 10 kolay, 6 orta, 4 zor = 20 (`src/oyun/ayarlar.json` → etkinlik,
   KKM → Oyunlar → Ayarlar; toplam 20 değilse test düşer). Karelerin yeri etkinlik numarasından türer; her telefonda aynı ızgara. Dağıtım her elde yeni.
 - **Süre:** her etkinlik 14 gün (Kemal). Etkinlik günlük değil: ızgarayı bitiren beklemeden sıradakine
   geçer, sıradakinin 14 günü o an başlar; bitmezse 14 gün dolunca sıradaki başlar. Önceki bitmeden
@@ -1060,8 +1095,8 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
 - **İki katın ızgaradaki gösterimi: cevaplandı (Kemal, 1 Aralık): A.** Süresi biten etkinlikte kalan
   her kare ince lacivert çizgiyle ikiye bölünür; her kazanılan el bir yarıyı açar. Sayaç "8 / 16 el ·
   iki kat".
-- **İlk etkinliğin başlangıcı (DENEME, Kemal onaylamadı):** oyuncu oyunu ilk açtığında ilk etkinlik
-  başlar (web denemesinde herkes için uydurma bir tarih yerine). Yayın sürümünde ortak bir takvim
+- **İlk etkinliğin başlangıcı (Kemal onaylı, 7 Aralık; 1.0):** oyuncu oyunu ilk açtığında ilk etkinlik
+  başlar (herkes için uydurma bir tarih yerine). Yayın sürümünde ortak bir takvim
   istenirse yalnız bu kural değişir.
 - **Ekranlar:** ana ekranda ve Mücadeleler'de Kulüp etkinliği kartı (kalan gün, x/20, "Oyna"); dokununca
   etkinlik ekranı. Etkinlik ekranı: üstte geri, "Kulüp etkinliği", (i); altında süren etkinliğin bitişine
@@ -1082,7 +1117,7 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
   koleksiyona girer" **değişti (Kemal, 1 Aralık):** Ödüller → Kart arkaları. "Kartpostallar yazısız"
   kart arkaları için de geçerli. "Kare sayısı, etkinlik süresi web denemesinde ayarlanabilir" **değişti
   (Kemal, 1 Aralık):** kare 20, süre 14 gün Kemal'in; renk ve zorluk eşleşmesinin oyun tarafı ve kare
-  dağılımı yine ayar dosyasında DENEME.
+  dağılımı yine ayar dosyasında (onaylı 7 Aralık).
 - **Yapılan (`ajans/kulup-etkinligi`, 1 Aralık):** yukarıdakilerin hepsi; kurallar `src/oyun/etkinlik.ts`
   (testleri `testler/etkinlik.test.ts`), ekranlar `src/ekranlar/Etkinlik.tsx`. Deneme yolları (yalnız
   geliştirmede): `?deneme=etkinlik`, `?deneme=etkinlik-gecmis`, `?deneme=etkinlik-kazan`.
@@ -1148,32 +1183,33 @@ Açık kalanlar sayı ya da seçim; web denemesinde ve ilgili paket gelince soru
 1. Kart oyunu: Bir elde kaç ücretsiz geri al hakkı olsun? Neden: geri al sınırlı (15 Kasım); sayı
    uydurulmaz, kodda yalnız deneme varsayılanı var. Nasıl denenir: adres sonuna `?geriAlHak=` ve
    bir sayı. Adaylar: web denemesinde birkaç sayıyı deneyip seçerim (önerilen) · şimdi ben söylerim.
+   **Cevaplandı (7 Aralık): 3.**
 2. Kart oyunu: Kartpostallarda hangi Düzada yerleri olsun? **Cevaplandı** (15 Kasım soru turu 2.
    set): yedi yer, yazısız (8.2). Sıra da **cevaplandı (Kemal, 1 Aralık):** belgedeki sırayla, kulüp
    etkinliklerinin ilk yedisi.
 3. Kart oyunu: Kartpostal etkinliğinde kare sayısı, etkinlik süresi, renk ve zorluk eşleşmesi?
    **Cevaplandı (Kemal, 1 Aralık):** Kulüp etkinliği, 20 kare, 14 gün, renk = zorluk, zorluğun oyun
-   karşılığı (8.2). Açık kalan: kare dağılımı (DENEME 10 kolay, 6 orta, 4 zor; web denemesinde).
+   karşılığı (8.2). Kare dağılımı da **cevaplandı (7 Aralık): 10 kolay, 6 orta, 4 zor.**
 4. Kart oyunu: Aylık ödülde hangi ay hangi Düzada nesnesi ya da simgesi? **Değişti:** rozet yerine
    pul koleksiyonu (Kemal 15 Kasım akşam; 8.1). Kazanma, yer ve yazı cevaplandı; her pulun
    tasarımı ayrı çalışılır, konuları [Kemal].
 5. Kart oyunu: Puan hesabı hangi aday olsun? **Cevaplandı** (16 Kasım): a · çarpanlı taban (8.3).
-   Açık kalan: sayılar (deneme varsayılanı).
+   Sayılar da **cevaplandı (7 Aralık): 2000, 2, dakikada 30, en az 200.**
 6. Kart oyunu: Klasik solitaire'de açılan kartlar destenin altına kaç kez dönsün? Neden: deste
    bitince ne olacağı belgede yoktu; şimdilik standart olan sınırsız. Adaylar: sınırsız
-   (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede bir kez · ayarlardan seçilsin.
+   (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede bir kez · ayarlardan seçilsin. **Cevaplandı (7 Aralık): sınırsız.**
 7. Kart oyunu: Klasik solitaire'de ipucu hangi sırayla gelsin? Adaylar: temele giden, kapalı
-   kartı açan, öbürleri; hamle yoksa desteden çek (önerilen, şu anki) · başka bir sıra.
+   kartı açan, öbürleri; hamle yoksa desteden çek (önerilen, şu anki) · başka bir sıra. **Cevaplandı (7 Aralık): önerilen.**
 8. Kart oyunu: El ne zaman kaybedilmiş sayılsın (seri biter)? Neden: belgede kaybetmenin tanımı
-   yok. Adaylar: yalnız eli bırakınca (önerilen, şu anki) · yapılacak hamle kalmayınca da.
+   yok. Adaylar: yalnız eli bırakınca (önerilen, şu anki) · yapılacak hamle kalmayınca da. **Cevaplandı (7 Aralık): önerilen.**
 9. Kart oyunu: Seri her oyun ve zorlukta ayrı mı sürsün? Adaylar: ayrı, en iyi puan gibi
-   (önerilen, şu anki) · tek seri, oyun değişse de sürer.
+   (önerilen, şu anki) · tek seri, oyun değişse de sürer. **Cevaplandı (7 Aralık): ayrı.**
 10. Kart oyunu: Eli bırakma sorusunun metni ne olsun? **Yazıldı** (1 Aralık, Kemal: ekranda yer
-   tutucu kalmasın): "Bu eli bırakıp yeni oyuna geçmek istiyor musun? Serin biter." (2).
+   tutucu kalmasın): "Bu eli bırakıp yeni oyuna geçmek istiyor musun? Serin biter." (2). **Cevaplandı (7 Aralık): olduğu gibi.**
 11. Kart oyunu: "Nasıl oynanır" metni uygun mu? Neden: standart kuralların kısa özeti olarak
-   ajans yazdı (7. paket). Adaylar: olduğu gibi kalsın (önerilen) · düzeltmelerimi yazarım.
+   ajans yazdı (7. paket). Adaylar: olduğu gibi kalsın (önerilen) · düzeltmelerimi yazarım. **Cevaplandı (7 Aralık): olduğu gibi.**
 12. Kart oyunu: Masadaki dördüncü düğme "Ana ekran" olsun mu (eli bırakmadan çıkar)? Adaylar:
-   "Ana ekran" (önerilen, şu anki) · "Menü" adıyla küçük bir menü açılsın.
+   "Ana ekran" (önerilen, şu anki) · "Menü" adıyla küçük bir menü açılsın. **Cevaplandı (7 Aralık): "Ana ekran".**
 13. Kart oyunu: Günlük mücadele takviminde ne kadar geriye gidilebilsin? **Cevaplandı:** takvim en
    çok Ocak 2026'ya kadar (Kemal 15 Kasım).
 14. Kart oyunu: Günlük elde masadaki "Yeni el" ne yapsın? **Cevaplandı:** aynı günün elini baştan

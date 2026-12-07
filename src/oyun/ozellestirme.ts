@@ -9,7 +9,7 @@
 //
 // Masa dokuları ve kazanma hareketleri (Kemal, 5 Aralık: "1, 2"): kulüp etkinlikleriyle VE çeyreğin büyük pulu kazanılınca açılır.
 // Yeni ödül türü değil: aynı iki kapı (etkinlik ızgarası, büyük pul) bir kozmetiği daha açar. Hangisinin hangi
-// yoldan açıldığı aşağıda (DENEME, Kemal onaylamadı). Gizli deneme anahtarı açıkken (src/oyun/deneme.ts) bu
+// yoldan açıldığı aşağıda (Kemal onaylı, 7 Aralık 2026). Gizli deneme anahtarı açıkken (src/oyun/deneme.ts) bu
 // yeni kilitlerin hepsi açık; kulüp etkinliği arkaları yine etkinlikle açılır (deneme onları açmaz).
 
 import {
@@ -28,7 +28,7 @@ import {
   type MasaRengi,
 } from './oyuncuAyarlari.ts';
 import { ETKINLIKLER, acilanArkalar, etkinlikOku } from './etkinlik.ts';
-import { TAKVIM_ILK_AY, gunlukOku, tamamlananAylar } from './gunluk.ts';
+import { PUL_ILK_YIL, gunlukOku, pulAylari } from './gunluk.ts';
 import { denemeAcikMi } from './deneme.ts';
 import { pulDurumu } from '../pul/seri.ts';
 
@@ -62,7 +62,7 @@ function durumu(g: KilitGirdisi = []): KilitDurumu {
   return { etkinlikler: d.etkinlikler ?? [], buyukPul: d.buyukPul ?? 0, deneme: d.deneme ?? false };
 }
 
-// DENEME (Kemal onaylamadı): masa dokularının açılma yolu. İkisi etkinlikle, ikisi büyük pulla. İlk etkinlik
+// Kemal onaylı (7 Aralık 2026): masa dokularının açılma yolu. İkisi etkinlikle, ikisi büyük pulla. İlk etkinlik
 // oyuncu oyunu açınca başladığı için çuha en erken gelir; ilk büyük pul en erken bir çeyrek (üç ay) sürer.
 export const DOKU_KILITLERI: Record<MasaDokusu, OzelKilit> = {
   duz: null,
@@ -72,7 +72,7 @@ export const DOKU_KILITLERI: Record<MasaDokusu, OzelKilit> = {
   keten: { tur: 'pul', sayi: 2 },
 };
 
-// DENEME (Kemal onaylamadı): kazanma hareketlerinin açılma yolu; aynı iki kapı. Yelpaze varsayılan, "yok"
+// Kemal onaylı (7 Aralık 2026): kazanma hareketlerinin açılma yolu; aynı iki kapı. Yelpaze varsayılan, "yok"
 // her zaman açık (hareketi kapatmak kilitlenmez). Damga pul görüntüsü olduğu için büyük pula bağlandı; pul
 // ödülü değildir, yalnız görüntü.
 export const HAREKET_KILITLERI: Record<KazanmaHareketi, OzelKilit> = {
@@ -159,10 +159,10 @@ export const gecerliHareket = (h: KazanmaHareketi, g: KilitGirdisi): KazanmaHare
 // Kilitlerin bugünkü durumu telefonun kayıtlarından: biten etkinlikler, kazanılan büyük pullar
 // (günlük mücadelenin tamamlanan aylarından, src/pul), deneme anahtarı
 export function kilitDurumuOku(depo: Depo, bugun: string): KilitDurumu {
-  const aylar = tamamlananAylar(gunlukOku(depo));
+  const aylar = pulAylari(gunlukOku(depo));
   return {
     etkinlikler: acilanArkalar(etkinlikOku(depo)),
-    buyukPul: pulDurumu(aylar, bugun, TAKVIM_ILK_AY.yil).buyukPul,
+    buyukPul: pulDurumu(aylar, bugun, PUL_ILK_YIL).buyukPul,
     deneme: denemeAcikMi(depo),
   };
 }

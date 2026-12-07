@@ -1,5 +1,5 @@
 // Puan ve en iyi puanın testleri (yol haritası, 6. paket; belge 8.3). Çalıştırma: npm test
-// Formül a · çarpanlı taban Kemal'in (16 Kasım); sayılar deneme varsayılanı (Kemal onaylamadı),
+// Formül a · çarpanlı taban Kemal'in (16 Kasım); sayılar Kemal onaylı (7 Aralık 2026),
 // sayılar değişince bu testler de değişir.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

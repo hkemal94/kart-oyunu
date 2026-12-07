@@ -18,7 +18,7 @@
 //   Spider 4 renk ya da klasik 3 kart.
 // - İki katın gösterimi A: kalan kare ikiye bölünür, her kazanılan el bir yarıyı açar; sayaç "8 / 16 el · iki kat".
 //
-// DENEME (Kemal onaylamadı): ilk etkinlik oyuncu oyunu ilk açtığında başlar (ilkAcilis); karelerdeki
+// Kemal onaylı (7 Aralık 2026): ilk etkinlik oyuncu oyunu ilk açtığında başlar (ilkAcilis); karelerdeki
 // kolay / orta / zor sayıları (ayarlar.json → etkinlik: 10 kolay, 6 orta, 4 zor); 12 destenin sırası
 // (belgedeki yazılış sırası).
 
@@ -38,7 +38,7 @@ export interface Etkinlik {
 }
 
 const YERLER = ['iskele', 'liman', 'stadyum', 'ciftlik', 'merkez', 'tepe', 'sahil'];
-// 12 paket deste (belge 4.2): beş mahallenin her biri için iki deste, sonra iki renk destesi. Sıra DENEME.
+// 12 paket deste (belge 4.2): beş mahallenin her biri için iki deste, sonra iki renk destesi. Sıra onaylı 7 Aralık.
 const DESTELER = ['liman', 'iskele', 'ciftlik', 'merkez', 'stadyum'].flatMap((m) => [`deste-${m}-1`, `deste-${m}-2`]).concat(['deste-renk-1', 'deste-renk-2']);
 
 export const ETKINLIKLER: Etkinlik[] = [
@@ -79,7 +79,7 @@ export const ZORLUK_OYUNLARI: Record<Zorluk, { oyun: Kare['oyun']; oyunZorluk: n
   ],
 };
 
-// Bir ızgarada kaç kolay, orta, zor kare (DENEME; ayarlar.json → etkinlik; 10 + 6 + 4 = 20, testi
+// Bir ızgarada kaç kolay, orta, zor kare (onaylı 7 Aralık; ayarlar.json → etkinlik; 10 + 6 + 4 = 20, testi
 // ayar dosyasındaki toplamı ızgarayla karşılaştırır). Toplam 20'yi tutmazsa fazlası zordan, ortadan
 // kesilir; kolay kalan kareler olur.
 export function zorlukSayilari(oku = ayarSayisi): Record<Zorluk, number> {
@@ -108,7 +108,7 @@ export function kareler(no: number, sayilar = zorlukSayilari()): Kare[] {
 // Kayıt. Telefonun tarayıcısında saklanır.
 
 export interface EtkinlikKaydi {
-  ilk: number | null; // ilk etkinliğin başladığı an (ms); DENEME: oyunun ilk açılışı
+  ilk: number | null; // ilk etkinliğin başladığı an (ms); onaylı 7 Aralık: oyunun ilk açılışı
   acilan: Record<string, number[]>; // etkinlik no → açılan kareler (ne zaman açıldığına bakmadan)
   sonradan: Record<string, number[]>; // etkinlik no → süresi bittikten sonra (iki elle) açılan kareler
   yarim: Record<string, number[]>; // etkinlik no → süresi bittikten sonra iki elin biri kazanılmış kareler
@@ -153,7 +153,7 @@ export function etkinlikYaz(depo: Pick<Depo, 'setItem'>, k: EtkinlikKaydi): void
   }
 }
 
-// İlk açılış (DENEME kuralı): kayıtta başlangıç yoksa şimdi yazılır. Bir kez çalışır.
+// İlk açılış (Kemal onaylı, 7 Aralık 2026): kayıtta başlangıç yoksa şimdi yazılır. Bir kez çalışır.
 export function ilkAcilis(k: EtkinlikKaydi, simdi: number): EtkinlikKaydi {
   return k.ilk === null ? { ...k, ilk: simdi } : k;
 }

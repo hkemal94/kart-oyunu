@@ -86,7 +86,7 @@ function denemeOku() {
 
 // Açılışta ayarlar okunur ve dil seçilir (ilk çizimden önce)
 function ilkAyarlar(): OyuncuAyarlari {
-  // Kulüp etkinliği: ilk açılışta ilk etkinlik başlar (DENEME kuralı; src/oyun/etkinlik.ts)
+  // Kulüp etkinliği: ilk açılışta ilk etkinlik başlar (Kemal onaylı, 7 Aralık 2026; src/oyun/etkinlik.ts)
   const ek = etkinlikOku(localStorage);
   if (ek.ilk === null) etkinlikYaz(localStorage, ilkAcilis(ek, Date.now()));
   const okunan = ayarlariOku(localStorage);

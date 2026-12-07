@@ -165,25 +165,26 @@ export function gunlukDenemesi(bugun: string): GunlukKaydi {
   return { yildizlar };
 }
 
-// Pul koleksiyonu (?deneme=pullar): Ocak, Şubat ve Mart 2026'nın bütün günleri yıldızlı (üç pul ve
-// çeyreğin büyük pulu), Mayıs ve Ağustos 2026 da tamam (iki pul daha); Haziran'da birkaç gün eksik.
+// Pul koleksiyonu (?deneme=pullar): Ocak, Şubat ve Mart 2027'nin bütün günleri yıldızlı (üç pul ve
+// çeyreğin büyük pulu), Mayıs ve Ağustos 2027 de tamam (iki pul daha); Haziran'da birkaç gün eksik.
+// Pullar Ocak 2027 ile başlar (Kemal, 7 Aralık 2026); görmek için tarayıcının tarihi 2027'ye alınır.
 // Bugünden sonraki aylar yazılmaz. Yalnız geliştirmede.
 export function pulDenemesi(bugun: string): GunlukKaydi {
   const yildizlar: string[] = [];
   for (const ay of [1, 2, 3, 5, 6, 8]) {
-    const tarih = tarihYaz(2026, ay, 1);
+    const tarih = tarihYaz(2027, ay, 1);
     if (tarih.slice(0, 7) > bugun.slice(0, 7)) continue;
-    for (let g = 1; g <= ayinGunSayisi(2026, ay); g++) if (ay !== 6 || g % 7 !== 2) yildizlar.push(tarihYaz(2026, ay, g));
+    for (let g = 1; g <= ayinGunSayisi(2027, ay); g++) if (ay !== 6 || g % 7 !== 2) yildizlar.push(tarihYaz(2027, ay, g));
   }
   return { yildizlar: yildizlar.filter((t) => t <= bugun) };
 }
 
-// Onaylı pullar (?deneme=pullar-onayli): görseli olan 12 pulun ayları tamam (2026 Ocak–Mart, Ekim–Aralık;
-// 2027 Ocak–Mart); arada kalan aylar boş, kazanılmamış hâli de görünsün. Bugünden sonraki günler yazılmaz
-// (bütün pulları görmek için tarayıcının tarihi Nisan 2027'ye alınır). Yalnız geliştirmede.
+// Onaylı pullar (?deneme=pullar-onayli): görseli olan 12 pulun ayları tamam (2027 Ocak–Mart, Ekim–Aralık;
+// 2028 Ocak–Mart); arada kalan aylar boş, kazanılmamış hâli de görünsün. Bugünden sonraki günler yazılmaz
+// (bütün pulları görmek için tarayıcının tarihi Nisan 2028'e alınır). Yalnız geliştirmede.
 export function onayliPulDenemesi(bugun: string): GunlukKaydi {
   const yildizlar: string[] = [];
-  const aylar: [number, number][] = [[2026, 1], [2026, 2], [2026, 3], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3]];
+  const aylar: [number, number][] = [[2027, 1], [2027, 2], [2027, 3], [2027, 10], [2027, 11], [2027, 12], [2028, 1], [2028, 2], [2028, 3]];
   for (const [yil, ay] of aylar) for (let g = 1; g <= ayinGunSayisi(yil, ay); g++) yildizlar.push(tarihYaz(yil, ay, g));
   return { yildizlar: yildizlar.filter((t) => t <= bugun) };
 }
