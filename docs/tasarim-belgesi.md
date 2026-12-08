@@ -24,6 +24,14 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **8 Aralık (Kemal'in soru turu: ön yüzler "çok kötüler"; öneri `ajans/kart-yuzleri-kennard`):** Kartın ön yüzü
+  **Adrian Kennard'ın CC0 destesine** (https://www.me.uk/cards/, kamu malı; `docs/lisanslar.md`) geçti (4.2, 2. madde).
+  Köşedeki değer ve takım simgesi ile sayı kartlarının simgeleri ve dizilimi hazır desteden, marka renginde: zemin krem
+  (#F3EFE8), kırmızılar kiremidin koyusu (#BE3F44; kiremidin kendisi kremde küçük köşede okunmuyor), siyahlar lacivert
+  (#0E1C4F). Kennard'ın iri köşesi ("Super index") alındı; Spider'ın dar on sütununda okunsun diye köşe biraz daha büyük
+  ve kalın çizilir. **J, Q, K ve aslar Ajan Kolu'nun özel çizimi olacak; o gelene kadar destenin klasik resimleri
+  GEÇİCİ** (J, Q, K'de Goodall desenli resim, renkleri markaya çevrildi; asta tek simge, maça ası büyük). Arka yüzler,
+  kart açılma hareketi ve oyun sonu ödül akışı değişmedi. Dört ön yüz seçeneği aynen duruyor.
 - **8 Aralık (mağaza hazırlığı; Mesai Modu, öneri `ajans/magaza-hazirligi`):** Oyuna giren bir değişiklik yok; mağaza
   taslakları `docs/magaza/` altında: veri güvenliği formu ve gizlilik etiketi (bugünkü sürüm veri toplamaz), yaş anketi
   (kumar, bahis, gerçek para yok), açıklama (TR+EN, "TASLAK · Kemal onaylayacak"), mağaza boyutunda ekran görüntüleri.
@@ -794,6 +802,17 @@ Kemal'in kararı.
    Kartın zemini marka kitinin kâğıdı (#FAF8F5), kenarı biraz koyu. Masada üst üste binen kartlarda gövde, görünen
    şeridin altından başlar: üstteki kartta yalnız köşe görünür, yarım simge görünmez (Spider'ın kısa kartında gövde
    küçülür). Çok küçük kartta (Özelleştirme'deki minik masa) gövdede tek simge.
+   **Kennard destesi (Kemal, 8 Aralık 2026 soru turu: "çok kötüler"; bu çizimin yerine):** ön yüz Adrian Kennard'ın
+   CC0 SVG destesinden (https://www.me.uk/cards/; "Super index" iri köşe, "All pips same way up" simgeler hep dik).
+   Köşe: Kennard'ın değeri, altında takım simgesi; Spider'ın dar sütununda okunsun diye Kennard'ın ölçüsünden ~%15 büyük
+   ve kalın çizgili; iri köşeli seçenekte ~%20 daha büyük. Sağ altta ters köşe yalnız geniş kartta (açılış, ana ekran);
+   masanın dar kartında gövdeye binip kalabalık ettiği için yok. Sayı kartlarında Kennard'ın simge şekli ve dizilimi;
+   simgeler köşeye değmez, sığmazsa küçülür. Zemin krem (#F3EFE8), kırmızılar koyu kiremit (#BE3F44), siyahlar lacivert;
+   dört renkli seçenekte maça lacivert, kupa koyu kiremit, karo ve sinek eskisi gibi. **GEÇİCİ:** J, Q, K'nin resmi
+   (Kennard'ın Goodall desenli resimleri; renkleri lacivert, koyu kiremit, krem, bal ve açık lacivert) ve aslar (tek
+   simge, maça ası büyük). İkisi de Ajan Kolu'nun özel çizimi gelince değişir; dosyalar `src/assets/kennard/`, kodda
+   "GEÇİCİ" diye işaretli. Resimli kartın resmi masada şeridin altına itilmez: üstteki kartın şeridinde resmin başı
+   görünür (gerçek iskambildeki gibi).
 5. **Renk geçişli arkalar** (Kemal, 8 Aralık 2026; Sürek destesinin yerine): kodla çizilen 7 arka. Her biri iki rengin
    yumuşak geçişi (ortadan kenara ya da köşeden köşeye), tek sade desen ve ince iç çerçeve; 180° döndürülünce aynı;
    yazı, harf, logo yok. Ekrandaki yazı betim, ad değil: Lacivert · çizgi (varsayılan), Çam yeşili · nokta,

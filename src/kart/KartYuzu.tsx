@@ -6,12 +6,35 @@ import { EtkinlikArkasi } from './etkinlikArkalari';
 import { KIRMIZI_TAKIMLAR, kartSeti, type Kart, type Takim } from './kart';
 import { gecisArkasi } from '../oyun/kartArkalari';
 import { arkaAdresi } from './arkaCizimi';
-import { resimliMi, simgeDizilimi, TAKIM_YOLU } from './kartOnu';
+import {
+  AS_BOYU,
+  DEGER_KUTUSU,
+  DEGER_YOLU,
+  GOVDE_PAYI,
+  KART_EN,
+  KOSE,
+  RESIM,
+  resimliMi,
+  SIMGE_BOYU,
+  SIMGE_KUTUSU,
+  simgeDizilimi,
+  SUTUN_ARASI,
+  TAKIM_YOLU,
+} from './kartOnu';
 
-// Kod ile çizilen kart (yol haritası, 1. paket; belge 4.2). Ön yüz (8 Aralık 2026, Kemal: "iç yüzler çok zayıf"):
-// köşede kalın değer ve dolgun takım simgesi; gövdede sayı kartlarında klasik simge dizilimi, asta tek büyük simge,
-// J, Q, K'de takım renginde dolu pano ve iri harf (ad, kişi, logo yok). Arka yüz (8 Aralık 2026, Kemal: Sürek
+// Kod ile çizilen kart (yol haritası, 1. paket; belge 4.2). Ön yüz (Kemal, 8 Aralık 2026 soru turu: "çok kötüler"):
+// Adrian Kennard'ın CC0 destesi (src/kart/kartOnu.ts, docs/lisanslar.md). Köşede Kennard'ın iri değeri ("Super index")
+// ve altında takım simgesi, sağ altta ters kopyası; sayı kartlarında Kennard'ın simge dizilimi (simgeler hep dik).
+// J, Q, K'nin resmi ve aslar GEÇİCİ: Ajan Kolu'nun özel çizimi gelene kadar Kennard'ın klasik resimleri.
+// Zemin krem, kırmızılar koyu kiremit, siyahlar lacivert (stil.css). Arka yüz (8 Aralık 2026, Kemal: Sürek
 // destesi kalktı): renk geçişli, kodla çizilen arkalar (src/oyun/kartArkalari.ts) ya da sade deste (düz kiremit).
+
+// GEÇİCİ resimli kartlar (J, Q, K): Kennard'ın Goodall desenli resimleri, renkleri markaya çevrilmiş
+// (src/assets/kennard/; araç dışında elle düzenlenmez). Ajan Kolu'nun çizimi gelince bu dosyalar değişir.
+const RESIMLER = import.meta.glob<string>('../assets/kennard/*.svg', { eager: true, query: '?url', import: 'default' });
+const TAKIM_HARFI: Record<Takim, string> = { maca: 'S', kupa: 'H', karo: 'D', sinek: 'C' };
+const DEGER_HARFI: Record<number, string> = { 11: 'J', 12: 'Q', 13: 'K' };
+const resimAdresi = (takim: Takim, deger: number) => RESIMLER[`../assets/kennard/${DEGER_HARFI[deger]}${TAKIM_HARFI[takim]}.svg`];
 
 // Seçili deste: açılışta Uygulama ayarlardan belirler; ayarlardan değişince desteSec çağrılır ve
 // ekran yeniden çizilir (dil gibi; src/metinler).
@@ -29,8 +52,14 @@ export function onYuzSec(yeni: KartOnu): void {
 }
 const dortRenkMi = (o: KartOnu) => o === 'dortRenk' || o === 'dortRenkIri';
 const iriKoseMi = (o: KartOnu) => o === 'iriKose' || o === 'dortRenkIri';
-// Köşe yazısının kart enine oranı: [iki haneli değer (10), tek haneli]. İri köşede ~%20 büyük (onaylı 7 Aralık).
-const KOSE_ORANI = { sade: [0.34, 0.4], iri: [0.41, 0.48] } as const;
+// Köşe Kennard'ın iri köşesinden ("Super index") de biraz büyük ve kalın: Spider'ın dar on sütununda (kart ~33 piksel)
+// Kennard'ın kendi ölçüsü ince ve küçük kalıyordu. İri köşeli çeşitte ~%20 daha büyük (onaylı 7 Aralık).
+const KOSE_BUYUT = 1.15;
+const IRI_KOSE = 1.2;
+// Köşedeki değerin çizgi kalınlığı (değer kutusunun binde biri). Kennard'ınki 80.
+const DEGER_KALINLIK = 135;
+// Sağ alttaki ters köşe yalnız geniş kartta (ana ekran gibi); masanın dar kartında gövdeye biner, kalabalık eder
+const TERS_KOSE_EN_AZ = 60;
 
 export function degerYazisi(deger: number): string {
   if (deger === 1 || deger > 10) return m(`kart.deger.${deger}` as MetinAnahtari);
@@ -77,14 +106,28 @@ function useCevirme(acik: boolean, cevir: boolean): Evre {
   return evre;
 }
 
-// Takım simgesi: 100 × 100 kutudaki çizim, (x, y) ortalı, boy kadar; hep dik (src/kart/kartOnu.ts)
+// Takım simgesi: Kennard'ın simge kutusu (x, y) ortalı, boy kadar; hep dik (src/kart/kartOnu.ts)
 function Simge({ takim, x, y, boy }: { takim: Takim; x: number; y: number; boy: number }) {
-  const o = boy / 100;
-  return <path d={TAKIM_YOLU[takim]} transform={`translate(${x - boy / 2} ${y - boy / 2}) scale(${o})`} />;
+  return <path d={TAKIM_YOLU[takim]} transform={`translate(${x} ${y}) scale(${boy / SIMGE_KUTUSU})`} />;
 }
 
-// Sayı kartında simge boyu: en büyük boy, ama hiçbir iki simge birbirine değmez (aralarında boyun en az %22'si
-// boşluk). Değerse maçanın ve sineğin sapı komşu simgeye karışır (8 Aralık ön eleme).
+// Köşedeki değer: Kennard'ın çizgi harfleri, (x, y) ortalı, boy kadar
+function Deger({ deger, x, y, boy }: { deger: number; x: number; y: number; boy: number }) {
+  return (
+    <path
+      d={DEGER_YOLU[deger]}
+      transform={`translate(${x} ${y}) scale(${boy / DEGER_KUTUSU})`}
+      className="kose-deger"
+      fill="none"
+      strokeWidth={DEGER_KALINLIK}
+      strokeLinecap="square"
+      strokeMiterlimit={1.5}
+    />
+  );
+}
+
+// Sayı kartında simge boyu: en çok Kennard'ın boyu; gövde kısalınca (Spider'ın üst üste binen kartı) küçülür, ama
+// hiçbir iki simge birbirine değmez (simgenin kendisi kutusunun %83'ü; aralarında ince boşluk kalır).
 function simgeBoyu(yerler: { x: number; y: number }[], enCok: number, govdeBoy: number, sutunArasi: number): number {
   let b = Math.min(enCok, govdeBoy);
   for (let i = 0; i < 40; i++) {
@@ -93,7 +136,7 @@ function simgeBoyu(yerler: { x: number; y: number }[], enCok: number, govdeBoy: 
         if (k <= j) return true;
         const dx = Math.abs(p.x - q.x) * sutunArasi;
         const dy = Math.abs(p.y - q.y) * (govdeBoy - b);
-        return dx >= b * 1.22 || dy >= b * 1.22;
+        return dx >= b * 0.98 || dy >= b * 0.98;
       }),
     );
     if (sigar) break;
@@ -102,68 +145,32 @@ function simgeBoyu(yerler: { x: number; y: number }[], enCok: number, govdeBoy: 
   return b;
 }
 
-// Kartın gövdesi (köşenin altı): sayı kartında klasik dizilim, asta tek büyük simge, resimli kartta dolu pano.
-// Çok küçük kartta (Özelleştirme'deki minik masa) yalnız tek simge.
-function Govde({ takim, deger, harf, en, boy, ust }: { takim: Takim; deger: number; harf: string; en: number; boy: number; ust: number }) {
-  const alt = boy - en * 0.07;
+// Kartın gövdesi (köşenin altı, ust ile alt arası): sayı kartında Kennard'ın dizilimi, asta tek simge.
+// Çok küçük kartta (Özelleştirme'deki minik masa) yalnız tek simge. Resimli kartın resmi ayrı (img).
+function govdeSimgeleri(takim: Takim, deger: number, en: number, ust: number, alt: number, koseSag: number): ReactNode {
+  const o = en / KART_EN;
   const govdeBoy = Math.max(1, alt - ust);
   const ortaX = en / 2;
-  let ic: ReactNode;
   if (en < 30) {
-    const b = Math.min(en * 0.6, govdeBoy * 0.85);
-    ic = <Simge takim={takim} x={ortaX} y={ust + govdeBoy / 2} boy={b} />;
-  } else if (deger === 1) {
-    const b = Math.min(en * 0.5, govdeBoy * 0.75);
-    ic = <Simge takim={takim} x={ortaX} y={ust + govdeBoy / 2} boy={b} />;
-  } else if (resimliMi(deger)) {
-    // Resimli kart: takım renginde dolu pano, içinde ince kâğıt çizgisi, iri harf, iki küçük simge
-    const px = en * 0.12;
-    const pw = en - 2 * px;
-    const pay = en * 0.045;
-    const sb = en * 0.12;
-    // Alçak panoda (Spider'ın kısa gövdesi) küçük simgeler harfe değmesin diye çizilmez, harf büyür
-    const kucukSimge = govdeBoy >= en * 0.62;
-    const harfBoy = Math.min(pw * 0.7, govdeBoy * (kucukSimge ? 0.54 : 0.78));
-    ic = (
-      <>
-        <rect x={px} y={ust} width={pw} height={govdeBoy} rx={en * 0.06} />
-        <rect
-          x={px + pay}
-          y={ust + pay}
-          width={pw - 2 * pay}
-          height={govdeBoy - 2 * pay}
-          rx={en * 0.035}
-          fill="none"
-          className="pano-cizgi"
-          strokeWidth={Math.max(0.8, en * 0.018)}
-        />
-        <g className="pano-ic">
-          {kucukSimge && (
-            <>
-              <Simge takim={takim} x={px + pay + sb * 0.75} y={ust + pay + sb * 0.75} boy={sb} />
-              <Simge takim={takim} x={px + pw - pay - sb * 0.75} y={alt - pay - sb * 0.75} boy={sb} />
-            </>
-          )}
-          <text x={ortaX} y={ust + govdeBoy / 2} fontSize={harfBoy} textAnchor="middle" dominantBaseline="central" className="pano-harf">
-            {harf}
-          </text>
-        </g>
-      </>
-    );
-  } else {
-    const yerler = simgeDizilimi(deger);
-    const sol = en * 0.27;
-    const sag = en * 0.73;
-    const b = simgeBoyu(yerler, en * (deger >= 9 ? 0.21 : 0.25), govdeBoy, sag - sol);
-    ic = yerler.map((y, i) => (
-      <Simge key={i} takim={takim} x={sol + y.x * (sag - sol)} y={ust + b / 2 + y.y * (govdeBoy - b)} boy={b} />
-    ));
+    const b = Math.min(en * 0.7, govdeBoy * 0.95);
+    return <Simge takim={takim} x={ortaX} y={ust + govdeBoy / 2} boy={b} />;
   }
-  return (
-    <svg className="govde" width={en} height={boy} viewBox={`0 0 ${en} ${boy}`} aria-hidden="true">
-      {ic}
-    </svg>
-  );
+  if (deger === 1) {
+    // GEÇİCİ as (Kennard'ın klasik ası): Ajan Kolu'nun çizimi gelince değişir
+    const b = Math.min(AS_BOYU[takim] * o, govdeBoy, en * 0.7);
+    return <Simge takim={takim} x={ortaX} y={ust + govdeBoy / 2} boy={b} />;
+  }
+  if (resimliMi(deger)) return null;
+  const yerler = simgeDizilimi(deger);
+  // Simgeler köşenin sağında ve ters köşenin solunda kalır: sığmazsa sütun arası ve simge birlikte küçülür
+  const serbest = en - 2 * (koseSag + en * 0.02);
+  const f = Math.min(1, serbest / ((SUTUN_ARASI + SIMGE_BOYU * 0.84) * o));
+  const sutun = SUTUN_ARASI * o * f;
+  const sol = ortaX - sutun / 2;
+  const b = simgeBoyu(yerler, SIMGE_BOYU * o * f, govdeBoy, sutun);
+  return yerler.map((y, i) => (
+    <Simge key={i} takim={takim} x={sol + y.x * sutun} y={ust + b / 2 + y.y * (govdeBoy - b)} boy={b} />
+  ));
 }
 
 export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif: ekSinif, arka, on: onSecim, cevir = false, govdeUstu = 0 }: Ozellik) {
@@ -198,25 +205,53 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
   const kirmizi = KIRMIZI_TAKIMLAR.includes(kart.takim);
   const deger = degerYazisi(kart.deger);
   const cesit = onSecim ?? onYuz;
-  const iri = iriKoseMi(cesit);
-  const kose = genislik * KOSE_ORANI[iri ? 'iri' : 'sade'][deger.length > 1 ? 0 : 1];
-  const ustPay = genislik * 0.04;
-  const kenarPay = genislik * 0.06;
-  const simgeBoy = kose * 0.78;
+  const k = KOSE_BUYUT * (iriKoseMi(cesit) ? IRI_KOSE : 1);
+  const o = genislik / KART_EN;
   const renk = dortRenkMi(cesit) ? `dort-renk takim-${kart.takim}` : kirmizi ? 'kirmizi' : 'siyah';
+  // Köşe (Kennard'ın iri köşesi): değer, altında takım simgesi; iri çeşitte ikisi de büyür, sol üstten aynı payla
+  const degerBoy = KOSE.degerBoy * o * k;
+  const degerY = KOSE.degerUst * o + degerBoy / 2;
+  // Değerin genişliği kutusunun ~%55'i; sol payı Kennard'daki gibi kalsın diye büyüyünce ortası sağa kayar
+  const koseX = (KOSE.degerX - KOSE.degerBoy * 0.275) * o + degerBoy * 0.275;
+  const simgeBoy = KOSE.simgeBoy * o * k;
+  const simgeY = KOSE.degerUst * o + degerBoy + KOSE.simgeArasi * o + simgeBoy / 2;
+  // Köşenin sağ kenarı: değerin (çizgi payıyla) ya da simgenin (şekil kutusunun ~%84'ü) geniş olanı
+  const koseSag = koseX + Math.max(degerBoy * (0.285 + DEGER_KALINLIK / DEGER_KUTUSU / 2), simgeBoy * 0.42);
+  const kose = (
+    <>
+      <Deger deger={kart.deger} x={koseX} y={degerY} boy={degerBoy} />
+      <Simge takim={kart.takim} x={koseX} y={simgeY} boy={simgeBoy} />
+    </>
+  );
+  // Gövde: Kennard'daki yeri; masada üst üste binen kartta simgeler görünen şeridin altından başlar (yarım simge
+  // görünmez). Resimli kartın resmi yerinde kalır (köşenin yanında, değmez); şeritte resmin üstü görünür.
+  const resimli = resimliMi(kart.deger) && genislik >= 30;
+  const pay = GOVDE_PAYI * o;
+  const govdeUst = Math.max(pay, Math.min(govdeUstu + genislik * 0.03, yukseklik * 0.6));
+  const govdeAlt = yukseklik - pay;
+  const resimUst = ((KART_EN * 1.4 - RESIM.boy) / 2) * o;
+  const resimEn = Math.min(RESIM.en * o, genislik - 2 * koseSag);
   return (
     <div
       className={`kart yuz ${renk} ${sinif ?? ''}`}
       style={kutu}
       aria-label={`${deger} ${m(`kart.takim.${kart.takim}` as MetinAnahtari)}`}
     >
-      <Govde takim={kart.takim} deger={kart.deger} harf={deger} en={genislik} boy={yukseklik} ust={Math.max(ustPay + kose + genislik * 0.16, Math.min(govdeUstu + genislik * 0.03, yukseklik * 0.6))} />
-      <div className="kose" style={{ fontSize: kose, padding: `${ustPay}px ${kenarPay}px`, gap: kose * 0.06 }}>
-        <span className="kose-deger">{deger}</span>
-        <svg className="kose-simge" width={simgeBoy} height={simgeBoy} viewBox="0 0 100 100" aria-hidden="true">
-          <path d={TAKIM_YOLU[kart.takim]} />
-        </svg>
-      </div>
+      {resimli && (
+        // GEÇİCİ resim (Kennard); Ajan Kolu'nun çizimi gelince değişir
+        <img
+          className="resim"
+          src={resimAdresi(kart.takim, kart.deger)}
+          alt=""
+          draggable={false}
+          style={{ left: (genislik - resimEn) / 2, top: resimUst, width: resimEn, height: Math.max(1, yukseklik - 2 * resimUst) }}
+        />
+      )}
+      <svg className="govde" width={genislik} height={yukseklik} viewBox={`0 0 ${genislik} ${yukseklik}`} aria-hidden="true">
+        {govdeSimgeleri(kart.takim, kart.deger, genislik, govdeUst, govdeAlt, koseSag)}
+        {kose}
+        {genislik >= TERS_KOSE_EN_AZ && <g transform={`rotate(180 ${genislik / 2} ${yukseklik / 2})`}>{kose}</g>}
+      </svg>
     </div>
   );
 }

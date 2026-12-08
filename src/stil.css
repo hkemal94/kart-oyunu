@@ -1,16 +1,17 @@
 /* Renkler marka kitinden (KKM docs/02-marka-kiti.md): lacivert, krem, kiremit.
    Kart kırmızısı kiremidin koyusudur: kiremidin kendisi krem kartta küçük
-   köşede okunmuyor (öneri; Kemal'e soru). Kart siyahı nötr koyu. */
+   köşede okunmuyor (öneri; Kemal'e soru). Kart siyahı nötr koyu.
+   Kartın ön yüzü (8 Aralık 2026, Kennard destesi): zemin krem, kırmızılar koyu kiremit (--kart-kiremit; kremde
+   okunaklı koyuluk), siyahlar lacivert. */
 :root {
   --lacivert: #0e1c4f;
   --lacivert-acik: #1a2a63;
   --masa: var(--lacivert); /* masa rengi: oyuncu seçer (Ayarlar, Özelleştirme → Masa; 5 Aralık) */
   --masa-doku: none; /* masa dokusu: kodla çizilen yüzey (Özelleştirme → Masa → Doku; src/ekranlar/masaDokulari.ts) */
   --krem: #f3efe8;
-  --kagit: #faf8f5; /* kartın ön yüzü (marka kitinin kâğıdı; kremden açık, simgeler daha net; 8 Aralık 2026) */
   --kiremit: #f26b6f;
   --kart-kirmizi: #b8383d;
-  --kart-siyah: #1b1b1f;
+  --kart-kiremit: #be3f44; /* kartın ön yüzündeki kırmızı: kiremidin (#f26b6f) koyusu; kremde 4,6:1 (8 Aralık 2026) */
   --kart-mavi: #2a5aa8; /* dört renkli ön yüzde karo (onaylı 7 Aralık) */
   --kart-yesil: #2b5c4e; /* dört renkli ön yüzde sinek (onaylı 7 Aralık; Derin Çam Yeşili'nin koyusu) */
   font-family: 'Poppins', system-ui, sans-serif;
@@ -33,26 +34,24 @@ button:disabled { cursor: default; }
 
 /* Kart */
 .kart { position: relative; flex: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); overflow: hidden; }
-.kart.yuz { background: var(--kagit); border: 1px solid rgba(14, 28, 79, 0.4); }
-.kart.kirmizi { color: var(--kart-kirmizi); }
-.kart.siyah { color: var(--kart-siyah); }
+.kart.yuz { background: var(--krem); border: 1px solid rgba(14, 28, 79, 0.4); }
+.kart.kirmizi { color: var(--kart-kiremit); }
+.kart.siyah { color: var(--lacivert); }
 /* Dört renkli ön yüz (5 Aralık; Özelleştirme → Kartın önü): maça siyah, kupa kırmızı, karo mavi, sinek yeşil.
    Mavi ve yeşil Kemal onaylı (7 Aralık 2026): yeşil marka kitinin Derin Çam Yeşili'nin koyusu, mavi kitte
    olmadığı için lacivertten ayrılan orta mavi. */
-.kart.dort-renk.takim-maca { color: var(--kart-siyah); }
-.kart.dort-renk.takim-kupa { color: var(--kart-kirmizi); }
+.kart.dort-renk.takim-maca { color: var(--lacivert); }
+.kart.dort-renk.takim-kupa { color: var(--kart-kiremit); }
 .kart.dort-renk.takim-karo { color: var(--kart-mavi); }
 .kart.dort-renk.takim-sinek { color: var(--kart-yesil); }
 .kart.arka { background: var(--kiremit); border: 2px solid var(--krem); }
 /* Renk geçişli arka (8 Aralık 2026; çizim src/kart/arkaCizimi.ts); ince krem kenar üst üste binen kartları ayırır */
 .kart.arka.gecis { background-color: var(--lacivert); background-size: 100% 100%; border: 1px solid var(--krem); }
 /* Ön yüz (8 Aralık 2026, Kemal: "iç yüzler çok zayıf"): kalın köşe, dolgun çizilmiş simgeler; gövde SVG */
-.kose { position: absolute; top: 0; left: 0; display: flex; align-items: center; font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
-.kose-simge, .govde { fill: currentColor; display: block; }
-.govde { position: absolute; inset: 0; }
-.govde .pano-cizgi { stroke: var(--kagit); stroke-opacity: 0.75; }
-.govde .pano-ic { fill: var(--kagit); }
-.govde .pano-harf { font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; }
+.govde { fill: currentColor; stroke: none; display: block; position: absolute; inset: 0; }
+.govde .kose-deger { stroke: currentColor; }
+/* GEÇİCİ resimli kart (J, Q, K; Kennard'ın resmi): Ajan Kolu'nun çizimi gelince değişir */
+.kart.yuz .resim { position: absolute; object-fit: contain; pointer-events: none; }
 
 /* Açılış */
 .acilis { height: 100%; display: flex; flex-direction: column; justify-content: center; color: var(--krem); padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }

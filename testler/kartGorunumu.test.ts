@@ -2,7 +2,8 @@
 // Çalıştırma: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resimliMi, simgeDizilimi, TAKIM_YOLU } from '../src/kart/kartOnu.ts';
+import { readdirSync, readFileSync } from 'node:fs';
+import { DEGER_YOLU, resimliMi, simgeDizilimi, TAKIM_YOLU } from '../src/kart/kartOnu.ts';
 import { GECIS_ARKALARI, GECIS_IDLERI, gecisArkasiMi } from '../src/oyun/kartArkalari.ts';
 import { arkaSvg } from '../src/kart/arkaCizimi.ts';
 import { DESTELER } from '../src/oyun/oyuncuAyarlari.ts';
@@ -25,6 +26,21 @@ test('sayı kartında değer kadar simge, hepsi gövdenin içinde ve dik', () =>
 
 test('dört takımın da çizimi var', () => {
   for (const t of ['maca', 'kupa', 'karo', 'sinek'] as const) assert.match(TAKIM_YOLU[t], /^M[0-9.\s\-A-Za-z]+Z$/);
+});
+
+test('Kennard destesi (8 Aralık 2026): 13 değerin köşe çizimi, 12 resimli kart, renkler yalnız markadan', () => {
+  for (let d = 1; d <= 13; d++) assert.match(DEGER_YOLU[d], /^M[0-9.\s\-A-Za-z]+$/, `${d}`);
+  const klasor = new URL('../src/assets/kennard/', import.meta.url);
+  const dosyalar = readdirSync(klasor).filter((f) => f.endsWith('.svg')).sort();
+  const beklenen = ['J', 'Q', 'K'].flatMap((d) => ['S', 'H', 'D', 'C'].map((t) => `${d}${t}.svg`)).sort();
+  assert.deepEqual(dosyalar, beklenen);
+  // GEÇİCİ resimler: lacivert, koyu kiremit, krem, bal ve açık lacivert dışında renk yok; yazı ve dış bağlantı yok
+  const izinli = new Set(['#0E1C4F', '#BE3F44', '#F3EFE8', '#E8B44A', '#2C3C72', 'none']);
+  for (const f of dosyalar) {
+    const s = readFileSync(new URL(f, klasor), 'utf8');
+    for (const [, r] of s.matchAll(/(?:fill|stroke)="([^"]*)"/g)) assert.ok(izinli.has(r), `${f}: ${r}`);
+    assert.ok(!/<text|https?:\/\/(?!www\.w3\.org)/.test(s), f);
+  }
 });
 
 test('renk geçişli arkalar: 5–8 arka, sade deste de kalır, hepsinin iki dilde adı var', () => {
