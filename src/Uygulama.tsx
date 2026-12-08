@@ -42,7 +42,8 @@ import { dilSec } from './metinler';
 import { desteSec, onYuzSec } from './kart/KartYuzu';
 import { ayarlariOku, ayarlariYaz, gorunenTema, hareketAzaltilir, ilkDil, MASA_RENKLERI, type Animasyon, type MasaDokusu, type MasaRengi, type OyuncuAyarlari, type Tema, type YaziBoyu } from './oyun/oyuncuAyarlari';
 import { sesAyarla } from './ses/ses';
-import { useGeriTusu } from './ekranlar/geriTusu';
+import { oyundanCik, useGeriTusu } from './ekranlar/geriTusu';
+import { CikisSorusu } from './ekranlar/CikisSorusu';
 import { MASA_DOKU_GORSELI } from './ekranlar/masaDokulari';
 
 // Masa rengi (Kemal, 5 Aralık): masa ekranı (stil.css → .masa) bu değişkeni okur; seçim anında görünür
@@ -341,8 +342,11 @@ export function Uygulama() {
   // Telefonun geri tuşu (Kemal, 8 Aralık 2026; src/ekranlar/geriTusu.ts): oyunun içinde bir önceki yere döner.
   // Önce üstte açık pencere kapanır (Özelleştirme, Ayarlar; soru pencereleri kendileri kapanır), sonra: masadan ana
   // ekrana (yarım el saklanır, "Oyuna devam et" çalışır), oyun seçiminden ve etkinlikten geldiği yere, Ben'in alt
-  // sayfasından Ben'e, öbür sekmeden Ana ekrana, Ana ekrandan açılışa. Açılışta geri tuşu oyundan çıkar.
+  // sayfasından Ben'e, öbür sekmeden Ana ekrana, Ana ekrandan açılışa. Geri tuşu oyunu hiçbir zaman kendiliğinden
+  // kapatmaz (Kemal, 8 Aralık 2026): açılışta "Çıkmak istiyor musun?" sorusu çıkar; yalnız "Evet" oyundan çıkar.
+  const [cikisSoru, setCikisSoru] = useState(false);
   useGeriTusu(() => {
+    if (ekran === 'acilis') return setCikisSoru(true);
     if (ozelAcik) return setOzelAcik(false);
     if (ayarAcik) return setAyarAcik(false);
     if (masada) return anaEkranaDon();
@@ -351,7 +355,7 @@ export function Uygulama() {
     if (benSayfa) return setBenSayfa(null);
     if (sekme !== 'ana') return sekmeSec('ana');
     setEkran('acilis');
-  }, ekran !== 'acilis' || ayarAcik || ozelAcik);
+  });
 
   return (
     <div className="cerceve">
@@ -459,6 +463,15 @@ export function Uygulama() {
       {etkinlikBirak && <ElBirakmaSorusu evet={etkinlikEliBirak} hayir={() => setEtkinlikBirak(null)} />}
       {gunlukBirak && <ElBirakmaSorusu evet={gunlukEliBirak} hayir={() => setGunlukBirak(null)} />}
       {ayarAcik && <Ayarlar ayarlar={ayarlar} degistir={ayarDegistir} kapat={() => setAyarAcik(false)} ozelAc={ozelAc} />}
+      {cikisSoru && (
+        <CikisSorusu
+          evet={() => {
+            oyundanCik();
+            setCikisSoru(false);
+          }}
+          hayir={() => setCikisSoru(false)}
+        />
+      )}
       {ozelAcik && <Ozellestirme ayarlar={ayarlar} degistir={ayarDegistir} kapat={() => setOzelAcik(false)} />}
     </div>
   );

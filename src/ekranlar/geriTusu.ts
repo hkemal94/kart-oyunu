@@ -9,12 +9,21 @@ function ortakYigin(): GeriYigini {
   if (!yigin) {
     const y = geriYigini(window.history);
     window.addEventListener('popstate', () => y.geriBasildi());
+    // İleri tuşuyla önbellekten geri gelen sayfada geri tuşu yeniden oyunun olur
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) y.yeniden();
+    });
     yigin = y;
   }
   return yigin;
 }
 
-// aktif false iken iş yığında durmaz (ör. açılış ekranında geri tuşu oyundan çıkar)
+// "Çıkmak istiyor musun?" → Evet: geri tuşu tarayıcıya bırakılır, bir önceki sayfaya dönülür
+export function oyundanCik() {
+  ortakYigin().cik();
+}
+
+// aktif false iken iş yığında durmaz
 export function useGeriTusu(is: () => void, aktif = true) {
   const son = useRef(is);
   son.current = is;
@@ -22,4 +31,10 @@ export function useGeriTusu(is: () => void, aktif = true) {
     if (!aktif) return;
     return ortakYigin().ekle(() => son.current());
   }, [aktif]);
+}
+
+// Geri tuşu o an hiçbir şey yapmaz (ör. el kazanıldı: kazanma hareketi ve oyun sonu ödül akışı sürerken masadan
+// çıkılmaz, kutudaki düğmelerle devam edilir; Kemal, 8 Aralık 2026)
+export function useGeriTusuEtkisiz(aktif: boolean) {
+  useGeriTusu(() => {}, aktif);
 }
