@@ -702,6 +702,7 @@ button:disabled { cursor: default; }
 .hakkinda-satir .simge.acik { transform: rotate(90deg); }
 .surum-satiri.ben-satir b { font-weight: 600; font-size: 13px; opacity: 0.8; }
 .destek-satiri small { font-size: 12px; opacity: 0.7; }
+.destek-satiri a { color: inherit; overflow-wrap: anywhere; }
 .hukuk-metni { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(243, 239, 232, 0.07); display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; }
 .hukuk-metni p { margin: 0; }
 .hukuk-metni p b { display: block; font-weight: 600; }

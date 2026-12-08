@@ -72,7 +72,10 @@ export function HakkindaIcerik() {
         )}
         <div className="ben-satir destek-satiri">
           <span>{m('hakkinda.destek')}</span>
-          <small>{m('hakkinda.destekAdres')}</small>
+          {/* Destek e-postası (8 Aralık 2026, Kemal: şimdilik kişisel adresi); dokununca e-posta açılır */}
+          <small>
+            <a href={`mailto:${m('hakkinda.destekAdres')}`}>{m('hakkinda.destekAdres')}</a>
+          </small>
         </div>
       </section>
 

@@ -2,7 +2,7 @@ import type { MetinAnahtari } from '../metinler/index.ts';
 
 // Hukuki taslak sayfalar (çıkışa hazırlık, 8 Aralık 2026): gizlilik politikası, kullanım koşulları, KVKK aydınlatma
 // metni; lisanslar ve emeği geçenler. Yazılar src/metinler/tr.json ve en.json'da (hukuk.*, lisans.*). İçerik oyunun
-// gerçekten yaptığından (docs/cikis-hazirlik.json → veriler); veri sorumlusu ve destek e-postası Kemal'in, yer tutucu.
+// gerçekten yaptığından (docs/cikis-hazirlik.json → veriler); veri sorumlusu Kemal'in, yer tutucu; destek e-postası Kemal'in kişisel adresi (8 Aralık 2026).
 // Hepsi "TASLAK · hukuki kontrol bekliyor". Oyun içinde Hakkında sayfası, web'de public/ altındaki düz sayfalar
 // (src/hukuk/sayfa.ts; npm run hukuk → araclar/hukuk-uret.ts) aynı yazıları gösterir.
 
