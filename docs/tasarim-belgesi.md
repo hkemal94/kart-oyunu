@@ -24,14 +24,14 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
-- **8 Aralık (Kemal'in soru turu: ön yüzler "çok kötüler"; öneri `ajans/kart-yuzleri-kennard`):** Kartın ön yüzü
-  **Adrian Kennard'ın CC0 destesine** (https://www.me.uk/cards/, kamu malı; `docs/lisanslar.md`) geçti (4.2, 2. madde).
-  Köşedeki değer ve takım simgesi ile sayı kartlarının simgeleri ve dizilimi hazır desteden, marka renginde: zemin krem
-  (#F3EFE8), kırmızılar kiremidin koyusu (#BE3F44; kiremidin kendisi kremde küçük köşede okunmuyor), siyahlar lacivert
-  (#0E1C4F). Kennard'ın iri köşesi ("Super index") alındı; Spider'ın dar on sütununda okunsun diye köşe biraz daha büyük
-  ve kalın çizilir. **J, Q, K ve aslar Ajan Kolu'nun özel çizimi olacak; o gelene kadar destenin klasik resimleri
-  GEÇİCİ** (J, Q, K'de Goodall desenli resim, renkleri markaya çevrildi; asta tek simge, maça ası büyük). Arka yüzler,
-  kart açılma hareketi ve oyun sonu ödül akışı değişmedi. Dört ön yüz seçeneği aynen duruyor.
+- **8 Aralık (Kemal: Kennard'lı yüzler de beğenilmedi; örnek bir solitaire'in "Kartın önü" ekranı, yalnız fikir; öneri
+  `ajans/kart-yuzleri-kennard`):** Kartın önü **dört tarz** (4.2, 2. madde). Hepsi parlak beyaz zemin, hafif gölge;
+  köşede iri değer ve hemen yanında takım simgesi; kırmızı canlı #D3263A (beyazda 5,1:1), siyahlar lacivert. 1) **İri ve
+  sade** (varsayılan): ortada tek büyük simge, J, Q, K'de de resim yok. 2) **Klasik resimli:** J, Q, K'de Kennard CC0
+  destesinin resimleri. 3) **Düz çizim:** J, Q, K ajansın kendi çizdiği düz renkli, sevimli kral, kız, vale. 4) **Düzada
+  özel:** resimli kartları Kol'un beyaz tahtadaki çizimi olacak; şimdilik kilitli "Yakında" kartı, seçilemez. Dört renkli
+  artık ayrı seçenek değil, her tarza açılan anahtar. Eski seçimler: Sade ve İri köşeli → İri ve sade; dört renkli
+  çeşitler → İri ve sade + dört renk açık. Arka yüzler, kart açılma hareketi ve oyun sonu ödül akışı değişmedi.
 - **8 Aralık (mağaza hazırlığı; Mesai Modu, öneri `ajans/magaza-hazirligi`):** Oyuna giren bir değişiklik yok; mağaza
   taslakları `docs/magaza/` altında: veri güvenliği formu ve gizlilik etiketi (bugünkü sürüm veri toplamaz), yaş anketi
   (kumar, bahis, gerçek para yok), açıklama (TR+EN, "TASLAK · Kemal onaylayacak"), mağaza boyutunda ekran görüntüleri.
@@ -788,7 +788,8 @@ Kemal'in kararı.
    yalnız minik bir kulüp ya da Kems izi olabilir (öneri).
 2. **Sade destenin dört renkli hâli:** her takım ayrı renk (ayarlarda seçenek); renk ayrımı zor
    olan oyuncu için. Erişilebilirlik ayarı olduğu için kilitlenmez (öneri). **Oyunda (5 Aralık):**
-   Özelleştirme → Kartın önü'nde dört seçenek: Sade · Dört renkli · İri köşeli · Dört renkli, iri köşeli.
+   Özelleştirme → Kartın önü'nde dört seçenek: Sade · Dört renkli · İri köşeli · Dört renkli, iri köşeli
+   (8 Aralık 2026'dan beri yerine aşağıdaki dört tarz; dört renkli her tarza açılan anahtar).
    Dört renkli: maça siyah, kupa kırmızı, karo mavi, sinek yeşil (mavi ve yeşil onaylı 7 Aralık; yeşil
    Derin Çam Yeşili'nin koyusu, mavi kitte olmadığı için lacivertten ayrılan orta mavi). İri köşeli: köşedeki
    değer ve simge yaklaşık %20 büyük, ortadaki simge biraz küçük (Spider'ın dar sütunları için). Hepsi açık.
@@ -802,17 +803,26 @@ Kemal'in kararı.
    Kartın zemini marka kitinin kâğıdı (#FAF8F5), kenarı biraz koyu. Masada üst üste binen kartlarda gövde, görünen
    şeridin altından başlar: üstteki kartta yalnız köşe görünür, yarım simge görünmez (Spider'ın kısa kartında gövde
    küçülür). Çok küçük kartta (Özelleştirme'deki minik masa) gövdede tek simge.
-   **Kennard destesi (Kemal, 8 Aralık 2026 soru turu: "çok kötüler"; bu çizimin yerine):** ön yüz Adrian Kennard'ın
-   CC0 SVG destesinden (https://www.me.uk/cards/; "Super index" iri köşe, "All pips same way up" simgeler hep dik).
-   Köşe: Kennard'ın değeri, altında takım simgesi; Spider'ın dar sütununda okunsun diye Kennard'ın ölçüsünden ~%15 büyük
-   ve kalın çizgili; iri köşeli seçenekte ~%20 daha büyük. Sağ altta ters köşe yalnız geniş kartta (açılış, ana ekran);
-   masanın dar kartında gövdeye binip kalabalık ettiği için yok. Sayı kartlarında Kennard'ın simge şekli ve dizilimi;
-   simgeler köşeye değmez, sığmazsa küçülür. Zemin krem (#F3EFE8), kırmızılar koyu kiremit (#BE3F44), siyahlar lacivert;
-   dört renkli seçenekte maça lacivert, kupa koyu kiremit, karo ve sinek eskisi gibi. **GEÇİCİ:** J, Q, K'nin resmi
-   (Kennard'ın Goodall desenli resimleri; renkleri lacivert, koyu kiremit, krem, bal ve açık lacivert) ve aslar (tek
-   simge, maça ası büyük). İkisi de Ajan Kolu'nun özel çizimi gelince değişir; dosyalar `src/assets/kennard/`, kodda
-   "GEÇİCİ" diye işaretli. Resimli kartın resmi masada şeridin altına itilmez: üstteki kartın şeridinde resmin başı
-   görünür (gerçek iskambildeki gibi).
+   **Dört tarz (Kemal, 8 Aralık 2026; yukarıdaki çizimin ve kısa süren Kennard denemesinin yerine).** Örnek alınan
+   oyunun çizimi, düzeni, adı kopyalanmadı; yalnız fikir: birden çok tarz, iri köşe, ortada tek büyük simge. Ortak:
+   parlak beyaz zemin (#FFFFFF), ince kenar, hafif gölge; köşe yalnız sol üstte: iri değer ve hemen sağında takım simgesi
+   (Spider'ın 10 dar sütununda da okunur; üst üste binen kartta görünen şey tam bu köşe). Değerin çizgi harfleri, takım
+   simgeleri ve sayı kartlarının dizilimi Adrian Kennard'ın CC0 destesinden (`docs/lisanslar.md`). Kırmızı canlı #D3263A
+   (beyazda 5,1:1; en az 4,5:1 istendi), siyahlar lacivert #0E1C4F (16:1). Asta her tarzda tek büyük simge.
+   - **İri ve sade** (varsayılan): köşe en büyük (değer kart eninin ~%48'i), gövdede tek büyük simge; J, Q, K'de de
+     yalnız simge, resim yok. En okunaklısı.
+   - **Klasik resimli:** köşe biraz küçük (~%38), sayı kartlarında simge dizilimi; J, Q, K'de Kennard'ın Goodall desenli
+     resimleri (renkleri markaya çevrildi; `src/assets/kennard/`).
+   - **Düz çizim:** sayı kartları klasik gibi; J, Q, K ajansın kendi çizimi: omuzdan yukarı, düz renkli, sevimli kral
+     (üç uçlu taç, sakal), kız (omuza inen saç, küçük taç, kolye), vale (tüylü bere, yaka). Giysi takımın renginde,
+     göğüste bal renginde takım simgesi; marka renkleri ve beyaz; yazı, ad yok (`src/kart/duzKarakterler.tsx`).
+   - **Düzada özel:** J, Q, K Kol'un beyaz tahtadaki çizimi olacak. Çizim gelene kadar Özelleştirme'de kilitli
+     "Yakında" kartı; seçilemez, ayarlara ve kozmetik kataloğuna girmez.
+   - **Dört renkli** (onaylı 7 Aralık): her tarza açılan anahtar (Kartın önü sekmesinin altında); maça lacivert, kupa
+     kırmızı, karo mavi, sinek yeşil.
+   Masada üst üste binen kartta gövde görünen şeridin altından başlar; resimli kartın resmi gövde çok kısaysa çizilmez,
+   yalnız köşe görünür. Eski kayıt: Sade ve İri köşeli → İri ve sade; Dört renkli ve Dört renkli, iri köşeli → İri ve sade +
+   dört renk açık.
 5. **Renk geçişli arkalar** (Kemal, 8 Aralık 2026; Sürek destesinin yerine): kodla çizilen 7 arka. Her biri iki rengin
    yumuşak geçişi (ortadan kenara ya da köşeden köşeye), tek sade desen ve ince iç çerçeve; 180° döndürülünce aynı;
    yazı, harf, logo yok. Ekrandaki yazı betim, ad değil: Lacivert · çizgi (varsayılan), Çam yeşili · nokta,

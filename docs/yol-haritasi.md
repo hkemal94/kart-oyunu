@@ -12,17 +12,17 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
-- 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-kennard`; Kemal'in soru turu: ön yüzler "çok kötüler"): **kartların ön
-  yüzü Kennard destesinde.** Adrian Kennard'ın CC0 (kamu malı) SVG destesi temel alındı: köşedeki değer ve takım simgesi,
-  sayı kartlarının simgeleri ve dizilimi hazır desteden, marka renginde (zemin krem, kırmızılar koyu kiremit, siyahlar
-  lacivert). Kennard'ın iri köşesi alındı ve Spider'ın dar on sütununda okunsun diye biraz daha büyük ve kalın çizildi.
-  **J, Q, K'nin resmi ve aslar GEÇİCİ:** Ajan Kolu'nun özel çizimi gelene kadar destenin klasik resimleri (kodda ve
-  belgede "GEÇİCİ"). Dört ön yüz seçeneği (Sade, Dört renkli, İri köşeli, ikisi birden) aynen duruyor. Arka yüzler, kart
-  açılma hareketi ve oyun sonu ödül akışı değişmedi. Ayarlar → Hakkında → Lisanslar'a "Kartların ön yüzü" satırı
-  eklendi (TR ve EN). Belge 4.2, 2. madde; `docs/lisanslar.md`. Denendi: `npm test` ve `npm run build` temiz; bot
-  tarayıcıda 390 × 844'te Spider (2 renk ve 1 renk, 10 sütun), klasik solitaire, Özelleştirme → Kartın önü ve açılış,
-  önce / sonra (`docs/ekran-goruntuleri/kennard-*.png`). Gerçek telefonda denenmedi. Sona kalan: Ajan Kolu'nun J, Q, K
-  ve as çizimi (geldiğinde yalnız `src/assets/kennard/` ve asın çizimi değişir).
+- 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-kennard`; Kemal: Kennard'lı yüzler de beğenilmedi, dört tarz kararı):
+  **kartın önünde dört tarz.** Özelleştirme → Kartın önü: **İri ve sade** (varsayılan; köşede kocaman değer ve simge,
+  ortada tek büyük simge, J, Q, K'de de resim yok), **Klasik resimli** (J, Q, K'de Kennard CC0 resimleri), **Düz çizim**
+  (J, Q, K ajansın kendi çizdiği düz renkli kral, kız, vale) ve kilitli **Düzada özel** ("Yakında"; Kol'un çizimi
+  gelince açılır). Hepsi parlak beyaz zeminde, köşede iri değer ve hemen yanında takım simgesi; kırmızı canlı, beyazda
+  5,1:1. Dört renkli her tarza açılan bir anahtar oldu. Oyuncunun eski seçimi yeni tarza geçer (Sade ve İri köşeli → İri
+  ve sade; dört renkli çeşitlerde dört renk açık kalır). Arka yüzler, kart açılma hareketi ve oyun sonu ödül akışı
+  değişmedi. Belge 4.2, 2. madde; `docs/lisanslar.md`; oyun içi Lisanslar satırı (TR ve EN). Denendi: `npm test` ve
+  `npm run build` temiz; bot tarayıcıda 390 × 844'te Özelleştirme → Kartın önü, her tarzla klasik solitaire, dört renkli,
+  İri ve sade ile Spider (10 sütun) (`docs/ekran-goruntuleri/kart-yuzu-*.png`). Gerçek telefonda denenmedi. Sona kalan:
+  Düzada özel tarzın J, Q, K çizimi (Kol, beyaz tahta).
 - 8 Aralık 2026 (öneri, `ajans/onayli-pullar`; Kemal'in Pul Onay Panosu'ndaki onayı): **onaylı 20 pul daha oyunda.**
   Ben → Ödüller → Pul koleksiyonu'nda kazanılan pul artık kendi resmiyle görünür: 2027 Nisan–Eylül ile 2. ve 3. çeyreğin
   büyük pulu; 2028 Nisan–Aralık ile 2., 3. ve 4. çeyreğin büyük pulu. Böylece 2027 ve 2028'in 32 pulunun hepsi resimli;

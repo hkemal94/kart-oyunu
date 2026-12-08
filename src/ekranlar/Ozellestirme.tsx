@@ -37,6 +37,11 @@ const SEKME_ADI: Record<OzelSekme, MetinAnahtari> = { masa: 'ozel.masa', on: 'oz
 
 const on = (takim: Kart['takim'], deger: number) => ({ takim, deger, acik: true });
 
+// Kartın önünün dördüncü tarzı (Kemal, 8 Aralık 2026): Düzada özel, resimli kartları Kol'un beyaz tahtadaki çizimi.
+// Çizim gelene kadar kilitli "Yakında" yeri; seçilemez, ayarlara ve kozmetik kataloğuna girmez.
+const DUZADA_ID = 'duzada';
+const DUZADA_YERI: OzelSecenek = { id: DUZADA_ID, ad: 'ozel.on.duzada', kilit: { tur: 'yakinda' } };
+
 function MasaOrnegi({ renk, doku }: { renk: MasaRengi; doku: MasaDokusu }) {
   return (
     <span className="ozel-masa" aria-hidden="true" style={{ background: MASA_RENKLERI[renk], backgroundImage: MASA_DOKU_GORSELI[doku] }}>
@@ -63,11 +68,18 @@ function Onizleme({ tur, s, ayarlar }: { tur: OzelTur; s: OzelSecenek; ayarlar: 
         {s.id === 'yok' ? <span className="ozel-hareket-yok" /> : <KazanmaGosterisi tur={s.id as KazanmaHareketi} durgun olcek={0.42} />}
       </span>
     );
+  if (tur === 'on' && s.id === DUZADA_ID)
+    return (
+      <span className="ozel-ikili" aria-hidden="true">
+        <span className="ozel-yakinda-kart" />
+        <span className="ozel-yakinda-kart" />
+      </span>
+    );
   if (tur === 'on')
     return (
       <span className="ozel-ikili" aria-hidden="true">
-        <KartYuzu kart={on('karo', 13)} genislik={44} on={s.id as KartOnu} />
-        <KartYuzu kart={on('sinek', 10)} genislik={44} on={s.id as KartOnu} />
+        <KartYuzu kart={on('karo', 13)} genislik={46} on={s.id as KartOnu} dortRenk={ayarlar.dortRenk} />
+        <KartYuzu kart={on('sinek', 7)} genislik={46} on={s.id as KartOnu} dortRenk={ayarlar.dortRenk} />
       </span>
     );
   // Kartın arkası: iki setin arka yüzü yan yana (renk geçişli arkada 2. setin geçişi ters; sade destede aynı)
@@ -97,6 +109,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
   const arkalar = secenekler('arka', kilit);
 
   const kilitYazisi = (tur: OzelTur, k: NonNullable<OzelSecenek['kilit']>) => {
+    if (k.tur === 'yakinda') return m('ozel.on.yakinda');
     if (k.tur === 'pul') return m('ozel.pulla', k.sayi);
     if (etkin?.no === k.no) return `${m('ana.etkinlik')} · ${m('etkinlik.kareSayisi', acilanKareler(kayit, k.no).length, KARE_SAYISI)}`;
     return tur === 'arka' ? m('ozel.etkinlikle') : m('ozel.etkinlikNo', k.no);
@@ -174,6 +187,23 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
             {izgara('masa')}
             <h2 className="ozel-bolum">{m('ozel.masa.dokuBaslik')}</h2>
             {izgara('doku')}
+          </>
+        ) : sekme === 'on' ? (
+          <>
+            {izgara('on', [...secenekler('on', kilit), DUZADA_YERI])}
+            <label className="ayar-satiri ozel-dort-renk">
+              <span className="ayar-yazi">
+                <span>{m('ozel.on.dortRenk')}</span>
+                <small>{m('ozel.on.dortRenkNot')}</small>
+              </span>
+              <input
+                type="checkbox"
+                role="switch"
+                className="anahtar"
+                checked={ayarlar.dortRenk}
+                onChange={(e) => degistir({ dortRenk: e.target.checked })}
+              />
+            </label>
           </>
         ) : (
           izgara(sekme)

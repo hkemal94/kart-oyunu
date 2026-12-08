@@ -1,9 +1,8 @@
-// Kartın ön yüzünün çizim verisi (Kemal, 8 Aralık 2026 soru turu: "ön yüzler çok kötü"; karar: Adrian Kennard'ın CC0
-// destesi temel alınır). Köşedeki değer, takım simgeleri ve sayı kartlarının simge dizilimi Kennard'ın SVG destesinden
-// (https://www.me.uk/cards/, "Super index" yani iri köşe, "All pips same way up" yani simgeler hep dik; CC0, kamu malı;
-// docs/lisanslar.md). Renk kodda değil: çizim takımın rengini alır (stil.css; kırmızılar koyu kiremit, siyahlar lacivert).
-// Resimli kartların (J, Q, K) resmi ayrı dosyada (src/assets/kennard/), GEÇİCİ: Ajan Kolu'nun özel çizimi gelince değişir.
-// Aslar da GEÇİCİ (Kennard'ın klasik ası). Bu dosya hiçbir şey içe almaz (testler).
+// Kartın ön yüzünün çizim verisi. Köşedeki değerin çizgi harfleri, takım simgeleri ve sayı kartlarının simge dizilimi
+// Adrian Kennard'ın SVG destesinden (https://www.me.uk/cards/, "Super index", "All pips same way up"; CC0, kamu malı;
+// docs/lisanslar.md). Renk kodda değil: çizim takımın rengini alır (stil.css). Tarzlar ve ölçüler KartYuzu.tsx'te
+// (Kemal, 8 Aralık 2026: dört tarz). Klasik resimli tarzın J, Q, K resmi ayrı dosyada (src/assets/kennard/).
+// Bu dosya hiçbir şey içe almaz (testler).
 
 export type TakimAdi = 'maca' | 'kupa' | 'karo' | 'sinek';
 
@@ -34,23 +33,6 @@ export const DEGER_YOLU: Record<number, string> = {
   12: 'M-260 100C40 100 -40 460 260 460M-175 0L-175 -285A175 175 0 0 1 175 -285L175 285A175 175 0 0 1 -175 285Z',
   13: 'M-285 -460L-85 -460M-185 -460L-185 460M-285 460L-85 460M85 -460L285 -460M185 -440L-170 155M85 460L285 460M185 440L-10 -70',
 };
-
-// Kennard'ın kartı 240 × 336 birim. Ölçüler bu birimde (kartın sol üst köşesinden).
-export const KART_EN = 240;
-export const KOSE = {
-  degerX: 33, // değerin ortası (yatay)
-  degerUst: 12, // değer kutusunun üstü
-  degerBoy: 70, // değer kutusu ("Super index": büyük)
-  simgeBoy: 58.558, // köşedeki takım simgesinin kutusu, değerin hemen altında
-  simgeArasi: 5, // değer ile simge kutusu arası
-};
-export const SIMGE_BOYU = 40; // sayı kartında simge kutusu
-export const SUTUN_ARASI = 79.336; // sol ve sağ simge sütununun ortaları arası
-export const GOVDE_PAYI = 60.332; // gövdenin (simgelerin) kartın üst ve alt kenarına uzaklığı
-// Resimli kartın resmi: kartın ortasında 112 × 200 (src/assets/kennard/*.svg'nin kutusu)
-export const RESIM = { en: 112, boy: 200 };
-// As (GEÇİCİ, Kennard'ın klasik ası): maça ası büyük, öbürleri tek simge
-export const AS_BOYU: Record<TakimAdi, number> = { maca: 156, kupa: 40, karo: 40, sinek: 40 };
 
 // Simgenin yeri: x 0 (sol sütun) … 1 (sağ sütun), y 0 (üst) … 1 (alt)
 export interface SimgeYeri {

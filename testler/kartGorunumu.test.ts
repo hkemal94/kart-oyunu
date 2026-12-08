@@ -35,12 +35,19 @@ test('Kennard destesi (8 Aralık 2026): 13 değerin köşe çizimi, 12 resimli k
   const beklenen = ['J', 'Q', 'K'].flatMap((d) => ['S', 'H', 'D', 'C'].map((t) => `${d}${t}.svg`)).sort();
   assert.deepEqual(dosyalar, beklenen);
   // GEÇİCİ resimler: lacivert, koyu kiremit, krem, bal ve açık lacivert dışında renk yok; yazı ve dış bağlantı yok
-  const izinli = new Set(['#0E1C4F', '#BE3F44', '#F3EFE8', '#E8B44A', '#2C3C72', 'none']);
+  const izinli = new Set(['#0E1C4F', '#D3263A', '#F3EFE8', '#E8B44A', '#2C3C72', 'none']);
   for (const f of dosyalar) {
     const s = readFileSync(new URL(f, klasor), 'utf8');
     for (const [, r] of s.matchAll(/(?:fill|stroke)="([^"]*)"/g)) assert.ok(izinli.has(r), `${f}: ${r}`);
     assert.ok(!/<text|https?:\/\/(?!www\.w3\.org)/.test(s), f);
   }
+});
+
+test('Düz çizim karakterler (8 Aralık 2026, ajansın kendi çizimi): yalnız marka renkleri ve beyaz, yazı yok', () => {
+  const s = readFileSync(new URL('../src/kart/duzKarakterler.tsx', import.meta.url), 'utf8');
+  const izinli = new Set(['#0E1C4F', '#F26B6F', '#F3EFE8', '#E8B44A', '#FFFFFF']);
+  for (const [r] of s.matchAll(/#[0-9A-Fa-f]{6}\b/g)) assert.ok(izinli.has(r.toUpperCase()), r);
+  assert.ok(!/<text|<image|https?:/.test(s));
 });
 
 test('renk geçişli arkalar: 5–8 arka, sade deste de kalır, hepsinin iki dilde adı var', () => {
