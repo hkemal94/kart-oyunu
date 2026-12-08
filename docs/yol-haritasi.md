@@ -12,6 +12,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/destek-eposta`; Kemal'in soru turundaki isteği: "Şimdilik benim şahsi mailimi kullan"):
+  **destek e-postası yazıldı.** Hakkında → Destek satırında Kemal'in kişisel adresi; dokununca telefonun e-posta uygulaması
+  açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda, Türkçe ve İngilizce) aynı adres.
+  Veri sorumlusu yine `[Kemal: …]`. Oynanış değişmedi.
 - 8 Aralık 2026 (öneri, `ajans/onayli-pullar`; Kemal'in Pul Onay Panosu'ndaki onayı): **onaylı 20 pul daha oyunda.**
   Ben → Ödüller → Pul koleksiyonu'nda kazanılan pul artık kendi resmiyle görünür: 2027 Nisan–Eylül ile 2. ve 3. çeyreğin
   büyük pulu; 2028 Nisan–Aralık ile 2., 3. ve 4. çeyreğin büyük pulu. Böylece 2027 ve 2028'in 32 pulunun hepsi resimli;

@@ -35,8 +35,8 @@ En yeni üstte.
   geldi (7 Aralık'taki "1.0'da gizli" kararının yerine): altyapı çalışır, ses dosyası yokken oyun sessiz. Yeni: ses
   seviyesi, Yazı boyu (Normal / Büyük), Animasyonları azalt (Sistem / Açık / Kapalı; Sistem eskisi gibi telefonu izler).
   "Mahalle sesi" ekranda "Müzik" oldu. Hakkında tek alt sayfa; Ben'deki "Oyun hakkında" ve "Gizlilik" burada toplandı.
-  Hukuki taslaklar (gizlilik, koşullar, KVKK) "TASLAK · hukuki kontrol bekliyor"; veri sorumlusu ve destek e-postası
-  Kemal'in (yer tutucu). Tarayıcı yakınlaştırması açık (masa hariç). Ayrıntı 2. bölüm ve 8.4.
+  Hukuki taslaklar (gizlilik, koşullar, KVKK) "TASLAK · hukuki kontrol bekliyor"; veri sorumlusu
+  Kemal'in (yer tutucu); destek e-postası Kemal'in kişisel adresi (8 Aralık 2026, soru turu). Tarayıcı yakınlaştırması açık (masa hariç). Ayrıntı 2. bölüm ve 8.4.
 - **8 Aralık (Kemal'in telefon turu, notlar 6 ve 7; öneri `ajans/kart-yuzleri-arkalari`):** (6) "Kartların iç yüzleri
   çok zayıf": ön yüz yeniden çizildi (4.2, 2. madde). Köşede kalın değer ve dolgun, kodla çizilen takım simgesi (yazı
   tipinin ince karakteri değil); gövdede sayı kartlarında klasik simge dizilimi (simgeler hep dik), asta tek büyük simge,
@@ -1042,7 +1042,7 @@ metinleri envanterin önerdiği "web sürümü" düzeltmesiyle onaylı; Ses, Mah
 Ocak 2027 ile başlar (8.1). Aşağıdaki listede bu konular "**kapandı (7 Aralık)**" diye işaretli.
 
 Açık kalanlar:
-- **Çıkışa hazırlık (8 Aralık):** veri sorumlusu (ad, adres, iletişim; şirket kurulmadı) · destek e-postası · Hakkında →
+- **Çıkışa hazırlık (8 Aralık):** veri sorumlusu (ad, adres, iletişim; şirket kurulmadı) · Hakkında →
   Lisanslar'daki "emeği geçenler" (kimin adı yazılsın) · hukuki metinlerin hukukçu kontrolü · kart taşıma ve dizi / temel tamamlama
   titreşimleri kalsın mı (DENEME; dağıtma ve kazanma desenleri 8 Aralık'ta onaylandı) ·
   seslerin kaynağı (12. paket) · ayrı bir Duraklat ekranı gerekiyor mu (bugün masadaki ayar düğmesi paneli açar, el
