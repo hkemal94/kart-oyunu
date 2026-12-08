@@ -1,14 +1,17 @@
 // Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): ses, mahalle sesi, titreşim, sol el
 // düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste (kartın arkası), masa rengi, masa dokusu, kartın önü, kazanma hareketi. Telefonun tarayıcısında saklanır.
-// Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya yalnız renk geçişli arkaların listesini içe alır.
+// Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya renk geçişli arkaların listesini ve kozmetik kataloğunu
+// (src/oyun/kozmetikler.json; varsayılanlar, masa renkleri) içe alır.
 
 import { GECIS_IDLERI, type GecisId } from './kartArkalari.ts';
+import { butunOgeler, varsayilanId } from './kozmetikKatalogu.ts';
 
 export type Dil = 'tr' | 'en';
 export const DILLER: Dil[] = ['tr', 'en'];
-// Desteler, yani kartın arkası (belge 4): renk geçişli arkalar ve sade deste, hepsi ücretsiz ve açık. Sürek Kulübü
+// Desteler, yani kartın arkası (belge 4). Aşağıdaki listeler kodun çizebildiği öğeler; hangisinin oyunda göründüğü,
+// hangisinin varsayılan olduğu ve nasıl açıldığı kozmetik kataloğunda (src/oyun/kozmetikler.json, 8 Aralık 2026): renk geçişli arkalar ve sade deste, hepsi ücretsiz ve açık. Sürek Kulübü
 // destesi oyundan kalktı (Kemal, 8 Aralık 2026: "çok karışık"); kayıtta "surek" kalmış telefon açılışta varsayılana
-// döner. Varsayılan ilk renk geçişli arka (lacivert; öneri, Kemal'e soru).
+// döner. Varsayılan kozmetik kataloğunda (8 Aralık 2026: lacivert renk geçişli arka; öneri, Kemal'e soru).
 // Kulüp etkinliğiyle açılan kart arkaları (Kemal, 1 Aralık 2026) "etkinlik-{no}" diye saklanır; hangisinin
 // açık olduğu etkinlik kaydında (src/oyun/etkinlik.ts). Açılmamış arka seçiliyse açılışta varsayılana döner (Uygulama).
 export type Deste = GecisId | 'sade' | `etkinlik-${number}`;
@@ -25,14 +28,11 @@ export const desteMi = (d: unknown): d is Deste =>
 // (yol haritası 1. paket; Özelleştirme → Masa tek seçenek). Renkler marka kitinden (KKM docs/02-marka-kiti.md)
 // ve oyunun onaylı ikonundaki çuhadan; ad konmaz, ekranda yalnız renk örneği görünür. Krem ve Sessiz Bej
 // gibi açık renkler yok: kartlar ve masadaki yazılar krem, açık masada okunmaz. Varsayılan lacivert.
-export type MasaRengi = 'lacivert' | 'cuha' | 'cam' | 'gri' | 'bordo';
-export const MASA_RENKLERI: Record<MasaRengi, string> = {
-  lacivert: '#0e1c4f', // Kolej Laciverti (marka kiti); bugüne kadarki masa
-  cuha: '#1d4b2f', // uygulama ikonunun yeşil çuhası (Kemal onayladı, 30 Kasım)
-  cam: '#336659', // Derin Çam Yeşili (marka kiti, ikincil)
-  gri: '#525252', // Şehir Grisi (marka kiti, ikincil)
-  bordo: '#5a2328', // DENEME: kiremit tonlu koyu bordo, sıcak masa (Kemal, 8 Aralık 2026; ton onay bekliyor)
-};
+// Renkler 8 Aralık 2026'dan beri kozmetik kataloğunda (masaRengi grubu): lacivert (varsayılan, Kolej Laciverti), çuha
+// yeşili (uygulama ikonunun çuhası, onaylı 30 Kasım), çam yeşili ve gri (marka kiti), koyu bordo (DENEME, ton onay
+// bekliyor). Renk kodla çizilmediği için katalogda yeni renk açılabilir.
+export type MasaRengi = string;
+export const MASA_RENKLERI: Record<MasaRengi, string> = Object.fromEntries(butunOgeler('masaRengi').map((o) => [o.id, o.renk ?? '#0e1c4f']));
 export const MASALAR = Object.keys(MASA_RENKLERI) as MasaRengi[];
 export const masaMi = (d: unknown): d is MasaRengi => typeof d === 'string' && MASALAR.includes(d as MasaRengi);
 // Kartın önü (Kemal, 5 Aralık: kozmetik sırası "hepsi"; belge 4.2 öneri a ve b): sade ön yüzün üç çeşidi,
@@ -43,7 +43,7 @@ export const KART_ONLERI: KartOnu[] = ['sade', 'dortRenk', 'iriKose', 'dortRenkI
 export const kartOnuMu = (d: unknown): d is KartOnu => typeof d === 'string' && KART_ONLERI.includes(d as KartOnu);
 // Masa dokusu (Kemal, 5 Aralık: kozmetik sırası "hepsi"): masa renginin üstüne ince, kodla çizilen bir yüzey.
 // Görsel dosya yok (src/ekranlar/masaDokulari.ts). Düz: doku yok (bugünkü masa). Öbürleri kilitli; hangisinin
-// hangi yoldan açıldığı src/oyun/ozellestirme.ts → DOKU_KILITLERI (onaylı 7 Aralık).
+// hangi yoldan açıldığı kozmetik kataloğunda, src/oyun/kozmetikler.json (onaylı 7 Aralık).
 export type MasaDokusu = 'duz' | 'cuha' | 'ahsap' | 'tas' | 'keten';
 export const MASA_DOKULARI: MasaDokusu[] = ['duz', 'cuha', 'ahsap', 'tas', 'keten'];
 export const dokuMu = (d: unknown): d is MasaDokusu => typeof d === 'string' && MASA_DOKULARI.includes(d as MasaDokusu);
@@ -59,7 +59,7 @@ export const temaMi = (d: unknown): d is Tema => typeof d === 'string' && TEMALA
 export const gorunenTema = (t: Tema, sistemKoyu: boolean): 'acik' | 'koyu' => (t === 'sistem' ? (sistemKoyu ? 'koyu' : 'acik') : t);
 // Kazanma hareketi (Kemal, 5 Aralık): el kazanılınca oyun sonu kutusundan önce kısa, sakin bir hareket
 // (src/ekranlar/KazanmaHareketi.tsx). Yelpaze varsayılan ve açık; "yok" hareketi kapatır. Akış ve damga
-// kilitli (src/oyun/ozellestirme.ts → HAREKET_KILITLERI, onaylı 7 Aralık). Telefonda "hareketi azalt" açıksa oynamaz.
+// kilitli (kozmetik kataloğu src/oyun/kozmetikler.json, onaylı 7 Aralık). Telefonda "hareketi azalt" açıksa oynamaz.
 export type KazanmaHareketi = 'yelpaze' | 'akis' | 'damga' | 'yok';
 export const KAZANMA_HAREKETLERI: KazanmaHareketi[] = ['yelpaze', 'akis', 'damga', 'yok'];
 export const kazanmaMi = (d: unknown): d is KazanmaHareketi =>
@@ -96,11 +96,12 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   puaniGoster: true,
   koyulastir: true,
   dil: null,
-  deste: GECIS_IDLERI[0],
-  masa: 'lacivert',
-  on: 'sade',
-  doku: 'cuha',
-  kazanma: 'yelpaze',
+  // Görünüm varsayılanları kozmetik kataloğundan (8 Aralık 2026: lacivert arka, lacivert masa, sade ön, çuha, yelpaze)
+  deste: varsayilanId('kartArkasi') as Deste,
+  masa: varsayilanId('masaRengi'),
+  on: varsayilanId('kartOnu') as KartOnu,
+  doku: varsayilanId('masaDokusu') as MasaDokusu,
+  kazanma: varsayilanId('kazanma') as KazanmaHareketi,
   tema: 'sistem',
 };
 

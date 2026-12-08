@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
-import { DESTELER, MASA_RENKLERI, type Deste, type KartOnu, type KazanmaHareketi, type MasaDokusu, type MasaRengi, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { etkinlikNo, MASA_RENKLERI, type Deste, type KartOnu, type KazanmaHareketi, type MasaDokusu, type MasaRengi, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import {
   acikMi,
   kilitDurumuOku,
@@ -78,8 +78,6 @@ function Onizleme({ tur, s, ayarlar }: { tur: OzelTur; s: OzelSecenek; ayarlar: 
     </span>
   );
 }
-
-const DESTE_SAYISI = DESTELER.length;
 
 export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
   const [sekme, setSekme] = useState<OzelSekme>('arka');
@@ -165,10 +163,10 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
         {sekme === 'arka' ? (
           <>
             <h2 className="ozel-bolum">{m('ozel.arka.deste')}</h2>
-            {/* Sekiz arka dört sütunda iki tam sıra (boş hücre kalmaz) */}
-            {izgara('arka', arkalar.slice(0, DESTE_SAYISI), 'desteler')}
+            {/* Sekiz arka dört sütunda iki tam sıra (boş hücre kalmaz); hangileri görünür, kozmetik kataloğunda */}
+            {izgara('arka', arkalar.filter((s) => etkinlikNo(s.id) === null), 'desteler')}
             <h2 className="ozel-bolum">{m('ozel.arka.etkinlikler')}</h2>
-            {izgara('arka', arkalar.slice(DESTE_SAYISI))}
+            {izgara('arka', arkalar.filter((s) => etkinlikNo(s.id) !== null))}
           </>
         ) : sekme === 'masa' ? (
           <>

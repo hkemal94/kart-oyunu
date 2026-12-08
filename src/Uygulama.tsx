@@ -9,7 +9,6 @@ import { SekmeCubugu, type Sekme } from './ekranlar/Sekmeler';
 import { Mucadeleler } from './ekranlar/Gunluk';
 import { EtkinlikEkrani } from './ekranlar/Etkinlik';
 import {
-  acilanArkalar,
   ayniKareMi,
   etkinlikOku,
   etkinlikYarimElOku,
@@ -19,7 +18,7 @@ import {
   type EtkinlikEli,
   type Kare,
 } from './oyun/etkinlik';
-import { gecerliDeste, gecerliDoku, gecerliHareket, kilitDurumuOku } from './oyun/ozellestirme';
+import { gecerliDeste, gecerliDoku, gecerliHareket, gecerliMasa, gecerliOn, kilitDurumuOku } from './oyun/ozellestirme';
 import { kazanmaSec } from './ekranlar/KazanmaHareketi';
 import { etkinlikDenemesi } from './kart/deneme';
 import {
@@ -101,11 +100,14 @@ function ilkAyarlar(): OyuncuAyarlari {
   if (ek.ilk === null) etkinlikYaz(localStorage, ilkAcilis(ek, Date.now()));
   const okunan = ayarlariOku(localStorage);
   // Açılmamış bir etkinlik arkası seçili kalmışsa (ör. kayıt silindi) varsayılan arkaya dönülür
-  // Açılmamış (ya da deneme anahtarı kapanınca yeniden kilitlenen) doku seçili kalmışsa düz masaya dönülür
+  // Açılmamış (ya da deneme anahtarı kapanınca yeniden kilitlenen) doku seçili kalmışsa varsayılana (çuha) dönülür
+  // Kozmetik kataloğunda oyundan çıkarılmış bir seçim kalmışsa da varsayılana dönülür (8 Aralık 2026)
   const kilit = kilitDurumuOku(localStorage, tarihtenBugun());
   const a = {
     ...okunan,
-    deste: gecerliDeste(okunan.deste, acilanArkalar(etkinlikOku(localStorage))),
+    deste: gecerliDeste(okunan.deste, kilit),
+    masa: gecerliMasa(okunan.masa, kilit),
+    on: gecerliOn(okunan.on, kilit),
     doku: gecerliDoku(okunan.doku, kilit),
     kazanma: gecerliHareket(okunan.kazanma, kilit),
   };

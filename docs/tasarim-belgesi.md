@@ -796,7 +796,7 @@ vale) Türkçe ve İngilizcede farklıdır; dile göre değişip değişmeyeceğ
 
 Kemal'in cevabı: ikisi de "kulüp etkinlikleriyle ve çeyreğin büyük pulu kazanılınca" açılır. Yeni ödül türü
 değil (pul kuralı, 15 Kasım): aynı iki kapı (kulüp etkinliği ızgarası, çeyreğin büyük pulu) bir kozmetik daha açar.
-Hangisinin hangi kapıdan açıldığı Kemal onaylı (7 Aralık; `src/oyun/ozellestirme.ts`). Gizli deneme anahtarı
+Hangisinin hangi kapıdan açıldığı Kemal onaylı (7 Aralık; 8 Aralık'tan beri kozmetik kataloğunda, 4.4). Gizli deneme anahtarı
 açıkken hepsi açık. Kilitli seçeneğin altında açılma yolu yazar ("Kulüp etkinliği 3 ile açılır", "1. büyük pulla
 açılır"; süren etkinliğinkinde açılan kare sayısı). Açılmamış bir doku ya da hareket seçili kalırsa (deneme
 kapandı, kayıt silindi) oyun açılışta varsayılana döner.
@@ -827,6 +827,45 @@ kapandı, kayıt silindi) oyun açılışta varsayılana döner.
     sonra solar. Pul görüntüsü olduğu için 1. büyük pula bağlandı (onaylı 7 Aralık); pul ödülü değildir.
   - Hareket yok: oyun sonu hemen gelir. Hep açık (hareketi kapatmak kilitlenmez).
   - Önerilip yapılmayan: Sürek jokeri (Kangal) beliren hareket; jokerin çizimi yok (4.1).
+
+### 4.4 Kozmetik kataloğu (Kemal, 8 Aralık 2026)
+
+Kemal: "Elimizdeki bütün kart kozmetikleri KKM'de dursun; hangilerinin ve kaçının oyuna konacağı KKM'den ayarlansın"
+ve "KKM oyun sayfasından oyunun ödül ve tema içerikleri düzenlenebilsin". Oyundaki bütün kozmetikler ve açılma
+yolları tek dosyada: `src/oyun/kozmetikler.json`. Oyun yalnız buradan okur (Özelleştirme, Ayarlar → Masa rengi,
+Ben → Kart arkaları, varsayılanlar, kilitler); KKM → Oyunlar aynı dosyayı düzenler ve değişikliği öneri PR'ıyla
+gönderir. Bugünkü içerik 4.2 ve 4.3'teki gibidir; ekranda bir şey değişmedi.
+
+Biçim:
+
+```json
+{
+  "_aciklama": "…",
+  "gruplar": {
+    "masaRengi":  { "ad": "Masa rengi",       "ogeler": { "lacivert": { "ad": "Lacivert", "oyunda": true, "acilis": { "tur": "hep" }, "varsayilan": true, "renk": "#0e1c4f" } } },
+    "masaDokusu": { "ad": "Masa dokusu",      "ogeler": { "tas": { "ad": "Taş", "oyunda": true, "acilis": { "tur": "etkinlik", "sira": 3 } } } },
+    "kartOnu":    { "ad": "Kartın önü",       "ogeler": { … } },
+    "kartArkasi": { "ad": "Kartın arkası",    "ogeler": { … } },
+    "kazanma":    { "ad": "Kazanma hareketi", "ogeler": { … } }
+  }
+}
+```
+
+- **Öğe:** anahtarı kimliğidir (kayıtta saklanan değer); `ad` yalnız KKM'de görünen betim (oyundaki yazı
+  `src/metinler/`'den gelir, kozmetiğin adı değil); `oyunda` false ise öğe oyunda hiç görünmez; `varsayilan` grubun
+  ilk açılıştaki seçimi; `renk` yalnız masa renginde. Sıra dosyadaki sıradır.
+- **Açılış** (`acilis.tur`): `hep` baştan açık · `etkinlik` + `sira`: o numaralı kulüp etkinliğinin ızgarası bitince ·
+  `buyukPul` + `sira`: oyuncunun o sıradaki büyük pulu (çeyreğin pulu) kazanılınca. Açılışın tek kaynağı budur; ayrı bir
+  "ödüller" listesi tutulmaz (KKM "hangi etkinlik ne açar" görünümünü bu alandan kendisi çıkarır). Aynı etkinlik ya da
+  pul birden çok öğeyi açabilir. Gizli deneme anahtarı kart arkaları dışındaki kilitleri açar (4.3).
+- **Kurallar (derleme ve testler denetler; bozuk dosyayla oyun derlenmez):** her grupta tek varsayılan; varsayılan
+  oyunda ve `hep`; her grupta en az bir öğe oyunda; etkinlik sırası 1 ile etkinlik sayısı (19) arası, pul sırası 1 ya
+  da büyük. Doku, kartın önü, kart arkası ve kazanma hareketinin kimlikleri kodla çizilen öğelere bağlıdır: yeni öğe
+  kod ister, kimlik değiştirilmez. Masa rengi koddan bağımsızdır: dosyaya yeni renk (`#rrggbb`) eklenebilir. Kulüp
+  etkinliği arkası `etkinlik-N` yalnız N. etkinlikle açılır (etkinliğin kendi ödülü).
+- **Oyundan çıkarılan öğe:** oyuncu onu seçmişse oyun açılışta grubun varsayılanına döner. Kulüp etkinliği arkası
+  çıkarılırsa etkinlik yine oynanır (etkinlik ekranındaki kart görünür), ama arka Özelleştirme'de ve Ben → Kart
+  arkaları'nda çıkmaz, "Kullan" düğmesi görünmez.
 
 ## 5. Para modeli
 
