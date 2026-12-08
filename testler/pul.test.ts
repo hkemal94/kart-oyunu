@@ -55,18 +55,25 @@ test('kart oyununun girdisi: yıldızlı günlerden kazanılan aylar; eski rozet
 });
 
 test('görseli olmayan pul yer tutucuyla çizilir', () => {
-  assert.equal(pulGorseli('2027-04'), null);
-  assert.equal(pulGorseli('2027-Q2'), null);
+  assert.equal(pulGorseli('2029-01'), null);
+  assert.equal(pulGorseli('2029-Q1'), null);
 });
 
-test('onaylı 12 pulun görseli kayıtta ve dosyası var; bir yıl ileri alındı (Kemal, 7 Aralık 2026)', () => {
+test('onaylı pulların görseli (1 Aralık 12, 8 Aralık 32) kayıtta ve dosyası var; bir yıl ileri alındı (Kemal, 7 Aralık 2026)', () => {
   assert.equal(pulGorseli('2027-01'), 'pullar/2027-01.webp');
   assert.equal(pulGorseli('2027-Q4'), 'pullar/2027-Q4.webp');
   assert.equal(pulGorseli('2028-Q1'), 'pullar/2028-Q1.webp');
   assert.ok(Object.keys(PUL_GORSELLERI).every((a) => a >= '2027'), '2026 anahtarı kalmadı');
   const yollar = Object.values(PUL_GORSELLERI).filter((y): y is string => !!y);
-  assert.equal(yollar.length, 12);
+  assert.equal(yollar.length, 32);
   for (const y of yollar) assert.ok(existsSync(new URL(`../public/${y}`, import.meta.url)), y);
+});
+
+test('8 Aralık 2026: Pul Onay Panosu\'nda onaylanan 20 pul kayıtta; 2027 ve 2028 tam', () => {
+  for (const yil of [2027, 2028]) {
+    for (let ay = 1; ay <= 12; ay++) assert.ok(pulGorseli(`${yil}-${String(ay).padStart(2, '0')}`), `${yil}-${ay}`);
+    for (let c = 1; c <= 4; c++) assert.equal(pulGorseli(`${yil}-Q${c}`), `pullar/${yil}-Q${c}.webp`);
+  }
 });
 
 test('pullar Ocak 2027 ile başlar: 2026 ayları pul getirmez, yıldızları durur (Kemal, 7 Aralık 2026)', () => {

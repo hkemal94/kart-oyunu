@@ -12,6 +12,18 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/onayli-pullar`; Kemal'in Pul Onay Panosu'ndaki onayı): **onaylı 20 pul daha oyunda.**
+  Ben → Ödüller → Pul koleksiyonu'nda kazanılan pul artık kendi resmiyle görünür: 2027 Nisan–Eylül ile 2. ve 3. çeyreğin
+  büyük pulu; 2028 Nisan–Aralık ile 2., 3. ve 4. çeyreğin büyük pulu. Böylece 2027 ve 2028'in 32 pulunun hepsi resimli;
+  2029 ve sonrası yer tutucu. Pulların kazanılma kuralı, açılış hareketi, ödül akışı ve kart açılışları değişmedi.
+  Görseller öncekilerle aynı biçimde (dışı saydam webp; aylık 250 × 300, büyük 330 × 400; tanesi 13–38 KB).
+  Denendi: `npm test` ve `npm run build` temiz; bot tarayıcıda 390 × 844'te, saat 15 Ocak 2029'a alınıp
+  `?deneme=pullar-onayli` ile koleksiyon sayfası (`docs/ekran-goruntuleri/onayli-pullar-1-2028-390x844.png`,
+  `onayli-pullar-2-2027-390x844.png`). Gerçek telefonda denenmedi; açılış hareketi bu pullarla ayrıca izlenmedi.
+- 8 Aralık 2026 (öneri, `ajans/kulup-etkinligi-onay`; Kemal'in 7 Aralık onayı): **Kulüp etkinliği değerleri onaylı.**
+  Izgarada 10 kolay, 6 orta, 4 zor kare ve ilk etkinliğin oyunun ilk açılışında başlaması; değerler aynı kaldı. Koddaki ve
+  belgedeki işaretler 1.0'da (#43) kalkmıştı; 9. paketin özetinde kalan son "DENEME" işareti de kalktı (12 destenin sırası
+  DENEME kalır). Ekranda değişiklik yok, belge işi. Denendi: `npm test` ve `npm run build` temiz.
 - 8 Aralık 2026 (öneri, `ajans/geri-tusu-cikis`; Kemal, Ajan Kolu iletti): **Geri tuşu oyunu kapatmaz.** (1) Açılışta geri
   tuşu küçük bir "Çıkmak istiyor musun?" sorusu açar (Evet / Hayır; TR ve EN); yalnız "Evet" oyundan çıkar (oyundan önceki
   sayfaya döner). Hayır ya da bir geri daha soruyu kapatır. Ana ekrandan açılışa adımı aynı. (2) Hakkında'da açık metin ve
@@ -620,8 +632,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - Kemal'in 1 Aralık seçimleri: zorluğun oyun karşılığı (kolay Spider 1 renk ya da klasik 1 kart, orta
   Spider 2 renk, zor Spider 4 renk ya da klasik 3 kart); iki katın ızgaradaki gösterimi A (kare ikiye
   bölünür, her el yarısını açar).
-- DENEME (Kemal onaylamadı): ilk etkinlik oyunun ilk açılışında başlar; bir ızgarada 10 kolay, 6 orta,
-  4 zor kare (`src/oyun/ayarlar.json` → etkinlik); 12 destenin sırası.
+- Kemal onaylı (7 Aralık 2026): ilk etkinlik oyunun ilk açılışında başlar; bir ızgarada 10 kolay, 6 orta,
+  4 zor kare (`src/oyun/ayarlar.json` → etkinlik). DENEME (Kemal onaylamadı): 12 destenin sırası.
 - Deneme yolları (yalnız geliştirmede): `?deneme=etkinlik`, `?deneme=etkinlik-gecmis`,
   `?deneme=etkinlik-kazan`.
 - Neye bağlı: 7. paket.
