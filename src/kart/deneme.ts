@@ -25,6 +25,7 @@ import { karistir, spiderKartlari, type SpiderMasasi } from './spider.ts';
 import { cek, ipuclari, klondikeDagit, tasi, TEMEL_TAKIMLARI, type KlondikeMasasi } from './klondike.ts';
 import { ayinGunSayisi, oncekiAy, tarihOku, tarihYaz, type GunlukKaydi } from '../oyun/gunluk.ts';
 import { GUN_MS, kareler, type EtkinlikEli, type EtkinlikKaydi } from '../oyun/etkinlik.ts';
+import { PUL_GORSELLERI } from '../pul/pullar.ts';
 
 export type DenemeTuru = 'kazan' | 'dizi' | 'uzun' | 'cift' | 'coz';
 
@@ -179,12 +180,14 @@ export function pulDenemesi(bugun: string): GunlukKaydi {
   return { yildizlar: yildizlar.filter((t) => t <= bugun) };
 }
 
-// Onaylı pullar (?deneme=pullar-onayli): görseli olan 12 pulun ayları tamam (2027 Ocak–Mart, Ekim–Aralık;
-// 2028 Ocak–Mart); arada kalan aylar boş, kazanılmamış hâli de görünsün. Bugünden sonraki günler yazılmaz
-// (bütün pulları görmek için tarayıcının tarihi Nisan 2028'e alınır). Yalnız geliştirmede.
+// Onaylı pullar (?deneme=pullar-onayli): görseli olan pulların ayları tamam (8 Aralık 2026'dan beri 2027 ve
+// 2028'in bütün ayları; kazanılmamış hâl ?deneme=pullar'da görünür). Bugünden sonraki günler yazılmaz
+// (bütün pulları görmek için tarayıcının tarihi Ocak 2029'a alınır). Yalnız geliştirmede.
 export function onayliPulDenemesi(bugun: string): GunlukKaydi {
   const yildizlar: string[] = [];
-  const aylar: [number, number][] = [[2027, 1], [2027, 2], [2027, 3], [2027, 10], [2027, 11], [2027, 12], [2028, 1], [2028, 2], [2028, 3]];
+  const aylar = Object.keys(PUL_GORSELLERI)
+    .filter((a) => /^\d{4}-\d{2}$/.test(a) && PUL_GORSELLERI[a])
+    .map((a) => [Number(a.slice(0, 4)), Number(a.slice(5))] as [number, number]);
   for (const [yil, ay] of aylar) for (let g = 1; g <= ayinGunSayisi(yil, ay); g++) yildizlar.push(tarihYaz(yil, ay, g));
   return { yildizlar: yildizlar.filter((t) => t <= bugun) };
 }

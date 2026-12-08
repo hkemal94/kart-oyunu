@@ -82,7 +82,7 @@ type Ekran = 'acilis' | 'sekmeler' | 'secim' | 'spider' | 'klasik' | 'etkinlik';
 // ?deneme=klasik-orta (ya da ?deneme=klasik-bitir: bitmeye yakın el, 4. paket; ?deneme=klasik-coz1 ve ?deneme=coz: otomatik çöz, 5 Aralık) yazılınca hazır bir el doğrudan masada açılır (ekran görüntüsü ve elle
 // deneme için). ?deneme=gunluk-kazan bugünün günlük eli olarak bir hamlede biten Spider'ı açar;
 // ?deneme=takvim takvime hazır yıldızlar koyar (8. paket); ?deneme=pullar pul koleksiyonu için
-// hazır yıldızlar koyar (Ben → Ödüller → Pul koleksiyonu); ?deneme=pullar-onayli görseli olan 12 pulun
+// hazır yıldızlar koyar (Ben → Ödüller → Pul koleksiyonu); ?deneme=pullar-onayli görseli olan pulların
 // aylarını tamamlar. Yayındaki oyunda çalışmaz.
 function denemeOku() {
   if (!import.meta.env.DEV) return null;
