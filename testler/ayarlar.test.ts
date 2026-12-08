@@ -172,13 +172,31 @@ test('masa rengi: varsayılan lacivert, seçilen saklanır, bozuk değer laciver
   assert.equal(ayarlariOku(depo).masa, 'lacivert');
 });
 
-test('kartın önü: varsayılan sade; seçilen çeşit saklanır, bilinmeyen değer sadeye döner (5 Aralık)', () => {
-  assert.equal(VARSAYILAN_AYARLAR.on, 'sade');
+test('kartın önü: varsayılan iri ve sade; seçilen tarz ve dört renk saklanır, bilinmeyen değer varsayılana döner (8 Aralık 2026)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.on, 'iri');
+  assert.equal(VARSAYILAN_AYARLAR.dortRenk, false);
   const depo = bellek();
-  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, on: 'dortRenk' });
-  assert.equal(ayarlariOku(depo).on, 'dortRenk');
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, on: 'duz', dortRenk: true });
+  assert.deepEqual([ayarlariOku(depo).on, ayarlariOku(depo).dortRenk], ['duz', true]);
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ on: 'altin' }));
-  assert.equal(ayarlariOku(depo).on, 'sade');
+  assert.deepEqual([ayarlariOku(depo).on, ayarlariOku(depo).dortRenk], ['iri', false]);
+});
+
+test('kartın önü: eski seçimler (Sade, İri köşeli, dört renkli çeşitler) yeni tarza eşlenir, dört renk korunur', () => {
+  const depo = bellek();
+  const oku = (on: string) => {
+    depo.setItem(AYAR_ANAHTARI, JSON.stringify({ ...VARSAYILAN_AYARLAR, on, dortRenk: undefined }));
+    const a = ayarlariOku(depo);
+    return [a.on, a.dortRenk];
+  };
+  assert.deepEqual(oku('sade'), ['iri', false]);
+  assert.deepEqual(oku('iriKose'), ['iri', false]);
+  assert.deepEqual(oku('dortRenk'), ['iri', true]);
+  assert.deepEqual(oku('dortRenkIri'), ['iri', true]);
+  // Öbür ayarlar eşlemeden etkilenmez
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ on: 'dortRenk', masa: 'cam', solEl: true }));
+  const a = ayarlariOku(depo);
+  assert.deepEqual([a.on, a.dortRenk, a.masa, a.solEl], ['iri', true, 'cam', true]);
 });
 
 test('masa dokusu: varsayılan çuha; seçilen saklanır, bilinmeyen çuha olur (8 Aralık 2026)', () => {

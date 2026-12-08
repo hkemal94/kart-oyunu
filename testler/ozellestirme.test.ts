@@ -49,12 +49,14 @@ test('masa: her renk bir seçenek, seçili olan ayardaki renk (5 Aralık)', () =
   assert.equal(secilirMi('masa', 'cuha'), true);
 });
 
-test('kartın önü: sade ön yüzün dört çeşidi, hepsi açık; seçili olan ayardaki çeşit (5 Aralık)', () => {
-  assert.deepEqual(OZEL_SECENEKLER.on.map((s) => s.id), ['sade', 'dortRenk', 'iriKose', 'dortRenkIri']);
+test('kartın önü: üç tarz açık (Düzada özel yalnız ekranda, kilitli); seçili olan ayardaki tarz (8 Aralık 2026)', () => {
+  assert.deepEqual(OZEL_SECENEKLER.on.map((s) => s.id), ['iri', 'klasik', 'duz']);
   assert.ok(OZEL_SECENEKLER.on.every(acikMi));
-  assert.equal(seciliId('on', 'surek'), 'sade');
-  assert.equal(seciliId('on', 'surek', 'lacivert', 'dortRenkIri'), 'dortRenkIri');
-  assert.equal(secilirMi('on', 'iriKose'), true);
+  assert.equal(seciliId('on', 'surek'), 'iri');
+  assert.equal(seciliId('on', 'surek', 'lacivert', 'duz'), 'duz');
+  assert.equal(secilirMi('on', 'klasik'), true);
+  assert.equal(secilirMi('on', 'duzada'), false);
+  assert.equal(kilitAcikMi({ tur: 'yakinda' }, { deneme: true, buyukPul: 99, etkinlikler: [1, 2, 3] }), false);
 });
 
 // Bellekte saklama (telefonun tarayıcısı yerine)

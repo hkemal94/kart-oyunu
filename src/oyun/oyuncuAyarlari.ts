@@ -35,12 +35,22 @@ export type MasaRengi = string;
 export const MASA_RENKLERI: Record<MasaRengi, string> = Object.fromEntries(butunOgeler('masaRengi').map((o) => [o.id, o.renk ?? '#0e1c4f']));
 export const MASALAR = Object.keys(MASA_RENKLERI) as MasaRengi[];
 export const masaMi = (d: unknown): d is MasaRengi => typeof d === 'string' && MASALAR.includes(d as MasaRengi);
-// Kartın önü (Kemal, 5 Aralık: kozmetik sırası "hepsi"; belge 4.2 öneri a ve b): sade ön yüzün üç çeşidi,
-// hepsi kodla çizilir ve hep açık (renk ayrımı ve küçük ekran için; erişilebilirlik). Dört renkli: her takım
-// kendi renginde. İri köşeli: köşedeki değer ve simge daha büyük (Spider'ın dar sütunları için).
-export type KartOnu = 'sade' | 'dortRenk' | 'iriKose' | 'dortRenkIri';
-export const KART_ONLERI: KartOnu[] = ['sade', 'dortRenk', 'iriKose', 'dortRenkIri'];
+// Kartın önü (Kemal, 8 Aralık 2026: dört tarz). Hepsi beyaz zeminde, köşede iri değer ve hemen yanında takım simgesi.
+// İri ve sade (varsayılan): ortada tek büyük simge, J, Q, K'de de resim yok. Klasik resimli: J, Q, K'de Kennard'ın CC0
+// resimleri. Düz çizim: J, Q, K ajansın kendi çizdiği düz renkli karakterler (src/kart/duzKarakterler.tsx). Dördüncü tarz
+// (Düzada özel, Kol'un çizimi) henüz yok: Özelleştirme'de kilitli "Yakında" kartı, seçilemez; bu listeye girmez.
+// Dört renkli (5 Aralık, onaylı 7 Aralık) artık ayrı bir çeşit değil, her tarzın üstüne açılan seçenek (dortRenk).
+export type KartOnu = 'iri' | 'klasik' | 'duz';
+export const KART_ONLERI: KartOnu[] = ['iri', 'klasik', 'duz'];
 export const kartOnuMu = (d: unknown): d is KartOnu => typeof d === 'string' && KART_ONLERI.includes(d as KartOnu);
+// 8 Aralık 2026'dan önceki seçimler: Sade ve İri köşeli "İri ve sade"ye geçer; dört renkli çeşitlerde dört renk açık kalır
+const ESKI_ONLER: Record<string, { on: KartOnu; dortRenk: boolean }> = {
+  sade: { on: 'iri', dortRenk: false },
+  iriKose: { on: 'iri', dortRenk: false },
+  dortRenk: { on: 'iri', dortRenk: true },
+  dortRenkIri: { on: 'iri', dortRenk: true },
+};
+export const eskiOn = (d: unknown) => (typeof d === 'string' && Object.prototype.hasOwnProperty.call(ESKI_ONLER, d) ? ESKI_ONLER[d] : null);
 // Masa dokusu (Kemal, 5 Aralık: kozmetik sırası "hepsi"): masa renginin üstüne ince, kodla çizilen bir yüzey.
 // Görsel dosya yok (src/ekranlar/masaDokulari.ts). Düz: doku yok (bugünkü masa). Öbürleri kilitli; hangisinin
 // hangi yoldan açıldığı kozmetik kataloğunda, src/oyun/kozmetikler.json (onaylı 7 Aralık).
@@ -91,7 +101,8 @@ export interface OyuncuAyarlari {
   dil: Dil | null; // null: henüz seçilmedi, telefonun diline göre açılır
   deste: Deste; // kartın arka yüzü (ön yüz ayrı seçilir: on)
   masa: MasaRengi; // masanın rengi (5 Aralık)
-  on: KartOnu; // kartın ön yüzü (5 Aralık)
+  on: KartOnu; // kartın ön yüzünün tarzı (5 Aralık; 8 Aralık 2026'da dört tarz)
+  dortRenk: boolean; // dört renkli takımlar, her tarzda (8 Aralık 2026)
   doku: MasaDokusu; // masanın dokusu (5 Aralık)
   kazanma: KazanmaHareketi; // el kazanılınca oynayan hareket (5 Aralık)
   tema: Tema; // menü ekranlarının teması (8 Aralık 2026); masa etkilenmez
@@ -111,10 +122,11 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   puaniGoster: true,
   koyulastir: true,
   dil: null,
-  // Görünüm varsayılanları kozmetik kataloğundan (8 Aralık 2026: lacivert arka, lacivert masa, sade ön, çuha, yelpaze)
+  // Görünüm varsayılanları kozmetik kataloğundan (8 Aralık 2026: lacivert arka, lacivert masa, iri ve sade ön, çuha, yelpaze)
   deste: varsayilanId('kartArkasi') as Deste,
   masa: varsayilanId('masaRengi'),
   on: varsayilanId('kartOnu') as KartOnu,
+  dortRenk: false,
   doku: varsayilanId('masaDokusu') as MasaDokusu,
   kazanma: varsayilanId('kazanma') as KazanmaHareketi,
   tema: 'sistem',
@@ -151,7 +163,8 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
       deste:
         v.desteSurumu === DESTE_SURUMU && desteMi(v.deste) ? v.deste : VARSAYILAN_AYARLAR.deste,
       masa: masaMi(v.masa) ? v.masa : VARSAYILAN_AYARLAR.masa,
-      on: kartOnuMu(v.on) ? v.on : VARSAYILAN_AYARLAR.on,
+      on: kartOnuMu(v.on) ? v.on : (eskiOn(v.on)?.on ?? VARSAYILAN_AYARLAR.on),
+      dortRenk: typeof v.dortRenk === 'boolean' ? v.dortRenk : (eskiOn(v.on)?.dortRenk ?? VARSAYILAN_AYARLAR.dortRenk),
       doku: dokuMu(v.doku) && (v.doku !== 'duz' || v.dokuSurumu === DOKU_SURUMU) ? v.doku : VARSAYILAN_AYARLAR.doku,
       kazanma: kazanmaMi(v.kazanma) ? v.kazanma : VARSAYILAN_AYARLAR.kazanma,
       tema: temaMi(v.tema) ? v.tema : VARSAYILAN_AYARLAR.tema,

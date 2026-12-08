@@ -127,7 +127,7 @@ function ilkAyarlar(): OyuncuAyarlari {
   };
   dilSec(ilkDil(location.search, a.dil, navigator.language));
   desteSec(a.deste);
-  onYuzSec(a.on);
+  onYuzSec(a.on, a.dortRenk);
   masaRengiSec(a.masa);
   masaDokusuSec(a.doku);
   kazanmaSec(a.kazanma);
@@ -153,7 +153,7 @@ export function Uygulama() {
     if (yeni.doku) masaDokusuSec(yeni.doku);
     if (yeni.kazanma) kazanmaSec(yeni.kazanma);
     if (yeni.tema) temaSec(yeni.tema);
-    if (yeni.on) onYuzSec(yeni.on); // açık kartların ön yüzü anında değişir
+    if (yeni.on || yeni.dortRenk !== undefined) onYuzSec(a.on, a.dortRenk); // açık kartların ön yüzü anında değişir
     if (yeni.animasyon) hareketSec(yeni.animasyon);
     if (yeni.yaziBoyu) yaziBoyuSec(yeni.yaziBoyu);
     sesAyarlariniVer(a);

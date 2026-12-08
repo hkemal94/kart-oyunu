@@ -38,8 +38,9 @@ export type OzelSekme = 'masa' | 'on' | 'arka' | 'hareket';
 export const OZEL_SEKMELER: OzelSekme[] = ['masa', 'on', 'arka', 'hareket'];
 
 // Kilit: null ise açık. "etkinlik": o numaralı kulüp etkinliğinin ızgarası bitince açılır. "pul": oyuncu o
-// kadar büyük pul (çeyreğin 4. pulu) kazanınca açılır.
-export type OzelKilit = null | { tur: 'etkinlik'; no: number } | { tur: 'pul'; sayi: number };
+// kadar büyük pul (çeyreğin 4. pulu) kazanınca açılır. "yakinda": henüz oyunda olmayan tarz (Kartın önü → Düzada özel;
+// 8 Aralık 2026), hiçbir yolla açılmaz; katalogda yok, yalnız ekranda yer tutar.
+export type OzelKilit = null | { tur: 'etkinlik'; no: number } | { tur: 'pul'; sayi: number } | { tur: 'yakinda' };
 
 export interface OzelSecenek {
   id: string;
@@ -102,6 +103,7 @@ export const OZEL_SECENEKLER: Record<OzelTur, OzelSecenek[]> = Object.fromEntrie
 // Kilit bugünkü duruma göre açıldı mı
 export function kilitAcikMi(k: OzelKilit, g: KilitGirdisi = []): boolean {
   if (k === null) return true;
+  if (k.tur === 'yakinda') return false;
   const d = durumu(g);
   if (k.tur === 'etkinlik') return d.etkinlikler.includes(k.no);
   return d.buyukPul >= k.sayi;
@@ -141,7 +143,7 @@ export function secilirMi(tur: OzelTur, id: string, g: KilitGirdisi = []): boole
 }
 
 // Kayıtlı seçim kilitliyse ya da katalogda oyundan çıkarıldıysa (ör. kayıt silindi, deneme anahtarı kapandı)
-// varsayılana döner (varsayılanlar katalogda: lacivert arka, lacivert masa, sade ön, çuha, yelpaze)
+// varsayılana döner (varsayılanlar katalogda: lacivert arka, lacivert masa, iri ve sade ön, çuha, yelpaze)
 export const gecerliDeste = (d: Deste, g: KilitGirdisi = []): Deste => (secilirMi('arka', d, g) ? d : VARSAYILAN_AYARLAR.deste);
 export const gecerliMasa = (r: MasaRengi, g: KilitGirdisi = []): MasaRengi => (secilirMi('masa', r, g) ? r : VARSAYILAN_AYARLAR.masa);
 export const gecerliOn = (o: KartOnu, g: KilitGirdisi = []): KartOnu => (secilirMi('on', o, g) ? o : VARSAYILAN_AYARLAR.on);
