@@ -79,28 +79,34 @@
    "ad": "Titreşim",
    "maddeler": [
     {
+     "id": "dagitma",
+     "ad": "Dağıtma titreşimi",
+     "durum": "var",
+     "not": "Kart dağıtılırken her kart masaya düştüğü an 7 ms'lik hafif tık (iki kart arası ~29 ms, üst üste binmez): Spider açılışı 54, \"Dağıt\" 10, klasik açılışı 28 tık. Kemal onaylı (8 Aralık 2026). Kart hareketi aynı (ana dalla karşılaştırıldı); Animasyonları azalt açıkken de çalışır. Bot tarayıcıda sahte titreşimle denendi; gerçek telefonda denenmedi"
+    },
+    {
      "id": "dokunma",
      "ad": "Dokunma titreşimi",
      "durum": "var",
-     "not": "navigator.vibrate: kart taşınınca (hamle artınca). Süre DENEME. Android Chrome'da çalışır; iPhone Safari desteklemez (Ayarlar'da not). Bot tarayıcıda çağrı denendi, gerçek telefonda denenmedi"
+     "not": "navigator.vibrate: kart taşınınca (hamle artınca; Spider'da \"Dağıt\"a basınca da). 10 ms, DENEME (Kemal'e soru: kalsın mı?). Android Chrome'da çalışır; iPhone Safari desteklemez (Ayarlar'da not). Bot tarayıcıda çağrı denendi, gerçek telefonda denenmedi"
     },
     {
      "id": "eslesme",
      "ad": "Eşleşme titreşimi",
      "durum": "var",
-     "not": "navigator.vibrate: Spider'da dizi tamamlanınca, klasikte temele kart gidince. Süre DENEME. Gerçek telefonda denenmedi"
+     "not": "navigator.vibrate: Spider'da dizi tamamlanınca, klasikte temele kart gidince. 30 ms, DENEME (Kemal'e soru: kalsın mı?). Gerçek telefonda denenmedi"
     },
     {
      "id": "kazanma",
      "ad": "Kazanma titreşimi",
      "durum": "var",
-     "not": "navigator.vibrate: el kazanılınca bir kez. Desen DENEME. Gerçek telefonda denenmedi"
+     "not": "navigator.vibrate: el kazanılınca bir kez, belirgin ama abartısız kutlama: 30 · ara 50 · 30 · ara 50 · 70 ms. Kemal onaylı (8 Aralık 2026). Bot tarayıcıda sahte titreşimle Spider ve klasikte denendi; gerçek telefonda denenmedi"
     },
     {
      "id": "ayardanKapatma",
      "ad": "Ayardan kapatma",
      "durum": "var",
-     "not": "Ayarlar → Titreşim anahtarı görünür; kapalıyken titreşim çağrılmaz (testler/ses.test.ts)"
+     "not": "Ayarlar → Titreşim anahtarı görünür, varsayılan açık; kapalıyken dağıtma, taşıma, eşleşme ve kazanma titreşimi çağrılmaz (testler/ses.test.ts)"
     }
    ]
   },
