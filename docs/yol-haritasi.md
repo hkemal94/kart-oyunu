@@ -12,6 +12,16 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/magaza-hazirligi`; Mesai Modu, çıkışa hazırlık): **mağaza taslakları.** Oyunda görünen
+  değişiklik yalnız İngilizce yazılarda: "1 suit" → "1-suit" (oyun seçimi, masa başlığı, ana ekran), "Table color" →
+  "Table colour", Ayarlar'daki "Klondike" → "classic solitaire"; Lisanslar'da "React, React DOM ve Scheduler". Yeni
+  `docs/magaza/` (oyuna girmez): veri güvenliği formu ve gizlilik etiketi taslağı (bugünkü sürüm veri toplamaz), yaş
+  anketi taslağı (kumar, bahis, gerçek para yok), açıklama taslağı TR+EN ("TASLAK · Kemal onaylayacak"), gerçek oyun
+  ekranlarından mağaza boyutunda 36 görüntü (Play 1080 × 1920, App Store 1290 × 2796 ve 1242 × 2688; TR ve EN, her
+  boyutta 6 ekran). `manifest.webmanifest`'e Hakkında'daki nesnel cümle açıklama olarak girdi. `docs/lisanslar.md`'ye
+  kütüphane tablosu. Herkese açık hukuki sayfalar dış yazı tipi istemiyor; telefonun kendi yazı tipiyle düzgün göründüğü
+  denendi (`docs/ekran-goruntuleri/magaza-web-gizlilik-sistem-yazi.png`). Mağazaya hiçbir şey girilmedi; Kemal gönderir.
+  Denendi: `npm test` ve `npm run build` temiz; ekran görüntüleri bot tarayıcıda. Gerçek telefonda denenmedi.
 - 8 Aralık 2026 (öneri, `ajans/cikis-hazirligi`; Kemal: çıkışa hazırlık, Ajan Kolu iletti): **Ayarlar, Hakkında, ses ve
   titreşim altyapısı, hukuki taslaklar.** (1) **Ayarlar** gruplu: Ses (Müzik, Efektler, Ses seviyesi; altında "Sesler
   yakında") · Titreşim (altında küçük "Web'de iPhone Safari titreşimi desteklemez") · Görünüm (Tema, **Yazı boyu**: Normal /

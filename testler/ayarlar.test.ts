@@ -111,7 +111,7 @@ test('dil değişince bütün yazılar ve sayı biçimi anında değişir', () =
   dilSec('en');
   assert.equal(seciliDil(), 'en');
   assert.equal(m('masa.geriAl'), 'Undo');
-  assert.equal(m('masa.baslik', 2), 'Spider · 2 suit');
+  assert.equal(m('masa.baslik', 2), 'Spider · 2-suit');
   assert.equal(m('ayar.baslik'), 'Settings');
   assert.equal(sayi(1240), '1,240');
   dilSec('tr');
