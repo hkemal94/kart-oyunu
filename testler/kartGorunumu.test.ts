@@ -9,13 +9,12 @@ import { DESTELER } from '../src/oyun/oyuncuAyarlari.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
 
-test('sayı kartında değer kadar simge, hepsi gövdenin içinde; alt yarıdakiler ters', () => {
+test('sayı kartında değer kadar simge, hepsi gövdenin içinde ve dik', () => {
   for (let d = 2; d <= 10; d++) {
     const l = simgeDizilimi(d);
     assert.equal(l.length, d, `${d}`);
     for (const y of l) {
       assert.ok(y.x >= 0 && y.x <= 1 && y.y >= 0 && y.y <= 1, `${d}`);
-      assert.equal(y.ters, y.y > 0.5);
     }
     // Aynı yere iki simge konmaz
     assert.equal(new Set(l.map((y) => `${y.x}/${y.y}`)).size, d);

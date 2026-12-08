@@ -1,25 +1,27 @@
 // Kartın ön yüzünün çizimi (Kemal, 8 Aralık 2026 telefon turu, not 6: "kartların iç yüzleri çok zayıf"). Takım
 // simgeleri yazı tipinden değil, dolgun çizimden gelir (telefonun yazı tipi ince çizer, bazı telefonlar renkli
-// simge gösterir). Sayı kartlarında klasik simge dizilimi; alttaki yarıdaki simgeler klasik iskambildeki gibi ters.
+// simge gösterir). Sayı kartlarında klasik simge dizilimi; simgelerin hepsi dik. Alt yarıyı klasik iskambildeki gibi
+// ters çevirmek telefondaki küçük boyda karıştırıyordu (ters maça kupaya, ters kupa sapsız maçaya benziyordu;
+// 8 Aralık ön eleme): dik simge her zaman köşedeki simgeyle aynı şekil.
 // Çizimler Kems Ajans'ın, kodla; başka bir destenin görseli kopyalanmadı. Bu dosya hiçbir şey içe almaz (testler).
 
 export type TakimAdi = 'maca' | 'kupa' | 'karo' | 'sinek';
 
-// 100 × 100 kutuda takım simgeleri
+// 100 × 100 kutuda takım simgeleri. Maça ve sineğin sapı kalın ve geniş tabanlı: küçük boyda ve alt yarıda ters
+// dönünce de seçilir (ters maça kupaya benzemesin; 8 Aralık ön eleme).
 export const TAKIM_YOLU: Record<TakimAdi, string> = {
   kupa: 'M50 96C33 80 3 60 3 31C3 13 15 3 29 3C39 3 46 9 50 18C54 9 61 3 71 3C85 3 97 13 97 31C97 60 67 80 50 96Z',
   karo: 'M50 2Q64 30 86 50Q64 70 50 98Q36 70 14 50Q36 30 50 2Z',
   maca:
-    'M50 3C60 24 97 40 97 64C97 79 86 88 73 88C63 88 56 83 53 77C54 86 58 92 67 97H33C42 92 46 86 47 77C44 83 37 88 27 88C14 88 3 79 3 64C3 40 40 24 50 3Z',
+    'M50 2C59 20 95 33 95 55C95 69 85 77 73 77C65 77 59 74 56 69L58 86C59 91 63 95 70 98H30C37 95 41 91 42 86L44 69C41 74 35 77 27 77C15 77 5 69 5 55C5 33 41 20 50 2Z',
   sinek:
-    'M29 28a21 21 0 1 0 42 0a21 21 0 1 0-42 0ZM4 61a21 21 0 1 0 42 0a21 21 0 1 0-42 0ZM54 61a21 21 0 1 0 42 0a21 21 0 1 0-42 0ZM42 40V72H58V40ZM47 64C47 80 42 90 33 97H67C58 90 53 80 53 64Z',
+    'M31 24a19 19 0 1 0 38 0a19 19 0 1 0-38 0ZM6 54a19 19 0 1 0 38 0a19 19 0 1 0-38 0ZM56 54a19 19 0 1 0 38 0a19 19 0 1 0-38 0ZM41 34V68H59V34ZM44 62L42 86C41 91 37 95 30 98H70C63 95 59 91 58 86L56 62Z',
 };
 
-// Simgenin yeri: x 0 (sol sütun) … 1 (sağ sütun), y 0 (üst) … 1 (alt); ters: alt yarıdaki simge
+// Simgenin yeri: x 0 (sol sütun) … 1 (sağ sütun), y 0 (üst) … 1 (alt)
 export interface SimgeYeri {
   x: number;
   y: number;
-  ters: boolean;
 }
 
 const S = 0; // sol sütun
@@ -40,7 +42,7 @@ const DIZILIM: Record<number, [number, number][]> = {
 };
 
 export function simgeDizilimi(deger: number): SimgeYeri[] {
-  return (DIZILIM[deger] ?? []).map(([x, y]) => ({ x, y, ters: y > 0.5 }));
+  return (DIZILIM[deger] ?? []).map(([x, y]) => ({ x, y }));
 }
 
 export const resimliMi = (deger: number) => deger >= 11 && deger <= 13;

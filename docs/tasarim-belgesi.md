@@ -26,7 +26,7 @@ En yeni üstte.
 
 - **8 Aralık (Kemal'in telefon turu, notlar 6 ve 7; öneri `ajans/kart-yuzleri-arkalari`):** (6) "Kartların iç yüzleri
   çok zayıf": ön yüz yeniden çizildi (4.2, 2. madde). Köşede kalın değer ve dolgun, kodla çizilen takım simgesi (yazı
-  tipinin ince karakteri değil); gövdede sayı kartlarında klasik simge dizilimi (alt yarı ters), asta tek büyük simge,
+  tipinin ince karakteri değil); gövdede sayı kartlarında klasik simge dizilimi (simgeler hep dik), asta tek büyük simge,
   J, Q, K'de takım renginde dolu pano, içinde ince çizgi ve iri harf (ad, kişi, logo yok). Kartın zemini marka kitinin
   kâğıdı (#FAF8F5; kremden açık). Dört seçenek (Sade, Dört renkli, İri köşeli, ikisi birden) aynen, hepsi yeni çizimle.
   (7) "Sürek kulüp destesi çok karışık, kaldırılsın": **Sürek destesi oyundan kalktı** (74 arka görseli, desen ve renk
@@ -726,7 +726,9 @@ Kemal'in kararı.
    Ön yüz ile arka yüz ayrı seçilir; Sürek destesinin resimli ön yüzleri gelince bu listeye satır olarak girer.
    **Yeni çizim (Kemal, 8 Aralık 2026: "iç yüzler çok zayıf"):** dört seçenek aynı, çizim yeni. Köşede kalın değer ve
    dolgun takım simgesi (kodla çizilen şekil; telefonun ince karakteri ya da renkli simgesi değil). Gövdede sayı
-   kartlarında klasik simge dizilimi, alt yarıdaki simgeler ters; asta ortada tek büyük simge; J, Q, K'de takım renginde
+   kartlarında klasik simge dizilimi, simgelerin hepsi dik ve birbirine değmez (alt yarıyı klasik iskambildeki gibi ters
+   çevirmek telefonda karıştırıyordu: ters maça kupaya, ters kupa sapsız maçaya benziyordu; 8 Aralık ön eleme); maça ve
+   sineğin sapı kalın ve geniş tabanlı; asta ortada tek büyük simge; J, Q, K'de takım renginde
    dolu pano, içinde ince açık çizgi, iri harf ve iki küçük simge (ad, kişi, logo yok; başka destenin çizimi kopyalanmadı).
    Kartın zemini marka kitinin kâğıdı (#FAF8F5), kenarı biraz koyu. Masada üst üste binen kartlarda gövde, görünen
    şeridin altından başlar: üstteki kartta yalnız köşe görünür, yarım simge görünmez (Spider'ın kısa kartında gövde

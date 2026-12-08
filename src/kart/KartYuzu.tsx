@@ -77,11 +77,29 @@ function useCevirme(acik: boolean, cevir: boolean): Evre {
   return evre;
 }
 
-// Takım simgesi: 100 × 100 kutudaki çizim, (x, y) ortalı, boy kadar; ters ise 180° döner
-function Simge({ takim, x, y, boy, ters = false }: { takim: Takim; x: number; y: number; boy: number; ters?: boolean }) {
+// Takım simgesi: 100 × 100 kutudaki çizim, (x, y) ortalı, boy kadar; hep dik (src/kart/kartOnu.ts)
+function Simge({ takim, x, y, boy }: { takim: Takim; x: number; y: number; boy: number }) {
   const o = boy / 100;
-  const donus = ters ? ` rotate(180 50 50)` : '';
-  return <path d={TAKIM_YOLU[takim]} transform={`translate(${x - boy / 2} ${y - boy / 2}) scale(${o})${donus}`} />;
+  return <path d={TAKIM_YOLU[takim]} transform={`translate(${x - boy / 2} ${y - boy / 2}) scale(${o})`} />;
+}
+
+// Sayı kartında simge boyu: en büyük boy, ama hiçbir iki simge birbirine değmez (aralarında boyun en az %22'si
+// boşluk). Değerse maçanın ve sineğin sapı komşu simgeye karışır (8 Aralık ön eleme).
+function simgeBoyu(yerler: { x: number; y: number }[], enCok: number, govdeBoy: number, sutunArasi: number): number {
+  let b = Math.min(enCok, govdeBoy);
+  for (let i = 0; i < 40; i++) {
+    const sigar = yerler.every((p, j) =>
+      yerler.every((q, k) => {
+        if (k <= j) return true;
+        const dx = Math.abs(p.x - q.x) * sutunArasi;
+        const dy = Math.abs(p.y - q.y) * (govdeBoy - b);
+        return dx >= b * 1.22 || dy >= b * 1.22;
+      }),
+    );
+    if (sigar) break;
+    b *= 0.96;
+  }
+  return b;
 }
 
 // Kartın gövdesi (köşenin altı): sayı kartında klasik dizilim, asta tek büyük simge, resimli kartta dolu pano.
@@ -123,7 +141,7 @@ function Govde({ takim, deger, harf, en, boy, ust }: { takim: Takim; deger: numb
           {kucukSimge && (
             <>
               <Simge takim={takim} x={px + pay + sb * 0.75} y={ust + pay + sb * 0.75} boy={sb} />
-              <Simge takim={takim} x={px + pw - pay - sb * 0.75} y={alt - pay - sb * 0.75} boy={sb} ters />
+              <Simge takim={takim} x={px + pw - pay - sb * 0.75} y={alt - pay - sb * 0.75} boy={sb} />
             </>
           )}
           <text x={ortaX} y={ust + govdeBoy / 2} fontSize={harfBoy} textAnchor="middle" dominantBaseline="central" className="pano-harf">
@@ -134,12 +152,11 @@ function Govde({ takim, deger, harf, en, boy, ust }: { takim: Takim; deger: numb
     );
   } else {
     const yerler = simgeDizilimi(deger);
-    const satir = deger >= 9 ? 4.3 : 3.1; // simge boyunun gövdeye sığması için
-    const b = Math.min(en * (deger >= 9 ? 0.21 : 0.25), govdeBoy / satir);
     const sol = en * 0.27;
     const sag = en * 0.73;
+    const b = simgeBoyu(yerler, en * (deger >= 9 ? 0.21 : 0.25), govdeBoy, sag - sol);
     ic = yerler.map((y, i) => (
-      <Simge key={i} takim={takim} x={sol + y.x * (sag - sol)} y={ust + b / 2 + y.y * (govdeBoy - b)} boy={b} ters={y.ters} />
+      <Simge key={i} takim={takim} x={sol + y.x * (sag - sol)} y={ust + b / 2 + y.y * (govdeBoy - b)} boy={b} />
     ));
   }
   return (

@@ -14,7 +14,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 - 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-arkalari`; Kemal'in telefon turu notları 6 ve 7): **kartın önü yeni çizim,
   Sürek destesi kalktı, renk geçişli arkalar.** (6) Ön yüz: köşede kalın değer ve dolgun, kodla çizilen takım simgesi;
-  sayı kartlarında klasik simge dizilimi; asta tek büyük simge; J, Q, K'de takım renginde dolu pano ve iri harf; zemin
+  sayı kartlarında klasik simge dizilimi (simgeler dik, birbirine değmez; ters çevrilmiş simge küçük boyda karıştırıyordu);
+  asta tek büyük simge; J, Q, K'de takım renginde dolu pano ve iri harf; zemin
   marka kitinin kâğıdı. Masada üst üste binen kartlarda yalnız köşe görünür (yarım simge yok). Dört seçenek (Sade, Dört
   renkli, İri köşeli, ikisi birden) aynen, yeni çizimle. (7) Sürek Kulübü destesi oyundan kalktı (74 görsel, desen ve renk
   seçimi); yerine kodla çizilen 7 renk geçişli arka (Lacivert · çizgi varsayılan, Çam yeşili · nokta, Lacivert-yeşil ·
