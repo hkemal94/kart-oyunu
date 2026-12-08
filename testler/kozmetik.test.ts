@@ -36,7 +36,7 @@ test('katalogda bütün kozmetikler var: kodla çizilen her öğe, 5 renk, 19 et
 test('varsayılanlar ve açılma koşulları bugünküyle aynı', () => {
   assert.equal(varsayilanId('kartArkasi'), 'gecis-lacivert');
   assert.equal(varsayilanId('masaRengi'), 'lacivert');
-  assert.equal(varsayilanId('kartOnu'), 'sade');
+  assert.equal(varsayilanId('kartOnu'), 'iri');
   assert.equal(varsayilanId('masaDokusu'), 'cuha');
   assert.equal(varsayilanId('kazanma'), 'yelpaze');
   assert.equal(VARSAYILAN_AYARLAR.deste, 'gecis-lacivert');
@@ -70,7 +70,7 @@ test('oyunda: false olan öğe Özelleştirme\'de görünmez, yerini varsayılan
   // Oyundaki katalogda hepsi var; seçilmiş ama oyundan çıkarılmış öğe açılışta varsayılana döner (oyunun kendi
   // kataloğunda bugün çıkarılmış öğe yok: olmayan kimlikle denenir)
   assert.equal(gecerliMasa('yok-renk'), 'lacivert');
-  assert.equal(gecerliOn('yok' as never), 'sade');
+  assert.equal(gecerliOn('yok' as never), 'iri');
   assert.equal(gecerliDeste('etkinlik-99' as never, [99]), 'gecis-lacivert');
   assert.equal(gecerliDoku('tas', [3]), 'tas');
   assert.equal(gecerliHareket('akis', [2]), 'akis');
@@ -82,15 +82,15 @@ const katalogHatalariYok = (k: KozmetikKatalogu) => katalogDenetle(k);
 test('açılış katalogdan gelir: değişen açılma yolu ekrandaki kilide geçer', () => {
   const k = kopya();
   k.gruplar.masaDokusu.ogeler.keten.acilis = { tur: 'etkinlik', sira: 5 };
-  k.gruplar.kartOnu.ogeler.iriKose.acilis = { tur: 'buyukPul', sira: 1 };
+  k.gruplar.kartOnu.ogeler.duz.acilis = { tur: 'buyukPul', sira: 1 };
   assert.deepEqual(katalogDenetle(k), []);
   const keten = secenekler('doku', [], k).find((s) => s.id === 'keten');
   assert.deepEqual(keten?.kilit, { tur: 'etkinlik', no: 5 });
   assert.equal(secenekler('doku', [5], k).find((s) => s.id === 'keten')?.kilit, null);
-  assert.deepEqual(secenekler('on', {}, k).find((s) => s.id === 'iriKose')?.kilit, { tur: 'pul', sayi: 1 });
-  assert.equal(secenekler('on', { buyukPul: 1 }, k).find((s) => s.id === 'iriKose')?.kilit, null);
+  assert.deepEqual(secenekler('on', {}, k).find((s) => s.id === 'duz')?.kilit, { tur: 'pul', sayi: 1 });
+  assert.equal(secenekler('on', { buyukPul: 1 }, k).find((s) => s.id === 'duz')?.kilit, null);
   // Deneme anahtarı kart arkası dışındaki kilitleri açar
-  assert.equal(secenekler('on', { deneme: true }, k).find((s) => s.id === 'iriKose')?.kilit, null);
+  assert.equal(secenekler('on', { deneme: true }, k).find((s) => s.id === 'duz')?.kilit, null);
 });
 
 test('denetim: varsayılan oyunda ve baştan açık, her grupta tek varsayılan, bilinmeyen öğe yok', () => {
@@ -101,7 +101,7 @@ test('denetim: varsayılan oyunda ve baştan açık, her grupta tek varsayılan,
   k.gruplar.kazanma.ogeler.yelpaze.acilis = { tur: 'etkinlik', sira: 1 };
   assert.ok(katalogDenetle(k).some((h) => h.includes('kazanma.yelpaze')));
   k = kopya();
-  k.gruplar.kartOnu.ogeler.dortRenk.varsayilan = true;
+  k.gruplar.kartOnu.ogeler.klasik.varsayilan = true;
   assert.ok(katalogDenetle(k).some((h) => h.startsWith('kartOnu: tam bir varsayılan')));
   k = kopya();
   for (const o of Object.values(k.gruplar.masaRengi.ogeler)) o.oyunda = false;

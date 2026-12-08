@@ -16,6 +16,17 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   **destek e-postası yazıldı.** Hakkında → Destek satırında Kemal'in kişisel adresi; dokununca telefonun e-posta uygulaması
   açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda, Türkçe ve İngilizce) aynı adres.
   Veri sorumlusu yine `[Kemal: …]`. Oynanış değişmedi.
+- 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-kennard`; Kemal: Kennard'lı yüzler de beğenilmedi, dört tarz kararı):
+  **kartın önünde dört tarz.** Özelleştirme → Kartın önü: **İri ve sade** (varsayılan; köşede kocaman değer ve simge,
+  ortada tek büyük simge, J, Q, K'de de resim yok), **Klasik resimli** (J, Q, K'de Kennard CC0 resimleri), **Düz çizim**
+  (J, Q, K ajansın kendi çizdiği düz renkli kral, kız, vale) ve kilitli **Düzada özel** ("Yakında"; Kol'un çizimi
+  gelince açılır). Hepsi parlak beyaz zeminde, köşede iri değer ve hemen yanında takım simgesi; kırmızı canlı, beyazda
+  5,1:1. Dört renkli her tarza açılan bir anahtar oldu. Oyuncunun eski seçimi yeni tarza geçer (Sade ve İri köşeli → İri
+  ve sade; dört renkli çeşitlerde dört renk açık kalır). Arka yüzler, kart açılma hareketi ve oyun sonu ödül akışı
+  değişmedi. Belge 4.2, 2. madde; `docs/lisanslar.md`; oyun içi Lisanslar satırı (TR ve EN). Denendi: `npm test` ve
+  `npm run build` temiz; bot tarayıcıda 390 × 844'te Özelleştirme → Kartın önü, her tarzla klasik solitaire, dört renkli,
+  İri ve sade ile Spider (10 sütun) (`docs/ekran-goruntuleri/kart-yuzu-*.png`). Gerçek telefonda denenmedi. Sona kalan:
+  Düzada özel tarzın J, Q, K çizimi (Kol, beyaz tahta).
 - 8 Aralık 2026 (öneri, `ajans/onayli-pullar`; Kemal'in Pul Onay Panosu'ndaki onayı): **onaylı 20 pul daha oyunda.**
   Ben → Ödüller → Pul koleksiyonu'nda kazanılan pul artık kendi resmiyle görünür: 2027 Nisan–Eylül ile 2. ve 3. çeyreğin
   büyük pulu; 2028 Nisan–Aralık ile 2., 3. ve 4. çeyreğin büyük pulu. Böylece 2027 ve 2028'in 32 pulunun hepsi resimli;
