@@ -1,7 +1,7 @@
 {
   "oyun": "Düzada Cards Club",
   "kaynak": "https://hkemal94.github.io/kart-oyunu/",
-  "not": "Oyunun adı Düzada Cards Club (Kemal, 15 Kasım 2026); 'kart-oyunu' depo adı, çalışma adı olarak kalır. Görüntüler bilgisayarda telefon boyutunda (Playwright) alındı; gerçek telefonda değil. Ana ekran, Ben sekmesi ve ince kenarlı masa görüntüleri öneri dalından (ajans/ana-ekran); ana dala birleşince yayındaki oyun da böyle görünür. Eski görüntüler önceki paketlerden, karşılaştırma için duruyor. Günlük mücadele görüntüleri (gunluk-*.png) öneri dalından (ajans/gunluk-mucadele); saat 15 Kasım 2026'ya sabitlendi, takvimdeki yıldızlar yalnız geliştirmede çalışan hazır veriden (?deneme=takvim). Telefon yorumları görüntüleri (yorum-*.png) öneri dalından (ajans/telefon-yorumlari-1); koyu kartlar hazır deneme ellerinde (?deneme=cift, ?deneme=klasik-orta). Kendiliğinden bitirme görüntüleri (bitir-*.png) öneri dalından (ajans/kendiliginden-bitirme); bitmeye yakın el yalnız geliştirmede çalışan hazır veriden (?deneme=klasik-bitir). Hareketler (dağıtma, kayma, akış) yalnız videoda görünür; videolar depoya konmadı. Pul koleksiyonu görüntüleri (pul-*.png) öneri dalından (ajans/pul-koleksiyonu); saat 15 Kasım 2026'ya sabitlendi, kazanılmış pullar yalnız geliştirmede çalışan hazır veriden (?deneme=pullar). Oyunun adı ve koyulaştırma düzeltmesi görüntüleri (ad-*.png) öneri dalından (ajans/kemal-notlari-15-11); koyu kartlar hazır deneme ellerinde (?deneme=klasik-orta, ?deneme=uzun). Sürek Kulübü destesinin arka yüzü görüntüleri (surek-*.png) öneri dalından (ajans/surek-deste-arkalari, 24 Kasım 2026). Ayarlar açıklaması görüntüsü (aciklama-1-ayarlar.png) öneri dalından (ajans/ayar-aciklamasi, 26 Kasım 2026). Deneme eli denetimi görüntüleri (deneme-papaz-*.png) öneri dalından (ajans/deneme-kupa-papazi, 30 Kasım 2026); oyunda bir şey değişmedi. Onaylı pul görüntüleri (pul-3..6) öneri dalından (ajans/onayli-pullar, 1 Aralık 2026); pul-3, 4, 5'te saat 2 Nisan 2027'ye alındı, görseli olan 12 pulun ayları yalnız geliştirmede çalışan hazır veriden (?deneme=pullar-onayli); pul-6 bugünün tarihiyle ?deneme=pullar. Takvim ve ana ekran görüntüleri (ta-*.png) öneri dalından (ajans/takvim-ana-ekran); saat 17 Aralık 2026'ya sabitlendi, yıldızlar yalnız geliştirmede çalışan hazır veriden (?deneme=takvim, pul koleksiyonunda ?deneme=pullar-onayli). Pul görünümü ve açılış görüntüleri (pa-*.png) öneri dalından (ajans/pul-gorunum-animasyon, 1 Aralık 2026); yıldızlar elle konan deneme verisi, açılış kareleri yaklaşık 0, 0,45, 0,7 ve 1,4 saniyede alındı. Kart açılışı, otomatik çöz, masa rengi ve puan şeridi görüntüleri (kac-, coz-, masarenk-, skor-*; 5 Aralık 2026) öneri dalından (ajans/kart-acilisi-otomatik-coz). Spider'da otomatik çöz ve klasik 1 kart çekmede erken otomatik çöz görüntüleri (cozs-*; 5 Aralık 2026) öneri dalından (ajans/otomatik-coz-spider); eller yalnız geliştirmede çalışan hazır veriden (?deneme=coz, ?deneme=klasik-coz1). Kozmetik görüntüleri (kozm-*.png) öneri dalından (ajans/kozmetik, 5 Aralık); kilitli kozmetikler deneme anahtarı açık bir kayıtla açık gösterildi, hareket görüntüleri hareketin ortasından tek kare (hareket yalnız videoda tam görünür; video depoya konmadı). 1.0 görüntüleri (surum-1-0-*.png) öneri dalından (ajans/surum-1-0, 7 Aralık 2026); saat 7 Aralık 2026'ya sabitlendi, surum-1-0-6 ve 7'de 2 Nisan 2028'e alındı (hazır veri ?deneme=pullar-onayli, yalnız geliştirmede).",
+  "not": "Oyunun adı Düzada Cards Club (Kemal, 15 Kasım 2026); 'kart-oyunu' depo adı, çalışma adı olarak kalır. Görüntüler bilgisayarda telefon boyutunda (Playwright) alındı; gerçek telefonda değil. Ana ekran, Ben sekmesi ve ince kenarlı masa görüntüleri öneri dalından (ajans/ana-ekran); ana dala birleşince yayındaki oyun da böyle görünür. Eski görüntüler önceki paketlerden, karşılaştırma için duruyor. Günlük mücadele görüntüleri (gunluk-*.png) öneri dalından (ajans/gunluk-mucadele); saat 15 Kasım 2026'ya sabitlendi, takvimdeki yıldızlar yalnız geliştirmede çalışan hazır veriden (?deneme=takvim). Telefon yorumları görüntüleri (yorum-*.png) öneri dalından (ajans/telefon-yorumlari-1); koyu kartlar hazır deneme ellerinde (?deneme=cift, ?deneme=klasik-orta). Kendiliğinden bitirme görüntüleri (bitir-*.png) öneri dalından (ajans/kendiliginden-bitirme); bitmeye yakın el yalnız geliştirmede çalışan hazır veriden (?deneme=klasik-bitir). Hareketler (dağıtma, kayma, akış) yalnız videoda görünür; videolar depoya konmadı. Pul koleksiyonu görüntüleri (pul-*.png) öneri dalından (ajans/pul-koleksiyonu); saat 15 Kasım 2026'ya sabitlendi, kazanılmış pullar yalnız geliştirmede çalışan hazır veriden (?deneme=pullar). Oyunun adı ve koyulaştırma düzeltmesi görüntüleri (ad-*.png) öneri dalından (ajans/kemal-notlari-15-11); koyu kartlar hazır deneme ellerinde (?deneme=klasik-orta, ?deneme=uzun). Sürek Kulübü destesinin arka yüzü görüntüleri (surek-*.png) öneri dalından (ajans/surek-deste-arkalari, 24 Kasım 2026). Ayarlar açıklaması görüntüsü (aciklama-1-ayarlar.png) öneri dalından (ajans/ayar-aciklamasi, 26 Kasım 2026). Deneme eli denetimi görüntüleri (deneme-papaz-*.png) öneri dalından (ajans/deneme-kupa-papazi, 30 Kasım 2026); oyunda bir şey değişmedi. Onaylı pul görüntüleri (pul-3..6) öneri dalından (ajans/onayli-pullar, 1 Aralık 2026); pul-3, 4, 5'te saat 2 Nisan 2027'ye alındı, görseli olan 12 pulun ayları yalnız geliştirmede çalışan hazır veriden (?deneme=pullar-onayli); pul-6 bugünün tarihiyle ?deneme=pullar. Takvim ve ana ekran görüntüleri (ta-*.png) öneri dalından (ajans/takvim-ana-ekran); saat 17 Aralık 2026'ya sabitlendi, yıldızlar yalnız geliştirmede çalışan hazır veriden (?deneme=takvim, pul koleksiyonunda ?deneme=pullar-onayli). Pul görünümü ve açılış görüntüleri (pa-*.png) öneri dalından (ajans/pul-gorunum-animasyon, 1 Aralık 2026); yıldızlar elle konan deneme verisi, açılış kareleri yaklaşık 0, 0,45, 0,7 ve 1,4 saniyede alındı. Kart açılışı, otomatik çöz, masa rengi ve puan şeridi görüntüleri (kac-, coz-, masarenk-, skor-*; 5 Aralık 2026) öneri dalından (ajans/kart-acilisi-otomatik-coz). Spider'da otomatik çöz ve klasik 1 kart çekmede erken otomatik çöz görüntüleri (cozs-*; 5 Aralık 2026) öneri dalından (ajans/otomatik-coz-spider); eller yalnız geliştirmede çalışan hazır veriden (?deneme=coz, ?deneme=klasik-coz1). Kozmetik görüntüleri (kozm-*.png) öneri dalından (ajans/kozmetik, 5 Aralık); kilitli kozmetikler deneme anahtarı açık bir kayıtla açık gösterildi, hareket görüntüleri hareketin ortasından tek kare (hareket yalnız videoda tam görünür; video depoya konmadı). 1.0 görüntüleri (surum-1-0-*.png) öneri dalından (ajans/surum-1-0, 7 Aralık 2026); saat 7 Aralık 2026'ya sabitlendi, surum-1-0-6 ve 7'de 2 Nisan 2028'e alındı (hazır veri ?deneme=pullar-onayli, yalnız geliştirmede). Kartın önü ve renk geçişli arka görüntüleri (kart-yuz-arka-*.png) öneri dalından (ajans/kart-yuzleri-arkalari, 8 Aralık 2026); eller yalnız geliştirmede çalışan hazır veriden (?deneme=cift, ?deneme=uzun, ?deneme=klasik-orta); 8 ve 9 yakın plan (4 kat). Sürek arkası görüntüleri (surek-*.png) geçmiş için duruyor; Sürek destesi oyundan kalktı.",
   "goruntuler": [
     {
       "dosya": "surum-1-0-1-acilis-390x844.png",
@@ -1239,6 +1239,60 @@
       "baslik": "Spider 2 renk: E9 dalga, 1. set lacivert-mercan, 2. set ege-kırmızı",
       "tarih": "2026-12-05",
       "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "kart-yuz-arka-1-spider-390x844.png",
+      "baslik": "Spider 2 renk: yeni ön yüz ve Lacivert · çizgi arka (2. setin geçişi ters)",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "kart-yuz-arka-2-klasik-390x844.png",
+      "baslik": "Klasik solitaire: yeni ön yüz (Sade), Lacivert · çizgi arka; üst üste binen kartlarda yalnız köşe",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "kart-yuz-arka-3-kartin-onu-390x844.png",
+      "baslik": "Özelleştirme → Kartın önü: dört seçenek yeni çizimle (Sade, Dört renkli, İri köşeli, ikisi birden)",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "kart-yuz-arka-4-kartin-arkasi-390x844.png",
+      "baslik": "Özelleştirme → Kartın arkası: 7 renk geçişli arka ve sade deste (Sürek kalktı), altında kulüp etkinliği arkaları",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "kart-yuz-arka-5-spider-dort-renk-390x844.png",
+      "baslik": "Spider: Dört renkli ön yüz, Çam yeşili · nokta arka, çam masa",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "kart-yuz-arka-6-klasik-iri-kose-390x844.png",
+      "baslik": "Klasik: İri köşeli ön yüz, Kiremit · elmas arka",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "kart-yuz-arka-7-spider-dort-renk-iri-390x844.png",
+      "baslik": "Spider uzun sütunlar: Dört renkli, iri köşeli ön yüz, Bal · kafes arka, gri masa",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "kart-yuz-arka-8-yakin-klasik.png",
+      "baslik": "Yakın plan (4 kat): klasik masanın üstü; sayı kartlarında dizilim, J/Q/K panosu, as",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844; kesit)"
+    },
+    {
+      "dosya": "kart-yuz-arka-9-yakin-spider.png",
+      "baslik": "Yakın plan (4 kat): Spider, Lacivert-yeşil · dalga arka, iki set",
+      "tarih": "2026-12-08",
+      "cihaz": "telefon (dikey, 390x844; kesit)"
     }
   ]
 }

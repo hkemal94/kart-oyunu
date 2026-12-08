@@ -39,7 +39,7 @@ import { yarimElOku, yarimElSil, type YarimEl } from './oyun/yarimEl';
 import { Ayarlar } from './ekranlar/Ayarlar';
 import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
-import { desteSec, onYuzSec, surekSec } from './kart/KartYuzu';
+import { desteSec, onYuzSec } from './kart/KartYuzu';
 import { ayarlariOku, ayarlariYaz, ilkDil, MASA_RENKLERI, type MasaDokusu, type MasaRengi, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
 import { MASA_DOKU_GORSELI } from './ekranlar/masaDokulari';
 
@@ -90,7 +90,7 @@ function ilkAyarlar(): OyuncuAyarlari {
   const ek = etkinlikOku(localStorage);
   if (ek.ilk === null) etkinlikYaz(localStorage, ilkAcilis(ek, Date.now()));
   const okunan = ayarlariOku(localStorage);
-  // Açılmamış bir etkinlik arkası seçili kalmışsa (ör. kayıt silindi) Sürek destesine dönülür
+  // Açılmamış bir etkinlik arkası seçili kalmışsa (ör. kayıt silindi) varsayılan arkaya dönülür
   // Açılmamış (ya da deneme anahtarı kapanınca yeniden kilitlenen) doku seçili kalmışsa düz masaya dönülür
   const kilit = kilitDurumuOku(localStorage, tarihtenBugun());
   const a = {
@@ -102,7 +102,6 @@ function ilkAyarlar(): OyuncuAyarlari {
   dilSec(ilkDil(location.search, a.dil, navigator.language));
   desteSec(a.deste);
   onYuzSec(a.on);
-  surekSec(a.surekDesen, a.surekRenk);
   masaRengiSec(a.masa);
   masaDokusuSec(a.doku);
   kazanmaSec(a.kazanma);
@@ -123,8 +122,7 @@ export function Uygulama() {
     if (yeni.masa) masaRengiSec(yeni.masa);
     if (yeni.doku) masaDokusuSec(yeni.doku);
     if (yeni.kazanma) kazanmaSec(yeni.kazanma);
-    if (yeni.on) onYuzSec(yeni.on);
-    if (yeni.surekDesen || yeni.surekRenk) surekSec(a.surekDesen, a.surekRenk); // kapalı kartların deseni anında değişir // açık kartların ön yüzü anında değişir
+    if (yeni.on) onYuzSec(yeni.on); // açık kartların ön yüzü anında değişir
     ayarlariYaz(localStorage, a);
     setAyarlar(a);
   };

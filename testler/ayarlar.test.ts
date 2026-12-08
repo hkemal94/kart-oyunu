@@ -52,17 +52,32 @@ test('bozuk ya da eksik kayıt varsayılana döner', () => {
   assert.equal(o.solEl, false);
   assert.equal(o.dil, null);
   assert.equal(o.titresim, false);
-  assert.equal(o.deste, 'surek');
+  assert.equal(o.deste, 'gecis-lacivert');
 });
 
-test('deste: varsayılan Sürek Kulübü destesi; sade seçilince saklanır; eski kayıttaki sade Sürek olur (24 Kasım)', () => {
-  assert.equal(VARSAYILAN_AYARLAR.deste, 'surek');
+test('deste: varsayılan lacivert renk geçişli arka; sade seçilince saklanır; eski kayıttaki sade varsayılana döner (24 Kasım)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.deste, 'gecis-lacivert');
   const depo = bellek();
   ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, deste: 'sade' });
   assert.equal(ayarlariOku(depo).deste, 'sade');
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, deste: 'gecis-bal' });
+  assert.equal(ayarlariOku(depo).deste, 'gecis-bal');
   // Sürek destesinden önceki kayıt: sade tek seçenekti, seçilmiş sayılmaz
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ solEl: true, deste: 'sade' }));
-  assert.equal(ayarlariOku(depo).deste, 'surek');
+  assert.equal(ayarlariOku(depo).deste, 'gecis-lacivert');
+});
+
+test('Sürek destesi kalktı (8 Aralık 2026): Sürek seçili kayıt bozulmadan varsayılana döner, öbür ayarlar kalır', () => {
+  const depo = bellek();
+  depo.setItem(
+    AYAR_ANAHTARI,
+    JSON.stringify({ deste: 'surek', desteSurumu: 2, surekDesen: 'e3', surekRenk: 'yesil-bal', solEl: true, masa: 'cam' }),
+  );
+  const o = ayarlariOku(depo);
+  assert.equal(o.deste, 'gecis-lacivert');
+  assert.equal(o.solEl, true);
+  assert.equal(o.masa, 'cam');
+  assert.ok(!('surekDesen' in o) && !('surekRenk' in o));
 });
 
 test('saklamaya izin vermeyen tarayıcıda oyun durmaz', () => {
@@ -181,17 +196,4 @@ test('kazanma hareketi: varsayılan yelpaze; seçilen saklanır, bilinmeyen yelp
   assert.equal(ayarlariOku(depo).kazanma, 'yok');
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ kazanma: 'havai-fisek' }));
   assert.equal(ayarlariOku(depo).kazanma, 'yelpaze');
-});
-
-test('Sürek deseni ve rengi: varsayılan V3 lacivert-kiremit; olmayan hücre desenin ilk rengine döner (5 Aralık)', () => {
-  assert.equal(VARSAYILAN_AYARLAR.surekDesen, 'v3');
-  assert.equal(VARSAYILAN_AYARLAR.surekRenk, 'lacivert-kiremit');
-  const depo = bellek();
-  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, surekDesen: 'e3', surekRenk: 'yesil-bal' });
-  assert.equal(ayarlariOku(depo).surekDesen, 'e3');
-  assert.equal(ayarlariOku(depo).surekRenk, 'yesil-bal');
-  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ surekDesen: 'v3', surekRenk: 'lacivert-mercan' }));
-  assert.equal(ayarlariOku(depo).surekRenk, 'lacivert-kiremit');
-  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ surekDesen: 'z9', surekRenk: 'mor' }));
-  assert.equal(ayarlariOku(depo).surekDesen, 'v3');
 });

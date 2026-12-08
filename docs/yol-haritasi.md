@@ -12,6 +12,17 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-arkalari`; Kemal'in telefon turu notları 6 ve 7): **kartın önü yeni çizim,
+  Sürek destesi kalktı, renk geçişli arkalar.** (6) Ön yüz: köşede kalın değer ve dolgun, kodla çizilen takım simgesi;
+  sayı kartlarında klasik simge dizilimi; asta tek büyük simge; J, Q, K'de takım renginde dolu pano ve iri harf; zemin
+  marka kitinin kâğıdı. Masada üst üste binen kartlarda yalnız köşe görünür (yarım simge yok). Dört seçenek (Sade, Dört
+  renkli, İri köşeli, ikisi birden) aynen, yeni çizimle. (7) Sürek Kulübü destesi oyundan kalktı (74 görsel, desen ve renk
+  seçimi); yerine kodla çizilen 7 renk geçişli arka (Lacivert · çizgi varsayılan, Çam yeşili · nokta, Lacivert-yeşil ·
+  dalga, Kiremit · elmas, Bal · kafes, Bej · ince şerit, Gri-lacivert · halka); sade deste kalır. Sürek seçili telefon
+  açılışta lacivert arkaya döner, öbür ayarlar kalır. Kulüp etkinliği arkaları ve ödül akışı değişmedi (Sürek'e bağlı
+  değildi). Kart açılış hareketi değişmedi. Belge 4, 4.1, 4.2 ve 7. bölüm (iki yeni soru: varsayılan arka, bal sarısı).
+  Denendi: `npm test` ve `npm run build` temiz; bot tarayıcıda 390 × 844'te Spider, klasik, kartın önünün dört seçeneği,
+  Kartın arkası ve yakın plan kartlar (`docs/ekran-goruntuleri/kart-yuz-arka-*.png`). Gerçek telefonda denenmedi.
 - 7 Aralık 2026 (öneri, `ajans/surum-1-0`; Kemal'in 7 Aralık onayları): **1.0 (web sürümü).** (1) Açılışta "Deneme sürümü"
   yerine "Sürüm 1.0", Ayarlar'ın altında "Sürüm · 1.0" (7 dokunuşla gizli deneme anahtarı yerinde). (2) Oyun seçiminde ve
   Özelleştirme'de "Paketler · Yakında" kalktı. (3) Ayarlar'da çalışmayan Ses, Mahalle sesi ve Titreşim anahtarları görünmez
@@ -574,7 +585,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   tutucu kart. "Aç" ve "reklam izle, bir el dene" görünür ama web'de gerçek değildir.
 - Sade Meyhane bu pakette yok (Kemal, 15 Kasım: görseli gelince karar).
 
-### 14. Sürek Kulübü destesi (görseller) · arka yüz bitti (`ajans/surek-deste-arkalari`; birleşti #23, 24 Kasım 2026), ön yüzler bekliyor
+### 14. Sürek Kulübü destesi (görseller) · oyundan kalktı (Kemal, 8 Aralık 2026: "çok karışık"; `ajans/kart-yuzleri-arkalari`)
+
+- 8 Aralık 2026: Sürek arkaları ve desen, renk seçimi oyundan çıktı; yerine renk geçişli 7 arka (belge 4.2, 5. madde).
+  Aşağıdakiler geçmiş. Fiziksel deste (belge 4.1) Kems'in ürünü olarak sürer.
 
 - Arka yüz, 52 ön yüz ve 2 joker; merch destesiyle aynı tasarım (belge 4.1). Oyuna girince
   varsayılan deste olur.
@@ -599,6 +613,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 - Dört renkli ve iri köşeli sade ön yüz; masa dokuları; kazanma hareketi; açılma yolları DENEME (belge 4.2, 4.3).
 - Sürek destesinin 15 desen × 5 renk arka yüzü (Kemal'in 24 Kasım seçimi), Kartın arkası'nda desen ve renk seçimi.
+  **8 Aralık 2026'da kalktı** (yukarıda, 14. paket).
 - Dokuların ve hareketlerin açılma yolu, dört renkli destenin mavi ve yeşili, Spider'ın eş renkleri Kemal onaylı (7 Aralık 2026). Görseller Canva sayfasının resminden kırpıldı; kodu bulunamadığı için yüksek çözünürlüklü yeniden
   üretilmedi.
 

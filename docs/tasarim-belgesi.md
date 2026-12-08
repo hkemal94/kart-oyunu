@@ -24,6 +24,16 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **8 Aralık (Kemal'in telefon turu, notlar 6 ve 7; öneri `ajans/kart-yuzleri-arkalari`):** (6) "Kartların iç yüzleri
+  çok zayıf": ön yüz yeniden çizildi (4.2, 2. madde). Köşede kalın değer ve dolgun, kodla çizilen takım simgesi (yazı
+  tipinin ince karakteri değil); gövdede sayı kartlarında klasik simge dizilimi (alt yarı ters), asta tek büyük simge,
+  J, Q, K'de takım renginde dolu pano, içinde ince çizgi ve iri harf (ad, kişi, logo yok). Kartın zemini marka kitinin
+  kâğıdı (#FAF8F5; kremden açık). Dört seçenek (Sade, Dört renkli, İri köşeli, ikisi birden) aynen, hepsi yeni çizimle.
+  (7) "Sürek kulüp destesi çok karışık, kaldırılsın": **Sürek destesi oyundan kalktı** (74 arka görseli, desen ve renk
+  seçimi). Yerine **7 renk geçişli arka** (4.2, 5. madde); sade deste kalır. Kayıtta Sürek seçili telefon açılışta
+  varsayılan arkaya döner. Fiziksel Sürek Kulübü destesi (4.1) Kems'in ürünü olarak sürer; yalnız oyundan çıktı.
+  Kulüp etkinliği ödülleri Sürek desenlerine bağlı değildi (kendi yer tutucu arkaları); ödül akışı değişmedi.
+
 - **7 Aralık (1.0; Kemal'in onayları, öneri `ajans/surum-1-0`):** Oyun webde 1.0 olur (mağaza sonra). Envanter:
   Kems Ajans, Oyun Tasarımcısı, "Cards Club 1.0 bitirme listesi" (7 Aralık). (1) "Hepsi önerildiği gibi": onaysız
   26 değer olduğu gibi onaylı (geri al 3 hak; puan 2000 / hamle başı 2 / dakikada 30 / en az 200; sekiz hareket süresi;
@@ -661,11 +671,18 @@ değişimi ilk sürümde değil, ileride aday.
 Kemal (14-11-2026): "Desteler olsun işte ama biri bizim satacağımız destelerden olsun." Oyunda
 birden çok deste seçilebilir; biri Kems'in satacağı fiziksel deste.
 
+**Değişti (Kemal, 8 Aralık 2026):** Sürek Kulübü destesi oyundan kalktı ("çok karışık"); oyunun arkaları 4.2'deki
+renk geçişli arkalar ve sade deste, hepsi ücretsiz ve açık. Aşağıdaki eski karar geçmiş için duruyor.
+
 **İlk sürümün desteleri:** Sürek Kulübü destesi ücretsiz ve varsayılan + sade deste ücretsiz
 (Kemal, 14 Kasım) + 12 paket deste: beş mahallenin her biri için ikişer deste ve 2 renk destesi
 (Kemal, 15 Kasım akşam; 4.2'de 3. madde). Web denemesinde hepsi açık.
 
 ### 4.1 Sürek Kulübü destesi (kesin: Kems'in satacağı deste)
+
+**Oyundan kalktı (Kemal, 8 Aralık 2026: "çok karışık, anlaşılmıyor").** Aşağıdakiler fiziksel destenin kararları olarak
+duruyor; oyunda Sürek arkası, desen ve renk seçimi yok (4.2'deki renk geçişli arkalar yerine geldi). Oyuna geri dönmesi
+Kemal'in kararı.
 
 İskambil kararlarına (14-11-2026) bağlı; oyun desteyi değiştirmez, aynen kullanır.
 - **Renk ↔ mahalle:** maça Liman, kupa İskele, karo Çiftlik, sinek Merkez. Stadyum jokerde ya da
@@ -707,6 +724,22 @@ birden çok deste seçilebilir; biri Kems'in satacağı fiziksel deste.
    Derin Çam Yeşili'nin koyusu, mavi kitte olmadığı için lacivertten ayrılan orta mavi). İri köşeli: köşedeki
    değer ve simge yaklaşık %20 büyük, ortadaki simge biraz küçük (Spider'ın dar sütunları için). Hepsi açık.
    Ön yüz ile arka yüz ayrı seçilir; Sürek destesinin resimli ön yüzleri gelince bu listeye satır olarak girer.
+   **Yeni çizim (Kemal, 8 Aralık 2026: "iç yüzler çok zayıf"):** dört seçenek aynı, çizim yeni. Köşede kalın değer ve
+   dolgun takım simgesi (kodla çizilen şekil; telefonun ince karakteri ya da renkli simgesi değil). Gövdede sayı
+   kartlarında klasik simge dizilimi, alt yarıdaki simgeler ters; asta ortada tek büyük simge; J, Q, K'de takım renginde
+   dolu pano, içinde ince açık çizgi, iri harf ve iki küçük simge (ad, kişi, logo yok; başka destenin çizimi kopyalanmadı).
+   Kartın zemini marka kitinin kâğıdı (#FAF8F5), kenarı biraz koyu. Masada üst üste binen kartlarda gövde, görünen
+   şeridin altından başlar: üstteki kartta yalnız köşe görünür, yarım simge görünmez (Spider'ın kısa kartında gövde
+   küçülür). Çok küçük kartta (Özelleştirme'deki minik masa) gövdede tek simge.
+5. **Renk geçişli arkalar** (Kemal, 8 Aralık 2026; Sürek destesinin yerine): kodla çizilen 7 arka. Her biri iki rengin
+   yumuşak geçişi (ortadan kenara ya da köşeden köşeye), tek sade desen ve ince iç çerçeve; 180° döndürülünce aynı;
+   yazı, harf, logo yok. Ekrandaki yazı betim, ad değil: Lacivert · çizgi (varsayılan), Çam yeşili · nokta,
+   Lacivert-yeşil · dalga, Kiremit · elmas, Bal · kafes, Bej · ince şerit, Gri-lacivert · halka. Renkler marka kitinden
+   (lacivert, krem, kiremit tek arkada, Derin Çam Yeşili, Şehir Grisi, Sessiz Bej) ve uyumlu tonlardan (bal sarısı kitte
+   yok: öneri). Hepsi ücretsiz ve açık; sade deste de durur. Spider'ın iki setinde (4.1'deki iki set fikri) 2. setin
+   geçişi ters döner (ortadaki renk kenara); oyuncu set seçmez. Varsayılanın lacivert olması öneri (Kemal'e soru).
+   Özelleştirme → Kartın arkası → Deste: dört sütunda iki sıra. Dosyalar `src/oyun/kartArkalari.ts` (liste),
+   `src/kart/arkaCizimi.ts` (çizim).
 3. **Paket desteler: 12 deste** (Kemal, 15 Kasım akşam):
    - **Mahalle desteleri (10):** Liman, İskele, Çiftlik, Merkez ve Stadyum için ikişer deste. Her
      mahallenin iki destesi bir seri.
@@ -962,6 +995,10 @@ Açık kalanlar:
   Spider". Oyun logosu ertelendi.
 - **Sonraki masalar:** 3.3'teki adaylar hangi sırayla paket olur.
 - **Açılıştaki Sürek Kulübü izi:** **cevaplandı (Kemal, 1 Aralık): konmasın** (2, 8.4).
+- **Varsayılan kart arkası** (8 Aralık 2026, Sürek kalkınca): ilk açılışta hangi arka gelsin? Adaylar: Lacivert · çizgi
+  (önerilen, şu anki; marka laciverti, Sürek'in lacivert-kiremit hâline en yakın) · Sade deste · başka bir renk geçişli arka.
+- **Bal sarısı arka** (8 Aralık 2026): bal sarısı marka kitinde yok, uyumlu ton olarak kondu (#E2B04A → #B47B26). Adaylar:
+  kalsın (önerilen) · kitteki Sessiz Bej'e dönsün · arka kalksın.
 
 1 Aralık (referans oyunla karşılaştırma; sorular Kems Ajans `oneriler/cards-club-referans-karsilastirma-01-12-2026.md`)
 kapananlar: **cevaplandı (Kemal, 1 Aralık): on sorunun hepsinde önerilen seçenek.** 1 takvimin

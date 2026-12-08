@@ -3,7 +3,7 @@
 // olan seçenekler var; yeni görsel, ad uydurulmaz. Yeni masa ya da deste gelince buraya bir satır eklenir.
 //
 // Her seçenek bir kilit durumu taşıyabilir. Kulüp etkinliğiyle açılan kart arkaları (Kemal, 1 Aralık 2026)
-// etkinliğin ızgarası bitene kadar kilitli; bitince seçilebilir. Sürek ve sade deste hep açık.
+// etkinliğin ızgarası bitene kadar kilitli; bitince seçilebilir. Renk geçişli arkalar ve sade deste hep açık.
 // Etkinlik kilidi web denemesinde de gerçek çalışır (12 paket destenin "web'de hepsi açık" kararı
 // etkinlik arkaları için değişti; Kemal, 1 Aralık).
 //
@@ -18,6 +18,7 @@ import {
   KAZANMA_HAREKETLERI,
   MASALAR,
   MASA_DOKULARI,
+  VARSAYILAN_AYARLAR,
   etkinlikArkasi,
   etkinlikNo,
   type Depo,
@@ -88,9 +89,9 @@ export const OZEL_SECENEKLER: Record<OzelTur, OzelSecenek[]> = {
   masa: MASALAR.map((r, i) => ({ id: r, ad: 'ozel.masa.renk', adDeger: i + 1, kilit: null })),
   // Masa dokusu: kodla çizilen yüzeyler; adları betimleyici (çuha, ahşap…), kozmetiğin adı değil
   doku: MASA_DOKULARI.map((d) => ({ id: d, ad: `ozel.doku.${d}`, kilit: DOKU_KILITLERI[d] })),
-  // Kartın önü: sade ön yüzün dört çeşidi, hepsi açık (5 Aralık; Sürek destesinin ön yüzleri bekliyor)
+  // Kartın önü: ön yüzün dört çeşidi, hepsi açık (5 Aralık; 8 Aralık'ta yeni çizim)
   on: KART_ONLERI.map((o) => ({ id: o, ad: `ozel.on.${o}`, kilit: null })),
-  // Kartın arkası: desteler (Ayarlar'daki deste seçimi buraya taşındı); etkinlik arkaları aşağıda eklenir
+  // Kartın arkası: renk geçişli arkalar ve sade deste (8 Aralık 2026; Sürek kalktı); etkinlik arkaları aşağıda eklenir
   arka: DESTELER.map((d) => ({ id: d, ad: `ayar.deste.${d}`, kilit: null })),
   // Kazanma hareketi: adları betimleyici (yelpaze, akış, damga)
   hareket: KAZANMA_HAREKETLERI.map((h) => ({ id: h, ad: `ozel.hareket.${h}`, kilit: HAREKET_KILITLERI[h] })),
@@ -144,10 +145,10 @@ export function secilirMi(tur: OzelTur, id: string, g: KilitGirdisi = []): boole
   return !!s && acikMi(s);
 }
 
-// Kayıtlı deste kilitli bir etkinlik arkasıysa (ör. kayıt silindi) varsayılan desteye döner
+// Kayıtlı deste kilitli bir etkinlik arkasıysa (ör. kayıt silindi) varsayılan arkaya döner
 export function gecerliDeste(d: Deste, acilanlar: number[]): Deste {
   const no = etkinlikNo(d);
-  return no === null || acilanlar.includes(no) ? d : 'surek';
+  return no === null || acilanlar.includes(no) ? d : VARSAYILAN_AYARLAR.deste;
 }
 
 // Kayıtlı doku kilitliyse (ör. deneme anahtarı kapandı, kayıt silindi) düz masaya döner
