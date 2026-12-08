@@ -572,8 +572,9 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
                   onPointerUp={(e) => kartBirak(e, c, i)}
                   onPointerCancel={() => setSurukleme(null)}
                 >
-                  {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir */}
-                  <KartYuzu key={ipucuMu(c, i) ? `ip-${ipucu?.sayi}` : 'k'} kart={k} genislik={kartEn} yukseklik={kartBoy} cevir govdeUstu={aralik.acik} />
+                  {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir. Gövde şeridin altından yalnız
+                      üstü örtülen kartta başlar; sütunun en alttaki kartı tam boy (Kemal, 8 Aralık) */}
+                  <KartYuzu key={ipucuMu(c, i) ? `ip-${ipucu?.sayi}` : 'k'} kart={k} genislik={kartEn} yukseklik={kartBoy} cevir govdeUstu={i < masa.sutunlar[c].length - 1 ? aralik.acik : 0} />
                 </div>
               );
             })}

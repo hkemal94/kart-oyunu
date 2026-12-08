@@ -113,6 +113,7 @@ interface Cizim {
   x: number;
   y: number;
   z: number;
+  ortu?: number; // üstü başka kartla örtülen sütun kartında görünen şerit; en alttaki kart tam boy (Kemal, 8 Aralık)
 }
 
 // Her kartın hangi yığında olduğu (son hamlede yer değiştirenler kayarken üstte çizilir)
@@ -252,7 +253,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
       kartBoy * EN_AZ_KAPALI,
     );
     s.forEach((k, sira) => {
-      cizimler.push({ k, yer: { tur: 'sutun', no, sira }, x: sutunX(no), y: sutunUstu + konum[sira], z: sira });
+      cizimler.push({ k, yer: { tur: 'sutun', no, sira }, x: sutunX(no), y: sutunUstu + konum[sira], z: sira, ortu: sira < s.length - 1 ? aralik.acik : 0 });
     });
   });
 
@@ -556,7 +557,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
                   onPointerCancel={() => setSurukleme(null)}
                 >
                   {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir */}
-                  <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={c.k} genislik={kartEn} cevir govdeUstu={aralik.acik} />
+                  <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={c.k} genislik={kartEn} cevir govdeUstu={c.ortu ?? 0} />
                 </div>
               );
             })}

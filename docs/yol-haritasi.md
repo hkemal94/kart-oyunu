@@ -12,6 +12,14 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/spider-son-kart`; Kemal: en alttaki kart da üstü kapanmış gibi sıkışık): **sütunun en
+  alttaki kartı tam boy.** Spider'da ve klasik solitaire'de her sütunun en alttaki (açık, son) kartının gövdesi artık
+  şeridin altına itilmez; 9 ve 10'daki simgeler kartın bütün boyuna yayılır. Üstü örtülen kartlar eskisi gibi yalnız
+  köşeyi gösterir; aralık hesabı (uzun sütunun sıkışması) değişmedi. Klasik solitaire'de temel yığınların ve açılan
+  kartların üstteki kartı da tam boy. Kart açılma hareketi, arka yüzler ve oyun sonu ödül akışı değişmedi. Denendi:
+  `npm test` ve `npm run build` temiz; bot tarayıcıda 390 × 844'te Klasik resimli önle Spider (10 sütun, iki uzun sütun)
+  ve klasik solitaire, önce ve sonra (`docs/ekran-goruntuleri/spider-son-kart-*.png`, `klondike-son-kart-*.png`).
+  Gerçek telefonda denenmedi.
 - 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-kennard`; Kemal: Kennard'lı yüzler de beğenilmedi, dört tarz kararı):
   **kartın önünde dört tarz.** Özelleştirme → Kartın önü: **İri ve sade** (varsayılan; köşede kocaman değer ve simge,
   ortada tek büyük simge, J, Q, K'de de resim yok), **Klasik resimli** (J, Q, K'de Kennard CC0 resimleri), **Düz çizim**
