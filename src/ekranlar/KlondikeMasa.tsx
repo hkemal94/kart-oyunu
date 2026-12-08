@@ -547,7 +547,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
                   onPointerCancel={() => setSurukleme(null)}
                 >
                   {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir */}
-                  <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={c.k} genislik={kartEn} cevir />
+                  <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={c.k} genislik={kartEn} cevir govdeUstu={aralik.acik} />
                 </div>
               );
             })}

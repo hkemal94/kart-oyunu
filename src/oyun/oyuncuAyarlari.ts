@@ -1,17 +1,18 @@
 // Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): ses, mahalle sesi, titreşim, sol el
-// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste, masa rengi, masa dokusu, kartın önü, kazanma hareketi. Telefonun tarayıcısında saklanır.
-// Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya yalnız Sürek desenlerinin listesini içe alır.
+// düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste (kartın arkası), masa rengi, masa dokusu, kartın önü, kazanma hareketi. Telefonun tarayıcısında saklanır.
+// Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya yalnız renk geçişli arkaların listesini içe alır.
 
-import { gecerliRenk, surekDesenMi, surekRenkMi, VARSAYILAN_DESEN, VARSAYILAN_RENK, type SurekDesen, type SurekRenk } from './surekDesenleri.ts';
+import { GECIS_IDLERI, type GecisId } from './kartArkalari.ts';
 
 export type Dil = 'tr' | 'en';
 export const DILLER: Dil[] = ['tr', 'en'];
-// Desteler (belge 4): Sürek Kulübü destesi ücretsiz ve varsayılan (Kemal, 14 Kasım), sade deste
-// ücretsiz. Sürek destesinin şimdilik yalnız arka yüzü var (24 Kasım); ön yüzü sade deste gibi.
+// Desteler, yani kartın arkası (belge 4): renk geçişli arkalar ve sade deste, hepsi ücretsiz ve açık. Sürek Kulübü
+// destesi oyundan kalktı (Kemal, 8 Aralık 2026: "çok karışık"); kayıtta "surek" kalmış telefon açılışta varsayılana
+// döner. Varsayılan ilk renk geçişli arka (lacivert; öneri, Kemal'e soru).
 // Kulüp etkinliğiyle açılan kart arkaları (Kemal, 1 Aralık 2026) "etkinlik-{no}" diye saklanır; hangisinin
-// açık olduğu etkinlik kaydında (src/oyun/etkinlik.ts). Açılmamış arka seçiliyse açılışta Sürek'e döner (Uygulama).
-export type Deste = 'surek' | 'sade' | `etkinlik-${number}`;
-export const DESTELER: Deste[] = ['surek', 'sade'];
+// açık olduğu etkinlik kaydında (src/oyun/etkinlik.ts). Açılmamış arka seçiliyse açılışta varsayılana döner (Uygulama).
+export type Deste = GecisId | 'sade' | `etkinlik-${number}`;
+export const DESTELER: Deste[] = [...GECIS_IDLERI, 'sade'];
 export const etkinlikArkasi = (no: number): Deste => `etkinlik-${no}`;
 // Arka bir etkinlik arkasıysa etkinliğin numarası, değilse null
 export function etkinlikNo(d: string): number | null {
@@ -64,7 +65,7 @@ export const KAZANMA_HAREKETLERI: KazanmaHareketi[] = ['yelpaze', 'akis', 'damga
 export const kazanmaMi = (d: unknown): d is KazanmaHareketi =>
   typeof d === 'string' && KAZANMA_HAREKETLERI.includes(d as KazanmaHareketi);
 // Sürek destesi gelmeden önce saklanan "sade" bir seçim değildi (tek seçenekti). Bu sürüm
-// işaretiyle saklanmamış kayıtta deste varsayılana (Sürek) döner.
+// işaretiyle saklanmamış kayıtta deste varsayılana döner.
 const DESTE_SURUMU = 2;
 
 export interface OyuncuAyarlari {
@@ -76,13 +77,11 @@ export interface OyuncuAyarlari {
   puaniGoster: boolean; // masanın bilgi satırında puan ve aşama
   koyulastir: boolean; // o an oynanamayan açık kartlar bir iki ton koyu (Kemal, 15 Kasım); Spider 26 Kasım'dan beri farklı: yalnız sırası bozulan dizinin altındakiler
   dil: Dil | null; // null: henüz seçilmedi, telefonun diline göre açılır
-  deste: Deste; // kart arka yüzü bu desteden (ön yüzler şimdilik iki destede de sade)
+  deste: Deste; // kartın arka yüzü (ön yüz ayrı seçilir: on)
   masa: MasaRengi; // masanın rengi (5 Aralık)
   on: KartOnu; // kartın ön yüzü (5 Aralık)
   doku: MasaDokusu; // masanın dokusu (5 Aralık)
   kazanma: KazanmaHareketi; // el kazanılınca oynayan hareket (5 Aralık)
-  surekDesen: SurekDesen; // Sürek destesinin arka deseni (5 Aralık; Kemal'in 24 Kasım seçimi)
-  surekRenk: SurekRenk; // Sürek destesinin rengi; 2. set aynı desenin eş rengi
   tema: Tema; // menü ekranlarının teması (8 Aralık 2026); masa etkilenmez
 }
 
@@ -97,13 +96,11 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   puaniGoster: true,
   koyulastir: true,
   dil: null,
-  deste: 'surek',
+  deste: GECIS_IDLERI[0],
   masa: 'lacivert',
   on: 'sade',
   doku: 'cuha',
   kazanma: 'yelpaze',
-  surekDesen: VARSAYILAN_DESEN,
-  surekRenk: VARSAYILAN_RENK,
   tema: 'sistem',
 };
 
@@ -137,18 +134,11 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
       on: kartOnuMu(v.on) ? v.on : VARSAYILAN_AYARLAR.on,
       doku: dokuMu(v.doku) && (v.doku !== 'duz' || v.dokuSurumu === DOKU_SURUMU) ? v.doku : VARSAYILAN_AYARLAR.doku,
       kazanma: kazanmaMi(v.kazanma) ? v.kazanma : VARSAYILAN_AYARLAR.kazanma,
-      ...surekOku(v.surekDesen, v.surekRenk),
       tema: temaMi(v.tema) ? v.tema : VARSAYILAN_AYARLAR.tema,
     };
   } catch {
     return { ...VARSAYILAN_AYARLAR };
   }
-}
-
-// Sürek deseni ve rengi: bilinmeyen desen varsayılana, o desende olmayan renk desenin ilk rengine döner
-function surekOku(d: unknown, r: unknown): { surekDesen: SurekDesen; surekRenk: SurekRenk } {
-  const desen = surekDesenMi(d) ? d : VARSAYILAN_DESEN;
-  return { surekDesen: desen, surekRenk: gecerliRenk(desen, surekRenkMi(r) ? r : VARSAYILAN_RENK) };
 }
 
 export function ayarlariYaz(depo: Depo, a: OyuncuAyarlari): void {

@@ -1,28 +1,21 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { HAREKET } from './hareket';
 import { m, type MetinAnahtari } from '../metinler';
-import { etkinlikNo, type Deste, type KartOnu } from '../oyun/oyuncuAyarlari';
+import { etkinlikNo, VARSAYILAN_AYARLAR, type Deste, type KartOnu } from '../oyun/oyuncuAyarlari';
 import { EtkinlikArkasi } from './etkinlikArkalari';
-import { KIRMIZI_TAKIMLAR, TAKIM_SIMGESI, kartSeti, type Kart } from './kart';
-import { surekArkaAdresi } from './surekArkalari';
-import { ikinciRenk, VARSAYILAN_DESEN, VARSAYILAN_RENK, type SurekDesen, type SurekRenk } from '../oyun/surekDesenleri';
+import { KIRMIZI_TAKIMLAR, kartSeti, type Kart, type Takim } from './kart';
+import { gecisArkasi } from '../oyun/kartArkalari';
+import { arkaAdresi } from './arkaCizimi';
+import { resimliMi, simgeDizilimi, TAKIM_YOLU } from './kartOnu';
 
-// Kod ile çizilen yer tutucu kart (yol haritası, 1. paket; belge 4.2 sade deste).
-// Köşede büyük değer ve takım simgesi; kırmızı ve siyah. Sade destenin arka yüzü düz renk.
-// Sürek Kulübü destesinin arka yüzü görsel (yol haritası 14; Kemal, 24 Kasım: "iki desteyi
-// otomatik ata, farklı renklerde aynı desende olsun"): 1. set lacivert-kiremit, 2. set
-// ege-kırmızı. Ön yüz şimdilik iki destede de sade. Görseller gelince yalnız bu dosya değişir.
-
-// Sürek destesinin deseni ve rengi (5 Aralık; Özelleştirme → Kartın arkası): 1. set seçilen renk, 2. set aynı
-// desenin eş rengi (src/oyun/surekDesenleri.ts → ikinciRenk). Açılışta ve seçim değişince ayarlanır.
-let surek: { desen: SurekDesen; renk: SurekRenk } = { desen: VARSAYILAN_DESEN, renk: VARSAYILAN_RENK };
-export function surekSec(desen: SurekDesen, renk: SurekRenk): void {
-  surek = { desen, renk };
-}
+// Kod ile çizilen kart (yol haritası, 1. paket; belge 4.2). Ön yüz (8 Aralık 2026, Kemal: "iç yüzler çok zayıf"):
+// köşede kalın değer ve dolgun takım simgesi; gövdede sayı kartlarında klasik simge dizilimi, asta tek büyük simge,
+// J, Q, K'de takım renginde dolu pano ve iri harf (ad, kişi, logo yok). Arka yüz (8 Aralık 2026, Kemal: Sürek
+// destesi kalktı): renk geçişli, kodla çizilen arkalar (src/oyun/kartArkalari.ts) ya da sade deste (düz kiremit).
 
 // Seçili deste: açılışta Uygulama ayarlardan belirler; ayarlardan değişince desteSec çağrılır ve
 // ekran yeniden çizilir (dil gibi; src/metinler).
-let deste: Deste = 'surek';
+let deste: Deste = VARSAYILAN_AYARLAR.deste;
 export function desteSec(yeni: Deste): void {
   deste = yeni;
 }
@@ -52,8 +45,10 @@ interface Ozellik {
   sinif?: string;
   arka?: Deste; // verilirse arka yüz seçili desteden değil bundan (Özelleştirme önizlemesi)
   on?: KartOnu; // verilirse ön yüz seçili çeşitten değil bundan (Özelleştirme önizlemesi)
-  surekSecimi?: { desen: SurekDesen; renk: SurekRenk }; // verilirse Sürek arkası bundan (Özelleştirme önizlemesi)
   cevir?: boolean; // masada: kapalıyken açılan kart kendi ekseninde döner (aşağıda)
+  // Masada üst üste binen açık kartların görünen şeridi (piksel). Verilirse gövdedeki simgeler bu şeridin altından
+  // başlar; üstteki kart yalnız köşeyi gösterir, yarım simge görünmez (Spider'da şerit klasikten geniş).
+  govdeUstu?: number;
 }
 
 // Kart açılışı (Kemal, 5 Aralık: "pat diye açılıyor, makul bir kart açılışı olsun"): masada kapalı kart
@@ -82,7 +77,96 @@ function useCevirme(acik: boolean, cevir: boolean): Evre {
   return evre;
 }
 
-export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif: ekSinif, arka, on: onSecim, surekSecimi, cevir = false }: Ozellik) {
+// Takım simgesi: 100 × 100 kutudaki çizim, (x, y) ortalı, boy kadar; hep dik (src/kart/kartOnu.ts)
+function Simge({ takim, x, y, boy }: { takim: Takim; x: number; y: number; boy: number }) {
+  const o = boy / 100;
+  return <path d={TAKIM_YOLU[takim]} transform={`translate(${x - boy / 2} ${y - boy / 2}) scale(${o})`} />;
+}
+
+// Sayı kartında simge boyu: en büyük boy, ama hiçbir iki simge birbirine değmez (aralarında boyun en az %22'si
+// boşluk). Değerse maçanın ve sineğin sapı komşu simgeye karışır (8 Aralık ön eleme).
+function simgeBoyu(yerler: { x: number; y: number }[], enCok: number, govdeBoy: number, sutunArasi: number): number {
+  let b = Math.min(enCok, govdeBoy);
+  for (let i = 0; i < 40; i++) {
+    const sigar = yerler.every((p, j) =>
+      yerler.every((q, k) => {
+        if (k <= j) return true;
+        const dx = Math.abs(p.x - q.x) * sutunArasi;
+        const dy = Math.abs(p.y - q.y) * (govdeBoy - b);
+        return dx >= b * 1.22 || dy >= b * 1.22;
+      }),
+    );
+    if (sigar) break;
+    b *= 0.96;
+  }
+  return b;
+}
+
+// Kartın gövdesi (köşenin altı): sayı kartında klasik dizilim, asta tek büyük simge, resimli kartta dolu pano.
+// Çok küçük kartta (Özelleştirme'deki minik masa) yalnız tek simge.
+function Govde({ takim, deger, harf, en, boy, ust }: { takim: Takim; deger: number; harf: string; en: number; boy: number; ust: number }) {
+  const alt = boy - en * 0.07;
+  const govdeBoy = Math.max(1, alt - ust);
+  const ortaX = en / 2;
+  let ic: ReactNode;
+  if (en < 30) {
+    const b = Math.min(en * 0.6, govdeBoy * 0.85);
+    ic = <Simge takim={takim} x={ortaX} y={ust + govdeBoy / 2} boy={b} />;
+  } else if (deger === 1) {
+    const b = Math.min(en * 0.5, govdeBoy * 0.75);
+    ic = <Simge takim={takim} x={ortaX} y={ust + govdeBoy / 2} boy={b} />;
+  } else if (resimliMi(deger)) {
+    // Resimli kart: takım renginde dolu pano, içinde ince kâğıt çizgisi, iri harf, iki küçük simge
+    const px = en * 0.12;
+    const pw = en - 2 * px;
+    const pay = en * 0.045;
+    const sb = en * 0.12;
+    // Alçak panoda (Spider'ın kısa gövdesi) küçük simgeler harfe değmesin diye çizilmez, harf büyür
+    const kucukSimge = govdeBoy >= en * 0.62;
+    const harfBoy = Math.min(pw * 0.7, govdeBoy * (kucukSimge ? 0.54 : 0.78));
+    ic = (
+      <>
+        <rect x={px} y={ust} width={pw} height={govdeBoy} rx={en * 0.06} />
+        <rect
+          x={px + pay}
+          y={ust + pay}
+          width={pw - 2 * pay}
+          height={govdeBoy - 2 * pay}
+          rx={en * 0.035}
+          fill="none"
+          className="pano-cizgi"
+          strokeWidth={Math.max(0.8, en * 0.018)}
+        />
+        <g className="pano-ic">
+          {kucukSimge && (
+            <>
+              <Simge takim={takim} x={px + pay + sb * 0.75} y={ust + pay + sb * 0.75} boy={sb} />
+              <Simge takim={takim} x={px + pw - pay - sb * 0.75} y={alt - pay - sb * 0.75} boy={sb} />
+            </>
+          )}
+          <text x={ortaX} y={ust + govdeBoy / 2} fontSize={harfBoy} textAnchor="middle" dominantBaseline="central" className="pano-harf">
+            {harf}
+          </text>
+        </g>
+      </>
+    );
+  } else {
+    const yerler = simgeDizilimi(deger);
+    const sol = en * 0.27;
+    const sag = en * 0.73;
+    const b = simgeBoyu(yerler, en * (deger >= 9 ? 0.21 : 0.25), govdeBoy, sag - sol);
+    ic = yerler.map((y, i) => (
+      <Simge key={i} takim={takim} x={sol + y.x * (sag - sol)} y={ust + b / 2 + y.y * (govdeBoy - b)} boy={b} />
+    ));
+  }
+  return (
+    <svg className="govde" width={en} height={boy} viewBox={`0 0 ${en} ${boy}`} aria-hidden="true">
+      {ic}
+    </svg>
+  );
+}
+
+export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, sinif: ekSinif, arka, on: onSecim, cevir = false, govdeUstu = 0 }: Ozellik) {
   const evre = useCevirme(kart.acik, cevir);
   const kutu: CSSProperties = {
     width: genislik,
@@ -93,17 +177,18 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
   } as CSSProperties;
   const sinif = evre === 'yok' ? ekSinif : `${ekSinif ?? ''} cevir-${evre}`;
   if (!kart.acik || evre === 'arka') {
+    const secili = arka ?? deste;
     // Kulüp etkinliğiyle açılan arka (1 Aralık 2026): görseli gelene kadar kodla çizilen yer tutucu
-    const etkinlik = etkinlikNo(arka ?? deste);
+    const etkinlik = etkinlikNo(secili);
     if (etkinlik !== null) return <EtkinlikArkasi no={etkinlik} sinif={sinif} stil={kutu} />;
-    if ((arka ?? deste) === 'surek') {
+    // Renk geçişli arka; Spider'ın 2. setinde geçiş ters döner
+    const gecis = gecisArkasi(secili);
+    if (gecis) {
       const set = kartSeti(kart.id);
-      const sk = surekSecimi ?? surek;
-      const adres = surekArkaAdresi(sk.desen, set === 1 ? sk.renk : ikinciRenk(sk.desen, sk.renk));
       return (
         <div
-          className={`kart arka surek set-${set} ${sinif ?? ''}`}
-          style={{ ...kutu, backgroundImage: `url(${adres})` }}
+          className={`kart arka gecis set-${set} ${sinif ?? ''}`}
+          style={{ ...kutu, backgroundImage: arkaAdresi(gecis, set === 2) }}
           aria-label={m('kart.kapali')}
         />
       );
@@ -111,11 +196,13 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
     return <div className={`kart arka ${sinif ?? ''}`} style={kutu} aria-label={m('kart.kapali')} />;
   }
   const kirmizi = KIRMIZI_TAKIMLAR.includes(kart.takim);
-  const simge = TAKIM_SIMGESI[kart.takim];
   const deger = degerYazisi(kart.deger);
   const cesit = onSecim ?? onYuz;
   const iri = iriKoseMi(cesit);
   const kose = genislik * KOSE_ORANI[iri ? 'iri' : 'sade'][deger.length > 1 ? 0 : 1];
+  const ustPay = genislik * 0.04;
+  const kenarPay = genislik * 0.06;
+  const simgeBoy = kose * 0.78;
   const renk = dortRenkMi(cesit) ? `dort-renk takim-${kart.takim}` : kirmizi ? 'kirmizi' : 'siyah';
   return (
     <div
@@ -123,14 +210,12 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
       style={kutu}
       aria-label={`${deger} ${m(`kart.takim.${kart.takim}` as MetinAnahtari)}`}
     >
-      <div className="kose" style={{ fontSize: kose, padding: `${genislik * 0.04}px ${genislik * 0.06}px` }}>
+      <Govde takim={kart.takim} deger={kart.deger} harf={deger} en={genislik} boy={yukseklik} ust={Math.max(ustPay + kose + genislik * 0.16, Math.min(govdeUstu + genislik * 0.03, yukseklik * 0.6))} />
+      <div className="kose" style={{ fontSize: kose, padding: `${ustPay}px ${kenarPay}px`, gap: kose * 0.06 }}>
         <span className="kose-deger">{deger}</span>
-        <span className="kose-simge" style={{ fontSize: kose * 0.85 }}>
-          {simge}
-        </span>
-      </div>
-      <div className="orta-simge" style={{ fontSize: genislik * (iri ? 0.52 : 0.62) }}>
-        {simge}
+        <svg className="kose-simge" width={simgeBoy} height={simgeBoy} viewBox="0 0 100 100" aria-hidden="true">
+          <path d={TAKIM_YOLU[kart.takim]} />
+        </svg>
       </div>
     </div>
   );

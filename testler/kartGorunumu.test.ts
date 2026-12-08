@@ -1,0 +1,51 @@
+// Kartın ön yüzü ve renk geçişli arkaların testleri (8 Aralık 2026, Kemal'in telefon turu notları 6 ve 7).
+// Çalıştırma: npm test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { resimliMi, simgeDizilimi, TAKIM_YOLU } from '../src/kart/kartOnu.ts';
+import { GECIS_ARKALARI, GECIS_IDLERI, gecisArkasiMi } from '../src/oyun/kartArkalari.ts';
+import { arkaSvg } from '../src/kart/arkaCizimi.ts';
+import { DESTELER } from '../src/oyun/oyuncuAyarlari.ts';
+import tr from '../src/metinler/tr.json' with { type: 'json' };
+import en from '../src/metinler/en.json' with { type: 'json' };
+
+test('sayı kartında değer kadar simge, hepsi gövdenin içinde ve dik', () => {
+  for (let d = 2; d <= 10; d++) {
+    const l = simgeDizilimi(d);
+    assert.equal(l.length, d, `${d}`);
+    for (const y of l) {
+      assert.ok(y.x >= 0 && y.x <= 1 && y.y >= 0 && y.y <= 1, `${d}`);
+    }
+    // Aynı yere iki simge konmaz
+    assert.equal(new Set(l.map((y) => `${y.x}/${y.y}`)).size, d);
+  }
+  assert.deepEqual(simgeDizilimi(1), []);
+  assert.deepEqual([10, 11, 12, 13, 1].map(resimliMi), [false, true, true, true, false]);
+});
+
+test('dört takımın da çizimi var', () => {
+  for (const t of ['maca', 'kupa', 'karo', 'sinek'] as const) assert.match(TAKIM_YOLU[t], /^M[0-9.\s\-A-Za-z]+Z$/);
+});
+
+test('renk geçişli arkalar: 5–8 arka, sade deste de kalır, hepsinin iki dilde adı var', () => {
+  assert.ok(GECIS_ARKALARI.length >= 5 && GECIS_ARKALARI.length <= 8);
+  assert.deepEqual(DESTELER, [...GECIS_IDLERI, 'sade']);
+  assert.ok(!(DESTELER as string[]).includes('surek'));
+  for (const d of DESTELER) {
+    assert.ok(`ayar.deste.${d}` in tr, `tr ${d}`);
+    assert.ok(`ayar.deste.${d}` in en, `en ${d}`);
+  }
+  assert.ok(gecisArkasiMi('gecis-bal'));
+  assert.ok(!gecisArkasiMi('surek'));
+});
+
+test('arka çizimi: yazı ve resim yok, renkler geçerli, iki setin geçişi ters', () => {
+  for (const a of GECIS_ARKALARI) {
+    for (const r of [...a.renkler, a.cizgi]) assert.match(r, /^#[0-9a-f]{6}$/);
+    const s1 = arkaSvg(a);
+    const s2 = arkaSvg(a, true);
+    assert.ok(!/<text|<image|href=/.test(s1), a.id);
+    assert.notEqual(s1, s2);
+    assert.ok(s1.includes(a.renkler[0]) && s1.includes(a.renkler[1]));
+  }
+});

@@ -16,7 +16,6 @@ import {
 import { acilanKareler, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinlik';
 import { tarihtenBugun } from '../oyun/gunluk';
 import { MASA_DOKU_GORSELI } from './masaDokulari';
-import { desenRenkleri, gecerliRenk, ikinciRenk, SUREK_DESENLERI, type SurekDesen, type SurekRenk } from '../oyun/surekDesenleri';
 import { KazanmaGosterisi } from './KazanmaHareketi';
 
 // Özelleştirme (Kemal, 1 Aralık 2026; referans karşılaştırması soru 10): masadan, Ben'den ve
@@ -71,7 +70,7 @@ function Onizleme({ tur, s, ayarlar }: { tur: OzelTur; s: OzelSecenek; ayarlar: 
         <KartYuzu kart={on('sinek', 10)} genislik={44} on={s.id as KartOnu} />
       </span>
     );
-  // Kartın arkası: iki setin arka yüzü yan yana (Sürek destesinde iki renk; sade destede aynı)
+  // Kartın arkası: iki setin arka yüzü yan yana (renk geçişli arkada 2. setin geçişi ters; sade destede aynı)
   return (
     <span className="ozel-ikili" aria-hidden="true">
       <KartYuzu kart={{ id: '0-maca-1', takim: 'maca', deger: 1, acik: false }} genislik={44} arka={s.id as Deste} />
@@ -81,53 +80,6 @@ function Onizleme({ tur, s, ayarlar }: { tur: OzelTur; s: OzelSecenek; ayarlar: 
 }
 
 const DESTE_SAYISI = DESTELER.length;
-
-// Sürek destesinin deseni ve rengi (5 Aralık; Kemal'in 24 Kasım'da Canva masasında seçtikleri). Hepsi açık.
-// Desen ızgarasında her desen seçili renkte; renk ızgarasında seçili desen her renkte. Altında Spider'ın
-// ikinci setinin rengi yazar (aynı desen, eş renk).
-function SurekSecimi({ ayarlar, degistir }: { ayarlar: OyuncuAyarlari; degistir: (y: Partial<OyuncuAyarlari>) => void }) {
-  const kart = (desen: SurekDesen, renk: SurekRenk) => (
-    <KartYuzu kart={{ id: '0-maca-1', takim: 'maca', deger: 1, acik: false }} genislik={36} arka="surek" surekSecimi={{ desen, renk }} />
-  );
-  const isaret = (
-    <svg className="ozel-isaret" viewBox="0 0 16 16" aria-hidden="true">
-      <circle cx="8" cy="8" r="7.5" />
-      <path d="M4.8 8.2 7 10.4l4.2-4.6" />
-    </svg>
-  );
-  const { surekDesen: desen, surekRenk: renk } = ayarlar;
-  return (
-    <>
-      <h2 className="ozel-bolum">{m('ozel.arka.desen')}</h2>
-      <div className="ozel-izgara surek-izgara">
-        {SUREK_DESENLERI.map((d) => (
-          <button
-            key={d}
-            className={`ozel-secenek ${d === desen ? 'secili' : ''}`}
-            aria-pressed={d === desen}
-            onClick={() => degistir({ surekDesen: d, surekRenk: gecerliRenk(d, renk) })}
-          >
-            {kart(d, gecerliRenk(d, renk))}
-            <span className="ozel-ad">{d.toUpperCase()}</span>
-            <small className="ozel-betim">{m(`ozel.desen.${d}` as MetinAnahtari)}</small>
-            {d === desen && isaret}
-          </button>
-        ))}
-      </div>
-      <h2 className="ozel-bolum">{m('ozel.arka.renk')}</h2>
-      <div className="ozel-izgara surek-izgara">
-        {desenRenkleri(desen).map((r) => (
-          <button key={r} className={`ozel-secenek ${r === renk ? 'secili' : ''}`} aria-pressed={r === renk} onClick={() => degistir({ surekRenk: r })}>
-            {kart(desen, r)}
-            <small className="ozel-betim">{m(`ozel.renk.${r}` as MetinAnahtari)}</small>
-            {r === renk && isaret}
-          </button>
-        ))}
-      </div>
-      <p className="ozel-not">{m('ozel.arka.ikinciSet', m(`ozel.renk.${ikinciRenk(desen, renk)}` as MetinAnahtari))}</p>
-    </>
-  );
-}
 
 export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
   const [sekme, setSekme] = useState<OzelSekme>('arka');
@@ -152,10 +104,10 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
     return tur === 'arka' ? m('ozel.etkinlikle') : m('ozel.etkinlikNo', k.no);
   };
 
-  const izgara = (tur: OzelTur, liste = secenekler(tur, kilit)) => {
+  const izgara = (tur: OzelTur, liste = secenekler(tur, kilit), ekSinif = '') => {
     const secili = seciliId(tur, ayarlar.deste, ayarlar.masa, ayarlar.on, ayarlar.doku, ayarlar.kazanma);
     return (
-      <div className={`ozel-izgara ${liste.length > 4 ? 'cok' : ''}`} role="tabpanel">
+      <div className={`ozel-izgara ${liste.length > 4 ? 'cok' : ''} ${ekSinif}`} role="tabpanel">
         {liste.map((s) => {
           const kilitli = !acikMi(s);
           const seciliMi = s.id === secili;
@@ -213,8 +165,8 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
         {sekme === 'arka' ? (
           <>
             <h2 className="ozel-bolum">{m('ozel.arka.deste')}</h2>
-            {izgara('arka', arkalar.slice(0, DESTE_SAYISI))}
-            {ayarlar.deste === 'surek' && <SurekSecimi ayarlar={ayarlar} degistir={degistir} />}
+            {/* Sekiz arka dört sütunda iki tam sıra (boş hücre kalmaz) */}
+            {izgara('arka', arkalar.slice(0, DESTE_SAYISI), 'desteler')}
             <h2 className="ozel-bolum">{m('ozel.arka.etkinlikler')}</h2>
             {izgara('arka', arkalar.slice(DESTE_SAYISI))}
           </>

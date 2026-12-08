@@ -7,6 +7,7 @@
   --masa: var(--lacivert); /* masa rengi: oyuncu seçer (Ayarlar, Özelleştirme → Masa; 5 Aralık) */
   --masa-doku: none; /* masa dokusu: kodla çizilen yüzey (Özelleştirme → Masa → Doku; src/ekranlar/masaDokulari.ts) */
   --krem: #f3efe8;
+  --kagit: #faf8f5; /* kartın ön yüzü (marka kitinin kâğıdı; kremden açık, simgeler daha net; 8 Aralık 2026) */
   --kiremit: #f26b6f;
   --kart-kirmizi: #b8383d;
   --kart-siyah: #1b1b1f;
@@ -32,7 +33,7 @@ button:disabled { cursor: default; }
 
 /* Kart */
 .kart { position: relative; flex: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); overflow: hidden; }
-.kart.yuz { background: var(--krem); border: 1px solid rgba(14, 28, 79, 0.25); }
+.kart.yuz { background: var(--kagit); border: 1px solid rgba(14, 28, 79, 0.4); }
 .kart.kirmizi { color: var(--kart-kirmizi); }
 .kart.siyah { color: var(--kart-siyah); }
 /* Dört renkli ön yüz (5 Aralık; Özelleştirme → Kartın önü): maça siyah, kupa kırmızı, karo mavi, sinek yeşil.
@@ -43,10 +44,15 @@ button:disabled { cursor: default; }
 .kart.dort-renk.takim-karo { color: var(--kart-mavi); }
 .kart.dort-renk.takim-sinek { color: var(--kart-yesil); }
 .kart.arka { background: var(--kiremit); border: 2px solid var(--krem); }
-/* Sürek Kulübü destesinin arka yüzü (görsel KartYuzu.tsx'ten gelir); ince krem kenar üst üste binen kartları ayırır */
-.kart.arka.surek { background-color: var(--lacivert); background-size: cover; background-position: center; border: 1px solid var(--krem); }
-.kose { position: absolute; top: 0; left: 0; display: flex; align-items: baseline; gap: 1px; font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
-.orta-simge { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; line-height: 1; }
+/* Renk geçişli arka (8 Aralık 2026; çizim src/kart/arkaCizimi.ts); ince krem kenar üst üste binen kartları ayırır */
+.kart.arka.gecis { background-color: var(--lacivert); background-size: 100% 100%; border: 1px solid var(--krem); }
+/* Ön yüz (8 Aralık 2026, Kemal: "iç yüzler çok zayıf"): kalın köşe, dolgun çizilmiş simgeler; gövde SVG */
+.kose { position: absolute; top: 0; left: 0; display: flex; align-items: center; font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+.kose-simge, .govde { fill: currentColor; display: block; }
+.govde { position: absolute; inset: 0; }
+.govde .pano-cizgi { stroke: var(--kagit); stroke-opacity: 0.75; }
+.govde .pano-ic { fill: var(--kagit); }
+.govde .pano-harf { font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; }
 
 /* Açılış */
 .acilis { height: 100%; display: flex; flex-direction: column; justify-content: center; color: var(--krem); padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }
@@ -555,6 +561,12 @@ button:disabled { cursor: default; }
 .ozel-izgara.cok { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ozel-izgara.cok .ozel-secenek { min-width: 0; padding-inline: 4px; }
 .ozel-izgara.cok .ozel-ikili { zoom: 0.82; }
+/* Kartın arkası → Deste: sekiz arka, dört sütun (8 Aralık 2026) */
+.ozel-izgara.cok.desteler { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ozel-izgara.desteler .ozel-secenek { gap: 4px; padding: 8px 3px 7px; border-radius: 12px; }
+.ozel-izgara.desteler .ozel-ikili { zoom: 0.66; }
+.ozel-izgara.desteler .ozel-ad { font-size: 10px; line-height: 1.25; text-align: center; }
+.ozel-izgara.desteler .ozel-isaret { right: 3px; top: 3px; width: 15px; height: 15px; }
 .mucadeleler .etkinlik-kart .etkinlik-kart-bilgi span { white-space: nowrap; }
 .mucadeleler .etkinlik-kart .ana-kart-ad { white-space: nowrap; }
 
@@ -608,13 +620,6 @@ button:disabled { cursor: default; }
 .ozel-hareket .kazanma { top: 4px; }
 .ozel-hareket-yok { width: 22px; height: 31px; border-radius: 3px; border: 1px dashed rgba(243, 239, 232, 0.5); }
 
-/* Sürek destesinin deseni ve rengi (5 Aralık): beş sütunlu sıkı ızgara, küçük kart, altında kod ve betim */
-.ozel-izgara.surek-izgara { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.surek-izgara .ozel-secenek { min-width: 0; gap: 3px; padding: 7px 2px 6px; border-radius: 10px; }
-.surek-izgara .ozel-ad { font-size: 11px; line-height: 1; }
-.ozel-betim { font-size: 9px; line-height: 1.15; text-align: center; opacity: 0.8; overflow-wrap: anywhere; }
-.surek-izgara .ozel-isaret { right: 3px; top: 3px; width: 15px; height: 15px; }
-.ozel-not { margin: -4px 0 0; font-size: 11px; opacity: 0.7; }
 
 /* Telefon turu (Kemal, 8 Aralık 2026). Açılış: yazı her iki yönde ortada; alt satır (şirket, sürüm) ekranın
    dibinde ayrı durur, ortadaki grup ekranın tam ortasına oturur. Hafif ışık, adın altında kısa kiremit çizgi. */

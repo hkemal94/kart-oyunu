@@ -21,7 +21,7 @@ test('etkinliği biten arka açılır ve seçilir; açılmamış arka seçili ka
   assert.equal(secilirMi('arka', 'etkinlik-2'), false);
   assert.equal(secilirMi('arka', 'etkinlik-2', [2]), true);
   assert.equal(secenekler('arka', [2]).find((s) => s.id === 'etkinlik-2')?.kilit, null);
-  assert.equal(gecerliDeste('etkinlik-2', []), 'surek');
+  assert.equal(gecerliDeste('etkinlik-2', []), 'gecis-lacivert');
   assert.equal(gecerliDeste('etkinlik-2', [2]), 'etkinlik-2');
   assert.equal(gecerliDeste('sade', []), 'sade');
 });
@@ -29,7 +29,8 @@ test('etkinliği biten arka açılır ve seçilir; açılmamış arka seçili ka
 test('seçili seçenek: arka yüz destedir; kilitli ya da olmayan seçilmez', () => {
   assert.equal(seciliId('arka', 'sade'), 'sade');
   assert.equal(seciliId('masa', 'surek'), 'lacivert');
-  assert.equal(secilirMi('arka', 'surek'), true);
+  assert.equal(secilirMi('arka', 'gecis-lacivert'), true);
+  assert.equal(secilirMi('arka', 'surek'), false); // Sürek destesi kalktı (8 Aralık 2026)
   assert.equal(secilirMi('arka', 'yok'), false);
 });
 
