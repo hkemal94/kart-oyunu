@@ -12,6 +12,15 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/titresim-dagitma`; Kemal'in titreşim kararı, Ajan Kolu iletti): **dağıtma ve kazanma
+  titreşimi.** (1) Kart dağıtılırken her kart masaya düştüğü an çok hafif bir tık (7 ms): Spider'ın açılışında 54,
+  "Dağıt"ta 10, klasiğin açılışında 28 tık. (2) El kazanılınca belirgin ama abartısız kutlama (üç vuruş, sonuncusu biraz
+  uzun; eskisinden biraz daha belirgin). İkisi Kemal onaylı; Ayarlar → Titreşim'e bağlı, varsayılan açık; Animasyonları
+  azalt açıkken de çalışır. Kart taşıma ve dizi / temel tamamlama titreşimleri olduğu gibi duruyor (DENEME; Kemal'e
+  soru). Kart dağıtma hareketi, açılış ve oyun sonu ödül akışı aynı. Denendi: `npm test` ve `npm run build` temiz; bot
+  tarayıcıda sahte titreşimle Spider ve klasikte tık sayısı ve kazanma kutlaması; kart hareketleri ana dalla birebir aynı
+  (süre, gecikme, sıra; animasyonları azalt açık ve kapalı). Gerçek telefonda denenmedi. Web'de iPhone titreşimi
+  desteklemez; Android'de ve ileride telefon uygulamasında çalışır.
 - 8 Aralık 2026 (öneri, `ajans/cikis-hazirligi`; Kemal: çıkışa hazırlık, Ajan Kolu iletti): **Ayarlar, Hakkında, ses ve
   titreşim altyapısı, hukuki taslaklar.** (1) **Ayarlar** gruplu: Ses (Müzik, Efektler, Ses seviyesi; altında "Sesler
   yakında") · Titreşim (altında küçük "Web'de iPhone Safari titreşimi desteklemez") · Görünüm (Tema, **Yazı boyu**: Normal /
@@ -619,6 +628,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - 8 Aralık 2026 (`ajans/cikis-hazirligi`): altyapı hazır. Tek modül `src/ses/ses.ts` (müzik ve efekt kanalı, ortak
   seviye, titreşim); olaylar bağlı (kart taşıma, eşleşme, kazanma). Ses dosyası listeleri boş (DENEME); gerçek sesler
   gelince yalnız liste dolar, `docs/lisanslar.md`'ye ve Hakkında → Lisanslar'a girer.
+- 8 Aralık 2026 (`ajans/titresim-dagitma`): dağıtma tıkı ve kazanma kutlaması Kemal onaylı (belge 2, Ayarlar).
 
 ### 13. Paketler ekranı (yer tutucu)
 
