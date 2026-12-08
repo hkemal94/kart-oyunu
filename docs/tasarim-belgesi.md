@@ -34,6 +34,20 @@ En yeni üstte.
   varsayılan arkaya döner. Fiziksel Sürek Kulübü destesi (4.1) Kems'in ürünü olarak sürer; yalnız oyundan çıktı.
   Kulüp etkinliği ödülleri Sürek desenlerine bağlı değildi (kendi yer tutucu arkaları); ödül akışı değişmedi.
 
+- **8 Aralık (telefon turu notları, öneri `ajans/tur-notlari-ana-sayfa`; Kemal'in telefon turu):** (1) **Geri tuşu:**
+  telefonun geri tuşu ve geri kaydırma oyunun içinde bir önceki yere döner (2, "Geri tuşu"); eskiden oyundan çıkıyordu.
+  (2) **Açılış** yazısı yatayda ve dikeyde ortalı; şirket ve sürüm satırı ekranın dibinde ayrı durur. (3) **Ana ekran**
+  daha canlı: üstte açık zeminli iki kart (renkli üst şerit, renkli simge, gölge), ortada lacivert sahne (yelpaze, ad,
+  altında kısa kiremit çizgi, en iyi puan kutuda), gölgeli kiremit düğme; seçili sekmenin altında kiremit çizgi.
+  (4) **Koyu tema:** Ayarlar → Görünüm → Tema: Açık, Koyu, Sistem (varsayılan Sistem; telefonda hatırlanır). Menü
+  ekranları ve pencereler koyu olur; masa kendi renginde kalır. (5) **Günlük mücadele Ocak 2027 ile başlar:** takvim
+  Ocak 2027'den geriye gitmez; bugün 2027'den önceyse takvim Ocak 2027'yi "Yakında" diye gösterir (günler oynanmaz,
+  yıldız konmaz; ana ekrandaki kartta "Ocak 2027 · Yakında"). 2026'nın yıldızları okunmaz, kayıt bozulmaz. Deneme
+  anahtarı açıkken 2027'nin günleri oynanır (8.1). (6) **Varsayılan doku hafif Çuha** (Kemal: "haklısın"): en baştan
+  açık, kulüp etkinliği 1 kilidi kalktı; benekler eskisinden hafif. Seçim yapmamış oyuncuya uygulanır; ahşap, taş, keten
+  seçmiş oyuncunun seçimi kalır. Bu sürümden önce her kayıtta "düz" yazıldığı için eski "düz" de seçilmemiş sayılır ve
+  çuhaya döner. (7) **Beşinci masa rengi: koyu bordo** `#5A2328` (kiremit tonlu, sıcak; **DENEME**, ton Kemal'in onayını
+  bekliyor); beş dokuyla da denendi (4.3).
 - **7 Aralık (1.0; Kemal'in onayları, öneri `ajans/surum-1-0`):** Oyun webde 1.0 olur (mağaza sonra). Envanter:
   Kems Ajans, Oyun Tasarımcısı, "Cards Club 1.0 bitirme listesi" (7 Aralık). (1) "Hepsi önerildiği gibi": onaysız
   26 değer olduğu gibi onaylı (geri al 3 hak; puan 2000 / hamle başı 2 / dakikada 30 / en az 200; sekiz hareket süresi;
@@ -458,9 +472,23 @@ bırakılır (öneri).
 - **Açılış:** Kems Company, sonra masa. Uzun açılış videosu yok. Alt satıra Sürek Kulübü izi konmaz
   (Kemal, 1 Aralık).
   Ortada kart yelpazesi, oyunun adı "Düzada Cards Club" ve altında "Solitaire · Spider" (Kemal, 15 Kasım gece).
+  8 Aralık (Kemal: "çok basit, en azından yazı ortalansın"): yazı her iki yönde ortalı, adın altında kısa kiremit
+  çizgi, hafif ışıklı lacivert zemin; şirket ve sürüm satırı ekranın dibinde.
+- **Geri tuşu (Kemal, 8 Aralık: "Geri tuşu çalışmıyor"):** telefonun geri tuşu ya da geri kaydırma oyunun içinde
+  bir önceki yere döner: önce açık pencere kapanır (Ayarlar, Özelleştirme, eli bırakma sorusu, geri al kutusu,
+  etkinliğin "Nasıl çalışır"ı, deneme kodu), sonra masadan ana ekrana (yarım el saklanır, "Oyuna devam et"
+  çalışır), oyun seçiminden ve etkinlikten geldiği sekmeye, Ben'in alt sayfasından Ben'e, öbür sekmeden Ana ekrana,
+  Ana ekrandan açılışa. Açılışta geri tuşu oyundan çıkar (telefonun alışılmış davranışı). Eskiden oyun tarayıcının
+  geçmişine hiç kayıt koymadığı için geri tuşu oyundan çıkıyordu. Kod `src/oyun/geriYigini.ts`.
+- **Tema (Kemal, 8 Aralık):** Ayarlar → Görünüm → Tema: Açık, Koyu, Sistem (varsayılan Sistem: telefonun koyu modu).
+  Koyu temada menü ekranları ve pencereler koyu lacivert zemin, bloklar bir ton açık, yazı krem; masa, kartlar ve
+  oyun sonu kutusu aynı kalır. Seçim telefonda hatırlanır.
 - **Alt sekmeler (Kemal, 15 Kasım):** altta üç sekme: ana ekran, mücadeleler, ben. Masada sekmeler
   görünmez (Kemal, 15 Kasım; masa tam ekran). Masadan "Ana ekran" ile çıkınca geri gelir (7. paket).
-- **Ana ekran (Kemal, 15 Kasım):** üstte günlük mücadele ve etkinlik kartları; ortada oyunun adı
+- **Ana ekran (Kemal, 15 Kasım; görünümü 8 Aralık'ta canlandı, "renksiz, ölü duruyor"):** üstte açık zeminli iki
+  kart (günlüğün şeridi ve simgesi kiremit, etkinliğinki lacivert), ortada lacivert sahne (soluk kart simgeleri,
+  ad, kiremit çizgi, en iyi puan kutuda), gölgeli kiremit düğme. Koyu temada kartlar koyu. Eski tarif:
+  üstte günlük mücadele ve etkinlik kartları; ortada oyunun adı
   (Düzada Cards Club) ve en iyi puan (en yüksek seri puanı; 8.3); altta "devam et" (yarım el varsa) ve
   "yeni oyun". El yarımken "yeni oyun"a dokununca önce onay sorusu çıkar (aşağıda, "Eli bırakma").
   **Yapılan (7. paket):** üstte "Günlük mücadele" ve "Kartpostal etkinliği" (değişti, Kemal 1 Aralık:
@@ -774,13 +802,19 @@ açılır"; süren etkinliğinkinde açılan kare sayısı). Açılmamış bir d
 kapandı, kayıt silindi) oyun açılışta varsayılana döner.
 
 - **Masa dokuları** (Özelleştirme → Masa → Doku; rengin altında): masa renginin üstüne binen ince, düşük
-  kontrastlı yüzey; dört masa renginin hepsinde çalışır. Kodla çizilir (SVG gürültü filtresi, CSS çizgileri),
+  kontrastlı yüzey; beş masa renginin hepsinde çalışır. Kodla çizilir (SVG gürültü filtresi, CSS çizgileri),
   dosya ve lisans yok. Adlar betimleyici, kozmetiğin adı değil.
-  - Düz: doku yok (bugünkü masa), açık, varsayılan.
-  - Çuha: ince keçe beneği, kenarlarda hafif gölge. Kulüp etkinliği 1.
+  - Düz: doku yok, açık. (8 Aralık'a kadar varsayılandı.)
+  - Çuha: ince keçe beneği, kenarlarda hafif gölge. **8 Aralık'tan beri varsayılan ve en baştan açık** (Kemal:
+    "haklısın"; eskiden kulüp etkinliği 1); kartları bastırmasın diye benekler eskisinden yaklaşık üçte bir soluk.
+    Seçim yapmamış oyuncuya uygulanır; bu sürümden önceki kayıtlarda "düz" her oyuncuda yazılı olduğu için eski
+    "düz" de seçilmemiş sayılır. Açılmamış bir doku seçili kalırsa da çuhaya dönülür.
   - Ahşap: dikey tahtalar, damar. 1. büyük pul.
   - Taş: yarım kaydırmalı kesme taş derzi. Kulüp etkinliği 3.
   - Keten: sık dokuma. 2. büyük pul.
+  - Masa renkleri (Ayarlar ve Özelleştirme → Masa → Renk): lacivert (varsayılan), çuha yeşili, çam yeşili, gri ve
+    **8 Aralık'tan beri koyu bordo** `#5A2328` (kiremit tonlu sıcak renk; **DENEME**, ton onay bekliyor). Bordo beş
+    dokuyla denendi (`docs/ekran-goruntuleri/tur-notlari-masa-bordo-bes-doku.png`).
   - Düzada bağı (çıkarım, künyeyle tutarlı; Oyun Tasarımcısı planı): çuha ikonun yeşil çuhası, ahşap ve taş
     Çiftlik'in taş avlulu evleri ve Merkez'in taş çeşmesi. Kemal isterse dokular değişir ya da çoğalır.
 - **Kazanma hareketi** (Özelleştirme → Kazanınca): el kazanılınca oyun sonu kutusundan önce masanın ortasında kısa,
@@ -1080,7 +1114,11 @@ tasarımımızdır; görsel üretimi Kemal onayıyla.
   - Takvim (Mücadeleler): ayın adı, "yıldız/gün sayısı", Pazartesi'den başlayan haftalar, gün
     kısaltmaları dile göre; kazanılan günde yıldız (kodla çizilir; örnek oyunun kupası
     kopyalanmaz), bugün vurgulu, gelecek günler soluk ve dokunulmaz, önceki aylara ok. Takvim en
-    çok Ocak 2026'ya kadar geri gider; o ayda geri ok soluk ve kapalı (Kemal, 15 Kasım). Altta
+    çok Ocak 2026'ya kadar geri gider; o ayda geri ok soluk ve kapalı (Kemal, 15 Kasım). **8 Aralık 2026'dan beri
+    (Kemal) oyun ve takvim Ocak 2027 ile başlar:** takvim Ocak 2027'den geriye gitmez; bugün 2027'den önceyse
+    Ocak 2027 "Yakında" rozetiyle görünür, günleri oynanmaz, yıldız konmaz, altta "Günlük mücadele 1 Ocak 2027
+    tarihinde başlar."; ana ekrandaki kartta "Ocak 2027 · Yakında". 2026'nın yıldızları okunurken yok sayılır.
+    Deneme anahtarı açıkken 2027'nin günleri bugünü beklemeden oynanır, takvim Aralık 2027'ye kadar gider. Altta
     seçili gün için oyun ve zorluk seçimi ve "Oyna".
   - Masada başlığın yanında küçük yıldızlı tarih işareti; kazanınca oyun sonunda "Günün yıldızı"
     ve "Takvime dön".

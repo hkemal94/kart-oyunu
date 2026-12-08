@@ -28,6 +28,7 @@ import {
   gunlukYarimElSil,
   gunlukYaz,
   takvimAyi,
+  takvimGunu,
   tarihOku,
   tarihtenBugun,
   type GunlukEl,
@@ -40,12 +41,21 @@ import { Ayarlar } from './ekranlar/Ayarlar';
 import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
 import { desteSec, onYuzSec } from './kart/KartYuzu';
-import { ayarlariOku, ayarlariYaz, ilkDil, MASA_RENKLERI, type MasaDokusu, type MasaRengi, type OyuncuAyarlari } from './oyun/oyuncuAyarlari';
+import { ayarlariOku, ayarlariYaz, gorunenTema, ilkDil, MASA_RENKLERI, type MasaDokusu, type MasaRengi, type OyuncuAyarlari, type Tema } from './oyun/oyuncuAyarlari';
+import { useGeriTusu } from './ekranlar/geriTusu';
 import { MASA_DOKU_GORSELI } from './ekranlar/masaDokulari';
 
 // Masa rengi (Kemal, 5 Aralık): masa ekranı (stil.css → .masa) bu değişkeni okur; seçim anında görünür
 function masaRengiSec(r: MasaRengi) {
   document.documentElement.style.setProperty('--masa', MASA_RENKLERI[r]);
+}
+// Tema (Kemal, 8 Aralık 2026): menü ekranları açık ya da koyu (stil.css → [data-tema='koyu']); masa etkilenmez.
+// "Sistem" telefonun koyu modunu izler, telefon ayarı değişince ekran da değişir.
+const sistemKoyu = () => typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+function temaSec(t: Tema) {
+  const g = gorunenTema(t, sistemKoyu());
+  document.documentElement.dataset.tema = g;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', g === 'koyu' ? '#070f2c' : '#0e1c4f');
 }
 // Masa dokusu (5 Aralık): rengin üstüne binen yüzey; aynı yoldan
 function masaDokusuSec(d: MasaDokusu) {
@@ -105,6 +115,7 @@ function ilkAyarlar(): OyuncuAyarlari {
   masaRengiSec(a.masa);
   masaDokusuSec(a.doku);
   kazanmaSec(a.kazanma);
+  temaSec(a.tema);
   return a;
 }
 
@@ -122,11 +133,20 @@ export function Uygulama() {
     if (yeni.masa) masaRengiSec(yeni.masa);
     if (yeni.doku) masaDokusuSec(yeni.doku);
     if (yeni.kazanma) kazanmaSec(yeni.kazanma);
+    if (yeni.tema) temaSec(yeni.tema);
     if (yeni.on) onYuzSec(yeni.on); // açık kartların ön yüzü anında değişir
     ayarlariYaz(localStorage, a);
     setAyarlar(a);
   };
   const ayarAc = () => setAyarAcik(true);
+  // Telefonun koyu modu değişince "Sistem" teması da değişir
+  useEffect(() => {
+    if (ayarlar.tema !== 'sistem' || typeof matchMedia !== 'function') return;
+    const s = matchMedia('(prefers-color-scheme: dark)');
+    const degisti = () => temaSec('sistem');
+    s.addEventListener('change', degisti);
+    return () => s.removeEventListener('change', degisti);
+  }, [ayarlar.tema]);
   // Özelleştirme (1 Aralık 2026): masadan, Ben'den ve Ayarlar'daki kısayoldan; her ekranın üstüne açılır
   const [ozelAcik, setOzelAcik] = useState(false);
   const ozelAc = () => {
@@ -169,9 +189,10 @@ export function Uygulama() {
     sonSecimYaz(localStorage, s, GUNLUK_SECIM_ANAHTARI);
     setGunlukSecim(s);
   };
-  const [seciliGun, setSeciliGun] = useState(tarihtenBugun);
+  // Takvim Ocak 2027'den başlar (8 Aralık 2026): bugün ondan önceyse 1 Ocak 2027 seçili, Ocak 2027 görünür
+  const [seciliGun, setSeciliGun] = useState(() => takvimGunu(tarihtenBugun()));
   const ayi = (tarih: string) => {
-    const { yil, ay } = tarihOku(tarih);
+    const { yil, ay } = tarihOku(takvimGunu(tarih));
     return { yil, ay };
   };
   const [gorulenAy, setGorulenAy] = useState(() => ayi(tarihtenBugun()));
@@ -288,6 +309,21 @@ export function Uygulama() {
   };
   const masada = ekran === 'spider' || ekran === 'klasik';
 
+  // Telefonun geri tuşu (Kemal, 8 Aralık 2026; src/ekranlar/geriTusu.ts): oyunun içinde bir önceki yere döner.
+  // Önce üstte açık pencere kapanır (Özelleştirme, Ayarlar; soru pencereleri kendileri kapanır), sonra: masadan ana
+  // ekrana (yarım el saklanır, "Oyuna devam et" çalışır), oyun seçiminden ve etkinlikten geldiği yere, Ben'in alt
+  // sayfasından Ben'e, öbür sekmeden Ana ekrana, Ana ekrandan açılışa. Açılışta geri tuşu oyundan çıkar.
+  useGeriTusu(() => {
+    if (ozelAcik) return setOzelAcik(false);
+    if (ayarAcik) return setAyarAcik(false);
+    if (masada) return anaEkranaDon();
+    if (ekran === 'secim') return sekmeSec('ana');
+    if (ekran === 'etkinlik') return sekmeSec(etkinlikGeri);
+    if (benSayfa) return setBenSayfa(null);
+    if (sekme !== 'ana') return sekmeSec('ana');
+    setEkran('acilis');
+  }, ekran !== 'acilis' || ayarAcik || ozelAcik);
+
   return (
     <div className="cerceve">
       {ekran === 'acilis' && <Acilis basla={anaEkranaDon} />}
@@ -299,7 +335,7 @@ export function Uygulama() {
           yeniOyun={yeniOyun}
           takvim={() => {
             // Günlük kart ve "Oyna": takvim bugün seçili açılır, el oradan oynanır (Kemal, 1 Aralık)
-            setSeciliGun(tarihtenBugun());
+            setSeciliGun(takvimGunu(tarihtenBugun()));
             setGorulenAy(ayi(tarihtenBugun()));
             sekmeSec('mucadeleler');
           }}

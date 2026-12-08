@@ -620,3 +620,74 @@ button:disabled { cursor: default; }
 .ozel-hareket .kazanma { top: 4px; }
 .ozel-hareket-yok { width: 22px; height: 31px; border-radius: 3px; border: 1px dashed rgba(243, 239, 232, 0.5); }
 
+
+/* Telefon turu (Kemal, 8 Aralık 2026). Açılış: yazı her iki yönde ortada; alt satır (şirket, sürüm) ekranın
+   dibinde ayrı durur, ortadaki grup ekranın tam ortasına oturur. Hafif ışık, adın altında kısa kiremit çizgi. */
+.acilis { position: relative; background: radial-gradient(120% 70% at 50% 40%, #1f3277 0%, var(--lacivert) 62%); }
+.acilis-orta { text-align: center; padding-bottom: 28px; }
+.acilis .oyun-adi { text-wrap: balance; line-height: 1.15; }
+.acilis .oyun-adi::after, .ana-orta .oyun-adi::after { content: ''; display: block; width: 36px; height: 3px; margin: 10px auto 0; border-radius: 2px; background: var(--kiremit); }
+.acilis-alt { position: absolute; left: 0; right: 0; bottom: calc(var(--kenar) + 6px + env(safe-area-inset-bottom)); }
+.acilis .dugme.ana { box-shadow: 0 8px 20px rgba(242, 107, 111, 0.3); }
+
+/* Ana ekran (Kemal, 8 Aralık 2026: "renksiz, ölü duruyor"): üstte iki açık kart, renkli üst şerit ve renkli simge;
+   ortada lacivert sahne (hafif ışık, soluk kart simgeleri, adın altında kiremit çizgi, en iyi puan kutuda);
+   altta gölgeli kiremit düğme. Renkler marka kitinden; kiremit az. Koyu tema aşağıda. */
+.ana-ekran .ana-kart { position: relative; overflow: hidden; background: #fffdf9; color: var(--lacivert); border-top: 4px solid var(--lacivert); box-shadow: 0 6px 18px rgba(14, 28, 79, 0.12), 0 1px 2px rgba(14, 28, 79, 0.08); }
+.ana-ekran .ana-kart.gunluk-kart { border-top-color: var(--kiremit); color: var(--lacivert); }
+.ana-ekran .ana-kart.etkinlik-kart { color: var(--lacivert); }
+.ana-ekran .ana-kart-simge { background: var(--lacivert); color: var(--krem); }
+.ana-ekran .gunluk-kart .ana-kart-simge { background: var(--kiremit); }
+.ana-ekran .ana-kart.gunluk-kart.kazanildi small, .ana-ekran .ana-kart.etkinlik-kart small.soluk { background: rgba(14, 28, 79, 0.08); color: var(--lacivert); }
+.ana-ekran .gunluk-kart.yakinda small { background: rgba(14, 28, 79, 0.08); color: var(--lacivert); }
+.ana-ekran > .ana-orta { position: relative; overflow: hidden; isolation: isolate; color: var(--krem); border-radius: 22px; padding: clamp(14px, 2.4vh, 26px) 12px clamp(14px, 2.2vh, 24px); background: radial-gradient(120% 90% at 50% 0%, #22367f 0%, var(--lacivert) 62%); box-shadow: 0 10px 24px rgba(14, 28, 79, 0.22); }
+.ana-ekran > .ana-orta::before, .ana-ekran > .ana-orta::after { position: absolute; z-index: -1; font-size: 150px; line-height: 1; color: rgba(243, 239, 232, 0.05); pointer-events: none; }
+.ana-ekran > .ana-orta::before { content: '\2660'; left: -22px; top: -26px; transform: rotate(-14deg); }
+.ana-ekran > .ana-orta::after { content: '\2666'; right: -18px; bottom: -34px; transform: rotate(12deg); }
+.ana-ekran .ana-yelpaze .kart { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+.ana-ekran .ana-en-iyi { padding: 6px 22px 8px; border-radius: 16px; background: rgba(243, 239, 232, 0.08); box-shadow: inset 0 0 0 1px rgba(243, 239, 232, 0.14); }
+.ana-ekran .ana-en-iyi small { opacity: 0.75; }
+.ana-ekran .ana-dugmeler .dugme.ana { box-shadow: 0 8px 18px rgba(242, 107, 111, 0.32); }
+.sekme-cubugu button.secili { color: var(--lacivert); }
+.sekme-cubugu button.secili::after { content: ''; width: 18px; height: 3px; margin-top: 1px; border-radius: 2px; background: var(--kiremit); }
+
+/* Takvim "yakında" (8 Aralık 2026): oyun Ocak 2027 ile başlar */
+.takvim-baslik strong { display: flex; align-items: center; gap: 8px; }
+.rozet-yakinda { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--kiremit); color: var(--krem); }
+
+/* Koyu tema (Kemal, 8 Aralık 2026; Ayarlar → Görünüm → Tema: Açık, Koyu, Sistem). Yalnız menü ekranları ve
+   pencereler: zemin koyu lacivert, bloklar bir ton açık, yazı krem. Masa, kartlar ve oyun sonu kutusu aynı kalır. */
+:root[data-tema='koyu'] { --zemin-koyu: #070f2c; --blok-koyu: #15235a; color-scheme: dark; }
+:root[data-tema='koyu'] .sekme-ekrani, :root[data-tema='koyu'] .cerceve > .secim, :root[data-tema='koyu'] .ayarlar,
+:root[data-tema='koyu'] .deneme-kutu { background: var(--zemin-koyu); color: var(--krem); }
+:root[data-tema='koyu'] .sekme-cubugu { background: var(--zemin-koyu); border-top-color: rgba(243, 239, 232, 0.1); }
+:root[data-tema='koyu'] .sekme-cubugu button, :root[data-tema='koyu'] .sekme-cubugu button.secili { color: var(--krem); }
+:root[data-tema='koyu'] .ana-kart, :root[data-tema='koyu'] .ayar-bolum, :root[data-tema='koyu'] .ben-bolum,
+:root[data-tema='koyu'] .istatistik, :root[data-tema='koyu'] .takvim, :root[data-tema='koyu'] .oyun-karti,
+:root[data-tema='koyu'] .pul-yil, :root[data-tema='koyu'] .arkalar-izgara, :root[data-tema='koyu'] .ozel-secenek,
+:root[data-tema='koyu'] .rozet-acik { background: var(--blok-koyu); color: var(--krem); }
+:root[data-tema='koyu'] .ana-ekran .ana-kart { background: var(--blok-koyu); color: var(--krem); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+:root[data-tema='koyu'] .ana-ekran .ana-kart:not(.gunluk-kart) { border-top-color: #3a4d93; }
+:root[data-tema='koyu'] .ana-ekran .ana-kart-simge { background: #2c3c72; }
+:root[data-tema='koyu'] .ana-ekran .gunluk-kart .ana-kart-simge { background: var(--kiremit); }
+:root[data-tema='koyu'] .ana-ekran .ana-kart.gunluk-kart.kazanildi small, :root[data-tema='koyu'] .ana-ekran .ana-kart.etkinlik-kart small.soluk,
+:root[data-tema='koyu'] .ana-ekran .gunluk-kart.yakinda small { background: rgba(243, 239, 232, 0.14); color: var(--krem); }
+:root[data-tema='koyu'] .ana-ekran > .ana-orta { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(243, 239, 232, 0.07); }
+:root[data-tema='koyu'] .takvim-gun.secili { box-shadow: 0 0 0 2px var(--blok-koyu), 0 0 0 4px var(--krem); }
+:root[data-tema='koyu'] .renk-ornegi.secili { box-shadow: 0 0 0 2px var(--blok-koyu), 0 0 0 4px var(--kiremit); }
+:root[data-tema='koyu'] .dugme.ikincil { background: transparent; color: var(--krem); box-shadow: inset 0 0 0 1.5px rgba(243, 239, 232, 0.6); }
+:root[data-tema='koyu'] .oyun-sonu-kutu .dugme.ikincil { background: var(--krem); color: var(--lacivert); box-shadow: inset 0 0 0 1.5px var(--lacivert); }
+:root[data-tema='koyu'] .geri-dugmesi, :root[data-tema='koyu'] .hakkinda-ad { color: var(--krem); }
+:root[data-tema='koyu'] .ben-metin { background: rgba(243, 239, 232, 0.06); }
+:root[data-tema='koyu'] .gunluk-secim { background: rgba(243, 239, 232, 0.06); }
+:root[data-tema='koyu'] .gunluk-secim .secenekler button, :root[data-tema='koyu'] .ozel-sekmeler button,
+:root[data-tema='koyu'] .gunluk-secim-satiri { border-color: rgba(243, 239, 232, 0.3); color: var(--krem); }
+:root[data-tema='koyu'] .gunluk-secim .secenekler button.secili, :root[data-tema='koyu'] .ozel-sekmeler button.secili { background: var(--krem); color: var(--lacivert); border-color: var(--krem); }
+:root[data-tema='koyu'] .gunluk-kilitli { border-color: rgba(243, 239, 232, 0.25); }
+:root[data-tema='koyu'] .secim-alt button { border-color: rgba(243, 239, 232, 0.25); color: var(--krem); }
+:root[data-tema='koyu'] .deneme-dugmeler .dugme:not(.ana) { color: var(--krem); border-color: var(--krem); }
+:root[data-tema='koyu'] .deneme-giris { background: var(--blok-koyu); color: var(--krem); border-color: rgba(243, 239, 232, 0.5); }
+:root[data-tema='koyu'] .deneme-kapat { background: var(--krem); color: var(--lacivert); }
+:root[data-tema='koyu'] body, :root[data-tema='koyu'] #kok { background: var(--zemin-koyu); }
+/* Beşinci masa rengi (bordo, 8 Aralık 2026) ile renk ızgarası üç sütun oldu: masa örneği küçülür, taşmaz */
+.ozel-izgara.cok .ozel-masa { zoom: 0.6; }

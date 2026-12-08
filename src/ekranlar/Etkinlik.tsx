@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useGeriTusu } from './geriTusu';
 import { m, type MetinAnahtari } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import { EtkinlikArkasi } from '../kart/etkinlikArkalari';
@@ -381,6 +382,7 @@ function SlaytAlti({
 }
 
 function NasilCalisir({ kapat }: { kapat: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (8 Aralık 2026)
   return (
     <div className="oyun-sonu hizli" onClick={kapat}>
       <section className="oyun-sonu-kutu etkinlik-bilgi" role="dialog" aria-label={m('etkinlik.nasil')} onClick={(e) => e.stopPropagation()}>

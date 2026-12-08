@@ -1,6 +1,6 @@
 // Masa dokuları (Kemal, 5 Aralık): masa renginin üstüne binen ince yüzeyler. Hepsi kodla çizilir (SVG gürültü
 // filtresi ve CSS geçişleri); dışarıdan görsel, doku dosyası yok, lisans gerekmez. Dokular yarı saydam açık ve
-// koyu tonlardan oluşur: dört masa renginin (lacivert, çuha yeşili, çam yeşili, gri) hepsinde çalışır.
+// koyu tonlardan oluşur: beş masa renginin (lacivert, çuha yeşili, çam yeşili, gri, bordo) hepsinde çalışır.
 // Kartların altındaki alan sade kalsın diye kontrast düşük. Seçim: Özelleştirme → Masa → Doku.
 // Uygulama seçili dokuyu --masa-doku değişkenine yazar; stil.css → .masa okur.
 
@@ -19,7 +19,7 @@ const gurultu = (siklik: string, renk: 0 | 1, a: number, b: number, en: number, 
   );
 
 // Kenarlara doğru hafif kararma (çuha masasının ışığı)
-const kenarGolgesi = 'radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.22) 100%)';
+const kenarGolgesi = 'radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.16) 100%)';
 
 // Kesme taş: yarım kaydırmalı sıralar; koyu derz, altında ince açık çizgi
 const tasDerzi = svg(
@@ -33,8 +33,9 @@ const tasDerzi = svg(
 
 export const MASA_DOKU_GORSELI: Record<MasaDokusu, string> = {
   duz: 'none',
-  // Çuha: ince keçe beneği ve kenar gölgesi
-  cuha: [gurultu('0.9', 1, 0.42, -0.16, 180, 180), gurultu('0.7', 0, 0.5, -0.2, 140, 140, 2), kenarGolgesi].join(', '),
+  // Çuha: ince keçe beneği ve kenar gölgesi. 8 Aralık 2026'dan beri varsayılan doku: kartları bastırmasın diye
+  // eskisinden hafif (benekler yaklaşık üçte bir daha soluk, kenar gölgesi daha az)
+  cuha: [gurultu('0.9', 1, 0.3, -0.12, 180, 180), gurultu('0.7', 0, 0.34, -0.14, 140, 140, 2), kenarGolgesi].join(', '),
   // Ahşap: dikey tahtalar; uzun damar gürültüsü, tahta araları koyu çizgi, her tahtada hafif ışık farkı
   ahsap: [
     'repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0 1.5px, transparent 1.5px 78px)',
