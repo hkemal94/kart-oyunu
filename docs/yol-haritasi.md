@@ -12,6 +12,14 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/spider-son-kart`; Kemal: en alttaki kart da üstü kapanmış gibi sıkışık): **sütunun en
+  alttaki kartı tam boy.** Spider'da ve klasik solitaire'de her sütunun en alttaki (açık, son) kartının gövdesi artık
+  şeridin altına itilmez; 9 ve 10'daki simgeler kartın bütün boyuna yayılır. Üstü örtülen kartlar eskisi gibi yalnız
+  köşeyi gösterir; aralık hesabı (uzun sütunun sıkışması) değişmedi. Klasik solitaire'de temel yığınların ve açılan
+  kartların üstteki kartı da tam boy. Kart açılma hareketi, arka yüzler ve oyun sonu ödül akışı değişmedi. Denendi:
+  `npm test` ve `npm run build` temiz; bot tarayıcıda 390 × 844'te Klasik resimli önle Spider (10 sütun, iki uzun sütun)
+  ve klasik solitaire, önce ve sonra (`docs/ekran-goruntuleri/spider-son-kart-*.png`, `klondike-son-kart-*.png`).
+  Gerçek telefonda denenmedi.
 - 8 Aralık 2026 (öneri, `ajans/destek-eposta`; Kemal'in soru turundaki isteği: "Şimdilik benim şahsi mailimi kullan"):
   **destek e-postası yazıldı.** Hakkında → Destek satırında Kemal'in kişisel adresi; dokununca telefonun e-posta uygulaması
   açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda, Türkçe ve İngilizce) aynı adres.
