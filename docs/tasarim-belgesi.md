@@ -491,8 +491,14 @@ bırakılır (öneri).
   bir önceki yere döner: önce açık pencere kapanır (Ayarlar, Özelleştirme, eli bırakma sorusu, geri al kutusu,
   etkinliğin "Nasıl çalışır"ı, deneme kodu), sonra masadan ana ekrana (yarım el saklanır, "Oyuna devam et"
   çalışır), oyun seçiminden ve etkinlikten geldiği sekmeye, Ben'in alt sayfasından Ben'e, öbür sekmeden Ana ekrana,
-  Ana ekrandan açılışa. Açılışta geri tuşu oyundan çıkar (telefonun alışılmış davranışı). Eskiden oyun tarayıcının
-  geçmişine hiç kayıt koymadığı için geri tuşu oyundan çıkıyordu. Kod `src/oyun/geriYigini.ts`.
+  Ana ekrandan açılışa. Eskiden oyun tarayıcının geçmişine hiç kayıt koymadığı için geri tuşu oyundan çıkıyordu.
+  Kod `src/oyun/geriYigini.ts`.
+  **8 Aralık, ikinci kural (Kemal: geri hiçbir zaman oyunu kapatmaz):** açılışta geri tuşu küçük bir "Çıkmak istiyor
+  musun?" sorusu açar (Evet / Hayır). Hayır, boşluğa dokunma ya da bir geri daha: soru kapanır, açılışta kalınır. Evet:
+  oyundan önceki sayfaya dönülür (önceki sayfa yoksa telefon ne yapıyorsa o). Ana ekrandan açılışa adımı kaldı (akışa en
+  az dokunan). Hakkında'da açık metin (gizlilik, koşullar, KVKK, lisanslar) ve takvimde açık oyun seçimi de geri ile
+  kapanır. El kazanılınca (kazanma hareketi ve oyun sonu kutusu, ödül akışı) geri tuşu etkisizdir; devam kutudaki
+  düğmelerle. Sayfa yenilense de geri tuşu oyunu baştan yüklemez, "Evet" yine oyundan önceki sayfaya döner.
 - **Tema (Kemal, 8 Aralık):** Ayarlar → Görünüm → Tema: Açık, Koyu, Sistem (varsayılan Sistem: telefonun koyu modu).
   Koyu temada menü ekranları ve pencereler koyu lacivert zemin, bloklar bir ton açık, yazı krem; masa, kartlar ve
   oyun sonu kutusu aynı kalır. Seçim telefonda hatırlanır.

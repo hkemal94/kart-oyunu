@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pul } from '../pul/Pul';
+import { useGeriTusu } from './geriTusu';
 import { ayAnahtari } from '../pul/seri';
 import { acilisKurulumu } from '../pul/acilis';
 import { m, type MetinAnahtari } from '../metinler';
@@ -121,6 +122,7 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
   const devamMi = !!yarim && ayniElMi(yarim, el);
   const kazanildi = yildizVarMi(kayit, seciliGun);
   const [secimAcik, setSecimAcik] = useState(false);
+  useGeriTusu(() => setSecimAcik(false), secimAcik); // geri tuşu açık oyun seçimini kapatır (8 Aralık 2026)
   const ayTamam = ayTamamMi(kayit, yil, ay);
   // Pullar Ocak 2027 ile başlar (Kemal, 7 Aralık 2026): 2026'nın aylarında takvimin üstündeki pul kilitli
   // ve boş çerçevedir; ay tamamlansa da pul gelmez.

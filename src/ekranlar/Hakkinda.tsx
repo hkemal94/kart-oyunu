@@ -24,6 +24,8 @@ export function HakkindaIcerik() {
   const [kodAcik, setKodAcik] = useState(false);
   const [dokun] = useState(dokunusSayaci);
   const ac = (a: Exclude<Acik, null>) => setAcik((o) => (o === a ? null : a));
+  // Telefonun geri tuşu açık metni kapatır, Hakkında listesine döner (8 Aralık 2026)
+  useGeriTusu(() => setAcik(null), acik !== null);
 
   const satir = (a: Exclude<Acik, null>, baslik: MetinAnahtari) => (
     <button className="ben-satir hakkinda-satir" aria-expanded={acik === a} onClick={() => ac(a)}>

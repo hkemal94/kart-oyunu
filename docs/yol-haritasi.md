@@ -12,6 +12,17 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/geri-tusu-cikis`; Kemal, Ajan Kolu iletti): **Geri tuşu oyunu kapatmaz.** (1) Açılışta geri
+  tuşu küçük bir "Çıkmak istiyor musun?" sorusu açar (Evet / Hayır; TR ve EN); yalnız "Evet" oyundan çıkar (oyundan önceki
+  sayfaya döner). Hayır ya da bir geri daha soruyu kapatır. Ana ekrandan açılışa adımı aynı. (2) Hakkında'da açık metin ve
+  takvimde açık oyun seçimi geri ile kapanır (öbür pencereler zaten kapanıyordu). (3) El kazanılınca (kazanma hareketi ve
+  oyun sonu kutusu) geri tuşu etkisiz: ödül akışı bölünmez; eskiden masadan ana ekrana çıkıp oyun sonu kutusunu
+  atlıyordu. Kart açılış hareketi ve ödül akışının kendisi değişmedi. (4) Sayfa yenilenince geri tuşu oyunu baştan
+  yüklemez; "Evet" yine doğru sayfaya döner. Belge 2 ("Geri tuşu"). Denendi: `npm test` ve `npm run build` temiz; bot
+  tarayıcıda 390 × 844'te açılış, ana ekran, Mücadeleler, kulüp etkinliği, oyun seçimi, Ben'in altı alt sayfası, Hakkında
+  ve açık metin, Ayarlar ve Ayarlar → Hakkında, Özelleştirme, Spider ve klasik masa, iki oyunda kazanma ve oyun sonu; art
+  arda hızlı geri (açılışta 7, derinden 6), iki yenilemeden sonra "Evet", ileri tuşuyla dönüş
+  (`docs/ekran-goruntuleri/geri-cikis-sorusu.png`, `geri-oyun-sonu.png`). Gerçek telefonda (Android geri tuşu) denenmedi.
 - 8 Aralık 2026 (öneri, `ajans/magaza-hazirligi`; Mesai Modu, çıkışa hazırlık): **mağaza taslakları.** Oyunda görünen
   değişiklik yalnız İngilizce yazılarda: "1 suit" → "1-suit" (oyun seçimi, masa başlığı, ana ekran), "Table color" →
   "Table colour", Ayarlar'daki "Klondike" → "classic solitaire"; Lisanslar'da "React, React DOM ve Scheduler". Yeni

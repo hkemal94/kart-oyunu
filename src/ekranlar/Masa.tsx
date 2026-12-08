@@ -1,6 +1,7 @@
 import { useSesOlaylari } from '../ses/useSesOlaylari';
 import { dagitmaTitresimi } from '../ses/ses';
 import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
+import { useGeriTusuEtkisiz } from './geriTusu';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as TepkiOlayi } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
@@ -164,6 +165,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
   const [kuyruk, setKuyruk] = useState<CozumHamlesi[]>([]);
 
   const kazandi = kazandiMi(masa);
+  // El kazanılınca geri tuşu etkisiz: kazanma hareketi ve oyun sonu kutusu (ödül akışı) bölünmez (8 Aralık 2026)
+  useGeriTusuEtkisiz(kazandi);
   // Ses ve titreşim (src/ses/ses.ts): hamle, eşleşme ve kazanma; ses dosyası yokken sessiz
   useSesOlaylari(masa.hamle, masa.tamamlanan.length, kazandi);
   // Süre: el başında başlar, kazanınca durur
