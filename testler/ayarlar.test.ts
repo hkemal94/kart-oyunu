@@ -7,6 +7,7 @@ import {
   ayarlariYaz,
   ilkDil,
   VARSAYILAN_AYARLAR,
+  gorunenTema,
   type Depo,
 } from '../src/oyun/oyuncuAyarlari.ts';
 import { dilSec, m, sayi, seciliDil } from '../src/metinler/index.ts';
@@ -165,13 +166,34 @@ test('kartın önü: varsayılan sade; seçilen çeşit saklanır, bilinmeyen de
   assert.equal(ayarlariOku(depo).on, 'sade');
 });
 
-test('masa dokusu: varsayılan düz; seçilen saklanır, bilinmeyen düz olur (5 Aralık)', () => {
-  assert.equal(VARSAYILAN_AYARLAR.doku, 'duz');
+test('masa dokusu: varsayılan çuha; seçilen saklanır, bilinmeyen çuha olur (8 Aralık 2026)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.doku, 'cuha');
   const depo = bellek();
   ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, doku: 'ahsap' });
   assert.equal(ayarlariOku(depo).doku, 'ahsap');
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ doku: 'mermer' }));
+  assert.equal(ayarlariOku(depo).doku, 'cuha');
+  // Bu sürümden önce yazılmış "düz" seçim sayılmaz (her kayıtta yazıyordu): çuhaya döner
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ doku: 'duz', desteSurumu: 2 }));
+  assert.equal(ayarlariOku(depo).doku, 'cuha');
+  // Öbür seçilmiş dokular korunur; bu sürümle düz seçen düzde kalır
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ doku: 'tas', desteSurumu: 2 }));
+  assert.equal(ayarlariOku(depo).doku, 'tas');
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, doku: 'duz' });
   assert.equal(ayarlariOku(depo).doku, 'duz');
+});
+
+test('tema: varsayılan sistem; seçilen saklanır, bilinmeyen sistem olur; sistem telefonu izler (8 Aralık 2026)', () => {
+  assert.equal(VARSAYILAN_AYARLAR.tema, 'sistem');
+  const depo = bellek();
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, tema: 'koyu' });
+  assert.equal(ayarlariOku(depo).tema, 'koyu');
+  depo.setItem(AYAR_ANAHTARI, JSON.stringify({ tema: 'mor' }));
+  assert.equal(ayarlariOku(depo).tema, 'sistem');
+  assert.equal(gorunenTema('sistem', true), 'koyu');
+  assert.equal(gorunenTema('sistem', false), 'acik');
+  assert.equal(gorunenTema('acik', true), 'acik');
+  assert.equal(gorunenTema('koyu', false), 'koyu');
 });
 
 test('kazanma hareketi: varsayılan yelpaze; seçilen saklanır, bilinmeyen yelpaze olur (5 Aralık)', () => {

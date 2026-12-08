@@ -12,6 +12,17 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/tur-notlari-ana-sayfa`; Kemal'in telefon turu notları, PR A): (1) **Geri tuşu** artık oyunun
+  içinde bir önceki yere döner (pencere kapanır, masadan ana ekrana döner ve yarım el durur, ana ekrandan açılışa; açılışta
+  oyundan çıkar); eskiden oyundan çıkıyordu. (2) **Açılış** yazısı her iki yönde ortalı. (3) **Ana ekran** daha canlı: açık
+  zeminli renk şeritli kartlar, ortada lacivert sahne, gölgeli düğme. (4) **Koyu tema**: Ayarlar → Görünüm → Tema (Açık,
+  Koyu, Sistem; varsayılan Sistem); masa kendi renginde. (5) **Günlük mücadele Ocak 2027 ile başlar**: bugün takvim Ocak
+  2027'yi "Yakında" gösterir, 2026 yıldızları yok sayılır; deneme anahtarıyla 2027 günleri oynanır. (6) **Varsayılan doku
+  hafif Çuha**, en baştan açık (etkinlik 1 kilidi kalktı); başka doku seçmiş oyuncunun seçimi kalır. (7) **Beşinci masa
+  rengi koyu bordo** `#5A2328` (DENEME). Belge 2, 4.3, 8.1. Denendi: `npm test` (171 test) ve `npm run build` temiz; bot
+  tarayıcıda 390 × 844'te açık ve koyu tema (açılış, ana ekran, takvim, Ayarlar), çuha + lacivert, çuha + bordo, bordo beş
+  dokuyla, Özelleştirme → Masa (`docs/ekran-goruntuleri/tur-notlari-*.png`); geri tuşu bot tarayıcıda adım adım denendi.
+  Gerçek telefonda (Android geri tuşu) denenmedi.
 - 7 Aralık 2026 (öneri, `ajans/surum-1-0`; Kemal'in 7 Aralık onayları): **1.0 (web sürümü).** (1) Açılışta "Deneme sürümü"
   yerine "Sürüm 1.0", Ayarlar'ın altında "Sürüm · 1.0" (7 dokunuşla gizli deneme anahtarı yerinde). (2) Oyun seçiminde ve
   Özelleştirme'de "Paketler · Yakında" kalktı. (3) Ayarlar'da çalışmayan Ses, Mahalle sesi ve Titreşim anahtarları görünmez

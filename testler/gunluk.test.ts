@@ -17,6 +17,9 @@ import {
   oncekiAyaGidilirMi,
   oynanabilirMi,
   takvimAyi,
+  takvimGunu,
+  takvimSonAyi,
+  baslamadanOnceMi,
   TAKVIM_ILK_AY,
   takvimHucreleri,
   tamamlananAylar,
@@ -65,57 +68,58 @@ test('farklı tarih, oyun ya da zorluk farklı dağıtım verir', () => {
 test('yıldız saklanır ve yeniden okunur', () => {
   const depo = bellek();
   assert.deepEqual(gunlukOku(depo), bosGunluk());
-  const s = yildizEkle(gunlukOku(depo), '2026-11-14', '2026-11-15');
+  const s = yildizEkle(gunlukOku(depo), '2027-11-14', '2027-11-15');
   assert.equal(s.yeniYildiz, true);
   gunlukYaz(depo, s.kayit);
   const okunan = gunlukOku(depo);
-  assert.equal(yildizVarMi(okunan, '2026-11-14'), true);
-  assert.equal(yildizVarMi(okunan, '2026-11-15'), false);
+  assert.equal(yildizVarMi(okunan, '2027-11-14'), true);
+  assert.equal(yildizVarMi(okunan, '2027-11-15'), false);
   // Aynı gün ikinci kez kazanılınca yeni yıldız yok, kayıt değişmez
-  const ikinci = yildizEkle(okunan, '2026-11-14', '2026-11-15');
+  const ikinci = yildizEkle(okunan, '2027-11-14', '2027-11-15');
   assert.equal(ikinci.yeniYildiz, false);
   assert.equal(ikinci.kayit.yildizlar.length, 1);
   // Bozuk kayıt yok sayılır
   depo.setItem('kartOyunu.gunluk', '{bozuk');
   assert.deepEqual(gunlukOku(depo), bosGunluk());
-  depo.setItem('kartOyunu.gunluk', JSON.stringify({ yildizlar: ['2026-11-02', 5, 'dun', '2026-11-02'] }));
-  assert.deepEqual(gunlukOku(depo).yildizlar, ['2026-11-02']);
+  depo.setItem('kartOyunu.gunluk', JSON.stringify({ yildizlar: ['2027-11-02', 5, 'dun', '2027-11-02'] }));
+  assert.deepEqual(gunlukOku(depo).yildizlar, ['2027-11-02']);
 });
 
 test('geçmiş gün oynanır ve yıldız alır, gelecek gün kilitli', () => {
-  const bugun = '2026-11-15';
-  assert.equal(gunDurumu('2026-11-15', bugun), 'bugun');
-  assert.equal(gunDurumu('2026-10-31', bugun), 'gecmis');
-  assert.equal(gunDurumu('2026-11-16', bugun), 'gelecek');
-  assert.equal(oynanabilirMi('2026-11-01', bugun), true);
-  assert.equal(oynanabilirMi('2025-12-31', bugun), true);
+  const bugun = '2027-11-15';
+  assert.equal(gunDurumu('2027-11-15', bugun), 'bugun');
+  assert.equal(gunDurumu('2027-10-31', bugun), 'gecmis');
+  assert.equal(gunDurumu('2027-11-16', bugun), 'gelecek');
+  assert.equal(oynanabilirMi('2027-11-01', bugun), true);
+  assert.equal(oynanabilirMi('2027-01-01', bugun), true);
+  assert.equal(oynanabilirMi('2026-12-31', bugun), false); // oyun Ocak 2027 ile başlar
   assert.equal(oynanabilirMi(bugun, bugun), true);
-  assert.equal(oynanabilirMi('2026-11-16', bugun), false);
-  assert.equal(oynanabilirMi('2027-01-01', bugun), false);
-  assert.equal(yildizEkle(bosGunluk(), '2026-11-03', bugun).yeniYildiz, true);
-  const gelecek = yildizEkle(bosGunluk(), '2026-11-20', bugun);
+  assert.equal(oynanabilirMi('2027-11-16', bugun), false);
+  assert.equal(oynanabilirMi('2028-01-01', bugun), false);
+  assert.equal(yildizEkle(bosGunluk(), '2027-11-03', bugun).yeniYildiz, true);
+  const gelecek = yildizEkle(bosGunluk(), '2027-11-20', bugun);
   assert.equal(gelecek.yeniYildiz, false);
   assert.deepEqual(gelecek.kayit.yildizlar, []);
 });
 
 test('ayın bütün günleri yıldızlanınca ödül gelir', () => {
-  const bugun = '2026-12-05';
+  const bugun = '2027-12-05';
   let k = bosGunluk();
-  const gun = ayinGunSayisi(2026, 11);
+  const gun = ayinGunSayisi(2027, 11);
   assert.equal(gun, 30);
   let son = null as ReturnType<typeof yildizEkle> | null;
   for (let g = gun; g >= 1; g--) {
-    son = yildizEkle(k, tarihYaz(2026, 11, g), bugun);
+    son = yildizEkle(k, tarihYaz(2027, 11, g), bugun);
     k = son.kayit;
     if (g > 1) assert.equal(son.ayTamam, false);
   }
   assert.equal(son?.ayTamam, true);
-  assert.equal(ayTamamMi(k, 2026, 11), true);
-  assert.equal(aydakiYildizlar(k, 2026, 11), 30);
-  assert.deepEqual(tamamlananAylar(k), ['2026-11']);
+  assert.equal(ayTamamMi(k, 2027, 11), true);
+  assert.equal(aydakiYildizlar(k, 2027, 11), 30);
+  assert.deepEqual(tamamlananAylar(k), ['2027-11']);
   // Bir gün eksikse ödül yok
-  const eksik = { yildizlar: k.yildizlar.filter((t) => t !== '2026-11-17') };
-  assert.equal(ayTamamMi(eksik, 2026, 11), false);
+  const eksik = { yildizlar: k.yildizlar.filter((t) => t !== '2027-11-17') };
+  assert.equal(ayTamamMi(eksik, 2027, 11), false);
   assert.deepEqual(tamamlananAylar(eksik), []);
   // Şubat 28 gün
   assert.equal(ayinGunSayisi(2027, 2), 28);
@@ -163,23 +167,40 @@ test('günlük el seriye sayılır: kazanınca aşama artar, bırakınca seri bi
   assert.deepEqual(seriOku(k, anahtar), { puan: 0, asama: 1 });
 });
 
-test('takvim en çok Ocak 2026\'ya kadar geri gider (Kemal, 15 Kasım)', () => {
-  assert.deepEqual(TAKVIM_ILK_AY, { yil: 2026, ay: 1 });
-  assert.equal(oncekiAyaGidilirMi(2026, 1), false); // Ocak 2026'da geri ok kapalı
-  assert.equal(oncekiAyaGidilirMi(2026, 2), true);
-  assert.equal(oncekiAyaGidilirMi(2026, 11), true);
-  assert.equal(oncekiAyaGidilirMi(2027, 1), true); // Ocak 2027'den Aralık 2026'ya gidilir
-  assert.equal(oncekiAyaGidilirMi(2025, 12), false);
-  // Kasım 2026'dan geri geri gidilince Ocak 2026'da durulur
-  let ay = { yil: 2026, ay: 11 };
-  let adim = 0;
-  while (oncekiAyaGidilirMi(ay.yil, ay.ay)) {
-    ay = oncekiAy(ay.yil, ay.ay);
-    adim++;
-  }
-  assert.deepEqual(ay, { yil: 2026, ay: 1 });
-  assert.equal(adim, 10);
-  // Sınırın gerisindeki ay sınıra çekilir
-  assert.deepEqual(takvimAyi(2025, 12), { yil: 2026, ay: 1 });
-  assert.deepEqual(takvimAyi(2026, 3), { yil: 2026, ay: 3 });
+test('oyun Ocak 2027 ile başlar: takvim oradan, önceki günler oynanmaz, 2026 yıldızları yok sayılır (Kemal, 8 Aralık 2026)', () => {
+  assert.deepEqual(TAKVIM_ILK_AY, { yil: 2027, ay: 1 });
+  assert.equal(oncekiAyaGidilirMi(2027, 1), false); // Ocak 2027'de geri ok kapalı
+  assert.equal(oncekiAyaGidilirMi(2027, 2), true);
+  assert.equal(oncekiAyaGidilirMi(2026, 12), false);
+  // Sınırın gerisindeki ay sınıra çekilir; son ay verilirse ileri sınıra da
+  assert.deepEqual(takvimAyi(2026, 12), { yil: 2027, ay: 1 });
+  assert.deepEqual(takvimAyi(2027, 3), { yil: 2027, ay: 3 });
+  assert.deepEqual(takvimAyi(2027, 5, { yil: 2027, ay: 1 }), { yil: 2027, ay: 1 });
+  // Bugün Aralık 2026: takvim yalnız Ocak 2027'yi gösterir, günleri "yakında"
+  const bugun = '2026-12-08';
+  assert.equal(baslamadanOnceMi(bugun), true);
+  assert.equal(baslamadanOnceMi('2027-01-01'), false);
+  assert.deepEqual(takvimSonAyi(bugun), { yil: 2027, ay: 1 });
+  assert.equal(takvimGunu(bugun), '2027-01-01');
+  assert.equal(takvimGunu('2027-03-04'), '2027-03-04');
+  assert.equal(oynanabilirMi(bugun, bugun), false);
+  assert.equal(oynanabilirMi('2027-01-01', bugun), false);
+  assert.equal(yildizEkle(bosGunluk(), bugun, bugun).yeniYildiz, false);
+  assert.equal(yildizEkle(bosGunluk(), '2027-01-05', bugun).yeniYildiz, false);
+  // Deneme anahtarı açıkken 2027'nin günleri oynanır, yıldız alır; takvim Aralık 2027'ye kadar gider
+  assert.equal(oynanabilirMi('2027-01-05', bugun, true), true);
+  assert.equal(oynanabilirMi('2026-12-05', bugun, true), false);
+  assert.equal(oynanabilirMi('2028-01-01', bugun, true), false);
+  assert.equal(yildizEkle(bosGunluk(), '2027-01-05', bugun, true).yeniYildiz, true);
+  assert.deepEqual(takvimSonAyi(bugun, true), { yil: 2027, ay: 12 });
+  // 1 Ocak 2027'den sonra her şey eskisi gibi
+  assert.equal(oynanabilirMi('2027-01-01', '2027-01-01'), true);
+  assert.equal(oynanabilirMi('2027-01-02', '2027-01-01'), false);
+  assert.deepEqual(takvimSonAyi('2027-04-10'), { yil: 2027, ay: 4 });
+  assert.deepEqual(takvimSonAyi('2028-02-10', true), { yil: 2028, ay: 2 });
+  // 2026'nın yıldızları okunurken yok sayılır, kayıt bozulmaz
+  const depo = bellek();
+  depo.setItem('kartOyunu.gunluk', JSON.stringify({ yildizlar: ['2026-11-02', '2026-12-01', '2027-01-03'] }));
+  assert.deepEqual(gunlukOku(depo).yildizlar, ['2027-01-03']);
+  assert.equal(aydakiYildizlar(gunlukOku(depo), 2026, 11), 0);
 });

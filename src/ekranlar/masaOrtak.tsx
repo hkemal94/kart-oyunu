@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useGeriTusu } from './geriTusu';
 import { HAREKET } from '../kart/hareket';
 import { m, sayi } from '../metinler';
 import { geriAlHakkiAl } from '../reklam/geriAlHakki';
@@ -378,6 +379,7 @@ export function useElBirakma(yarim: boolean, seriyiBitir: () => void) {
 }
 
 export function ElBirakmaSorusu({ evet, hayir }: { evet: () => void; hayir: () => void }) {
+  useGeriTusu(hayir); // geri tuşu "Hayır" gibi: soru kapanır, el sürer (8 Aralık 2026)
   return (
     <div className="oyun-sonu hizli" onClick={hayir}>
       <section
@@ -533,6 +535,7 @@ export function MasaDugmeleri(o: {
 
 // Geri al hakları bitince çıkan "reklam yerine" kutusu (web denemesi)
 export function ReklamKutusu({ kapat, hakAl }: { kapat: () => void; hakAl: () => void }) {
+  useGeriTusu(kapat);
   return (
     <div className="oyun-sonu hizli" onClick={kapat}>
       <section

@@ -55,13 +55,34 @@ export function takvimHucreleri(yil: number, ay: number): (number | null)[] {
 
 export const oncekiAy = (yil: number, ay: number) => (ay === 1 ? { yil: yil - 1, ay: 12 } : { yil, ay: ay - 1 });
 
-// Takvim en çok Ocak 2026'ya kadar geri gider (Kemal, 15 Kasım). O ayda geri ok kapalı.
-export const TAKVIM_ILK_AY = { yil: 2026, ay: 1 };
+// Oyun ve pul koleksiyonu Ocak 2027 ile başlar (Kemal, 8 Aralık 2026; telefon turu). Takvim Ocak 2027'den geriye
+// gitmez (eskiden Ocak 2026'ya kadar giderdi; 15 Kasım). Bugün 2027'den önceyse takvim Ocak 2027'yi "yakında" diye
+// gösterir: günleri oynanmaz, yıldız konmaz. 1 Ocak 2027'den sonra her şey eskisi gibi. 2026'nın günlerine konmuş
+// yıldızlar okunurken yok sayılır (gunlukOku). Deneme anahtarı açıkken 2027'nin günleri bugünden önce de oynanır.
+export const GUNLUK_ILK_YIL = 2027;
+export const GUNLUK_ILK_GUN = `${GUNLUK_ILK_YIL}-01-01`;
+export const TAKVIM_ILK_AY = { yil: GUNLUK_ILK_YIL, ay: 1 };
 export const oncekiAyaGidilirMi = (yil: number, ay: number) =>
   yil > TAKVIM_ILK_AY.yil || (yil === TAKVIM_ILK_AY.yil && ay > TAKVIM_ILK_AY.ay);
-// Görülecek ay sınırın gerisindeyse sınıra çekilir
-export const takvimAyi = (yil: number, ay: number) =>
-  yil < TAKVIM_ILK_AY.yil || (yil === TAKVIM_ILK_AY.yil && ay < TAKVIM_ILK_AY.ay) ? { ...TAKVIM_ILK_AY } : { yil, ay };
+const ayKucukMu = (a: { yil: number; ay: number }, b: { yil: number; ay: number }) => a.yil < b.yil || (a.yil === b.yil && a.ay < b.ay);
+// Takvimde gidilebilecek son ay: bugünün ayı (bugün 2027'den önceyse Ocak 2027). Deneme anahtarı açıkken
+// 2027'nin bütün ayları (Aralık 2027'ye kadar).
+export function takvimSonAyi(bugun: string, deneme = false): { yil: number; ay: number } {
+  const b = tarihOku(bugun);
+  let son = ayKucukMu(b, TAKVIM_ILK_AY) ? { ...TAKVIM_ILK_AY } : { yil: b.yil, ay: b.ay };
+  if (deneme && ayKucukMu(son, { yil: GUNLUK_ILK_YIL, ay: 12 })) son = { yil: GUNLUK_ILK_YIL, ay: 12 };
+  return son;
+}
+// Görülecek ay sınırın gerisindeyse sınıra çekilir (son ay verilirse ileri sınıra da)
+export function takvimAyi(yil: number, ay: number, son?: { yil: number; ay: number }): { yil: number; ay: number } {
+  if (ayKucukMu({ yil, ay }, TAKVIM_ILK_AY)) return { ...TAKVIM_ILK_AY };
+  if (son && ayKucukMu(son, { yil, ay })) return { ...son };
+  return { yil, ay };
+}
+// Takvimde seçilecek gün: oyun başlamadan önceki bir gün oyunun ilk gününe çekilir
+export const takvimGunu = (tarih: string) => (tarih < GUNLUK_ILK_GUN ? GUNLUK_ILK_GUN : tarih);
+// Bugün oyunun ilk gününden önce mi (takvim "yakında")
+export const baslamadanOnceMi = (bugun: string) => bugun < GUNLUK_ILK_GUN;
 export const sonrakiAy = (yil: number, ay: number) => (ay === 12 ? { yil: yil + 1, ay: 1 } : { yil, ay: ay + 1 });
 
 export type GunDurumu = 'gecmis' | 'bugun' | 'gelecek';
@@ -72,8 +93,13 @@ export function gunDurumu(tarih: string, bugun: string): GunDurumu {
   return tarih < bugun ? 'gecmis' : 'gelecek';
 }
 
-// Geçmiş günler ve bugün oynanır; gelecek günler kilitli (Kemal, 15 Kasım)
-export const oynanabilirMi = (tarih: string, bugun: string) => gunDurumu(tarih, bugun) !== 'gelecek';
+// Geçmiş günler ve bugün oynanır; gelecek günler kilitli (Kemal, 15 Kasım). 2027'den önceki günler hiç oynanmaz
+// (8 Aralık 2026). Deneme anahtarı açıkken 2027'nin günleri bugünü beklemeden oynanır.
+export function oynanabilirMi(tarih: string, bugun: string, deneme = false): boolean {
+  if (tarih < GUNLUK_ILK_GUN) return false;
+  if (deneme && tarih.startsWith(`${GUNLUK_ILK_YIL}-`)) return true;
+  return gunDurumu(tarih, bugun) !== 'gelecek';
+}
 
 // ---------------------------------------------------------------------------------------------
 // Sabit karıştırma: aynı tarih, oyun ve zorluk her telefonda aynı sayı dizisini verir.
@@ -119,7 +145,10 @@ export function gunlukOku(depo: Pick<Depo, 'getItem'>): GunlukKaydi {
   try {
     const v = JSON.parse(depo.getItem(GUNLUK_ANAHTARI) ?? 'null') as Partial<GunlukKaydi> | null;
     if (!v || !Array.isArray(v.yildizlar)) return bosGunluk();
-    const yildizlar = [...new Set(v.yildizlar.filter((t): t is string => typeof t === 'string' && TARIH_BICIMI.test(t)))];
+    // 2026 ve öncesinin yıldızları yok sayılır (oyun Ocak 2027 ile başlar; 8 Aralık 2026)
+    const yildizlar = [
+      ...new Set(v.yildizlar.filter((t): t is string => typeof t === 'string' && TARIH_BICIMI.test(t) && t >= GUNLUK_ILK_GUN)),
+    ];
     return { yildizlar: yildizlar.sort() };
   } catch {
     return bosGunluk();
@@ -151,9 +180,8 @@ export function tamamlananAylar(k: GunlukKaydi): string[] {
   });
 }
 
-// Pul koleksiyonu Ocak 2027 ile başlar (Kemal, 7 Aralık 2026). Takvim yine Ocak 2026'ya kadar geri gider ve
-// 2026'nın günlerine yıldız konur; ama 2026'da bir ayı tamamlamak pul getirmez. Eski telefonlarda 2026 ayları
-// tamamlanmış olabilir: yıldızlar durur, yalnız pul sayılmaz (koleksiyon 2027'den başladığı için hiçbir şey bozulmaz).
+// Pul koleksiyonu Ocak 2027 ile başlar (Kemal, 7 Aralık 2026). 8 Aralık'tan beri takvim de 2027'den başlar ve 2026'nın
+// yıldızları okunmaz; pulAyiMi yine de güvence olarak durur.
 export const PUL_ILK_YIL = 2027;
 export const pulAyiMi = (ay: string) => Number(ay.slice(0, 4)) >= PUL_ILK_YIL;
 // Pul getiren tamamlanmış aylar (src/pul girdisi)
@@ -166,8 +194,8 @@ export interface YildizSonucu {
 }
 
 // Günün eli kazanıldı: o güne yıldız konur. Gelecek bir güne yıldız konmaz.
-export function yildizEkle(k: GunlukKaydi, tarih: string, bugun: string): YildizSonucu {
-  if (!oynanabilirMi(tarih, bugun) || yildizVarMi(k, tarih)) return { kayit: k, yeniYildiz: false, ayTamam: false };
+export function yildizEkle(k: GunlukKaydi, tarih: string, bugun: string, deneme = false): YildizSonucu {
+  if (!oynanabilirMi(tarih, bugun, deneme) || yildizVarMi(k, tarih)) return { kayit: k, yeniYildiz: false, ayTamam: false };
   const kayit = { yildizlar: [...k.yildizlar, tarih].sort() };
   const { yil, ay } = tarihOku(tarih);
   return { kayit, yeniYildiz: true, ayTamam: ayTamamMi(kayit, yil, ay) };

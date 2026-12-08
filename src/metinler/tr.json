@@ -290,5 +290,13 @@
   "deneme.vazgec": "Vazgeç",
   "deneme.yanlis": "Kod yanlış.",
   "deneme.acik": "Deneme modu açık",
-  "deneme.kapat": "Kapat"
+  "deneme.kapat": "Kapat",
+  "gunluk.yakinda": "Yakında",
+  "gunluk.yakindaNot": "Günlük mücadele {0} tarihinde başlar.",
+  "ayar.bolum.gorunum": "Görünüm",
+  "ayar.tema": "Tema",
+  "ayar.tema.aciklama": "Masa kendi renginde kalır",
+  "ayar.tema.acik": "Açık",
+  "ayar.tema.koyu": "Koyu",
+  "ayar.tema.sistem": "Sistem"
 }

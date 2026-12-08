@@ -62,11 +62,12 @@ function durumu(g: KilitGirdisi = []): KilitDurumu {
   return { etkinlikler: d.etkinlikler ?? [], buyukPul: d.buyukPul ?? 0, deneme: d.deneme ?? false };
 }
 
-// Kemal onaylı (7 Aralık 2026): masa dokularının açılma yolu. İkisi etkinlikle, ikisi büyük pulla. İlk etkinlik
-// oyuncu oyunu açınca başladığı için çuha en erken gelir; ilk büyük pul en erken bir çeyrek (üç ay) sürer.
+// Kemal onaylı (7 Aralık 2026): masa dokularının açılma yolu. Taş etkinlikle, ahşap ve keten büyük pulla; ilk büyük
+// pul en erken bir çeyrek (üç ay) sürer. Çuha 8 Aralık'tan beri varsayılan ve en baştan açık (Kemal: "haklısın";
+// eskiden 1. etkinlikle açılırdı).
 export const DOKU_KILITLERI: Record<MasaDokusu, OzelKilit> = {
   duz: null,
-  cuha: { tur: 'etkinlik', no: 1 },
+  cuha: null,
   ahsap: { tur: 'pul', sayi: 1 },
   tas: { tur: 'etkinlik', no: 3 },
   keten: { tur: 'pul', sayi: 2 },
@@ -128,7 +129,7 @@ export function seciliId(
   deste: Deste,
   masa: MasaRengi = 'lacivert',
   on: KartOnu = 'sade',
-  doku: MasaDokusu = 'duz',
+  doku: MasaDokusu = 'cuha',
   kazanma: KazanmaHareketi = 'yelpaze',
 ): string {
   if (tur === 'arka') return deste;
@@ -150,8 +151,8 @@ export function gecerliDeste(d: Deste, acilanlar: number[]): Deste {
   return no === null || acilanlar.includes(no) ? d : 'surek';
 }
 
-// Kayıtlı doku kilitliyse (ör. deneme anahtarı kapandı, kayıt silindi) düz masaya döner
-export const gecerliDoku = (d: MasaDokusu, g: KilitGirdisi): MasaDokusu => (secilirMi('doku', d, g) ? d : 'duz');
+// Kayıtlı doku kilitliyse (ör. deneme anahtarı kapandı, kayıt silindi) varsayılan çuhaya döner (8 Aralık 2026)
+export const gecerliDoku = (d: MasaDokusu, g: KilitGirdisi): MasaDokusu => (secilirMi('doku', d, g) ? d : 'cuha');
 
 // Kayıtlı kazanma hareketi kilitliyse varsayılana (yelpaze) döner
 export const gecerliHareket = (h: KazanmaHareketi, g: KilitGirdisi): KazanmaHareketi => (secilirMi('hareket', h, g) ? h : 'yelpaze');
