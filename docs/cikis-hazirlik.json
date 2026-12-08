@@ -178,7 +178,7 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak hazır: oyun içinde Hakkında → Gizlilik politikası ve herkese açık public/gizlilik.html (TR+EN, birleşince https://hkemal94.github.io/kart-oyunu/gizlilik.html). 'TASLAK · hukuki kontrol bekliyor'; veri sorumlusu ve destek e-postası [Kemal: …] yer tutucusu; hukuki kontrol yapılmadı. Herkese açık sayfalar dış yazı tipi istemez (Poppins, system-ui sırası; yüklü değilse telefonun yazı tipi): sistem yazı tipiyle 390x844'te taşma yok, Türkçe harfler düzgün (docs/ekran-goruntuleri/magaza-web-gizlilik-sistem-yazi.png)"
+     "not": "Taslak hazır: oyun içinde Hakkında → Gizlilik politikası ve herkese açık public/gizlilik.html (TR+EN, birleşince https://hkemal94.github.io/kart-oyunu/gizlilik.html). 'TASLAK · hukuki kontrol bekliyor'; veri sorumlusu [Kemal: …] yer tutucusu, destek e-postası Kemal'in kişisel adresi (8 Aralık 2026); hukuki kontrol yapılmadı. Herkese açık sayfalar dış yazı tipi istemez (Poppins, system-ui sırası; yüklü değilse telefonun yazı tipi): sistem yazı tipiyle 390x844'te taşma yok, Türkçe harfler düzgün (docs/ekran-goruntuleri/magaza-web-gizlilik-sistem-yazi.png)"
     },
     {
      "id": "kvkk",
@@ -237,8 +237,8 @@
     {
      "id": "destekEposta",
      "ad": "Destek e-postası",
-     "durum": "yarim",
-     "not": "Hakkında'da ve hukuki metinlerde yeri var; adres yok: [Kemal: destek e-postası]"
+     "durum": "var",
+     "not": "Hakkında → Destek (dokununca e-posta uygulaması açılır) ve hukuki metinlerde (oyunda ve herkese açık sayfalarda): Kemal'in kişisel adresi (8 Aralık 2026, Kemal: \"Şimdilik benim şahsi mailimi kullan\"); şirket kurulunca değişebilir"
     }
    ]
   }

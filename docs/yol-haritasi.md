@@ -20,6 +20,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   `npm test` ve `npm run build` temiz; bot tarayıcıda 390 × 844'te Klasik resimli önle Spider (10 sütun, iki uzun sütun)
   ve klasik solitaire, önce ve sonra (`docs/ekran-goruntuleri/spider-son-kart-*.png`, `klondike-son-kart-*.png`).
   Gerçek telefonda denenmedi.
+- 8 Aralık 2026 (öneri, `ajans/destek-eposta`; Kemal'in soru turundaki isteği: "Şimdilik benim şahsi mailimi kullan"):
+  **destek e-postası yazıldı.** Hakkında → Destek satırında Kemal'in kişisel adresi; dokununca telefonun e-posta uygulaması
+  açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda, Türkçe ve İngilizce) aynı adres.
+  Veri sorumlusu yine `[Kemal: …]`. Oynanış değişmedi.
 - 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-kennard`; Kemal: Kennard'lı yüzler de beğenilmedi, dört tarz kararı):
   **kartın önünde dört tarz.** Özelleştirme → Kartın önü: **İri ve sade** (varsayılan; köşede kocaman değer ve simge,
   ortada tek büyük simge, J, Q, K'de de resim yok), **Klasik resimli** (J, Q, K'de Kennard CC0 resimleri), **Düz çizim**
