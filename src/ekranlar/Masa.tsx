@@ -1,4 +1,5 @@
 import { useSesOlaylari } from '../ses/useSesOlaylari';
+import { dagitmaTitresimi } from '../ses/ses';
 import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useGeriTusuEtkisiz } from './geriTusu';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as TepkiOlayi } from 'react';
@@ -276,6 +277,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
   // Hareketi başlatır: önce desteden gelenler, sonra akan kartlar (kart önce yerine kayar)
   useLayoutEffect(() => {
     if (!istek) return;
+    // Dağıtma titreşimi: her kart masaya düştüğü an bir tık (Kemal, 8 Aralık; hareketi değiştirmez)
+    if (istek.dagitilan.length) dagitmaTitresimi(istek.dagitilan.length, DAGITIM_ADIMI, HAREKET.ucus);
     const alanR = alanRef.current?.getBoundingClientRect();
     if (!alanR) return;
     const desteR = desteRef.current?.getBoundingClientRect();

@@ -16,11 +16,15 @@ export const SES_DOSYALARI: Record<SesOlayi, string[]> = {
 // DENEME: müzik (ortam) dosyası yok
 export const MUZIK_DOSYALARI: string[] = [];
 
-// DENEME: titreşim süreleri (milisaniye) onaysız deneme değeri; Kemal onaylayınca kesinleşir.
-export const TITRESIM_DENEME: Record<SesOlayi, number | number[]> = {
-  kart: 10,
-  eslesme: 30,
-  kazanma: [40, 60, 40],
+// Titreşim süreleri (milisaniye). Kemal onaylı (8 Aralık 2026, "Titreşim desenleri" sorusunun cevabı):
+// dağıtmada her kart masaya düşünce çok hafif bir tık; el kazanılınca belirgin ama abartısız bir kutlama
+// (üç vuruş, sonuncusu biraz uzun). Kart taşıma ve eşleşme Kemal'in listesinde yok: DENEME kalır (Kemal'e soru).
+export const DAGITMA_TIKI = 7;
+export const KAZANMA_DESENI = [30, 50, 30, 50, 70];
+export const TITRESIM: Record<SesOlayi, number | number[]> = {
+  kart: 10, // DENEME
+  eslesme: 30, // DENEME
+  kazanma: KAZANMA_DESENI,
 };
 
 export interface SesAyari {
@@ -48,13 +52,22 @@ export function calinacakDosya(a: SesAyari, olay: SesOlayi, dosyalar = SES_DOSYA
 }
 
 // Olayda verilecek titreşim: kapalıysa null
-export const titresimDeseni = (a: SesAyari, olay: SesOlayi): number | number[] | null => (a.titresim ? TITRESIM_DENEME[olay] : null);
+export const titresimDeseni = (a: SesAyari, olay: SesOlayi): number | number[] | null => (a.titresim ? TITRESIM[olay] : null);
 
 // Ayar değişince Uygulama çağırır
 export function sesAyarla(yeni: SesAyari): void {
   ayar = { ...yeni };
   muzikGuncelle();
 }
+
+// Dağıtmada her kartın masaya düştüğü an (ms, dağıtım başından): i. kart i × adım gecikmeyle kalkar,
+// uçuş süresi sonunda yerine varır. Sayılar ekrandaki hareketle aynı kaynaktan gelir (src/kart/hareket.ts).
+export function dagitmaZamanlari(adet: number, adim: number, ucus: number): number[] {
+  return Array.from({ length: Math.max(0, adet) }, (_, i) => Math.round(i * adim + ucus));
+}
+
+// Bir tıkın süresi: art arda iki kart arasından kısa kalsın diye en çok adımın yarısı (tıklar üst üste binmez)
+export const dagitmaTikSuresi = (adim: number, tik = DAGITMA_TIKI) => (adim > 0 ? Math.max(1, Math.min(tik, Math.floor(adim / 2))) : tik);
 
 export const titresimVarMi = () => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 
@@ -78,6 +91,30 @@ export function olay(o: SesOlayi): void {
       // Titreşim yoksa geçilir
     }
   }
+}
+
+// Dağıtma titreşimi: her kart masaya düştüğü an bir tık. Kart hareketine dokunmaz, yalnız aynı zamanlamayı
+// izler; "animasyonları azalt" açıkken de aynı aralıkla çalışır. Yeni dağıtım ya da masadan çıkış eskisini durdurur.
+let dagitmaSayaclari: ReturnType<typeof setTimeout>[] = [];
+export function dagitmaTitresiminiDurdur(): void {
+  dagitmaSayaclari.forEach(clearTimeout);
+  dagitmaSayaclari = [];
+}
+export function dagitmaTitresimi(adet: number, adim: number, ucus: number): void {
+  dagitmaTitresiminiDurdur();
+  if (!ayar.titresim || !titresimVarMi()) return;
+  const tik = dagitmaTikSuresi(adim);
+  // Hepsi aynı anda düşüyorsa (adım 0) tek tık
+  const zamanlar = adim > 0 ? dagitmaZamanlari(adet, adim, ucus) : dagitmaZamanlari(Math.min(adet, 1), 0, ucus);
+  dagitmaSayaclari = zamanlar.map((t) =>
+    setTimeout(() => {
+      try {
+        navigator.vibrate(tik);
+      } catch {
+        // Titreşim yoksa geçilir
+      }
+    }, t),
+  );
 }
 
 // Müzik kanalı: dosya varsa döngüde çalar; kapalıysa durur. Tarayıcı ilk dokunuştan önce çalmaya izin vermeyebilir.

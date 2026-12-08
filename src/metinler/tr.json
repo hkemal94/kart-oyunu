@@ -349,7 +349,7 @@
   "lisans.yapim.m": "Kems Company · [Kemal: emeği geçenler]",
   "lisans.poppins": "Poppins yazı tipi",
   "lisans.poppins.m": "SIL Open Font License 1.1 · @fontsource/poppins",
-  "lisans.react": "React ve React DOM",
+  "lisans.react": "React, React DOM ve Scheduler",
   "lisans.react.m": "MIT lisansı · Meta Platforms, Inc.",
   "lisans.yapimAraclari": "Vite ve TypeScript (yapım araçları)",
   "lisans.yapimAraclari.m": "Vite: MIT lisansı · TypeScript: Apache 2.0",

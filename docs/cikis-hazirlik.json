@@ -79,28 +79,34 @@
    "ad": "Titreşim",
    "maddeler": [
     {
+     "id": "dagitma",
+     "ad": "Dağıtma titreşimi",
+     "durum": "var",
+     "not": "Kart dağıtılırken her kart masaya düştüğü an 7 ms'lik hafif tık (iki kart arası ~29 ms, üst üste binmez): Spider açılışı 54, \"Dağıt\" 10, klasik açılışı 28 tık. Kemal onaylı (8 Aralık 2026). Kart hareketi aynı (ana dalla karşılaştırıldı); Animasyonları azalt açıkken de çalışır. Bot tarayıcıda sahte titreşimle denendi; gerçek telefonda denenmedi"
+    },
+    {
      "id": "dokunma",
      "ad": "Dokunma titreşimi",
      "durum": "var",
-     "not": "navigator.vibrate: kart taşınınca (hamle artınca). Süre DENEME. Android Chrome'da çalışır; iPhone Safari desteklemez (Ayarlar'da not). Bot tarayıcıda çağrı denendi, gerçek telefonda denenmedi"
+     "not": "navigator.vibrate: kart taşınınca (hamle artınca; Spider'da \"Dağıt\"a basınca da). 10 ms, DENEME (Kemal'e soru: kalsın mı?). Android Chrome'da çalışır; iPhone Safari desteklemez (Ayarlar'da not). Bot tarayıcıda çağrı denendi, gerçek telefonda denenmedi"
     },
     {
      "id": "eslesme",
      "ad": "Eşleşme titreşimi",
      "durum": "var",
-     "not": "navigator.vibrate: Spider'da dizi tamamlanınca, klasikte temele kart gidince. Süre DENEME. Gerçek telefonda denenmedi"
+     "not": "navigator.vibrate: Spider'da dizi tamamlanınca, klasikte temele kart gidince. 30 ms, DENEME (Kemal'e soru: kalsın mı?). Gerçek telefonda denenmedi"
     },
     {
      "id": "kazanma",
      "ad": "Kazanma titreşimi",
      "durum": "var",
-     "not": "navigator.vibrate: el kazanılınca bir kez. Desen DENEME. Gerçek telefonda denenmedi"
+     "not": "navigator.vibrate: el kazanılınca bir kez, belirgin ama abartısız kutlama: 30 · ara 50 · 30 · ara 50 · 70 ms. Kemal onaylı (8 Aralık 2026). Bot tarayıcıda sahte titreşimle Spider ve klasikte denendi; gerçek telefonda denenmedi"
     },
     {
      "id": "ayardanKapatma",
      "ad": "Ayardan kapatma",
      "durum": "var",
-     "not": "Ayarlar → Titreşim anahtarı görünür; kapalıyken titreşim çağrılmaz (testler/ses.test.ts)"
+     "not": "Ayarlar → Titreşim anahtarı görünür, varsayılan açık; kapalıyken dağıtma, taşıma, eşleşme ve kazanma titreşimi çağrılmaz (testler/ses.test.ts)"
     }
    ]
   },
@@ -160,7 +166,7 @@
      "id": "en",
      "ad": "İngilizce",
      "durum": "var",
-     "not": "src/metinler/en.json; metinler/index.ts en: Record<MetinAnahtari,string> ile eksik anahtarda derleme hatası verir (yalnız eksik yönü; fazla anahtar denetimi yok)"
+     "not": "src/metinler/en.json; metinler/index.ts en: Record<MetinAnahtari,string> ile eksik anahtarda derleme hatası verir (yalnız eksik yönü; fazla anahtar denetimi yok). 8 Aralık: gözle tarandı; 'N suit' → 'N-suit', 'color' → 'colour' (yazım birliği), ayar açıklamasındaki 'Klondike' → 'classic solitaire'"
     }
    ]
   },
@@ -172,7 +178,7 @@
      "id": "gizlilikPolitikasi",
      "ad": "Gizlilik politikası",
      "durum": "yarim",
-     "not": "Taslak hazır: oyun içinde Hakkında → Gizlilik politikası ve herkese açık public/gizlilik.html (TR+EN, birleşince https://hkemal94.github.io/kart-oyunu/gizlilik.html). 'TASLAK · hukuki kontrol bekliyor'; veri sorumlusu ve destek e-postası [Kemal: …] yer tutucusu; hukuki kontrol yapılmadı"
+     "not": "Taslak hazır: oyun içinde Hakkında → Gizlilik politikası ve herkese açık public/gizlilik.html (TR+EN, birleşince https://hkemal94.github.io/kart-oyunu/gizlilik.html). 'TASLAK · hukuki kontrol bekliyor'; veri sorumlusu ve destek e-postası [Kemal: …] yer tutucusu; hukuki kontrol yapılmadı. Herkese açık sayfalar dış yazı tipi istemez (Poppins, system-ui sırası; yüklü değilse telefonun yazı tipi): sistem yazı tipiyle 390x844'te taşma yok, Türkçe harfler düzgün (docs/ekran-goruntuleri/magaza-web-gizlilik-sistem-yazi.png)"
     },
     {
      "id": "kvkk",
@@ -190,7 +196,7 @@
      "id": "lisanslarEmegiGecenler",
      "ad": "Lisanslar ve emeği geçenler",
      "durum": "yarim",
-     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (Poppins OFL, React MIT, Vite MIT, TypeScript Apache 2.0, kodla çizilen kartlar, ikon ve pullar 'yapay zekâ ile üretildi'); 'emeği geçenler' adları [Kemal: emeği geçenler] yer tutucusu"
+     "not": "Oyun içinde Hakkında → Lisanslar ve emeği geçenler (Poppins OFL, React, React DOM ve Scheduler MIT, Vite MIT, TypeScript Apache 2.0, kodla çizilen kartlar, ikon ve pullar 'yapay zekâ ile üretildi'); 'emeği geçenler' adları [Kemal: emeği geçenler] yer tutucusu. 8 Aralık (mağaza hazırlığı): docs/lisanslar.md ile karşılaştırıldı, Scheduler eklendi; lisanslar.md'ye kütüphane tablosu girdi"
     }
    ]
   },
@@ -201,26 +207,26 @@
     {
      "id": "veriGuvenligiFormu",
      "ad": "Veri güvenliği formu / gizlilik etiketleri",
-     "durum": "yok",
-     "not": "Form ya da taslağı yok; mağaza adımı 1.0 sonrasına bırakılmış (yol-haritasi.md)"
+     "durum": "yarim",
+     "not": "Taslak docs/magaza/veri-guvenligi.md (Google Play Data safety + App Store App Privacy; bugünkü sürüm: veri toplanmaz, 'Data Not Collected'); Kemal gönderir. Mağaza sürümünde reklam ve satın alma gelince yeniden doldurulur (hizmet seçilmedi, veri yok)"
     },
     {
      "id": "yasDerecelendirme",
      "ad": "Yaş derecelendirmesi",
-     "durum": "yok",
-     "not": "Derecelendirme anketi / notu yok"
+     "durum": "yarim",
+     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (IARC + App Store anketi; kumar/bahis, gerçek para, şiddet, iletişim yok; beklenen en düşük basamak, kesin değil); Kemal gönderir. Gizli deneme anahtarı mağaza sürümünde kalacak mı: Kemal'e soru (belge 7)"
     },
     {
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "docs/ekran-goruntuleri altında 390x844 çok sayıda ekran görüntüsü var; mağaza boyutlarında (öne çıkan görsel, mağaza ekran seti) hazırlanmış görsel yok"
+     "not": "Taslak docs/magaza/gorseller/: gerçek oyun ekranları, yazı/çerçeve yok, TR ve EN, her boyutta 6 ekran: Play 1080x1920, App Store 1290x2796 ve 1242x2688 (README'de hangi boyut nereye); Kemal gönderir. Play öne çıkan görseli (1024x500) yok (tasarım işi)"
     },
     {
      "id": "aciklama",
      "ad": "Mağaza açıklaması",
-     "durum": "yok",
-     "not": "Mağaza açıklaması yazılmamış (manifest.webmanifest'te açıklama alanı yok)"
+     "durum": "yarim",
+     "not": "Taslak docs/magaza/aciklama-taslak.md ('TASLAK · Kemal onaylayacak'; kısa ve uzun açıklama, alt başlık, anahtar kelimeler; TR+EN; nesnel, slogan yok); Kemal onaylar ve gönderir. manifest.webmanifest'e oyunun Hakkında'daki nesnel cümlesi açıklama olarak eklendi"
     },
     {
      "id": "ikon",
