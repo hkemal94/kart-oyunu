@@ -20,8 +20,18 @@ oyundan kalktı ve silindi (Kemal: "çok karışık"); geçmişi git'te. Onaylı
 Masadaki "Geri al" ve "İpucu" simgeleri (ok ve ampul) kodla çizilir; dışarıdan yüklenen
 simge yok, lisans gerekmez.
 
-Yazılım kütüphaneleri (React, Vite, TypeScript) MIT ve Apache 2.0 lisanslıdır; oyunun
-içinde görünmezler.
+Yazılım kütüphaneleri (8 Aralık 2026'da oyundaki listeyle karşılaştırıldı; `package.json` ve derlenen paket):
+
+| Ne | Nerede | Kaynak | Lisans |
+|---|---|---|---|
+| React, React DOM ve Scheduler (React DOM'un parçası) | oyunun içinde, derlenen pakette | `react`, `react-dom`, `scheduler` paketleri (Meta Platforms, Inc.) | MIT |
+| Vite | yapım aracı; derlenen pakete yalnız küçük bir yükleme yardımcısı girer | `vite` paketi | MIT |
+| @vitejs/plugin-react | yapım aracı; oyunun içine girmez | `@vitejs/plugin-react` paketi | MIT |
+| TypeScript | yapım aracı; oyunun içine girmez | `typescript` paketi (Microsoft) | Apache 2.0 |
+
+Poppins dosyaları `@fontsource/poppins` paketinden derlenen pakete girer (yukarıda, SIL OFL 1.1). Masadaki boş
+yuvalarda ve menülerde görünen takım karakterleri (♠ ♥ ♦ ♣) Poppins'te yok; telefonun kendi yazı tipinden gelir, oyuna
+dosya olarak girmez.
 
 Oyunun içinde Ayarlar → Hakkında → Lisanslar ve emeği geçenler bu dosyanın özetini gösterir (8 Aralık 2026;
 `src/hukuk/metinler.ts` → LISANSLAR). Yeni kaynak eklenince oraya da satır girer. Ses dosyası henüz yok

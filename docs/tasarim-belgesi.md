@@ -24,6 +24,12 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **8 Aralık (mağaza hazırlığı; Mesai Modu, öneri `ajans/magaza-hazirligi`):** Oyuna giren bir değişiklik yok; mağaza
+  taslakları `docs/magaza/` altında: veri güvenliği formu ve gizlilik etiketi (bugünkü sürüm veri toplamaz), yaş anketi
+  (kumar, bahis, gerçek para yok), açıklama (TR+EN, "TASLAK · Kemal onaylayacak"), mağaza boyutunda ekran görüntüleri.
+  Hepsini Kemal gönderir; reklam ve satın alma gelince veri ve yaş formları yeniden doldurulur. İngilizce yazılarda küçük
+  düzeltme ("2-suit", "colour"); Lisanslar'a Scheduler (React'in parçası) eklendi; `manifest.webmanifest`'e Hakkında'daki
+  nesnel cümle açıklama oldu. Ayrıntı 6. bölüm.
 - **8 Aralık (çıkışa hazırlık; Kemal, Ajan Kolu iletti; öneri `ajans/cikis-hazirligi`):** Ayarlar gruplu ve kompakt
   (Ses · Titreşim · Görünüm · Masa · Dil · Hakkında); menüler en fazla bir alt seviye. Ses ve titreşim anahtarları geri
   geldi (7 Aralık'taki "1.0'da gizli" kararının yerine): altyapı çalışır, ses dosyası yokken oyun sessiz. Yeni: ses
@@ -966,7 +972,8 @@ da Unity); herkese açık, reklamlı ve satın almalı web oyunu (Kemal, 15 Kas�
 
 Telefon adımında gerekecek (veri yok, sonra): mağaza geliştirici hesapları, uygulama içi satın
 alma, reklam hizmeti, gizlilik metni (Türkçe ve İngilizce). Bunlar Kemal'in hesabıyla açılır; ajan
-açmaz. Depo açıldı: `hkemal94/kart-oyunu` (Kemal, 15 Kasım; geçici çalışma adı). Deneme bağlantısı
+açmaz. Mağaza taslakları (8 Aralık 2026): `docs/magaza/` (veri güvenliği, yaş derecelendirmesi,
+açıklama, ekran görüntüleri; README'de hangi boyut nereye). Taslaklar bugünkü sürümü anlatır; Kemal gönderir. Depo açıldı: `hkemal94/kart-oyunu` (Kemal, 15 Kasım; geçici çalışma adı). Deneme bağlantısı
 https://hkemal94.github.io/kart-oyunu/ (ana dala birleşince GitHub Pages'te yayınlanır).
 
 ## 7. Açık sorular (Kemal'in kararı)
@@ -1034,6 +1041,11 @@ Açık kalanlar:
   titreşimleri kalsın mı (DENEME; dağıtma ve kazanma desenleri 8 Aralık'ta onaylandı) ·
   seslerin kaynağı (12. paket) · ayrı bir Duraklat ekranı gerekiyor mu (bugün masadaki ayar düğmesi paneli açar, el
   sürer; panel açıkken sürenin durup durmadığı doğrulanmadı) · ses seviyesinin varsayılanı (en yüksek).
+- **Mağaza hazırlığı (8 Aralık; taslaklar `docs/magaza/`):** (1) Gizli deneme anahtarı (sürüm satırına 7 dokunuş)
+  mağaza sürümünde kalsın mı? Apple inceleme kuralları gizli özelliğe karşı. Adaylar: mağaza sürümünde kapansın
+  (önerilen) · kalsın, inceleme notunda açıklansın. (2) Hedef yaş grubu (Play "Hedef kitle"; 13 yaş altı seçilirse
+  reklam hizmeti sınırlanır). (3) Mağaza kategorisi: Oyunlar → Kart (aday). (4) Play öne çıkan görseli (1024 × 500):
+  tasarım işi, kim yapsın. (5) Açıklama taslağındaki cümleler ve "Düzada evreninde" mağazada da kalsın mı.
 - **Klasik solitaire'de deste dönüşü:** açılan kartlar destenin altına kaç kez dönebilsin? Şimdilik
   sınırsız (standart; öneri). Adaylar: sınırsız (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede
   bir kez (bazı oyunlardaki gibi) · ayarlardan seçilsin. **Kapandı (7 Aralık): sınırsız.**
