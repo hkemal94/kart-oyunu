@@ -22,3 +22,7 @@ simge yok, lisans gerekmez.
 
 Yazılım kütüphaneleri (React, Vite, TypeScript) MIT ve Apache 2.0 lisanslıdır; oyunun
 içinde görünmezler.
+
+Oyunun içinde Ayarlar → Hakkında → Lisanslar ve emeği geçenler bu dosyanın özetini gösterir (8 Aralık 2026;
+`src/hukuk/metinler.ts` → LISANSLAR). Yeni kaynak eklenince oraya da satır girer. Ses dosyası henüz yok
+(`src/ses/ses.ts`'teki listeler boş); sesler eklenince buraya ve oyun içi listeye yazılır.

@@ -109,11 +109,10 @@ button:disabled { cursor: default; }
 /* Dağıtım ve akış sürerken masanın üstünde görünmez kalkan: dokunuş hareketi hemen bitirir */
 .hareket-kalkani { position: absolute; inset: 0; z-index: 1000; touch-action: none; }
 /* Telefonda "hareketi azalt" açıksa kartlar kaymaz, hemen yerine geçer; sallanma kısalır */
-@media (prefers-reduced-motion: reduce) {
-  .kart-yeri { transition: none; }
-  .kart-yeri.reddedildi .kart { animation-duration: 0.16s; }
-  .kart.yuz::after { transition: none; }
-}
+/* Hareket azaltılınca (telefonun ayarı ya da Ayarlar → Animasyonları azalt; Uygulama html'e data-hareket="az" yazar) */
+[data-hareket='az'] .kart-yeri { transition: none; }
+[data-hareket='az'] .kart-yeri.reddedildi .kart { animation-duration: 0.16s; }
+[data-hareket='az'] .kart.yuz::after { transition: none; }
 /* Kart açılışı (Kemal, 5 Aralık): kapalı kart kendi dikey ekseninde döner; önce arka yüz yana döner,
    sonra ön yüz gelir. Süre --cevir (yarısı; ayar dosyası → hareket → acilis). "Hareketi azalt" açıksa
    dönme yok, kart yumuşakça belirir (KartYuzu.tsx). */
@@ -421,10 +420,8 @@ button:disabled { cursor: default; }
 .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 1s ease-out 0.25s both; }
 @keyframes pul-acilis-boy { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @keyframes pul-acilis-renk { 0%, 10% { opacity: 0; } 75%, 100% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .pul.pul-acilis { animation: none; }
-  .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0.9s ease-out 0.25s both; }
-}
+[data-hareket='az'] .pul.pul-acilis { animation: none; }
+[data-hareket='az'] .pul.pul-acilis .pul-renk { animation: pul-acilis-renk 0.9s ease-out 0.25s both; }
 .pul-karti { background: none; color: inherit; text-align: left; align-items: flex-start; }
 .pul-karti-seri { display: flex; gap: 4px; }
 .pul-karti-seri .pul { width: 24px; }
@@ -691,3 +688,48 @@ button:disabled { cursor: default; }
 :root[data-tema='koyu'] body, :root[data-tema='koyu'] #kok { background: var(--zemin-koyu); }
 /* Beşinci masa rengi (bordo, 8 Aralık 2026) ile renk ızgarası üç sütun oldu: masa örneği küçülür, taşmaz */
 .ozel-izgara.cok .ozel-masa { zoom: 0.6; }
+
+/* Çıkışa hazırlık (8 Aralık 2026): Ayarlar'da ses ve titreşim notları, ses seviyesi; Hakkında alt sayfası
+   (src/ekranlar/Hakkinda.tsx); hukuki taslak metinler ve lisanslar sayfanın içinde açılır kapanır. */
+.ayar-not { margin: 0 0 6px; font-size: 11px; opacity: 0.6; }
+.ses-seviyesi input[type='range'] { flex: 1; max-width: 55%; accent-color: var(--kiremit); }
+.ayarlar-alt-baslik { margin: -4px 0 0; font-size: 22px; font-weight: 600; }
+.ayarlar-ust .geri-dugmesi { color: inherit; }
+.hakkinda-kunye { display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.hakkinda-kunye .hakkinda-alt { margin: 0; }
+.hakkinda-sirket { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.hakkinda { gap: 12px; }
+.hakkinda .ben-bolum .ben-satir, .hakkinda .hukuk-metni { text-align: left; }
+.hakkinda-oge + .hakkinda-oge { border-top: 1px solid rgba(243, 239, 232, 0.12); }
+.hakkinda-satir { width: 100%; }
+.hakkinda-satir .simge { transition: transform 0.2s; }
+.hakkinda-satir .simge.acik { transform: rotate(90deg); }
+.surum-satiri.ben-satir b { font-weight: 600; font-size: 13px; opacity: 0.8; }
+.destek-satiri small { font-size: 12px; opacity: 0.7; }
+.hukuk-metni { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(243, 239, 232, 0.07); display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; }
+.hukuk-metni p { margin: 0; }
+.hukuk-metni p b { display: block; font-weight: 600; }
+.hukuk-metni a { color: inherit; }
+.hukuk-alt { font-size: 11px; opacity: 0.7; }
+.taslak-isareti { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--kiremit); color: var(--krem); font-size: 11px; font-weight: 600; }
+.lisanslar div { display: flex; flex-direction: column; }
+.lisanslar dt { font-weight: 600; }
+.lisanslar dd { margin: 0; opacity: 0.75; font-size: 12px; }
+[data-hareket='az'] .hakkinda-satir .simge { transition: none; }
+
+/* Yazı boyu "Büyük" (Ayarlar → Görünüm; html'de data-yazi="buyuk"): menü ve bilgi yazıları büyür. Masadaki kartlar,
+   masa düzeni ve oyun sonu kutusu değişmez. */
+:root[data-yazi='buyuk'] .ayar-yazi, :root[data-yazi='buyuk'] .ayar-secim { font-size: 17px; }
+:root[data-yazi='buyuk'] .ayar-yazi small, :root[data-yazi='buyuk'] .ayar-not, :root[data-yazi='buyuk'] .ben-not,
+:root[data-yazi='buyuk'] .lisanslar dd, :root[data-yazi='buyuk'] .hukuk-alt, :root[data-yazi='buyuk'] .destek-satiri small { font-size: 14px; }
+:root[data-yazi='buyuk'] .ayar-bolum h2, :root[data-yazi='buyuk'] .ben-bolum h2 { font-size: 14px; }
+:root[data-yazi='buyuk'] .secenekler button { font-size: 16px; }
+:root[data-yazi='buyuk'] .ben-satir { font-size: 18px; }
+:root[data-yazi='buyuk'] .ben-metin, :root[data-yazi='buyuk'] .hukuk-metni, :root[data-yazi='buyuk'] .kural ul { font-size: 16px; }
+:root[data-yazi='buyuk'] .istatistik { font-size: 15px; }
+:root[data-yazi='buyuk'] .sekme-cubugu button { font-size: 13px; }
+:root[data-yazi='buyuk'] .oyun-karti p, :root[data-yazi='buyuk'] .odul-karti { font-size: 15px; }
+:root[data-yazi='buyuk'] .ana-kart small, :root[data-yazi='buyuk'] .etkinlik-alt-not, :root[data-yazi='buyuk'] .pul-not { font-size: 13px; }
+/* Tarayıcı yakınlaştırması açık (8 Aralık 2026): menülerde iki parmakla büyütülür; çift dokunuşla büyütme kapalı
+   (manipulation). Masada yakınlaştırma yok (.masa touch-action: none). */
+body, .sekme-ekrani, .ayarlar, .cerceve > .secim { touch-action: manipulation; }

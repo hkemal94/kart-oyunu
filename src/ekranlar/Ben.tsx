@@ -5,13 +5,15 @@ import { puanAnahtari } from '../kart/puan';
 import { oyunAdi } from './AnaEkran';
 import { PulKoleksiyonu, PulKoleksiyonuKarti } from './Gunluk';
 import { KartArkalari, KartArkalariKarti } from './Etkinlik';
+import { HakkindaIcerik } from './Hakkinda';
 
 // Ben sekmesi (yol haritası 7; belge 2 ve 8.4; Kemal, 15 Kasım):
 // ödüller (pul koleksiyonu, 15 Kasım akşam; kart arkaları, 1 Aralık; ikisi de dokununca ayrı sayfa), istatistik, ayarlar
-// (mevcut ayarlar ekranı üstüne açılır), nasıl oynanır, yardım, oyun hakkında, gizlilik (son üçü
-// kısa düz metin, 1 Aralık; kurgu ve slogan yok). Satıra dokununca alt sayfa açılır; "Geri" listeye döner.
+// (mevcut ayarlar ekranı üstüne açılır), nasıl oynanır, yardım (kısa düz metin, 1 Aralık), Hakkında. Satıra dokununca
+// alt sayfa açılır; "Geri" listeye döner. Çıkışa hazırlık (8 Aralık 2026): "Oyun hakkında" ve "Gizlilik" tek Hakkında
+// sayfasında (src/ekranlar/Hakkinda.tsx; Ayarlar'dan da açılır): sürüm, gizlilik, koşullar, KVKK, lisanslar, destek.
 
-export type BenSayfasi = 'pullar' | 'arkalar' | 'istatistik' | 'nasil' | 'yardim' | 'hakkinda' | 'gizlilik';
+export type BenSayfasi = 'pullar' | 'arkalar' | 'istatistik' | 'nasil' | 'yardim' | 'hakkinda';
 
 interface Ozellik {
   sayfa: BenSayfasi | null;
@@ -59,7 +61,6 @@ export function Ben({ sayfa, sayfaAc, ayarAc, ozelAc }: Ozellik) {
       <section className="ben-bolum liste">
         {satir('ben.yardim', () => sayfaAc('yardim'))}
         {satir('ben.hakkinda', () => sayfaAc('hakkinda'))}
-        {satir('ben.gizlilik', () => sayfaAc('gizlilik'))}
       </section>
     </main>
   );
@@ -72,7 +73,6 @@ const BASLIK: Record<BenSayfasi, MetinAnahtari> = {
   nasil: 'ben.nasil',
   yardim: 'ben.yardim',
   hakkinda: 'ben.hakkinda',
-  gizlilik: 'ben.gizlilik',
 };
 
 function AltSayfa({ sayfa, geri }: { sayfa: BenSayfasi; geri: () => void }) {
@@ -92,15 +92,7 @@ function AltSayfa({ sayfa, geri }: { sayfa: BenSayfasi; geri: () => void }) {
       {sayfa === 'istatistik' && <Istatistik />}
       {sayfa === 'nasil' && <NasilOynanir />}
       {sayfa === 'yardim' && <p className="ben-metin">{m('ben.yardim.yerTutucu')}</p>}
-      {sayfa === 'hakkinda' && (
-        <div className="hakkinda">
-          {/* Oyunun adı ve tanıtıcı satırı (Kemal, 15 Kasım); altında yalnız olgu */}
-          <h2 className="hakkinda-ad">{m('oyun.ad')}</h2>
-          <p className="hakkinda-alt">{m('acilis.altYazi')}</p>
-          <p className="ben-metin">{m('ben.hakkinda.yerTutucu')}</p>
-        </div>
-      )}
-      {sayfa === 'gizlilik' && <p className="ben-metin">{m('ben.gizlilik.yerTutucu')}</p>}
+      {sayfa === 'hakkinda' && <HakkindaIcerik />}
     </main>
   );
 }
