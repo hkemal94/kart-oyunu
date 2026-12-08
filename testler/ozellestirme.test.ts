@@ -42,7 +42,7 @@ test('her seçeneğin adı iki dil dosyasında var', () => {
 });
 
 test('masa: her renk bir seçenek, seçili olan ayardaki renk (5 Aralık)', () => {
-  assert.deepEqual(OZEL_SECENEKLER.masa.map((s) => s.id), ['lacivert', 'cuha', 'cam', 'gri']);
+  assert.deepEqual(OZEL_SECENEKLER.masa.map((s) => s.id), ['lacivert', 'cuha', 'cam', 'gri', 'bordo']);
   assert.equal(seciliId('masa', 'surek', 'gri'), 'gri');
   assert.equal(secilirMi('masa', 'cuha'), true);
 });
@@ -61,14 +61,16 @@ const bellek = () => {
   return { getItem: (k: string) => veri.get(k) ?? null, setItem: (k: string, v: string) => void veri.set(k, v) };
 };
 
-test('masa dokusu: düz açık; öbürleri etkinlikle ya da büyük pulla açılır, ikisi de kullanılır (5 Aralık, onaylı 7 Aralık)', () => {
+test('masa dokusu: düz ve çuha açık (çuha 8 Aralık 2026); öbürleri etkinlikle ya da büyük pulla açılır', () => {
   assert.deepEqual(OZEL_SECENEKLER.doku.map((s) => s.id), ['duz', 'cuha', 'ahsap', 'tas', 'keten']);
   assert.equal(DOKU_KILITLERI.duz, null);
   const turler = new Set(Object.values(DOKU_KILITLERI).filter((k) => k !== null).map((k) => k!.tur));
   assert.deepEqual([...turler].sort(), ['etkinlik', 'pul']);
   assert.equal(secilirMi('doku', 'duz'), true);
-  assert.equal(secilirMi('doku', 'cuha'), false);
-  assert.equal(secilirMi('doku', 'cuha', [1]), true);
+  assert.equal(DOKU_KILITLERI.cuha, null);
+  assert.equal(secilirMi('doku', 'cuha'), true);
+  assert.equal(secilirMi('doku', 'tas'), false);
+  assert.equal(secilirMi('doku', 'tas', [3]), true);
   assert.equal(secilirMi('doku', 'ahsap', { buyukPul: 0 }), false);
   assert.equal(secilirMi('doku', 'ahsap', { buyukPul: 1 }), true);
   assert.equal(secilirMi('doku', 'keten', { buyukPul: 1 }), false);
@@ -80,7 +82,7 @@ test('deneme anahtarı açıkken bütün dokular açık; kart arkaları yine etk
   assert.ok(secenekler('doku', { deneme: true }).every(acikMi));
   assert.ok(secenekler('arka', { deneme: true }).some((s) => !acikMi(s)));
   assert.equal(gecerliDoku('keten', { deneme: true }), 'keten');
-  assert.equal(gecerliDoku('keten', {}), 'duz');
+  assert.equal(gecerliDoku('keten', {}), 'cuha');
 });
 
 test('kilit durumu telefonun kayıtlarından okunur: büyük pul günlük mücadelenin tamamlanan çeyreğinden', () => {

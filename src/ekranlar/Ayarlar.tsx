@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { denemeAcikMi, denemeAyarla, denemeKoduDene, dokunusSayaci } from '../oyun/deneme';
-import { DILLER, MASALAR, MASA_RENKLERI, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { DILLER, MASALAR, MASA_RENKLERI, TEMALAR, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { useGeriTusu } from './geriTusu';
 
 // Ayarlar (yol haritası 5; belge 2, "Ayarlar"). Oyun seçiminden ve masadaki küçük düğmeden açılır;
 // masanın üstüne gelir, kapanınca el kaldığı yerden sürer. Değişiklik anında geçerli olur ve
@@ -92,6 +93,24 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
           </div>
         </section>
 
+        {/* Tema (Kemal, 8 Aralık 2026): Açık, Koyu, Sistem (varsayılan); menü ekranları için, masa kendi renginde */}
+        <section className="ayar-bolum">
+          <h2>{m('ayar.bolum.gorunum')}</h2>
+          <div className="ayar-secim">
+            <span className="ayar-yazi">
+              <span>{m('ayar.tema')}</span>
+              <small>{m('ayar.tema.aciklama')}</small>
+            </span>
+            <div className="secenekler" role="radiogroup" aria-label={m('ayar.tema')}>
+              {TEMALAR.map((t) => (
+                <button key={t} role="radio" aria-checked={ayarlar.tema === t} className={ayarlar.tema === t ? 'secili' : ''} onClick={() => degistir({ tema: t })}>
+                  {m(`ayar.tema.${t}` as MetinAnahtari)}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="ayar-bolum">
           <h2>{m('ayar.bolum.dil')}</h2>
           <div className="ayar-secim">
@@ -163,6 +182,7 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
 
 // Küçük kod penceresi: 4 haneli kod; doğruysa bu telefon deneme olur.
 function DenemeKodu({ kapat, acildi }: { kapat: () => void; acildi: () => void }) {
+  useGeriTusu(kapat); // telefonun geri tuşu kod penceresini kapatır (8 Aralık 2026)
   const [kod, setKod] = useState('');
   const [yanlis, setYanlis] = useState(false);
   const dene = () => {

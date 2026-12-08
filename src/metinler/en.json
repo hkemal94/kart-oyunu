@@ -290,5 +290,13 @@
   "deneme.vazgec": "Cancel",
   "deneme.yanlis": "Wrong code.",
   "deneme.acik": "Test mode on",
-  "deneme.kapat": "Turn off"
+  "deneme.kapat": "Turn off",
+  "gunluk.yakinda": "Coming soon",
+  "gunluk.yakindaNot": "The daily challenge starts on {0}.",
+  "ayar.bolum.gorunum": "Appearance",
+  "ayar.tema": "Theme",
+  "ayar.tema.aciklama": "The table keeps its own colour",
+  "ayar.tema.acik": "Light",
+  "ayar.tema.koyu": "Dark",
+  "ayar.tema.sistem": "System"
 }

@@ -10,7 +10,9 @@ import {
   ayinGunSayisi,
   ayTamamMi,
   ayniElMi,
+  baslamadanOnceMi,
   gunDurumu,
+  GUNLUK_ILK_GUN,
   gunlukOku,
   gunlukYaz,
   gunlukYarimElOku,
@@ -18,6 +20,8 @@ import {
   oncekiAyaGidilirMi,
   sonrakiAy,
   takvimHucreleri,
+  takvimSonAyi,
+  oynanabilirMi,
   PUL_ILK_YIL,
   pulAyiMi,
   pulAylari,
@@ -29,6 +33,7 @@ import {
   type GunlukEl,
 } from '../oyun/gunluk';
 import type { SonSecim } from '../oyun/sonSecim';
+import { denemeAcikMi } from '../oyun/deneme';
 import { ceyrekTamamMi, type PulDurumu } from '../pul/seri';
 import { KoleksiyonKarti, KoleksiyonSayfasi, type PulYazilari } from '../pul/KoleksiyonSayfasi';
 
@@ -66,7 +71,7 @@ export function useGunlukYildiz(gunluk: GunlukEl | undefined, kazandi: boolean) 
     }
     if (yazildi.current) return;
     yazildi.current = true;
-    const s = yildizEkle(gunlukOku(localStorage), gunluk.tarih, tarihtenBugun());
+    const s = yildizEkle(gunlukOku(localStorage), gunluk.tarih, tarihtenBugun(), denemeAcikMi(localStorage));
     if (s.yeniYildiz) gunlukYaz(localStorage, s.kayit);
     // 2026'nın ayları pul getirmez (pullar Ocak 2027 ile başlar; Kemal, 7 Aralık 2026)
     const pulAyi = s.ayTamam && pulAyiMi(gunluk.tarih.slice(0, 7));
@@ -102,10 +107,15 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
   const kayit = gunlukOku(localStorage);
   const yarim = gunlukYarimElOku(localStorage);
   const { yil, ay } = gorulenAy;
-  const bu = tarihOku(bugun);
-  const sonAyda = yil > bu.yil || (yil === bu.yil && ay >= bu.ay);
-  const ilkAyda = !oncekiAyaGidilirMi(yil, ay); // Ocak 2026'dan geriye gidilmez (Kemal, 15 Kasım)
+  // Oyun Ocak 2027 ile başlar (Kemal, 8 Aralık 2026): ondan önce takvim Ocak 2027'yi "yakında" gösterir.
+  // Deneme anahtarı açıkken 2027'nin günleri oynanır (src/oyun/gunluk.ts).
+  const deneme = denemeAcikMi(localStorage);
+  const yakinda = baslamadanOnceMi(bugun) && !deneme;
+  const son = takvimSonAyi(bugun, deneme);
+  const sonAyda = yil > son.yil || (yil === son.yil && ay >= son.ay);
+  const ilkAyda = !oncekiAyaGidilirMi(yil, ay); // Ocak 2027'den geriye gidilmez
   const durum = gunDurumu(seciliGun, bugun);
+  const seciliKilitli = !oynanabilirMi(seciliGun, bugun, deneme);
   const zorluk = zorlukSec(secim);
   const el: GunlukEl = { tarih: seciliGun, oyun: secim.oyun, zorluk };
   const devamMi = !!yarim && ayniElMi(yarim, el);
@@ -159,7 +169,10 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
           </button>
         </header>
         <div className="takvim-baslik">
-          <strong>{m('takvim.ay', ayAdi(ay), yil)}</strong>
+          <strong>
+            {m('takvim.ay', ayAdi(ay), yil)}
+            {yakinda && <small className="rozet-yakinda">{m('gunluk.yakinda')}</small>}
+          </strong>
           <span>
             <YildizSimgesi />
             {m('gunluk.yildizSayisi', aydakiYildizlar(kayit, yil, ay), ayinGunSayisi(yil, ay))}
@@ -176,15 +189,16 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
             if (gun === null) return <span key={`b${i}`} className="takvim-bos" />;
             const tarih = tarihYaz(yil, ay, gun);
             const d = gunDurumu(tarih, bugun);
+            const kilitli = !oynanabilirMi(tarih, bugun, deneme);
             const yildiz = yildizVarMi(kayit, tarih);
-            const sinif = ['takvim-gun', d, yildiz ? 'yildizli' : '', tarih === seciliGun ? 'secili' : '', yarim?.tarih === tarih ? 'yarim' : '']
+            const sinif = ['takvim-gun', d === 'gelecek' && !kilitli ? 'gecmis' : d, kilitli ? 'gelecek' : '', yildiz ? 'yildizli' : '', tarih === seciliGun ? 'secili' : '', yarim?.tarih === tarih ? 'yarim' : '']
               .filter(Boolean)
               .join(' ');
             return (
               <button
                 key={tarih}
                 className={sinif}
-                disabled={d === 'gelecek'}
+                disabled={kilitli}
                 onClick={() => gunSec(tarih)}
                 aria-label={tarihYazisi(tarih)}
                 aria-pressed={tarih === seciliGun}
@@ -220,8 +234,10 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim, s
           )}
           {!kazanildi && yarim?.tarih === seciliGun && <small className="rozet-acik">{m('gunluk.yarim')}</small>}
         </header>
-        {durum === 'gelecek' ? (
-          <p className="gunluk-kilitli">{m('gunluk.kilitli')}</p>
+        {seciliKilitli ? (
+          <p className="gunluk-kilitli">
+            {yakinda ? m('gunluk.yakindaNot', tarihYazisi(GUNLUK_ILK_GUN)) : m('gunluk.kilitli')}
+          </p>
         ) : (
           <>
             <button
@@ -289,17 +305,20 @@ export const TakvimSimgesi = () => (
 export function GununKarti({ takvim }: { takvim: () => void }) {
   const bugun = tarihtenBugun();
   const kazanildi = yildizVarMi(gunlukOku(localStorage), bugun);
+  // Oyun Ocak 2027 ile başlar (8 Aralık 2026): ondan önce kartta "Ocak 2027 · Yakında"
+  const yakinda = baslamadanOnceMi(bugun) && !denemeAcikMi(localStorage);
+  const ilk = tarihOku(GUNLUK_ILK_GUN);
   return (
-    <button className={`ana-kart gunluk-kart ${kazanildi ? 'kazanildi' : ''}`} onClick={takvim}>
+    <button className={`ana-kart gunluk-kart ${kazanildi ? 'kazanildi' : ''} ${yakinda ? 'yakinda' : ''}`} onClick={takvim}>
       <span className="ana-kart-ust">
         <TakvimSimgesi />
         <span className="ana-kart-ad">{m('ana.gunluk')}</span>
       </span>
       <span className="gunluk-kart-tarih">
         {kazanildi && <YildizSimgesi />}
-        {tarihYazisi(bugun, true)}
+        {yakinda ? m('takvim.ay', ayAdi(ilk.ay), ilk.yil) : tarihYazisi(bugun, true)}
       </span>
-      <small>{m(kazanildi ? 'ana.gunlukTakvim' : 'gunluk.oyna')}</small>
+      <small>{m(yakinda ? 'gunluk.yakinda' : kazanildi ? 'ana.gunlukTakvim' : 'gunluk.oyna')}</small>
     </button>
   );
 }
