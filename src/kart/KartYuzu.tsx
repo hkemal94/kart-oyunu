@@ -57,8 +57,8 @@ interface Ozellik {
 // "hareketi azalt" açıksa dönmez, yalnız yumuşak geçişle belirir. Kart ilk çizildiğinde (dağıtım, kaldığı
 // yerden devam) ve kapanırken (geri al) dönme yok.
 type Evre = 'yok' | 'arka' | 'on' | 'soluk';
-const hareketAz = () =>
-  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Hareket azaltılsın mı: telefonun ayarı ya da Ayarlar → Animasyonları azalt (8 Aralık 2026); Uygulama html'e yazar
+const hareketAz = () => typeof document !== 'undefined' && document.documentElement.dataset.hareket === 'az';
 
 function useCevirme(acik: boolean, cevir: boolean): Evre {
   const [onceki, setOnceki] = useState(acik);

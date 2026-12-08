@@ -1,3 +1,4 @@
+import { useSesOlaylari } from '../ses/useSesOlaylari';
 import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as TepkiOlayi } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
@@ -171,6 +172,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   const cozumAdimlari = useMemo(() => temeleGidenAdimlar(masa, bitirmeAdimlari(masa)), [masa]);
 
   const kazandi = kazandiMi(masa);
+  // Ses ve titreşim (src/ses/ses.ts): hamle, eşleşme ve kazanma; ses dosyası yokken sessiz
+  useSesOlaylari(masa.hamle, masa.temeller.reduce((t, y) => t + y.length, 0), kazandi);
   const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('klasik', masa.cekme, klondikeOzeti(masa, saniye), kazandi);

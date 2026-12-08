@@ -24,6 +24,13 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **8 Aralık (çıkışa hazırlık; Kemal, Ajan Kolu iletti; öneri `ajans/cikis-hazirligi`):** Ayarlar gruplu ve kompakt
+  (Ses · Titreşim · Görünüm · Masa · Dil · Hakkında); menüler en fazla bir alt seviye. Ses ve titreşim anahtarları geri
+  geldi (7 Aralık'taki "1.0'da gizli" kararının yerine): altyapı çalışır, ses dosyası yokken oyun sessiz. Yeni: ses
+  seviyesi, Yazı boyu (Normal / Büyük), Animasyonları azalt (Sistem / Açık / Kapalı; Sistem eskisi gibi telefonu izler).
+  "Mahalle sesi" ekranda "Müzik" oldu. Hakkında tek alt sayfa; Ben'deki "Oyun hakkında" ve "Gizlilik" burada toplandı.
+  Hukuki taslaklar (gizlilik, koşullar, KVKK) "TASLAK · hukuki kontrol bekliyor"; veri sorumlusu ve destek e-postası
+  Kemal'in (yer tutucu). Tarayıcı yakınlaştırması açık (masa hariç). Ayrıntı 2. bölüm ve 8.4.
 - **8 Aralık (Kemal'in telefon turu, notlar 6 ve 7; öneri `ajans/kart-yuzleri-arkalari`):** (6) "Kartların iç yüzleri
   çok zayıf": ön yüz yeniden çizildi (4.2, 2. madde). Köşede kalın değer ve dolgun, kodla çizilen takım simgesi (yazı
   tipinin ince karakteri değil); gövdede sayı kartlarında klasik simge dizilimi (simgeler hep dik), asta tek büyük simge,
@@ -599,6 +606,13 @@ bırakılır (öneri).
   görünür). Varsayılanlar (öneri): sesler açık, sağ el, sayaçlar ve puan görünür; dil telefonun
   diline göre.
   **1 Aralık:** deste seçimi Özelleştirme'ye taşındı; Ayarlar'da "Deste" satırı Özelleştirme'yi açar.
+  **8 Aralık (çıkışa hazırlık):** gruplar Ses (Müzik, Efektler, Ses seviyesi; "Sesler yakında") · Titreşim ("Web'de
+  iPhone Safari titreşimi desteklemez") · Görünüm (Tema, Yazı boyu, Animasyonları azalt) · Masa (sol el, sayaçlar, puan,
+  koyulaştır, masa rengi, Deste kısayolu) · Dil · Hakkında (alt sayfa). Ses ve titreşim `src/ses/ses.ts`'te: müzik ve
+  efekt ayrı kanal, ortak seviye; kanal kapalıysa ya da seviye 0'sa hiçbir şey çalmaz; ses dosyası yokken sessiz.
+  Titreşim kart taşınınca, eşleşmede (Spider'da dizi, klasikte temel) ve kazanınca; süreleri DENEME. Yazı boyu Büyük:
+  menü ve bilgi yazıları büyür, masa değişmez. Animasyonları azalt: Sistem telefonu izler, Açık hep azaltır, Kapalı
+  telefon ayarı açık olsa da oynatır. Sürüm satırı ve gizli deneme anahtarı Hakkında'ya taşındı.
 
 ## 3. Düzada masası
 
@@ -1008,6 +1022,10 @@ metinleri envanterin önerdiği "web sürümü" düzeltmesiyle onaylı; Ses, Mah
 Ocak 2027 ile başlar (8.1). Aşağıdaki listede bu konular "**kapandı (7 Aralık)**" diye işaretli.
 
 Açık kalanlar:
+- **Çıkışa hazırlık (8 Aralık):** veri sorumlusu (ad, adres, iletişim; şirket kurulmadı) · destek e-postası · Hakkında →
+  Lisanslar'daki "emeği geçenler" (kimin adı yazılsın) · hukuki metinlerin hukukçu kontrolü · titreşim süreleri (DENEME) ·
+  seslerin kaynağı (12. paket) · ayrı bir Duraklat ekranı gerekiyor mu (bugün masadaki ayar düğmesi paneli açar, el
+  sürer; panel açıkken sürenin durup durmadığı doğrulanmadı) · ses seviyesinin varsayılanı (en yüksek).
 - **Klasik solitaire'de deste dönüşü:** açılan kartlar destenin altına kaç kez dönebilsin? Şimdilik
   sınırsız (standart; öneri). Adaylar: sınırsız (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede
   bir kez (bazı oyunlardaki gibi) · ayarlardan seçilsin. **Kapandı (7 Aralık): sınırsız.**
@@ -1283,7 +1301,12 @@ göster"). "Yardım", "oyun hakkında" ve "gizlilik" metinleri 1 Aralık'ta kıs
 (Kemal: ekranda yer tutucu kalmasın): yardım oyunun düğmelerini anlatır, oyun hakkında yalnız olgu
 (Kems Company'nin oyunu, Düzada evreninde, web denemesi), gizlilik yalnız gerçek olan (veriler
 cihazda, reklam ve satın alma yok). Kurgu ve slogan yok; Kemal değiştirebilir. Telefon uygulaması
-adımında gizlilik metni mağaza kurallarına göre yeniden yazılır (6. bölüm). Açılıştaki kulüp izi
+adımında gizlilik metni mağaza kurallarına göre yeniden yazılır (6. bölüm). **8 Aralık (çıkışa hazırlık):** "Oyun hakkında"
+ve "Gizlilik" tek **Hakkında** sayfasında (Ayarlar'dan ve Ben'den): ad, Kems Company, sürüm, destek e-postası, Gizlilik
+politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler (sayfa içinde açılır kapanır).
+Hukuki metinler taslak ("TASLAK · hukuki kontrol bekliyor"), içerik yalnız oyunun gerçekten yaptığı
+(`docs/cikis-hazirlik.json` → veriler); herkese açık hâlleri `public/gizlilik.html`, `kosullar.html`, `kvkk.html`
+(aynı yazılardan üretilir: `npm run hukuk`). Açılıştaki kulüp izi
 **cevaplandı (Kemal, 1 Aralık): konmasın**; açılışın alt satırında yalnız Kems Company ve sürüm. Derleme, dil dosyalarında
 `[YER TUTUCU` ya da `[PLACEHOLDER` kalırsa uyarı yazar.
 "Nasıl oynanır" (7. paket; Kems'in işi, 15 Kasım): Spider ve klasik solitaire'in standart

@@ -75,8 +75,8 @@ export function useMasaBlogu() {
 // Telefonda akıcı olsun diye kartlar yalnız "transform" ile yer değiştirir (sayfa düzeni yeniden
 // hesaplanmaz). Telefonun "hareketi azalt" tercihi açıksa hareketler atlanır, kartlar hemen yerinde.
 
-export const hareketAzMi = () =>
-  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Hareket azaltılsın mı: telefonun ayarı ya da Ayarlar → Animasyonları azalt (8 Aralık 2026); Uygulama html'e yazar
+export const hareketAzMi = () => typeof document !== 'undefined' && document.documentElement.dataset.hareket === 'az';
 
 // Kartın masadaki yeri: sol üst köşesinin oyun alanına göre konumu
 export const konumYazisi = (x: number, y: number) => `translate3d(${x}px, ${y}px, 0)`;

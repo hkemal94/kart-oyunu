@@ -1,4 +1,4 @@
-// Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): ses, mahalle sesi, titreşim, sol el
+// Oyuncunun ayarları (yol haritası 5; belge 2, "Ayarlar"): efekt sesleri, müzik, ses seviyesi, titreşim, yazı boyu, animasyonları azalt, sol el
 // düzeni, sayaçları gizle, her hamlede puanı göster, oynanamayan kartları koyulaştır, dil, deste (kartın arkası), masa rengi, masa dokusu, kartın önü, kazanma hareketi. Telefonun tarayıcısında saklanır.
 // Ekrandan ayrı; testleri testler/ayarlar.test.ts. Bu dosya renk geçişli arkaların listesini ve kozmetik kataloğunu
 // (src/oyun/kozmetikler.json; varsayılanlar, masa renkleri) içe alır.
@@ -57,6 +57,17 @@ export const TEMALAR: Tema[] = ['acik', 'koyu', 'sistem'];
 export const temaMi = (d: unknown): d is Tema => typeof d === 'string' && TEMALAR.includes(d as Tema);
 // Sistem seçiliyse telefonun koyu modu belirler
 export const gorunenTema = (t: Tema, sistemKoyu: boolean): 'acik' | 'koyu' => (t === 'sistem' ? (sistemKoyu ? 'koyu' : 'acik') : t);
+// Yazı boyu (çıkışa hazırlık, 8 Aralık 2026): "Büyük" menü ve bilgi yazılarını büyütür; masadaki kartlar değişmez.
+export type YaziBoyu = 'normal' | 'buyuk';
+export const YAZI_BOYLARI: YaziBoyu[] = ['normal', 'buyuk'];
+export const yaziBoyuMu = (d: unknown): d is YaziBoyu => typeof d === 'string' && YAZI_BOYLARI.includes(d as YaziBoyu);
+// Animasyonları azalt (çıkışa hazırlık, 8 Aralık 2026): "sistem" telefonun "hareketi azalt" ayarını izler (bugüne kadarki
+// davranış); "acik" hep azaltır, "kapali" telefon ayarı açık olsa da hareketleri oynatır.
+export type Animasyon = 'sistem' | 'acik' | 'kapali';
+export const ANIMASYONLAR: Animasyon[] = ['sistem', 'acik', 'kapali'];
+export const animasyonMu = (d: unknown): d is Animasyon => typeof d === 'string' && ANIMASYONLAR.includes(d as Animasyon);
+// Hareket azaltılsın mı: seçim ve telefonun ayarı
+export const hareketAzaltilir = (a: Animasyon, sistemAz: boolean): boolean => (a === 'sistem' ? sistemAz : a === 'acik');
 // Kazanma hareketi (Kemal, 5 Aralık): el kazanılınca oyun sonu kutusundan önce kısa, sakin bir hareket
 // (src/ekranlar/KazanmaHareketi.tsx). Yelpaze varsayılan ve açık; "yok" hareketi kapatır. Akış ve damga
 // kilitli (kozmetik kataloğu src/oyun/kozmetikler.json, onaylı 7 Aralık). Telefonda "hareketi azalt" açıksa oynamaz.
@@ -69,9 +80,10 @@ export const kazanmaMi = (d: unknown): d is KazanmaHareketi =>
 const DESTE_SURUMU = 2;
 
 export interface OyuncuAyarlari {
-  ses: boolean; // kart sesleri (ses paketi gelince çalışır, 12. paket)
-  mahalleSesi: boolean; // masanın ortam sesi (ses paketi gelince çalışır)
-  titresim: boolean; // (ses paketiyle gelir)
+  ses: boolean; // efektler: kart, eşleşme, kazanma sesleri (src/ses/ses.ts; ses dosyası gelince duyulur)
+  mahalleSesi: boolean; // müzik kanalı (Ayarlar'da "Müzik"; 8 Aralık 2026'dan önce "Mahalle sesi"); dosya gelince duyulur
+  sesSeviyesi: number; // 0-100, iki kanala ortak (8 Aralık 2026)
+  titresim: boolean; // telefon titreşimi (navigator.vibrate varsa; 8 Aralık 2026)
   solEl: boolean; // alt şeritteki düğmeler ve deste yer değiştirir
   sayaclariGizle: boolean; // süre ve hamle görünmez
   puaniGoster: boolean; // masanın bilgi satırında puan ve aşama
@@ -83,6 +95,8 @@ export interface OyuncuAyarlari {
   doku: MasaDokusu; // masanın dokusu (5 Aralık)
   kazanma: KazanmaHareketi; // el kazanılınca oynayan hareket (5 Aralık)
   tema: Tema; // menü ekranlarının teması (8 Aralık 2026); masa etkilenmez
+  yaziBoyu: YaziBoyu; // menü ve bilgi yazıları (8 Aralık 2026)
+  animasyon: Animasyon; // animasyonları azalt (8 Aralık 2026)
 }
 
 // Varsayılanlar (öneri): sesler açık, sağ el, sayaçlar ve puan görünür. Oynanamayan kartları
@@ -90,6 +104,7 @@ export interface OyuncuAyarlari {
 export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   ses: true,
   mahalleSesi: true,
+  sesSeviyesi: 100,
   titresim: true,
   solEl: false,
   sayaclariGizle: false,
@@ -103,6 +118,8 @@ export const VARSAYILAN_AYARLAR: OyuncuAyarlari = {
   doku: varsayilanId('masaDokusu') as MasaDokusu,
   kazanma: varsayilanId('kazanma') as KazanmaHareketi,
   tema: 'sistem',
+  yaziBoyu: 'normal',
+  animasyon: 'sistem',
 };
 
 export interface Depo {
@@ -123,6 +140,8 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
     return {
       ses: evetHayir('ses'),
       mahalleSesi: evetHayir('mahalleSesi'),
+      sesSeviyesi:
+        typeof v.sesSeviyesi === 'number' && v.sesSeviyesi >= 0 && v.sesSeviyesi <= 100 ? Math.round(v.sesSeviyesi) : VARSAYILAN_AYARLAR.sesSeviyesi,
       titresim: evetHayir('titresim'),
       solEl: evetHayir('solEl'),
       sayaclariGizle: evetHayir('sayaclariGizle'),
@@ -136,6 +155,8 @@ export function ayarlariOku(depo: Depo): OyuncuAyarlari {
       doku: dokuMu(v.doku) && (v.doku !== 'duz' || v.dokuSurumu === DOKU_SURUMU) ? v.doku : VARSAYILAN_AYARLAR.doku,
       kazanma: kazanmaMi(v.kazanma) ? v.kazanma : VARSAYILAN_AYARLAR.kazanma,
       tema: temaMi(v.tema) ? v.tema : VARSAYILAN_AYARLAR.tema,
+      yaziBoyu: yaziBoyuMu(v.yaziBoyu) ? v.yaziBoyu : VARSAYILAN_AYARLAR.yaziBoyu,
+      animasyon: animasyonMu(v.animasyon) ? v.animasyon : VARSAYILAN_AYARLAR.animasyon,
     };
   } catch {
     return { ...VARSAYILAN_AYARLAR };

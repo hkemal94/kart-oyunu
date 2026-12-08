@@ -12,6 +12,25 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/cikis-hazirligi`; Kemal: çıkışa hazırlık, Ajan Kolu iletti): **Ayarlar, Hakkında, ses ve
+  titreşim altyapısı, hukuki taslaklar.** (1) **Ayarlar** gruplu: Ses (Müzik, Efektler, Ses seviyesi; altında "Sesler
+  yakında") · Titreşim (altında küçük "Web'de iPhone Safari titreşimi desteklemez") · Görünüm (Tema, **Yazı boyu**: Normal /
+  Büyük, **Animasyonları azalt**: Sistem / Açık / Kapalı) · Masa · Dil · Hakkında. 1.0'da gizlenen ses ve titreşim
+  anahtarları geri geldi ve çalışır: titreşim telefonda kart taşınınca, dizi ya da temel tamamlanınca, el kazanılınca
+  titrer (Android; iPhone Safari desteklemez); ses dosyası olmadığı için oyun **sessiz** (12. paket bekliyor). "Mahalle
+  sesi" anahtarı "Müzik" adını aldı (aynı kayıt). (2) **Hakkında** tek alt sayfa (Ayarlar'dan ve Ben'den): oyunun adı,
+  Kems Company, sürüm (7 dokunuşla gizli deneme anahtarı buraya taşındı), destek e-postası, Gizlilik politikası, Kullanım
+  koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler (sayfanın içinde açılır kapanır; ikinci seviye yok).
+  Ben'deki "Oyun hakkında" ve "Gizlilik" satırları tek "Hakkında" oldu. (3) Hukuki metinler **TASLAK · hukuki kontrol
+  bekliyor** işaretli; içerik oyunun gerçekten yaptığından (veri yalnız telefonda; analitik, reklam, hesap, ağ isteği yok;
+  GitHub Pages sunucu kaydı notu); veri sorumlusu ve destek e-postası `[Kemal: …]` yer tutucusu. Herkese açık adresler:
+  `gizlilik.html`, `kosullar.html`, `kvkk.html` (Türkçe ve İngilizce, birleşince yayında). (4) Tarayıcı yakınlaştırması
+  açıldı (menülerde iki parmakla; masada yok). (5) `docs/cikis-hazirlik.json` güncel durum. Kart açılışları, oyun sonu ödül
+  akışı ve kozmetik kataloğu aynı; "Animasyonları azalt" Sistem'deyken davranış eskisi gibi. Duraklat ekranı eklenmedi
+  (masadaki ayar düğmesi duraklatma yerine geçiyor; ayrı karar). Denendi: `npm test` ve `npm run build` temiz; bot
+  tarayıcıda 390 × 844'te Ayarlar, Hakkında, Gizlilik politikası (açık ve koyu), herkese açık gizlilik sayfası, Büyük yazı
+  (`docs/ekran-goruntuleri/cikis-*.png`); bot tarayıcıda Spider'da kart taşınınca titreşim çağrısı ve Animasyonları azalt
+  seçimi denendi. Gerçek telefonda (titreşim, yakınlaştırma) denenmedi.
 - 8 Aralık 2026 (öneri, `ajans/kozmetik-katalogu`; Kemal: "bütün kart kozmetikleri KKM'de dursun", "ödül ve tema
   içerikleri KKM'den düzenlenebilsin"): **kozmetik kataloğu.** Oyundaki bütün kozmetikler (5 masa rengi, 5 doku, 4 kartın
   önü, 7 renk geçişli arka ve sade deste, 19 kulüp etkinliği arkası, 4 kazanma hareketi) ve açılma yolları koddan çıkıp tek
@@ -597,6 +616,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 - Kart sesleri ve kulüp evinin ortam sesi; ücretsiz ve ticari kullanıma açık kaynaklardan,
   kaynak Kemal'e sorularak. Lisans kaydı.
+- 8 Aralık 2026 (`ajans/cikis-hazirligi`): altyapı hazır. Tek modül `src/ses/ses.ts` (müzik ve efekt kanalı, ortak
+  seviye, titreşim); olaylar bağlı (kart taşıma, eşleşme, kazanma). Ses dosyası listeleri boş (DENEME); gerçek sesler
+  gelince yalnız liste dolar, `docs/lisanslar.md`'ye ve Hakkında → Lisanslar'a girer.
 
 ### 13. Paketler ekranı (yer tutucu)
 

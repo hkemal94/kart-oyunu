@@ -40,7 +40,8 @@ import { Ayarlar } from './ekranlar/Ayarlar';
 import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
 import { desteSec, onYuzSec } from './kart/KartYuzu';
-import { ayarlariOku, ayarlariYaz, gorunenTema, ilkDil, MASA_RENKLERI, type MasaDokusu, type MasaRengi, type OyuncuAyarlari, type Tema } from './oyun/oyuncuAyarlari';
+import { ayarlariOku, ayarlariYaz, gorunenTema, hareketAzaltilir, ilkDil, MASA_RENKLERI, type Animasyon, type MasaDokusu, type MasaRengi, type OyuncuAyarlari, type Tema, type YaziBoyu } from './oyun/oyuncuAyarlari';
+import { sesAyarla } from './ses/ses';
 import { useGeriTusu } from './ekranlar/geriTusu';
 import { MASA_DOKU_GORSELI } from './ekranlar/masaDokulari';
 
@@ -56,6 +57,18 @@ function temaSec(t: Tema) {
   document.documentElement.dataset.tema = g;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', g === 'koyu' ? '#070f2c' : '#0e1c4f');
 }
+// Animasyonları azalt (8 Aralık 2026): html'e data-hareket="az" ya da "tam" yazılır; kart hareketleri, açılış ve
+// kazanma hareketi bunu okur (masaOrtak.hareketAzMi, KartYuzu, stil.css). "Sistem" telefonun ayarını izler.
+const sistemHareketAz = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hareketSec(a: Animasyon) {
+  document.documentElement.dataset.hareket = hareketAzaltilir(a, sistemHareketAz()) ? 'az' : 'tam';
+}
+// Yazı boyu (8 Aralık 2026): "Büyük"te menü ve bilgi yazıları büyür (stil.css → [data-yazi='buyuk']); masa değişmez
+function yaziBoyuSec(y: YaziBoyu) {
+  document.documentElement.dataset.yazi = y;
+}
+// Ses ve titreşim modülüne ayarlar (src/ses/ses.ts)
+const sesAyarlariniVer = (a: OyuncuAyarlari) => sesAyarla({ efekt: a.ses, muzik: a.mahalleSesi, seviye: a.sesSeviyesi, titresim: a.titresim });
 // Masa dokusu (5 Aralık): rengin üstüne binen yüzey; aynı yoldan
 function masaDokusuSec(d: MasaDokusu) {
   document.documentElement.style.setProperty('--masa-doku', MASA_DOKU_GORSELI[d]);
@@ -118,6 +131,9 @@ function ilkAyarlar(): OyuncuAyarlari {
   masaDokusuSec(a.doku);
   kazanmaSec(a.kazanma);
   temaSec(a.tema);
+  hareketSec(a.animasyon);
+  yaziBoyuSec(a.yaziBoyu);
+  sesAyarlariniVer(a);
   return a;
 }
 
@@ -137,6 +153,9 @@ export function Uygulama() {
     if (yeni.kazanma) kazanmaSec(yeni.kazanma);
     if (yeni.tema) temaSec(yeni.tema);
     if (yeni.on) onYuzSec(yeni.on); // açık kartların ön yüzü anında değişir
+    if (yeni.animasyon) hareketSec(yeni.animasyon);
+    if (yeni.yaziBoyu) yaziBoyuSec(yeni.yaziBoyu);
+    sesAyarlariniVer(a);
     ayarlariYaz(localStorage, a);
     setAyarlar(a);
   };
@@ -149,6 +168,14 @@ export function Uygulama() {
     s.addEventListener('change', degisti);
     return () => s.removeEventListener('change', degisti);
   }, [ayarlar.tema]);
+  // Telefonun "hareketi azalt" ayarı değişince "Sistem" seçimi de değişir
+  useEffect(() => {
+    if (ayarlar.animasyon !== 'sistem' || typeof matchMedia !== 'function') return;
+    const s = matchMedia('(prefers-reduced-motion: reduce)');
+    const degisti = () => hareketSec('sistem');
+    s.addEventListener('change', degisti);
+    return () => s.removeEventListener('change', degisti);
+  }, [ayarlar.animasyon]);
   // Özelleştirme (1 Aralık 2026): masadan, Ben'den ve Ayarlar'daki kısayoldan; her ekranın üstüne açılır
   const [ozelAcik, setOzelAcik] = useState(false);
   const ozelAc = () => {

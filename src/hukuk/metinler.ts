@@ -1,0 +1,35 @@
+import type { MetinAnahtari } from '../metinler/index.ts';
+
+// Hukuki taslak sayfalar (çıkışa hazırlık, 8 Aralık 2026): gizlilik politikası, kullanım koşulları, KVKK aydınlatma
+// metni; lisanslar ve emeği geçenler. Yazılar src/metinler/tr.json ve en.json'da (hukuk.*, lisans.*). İçerik oyunun
+// gerçekten yaptığından (docs/cikis-hazirlik.json → veriler); veri sorumlusu ve destek e-postası Kemal'in, yer tutucu.
+// Hepsi "TASLAK · hukuki kontrol bekliyor". Oyun içinde Hakkında sayfası, web'de public/ altındaki düz sayfalar
+// (src/hukuk/sayfa.ts; npm run hukuk → araclar/hukuk-uret.ts) aynı yazıları gösterir.
+
+export type HukukiSayfa = 'gizlilik' | 'kosullar' | 'kvkk';
+export const HUKUKI_SAYFALAR: HukukiSayfa[] = ['gizlilik', 'kosullar', 'kvkk'];
+
+// Her sayfanın bölüm sayısı; bölüm n'in başlığı hukuk.<sayfa>.<n>.b, yazısı hukuk.<sayfa>.<n>.m
+const BOLUM_SAYISI: Record<HukukiSayfa, number> = { gizlilik: 8, kosullar: 5, kvkk: 6 };
+
+export const sayfaBasligi = (s: HukukiSayfa) => `hukuk.${s}.baslik` as MetinAnahtari;
+export const bolumler = (s: HukukiSayfa): { b: MetinAnahtari; m: MetinAnahtari }[] =>
+  Array.from({ length: BOLUM_SAYISI[s] }, (_, i) => ({
+    b: `hukuk.${s}.${i + 1}.b` as MetinAnahtari,
+    m: `hukuk.${s}.${i + 1}.m` as MetinAnahtari,
+  }));
+
+// Herkese açık adres (GitHub Pages; ana dala birleşince yayına çıkar)
+export const WEB_KOKU = 'https://hkemal94.github.io/kart-oyunu/';
+export const webAdresi = (s: HukukiSayfa) => `${WEB_KOKU}${s}.html`;
+
+// Lisanslar ve emeği geçenler (docs/lisanslar.md'den; yeni kaynak eklenince buraya da satır girer)
+export const LISANSLAR: { b: MetinAnahtari; m: MetinAnahtari }[] = [
+  { b: 'lisans.yapim', m: 'lisans.yapim.m' },
+  { b: 'lisans.poppins', m: 'lisans.poppins.m' },
+  { b: 'lisans.react', m: 'lisans.react.m' },
+  { b: 'lisans.yapimAraclari', m: 'lisans.yapimAraclari.m' },
+  { b: 'lisans.kartlar', m: 'lisans.kartlar.m' },
+  { b: 'lisans.ikon', m: 'lisans.ikon.m' },
+  { b: 'lisans.pullar', m: 'lisans.pullar.m' },
+];
