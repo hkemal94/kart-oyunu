@@ -1,4 +1,5 @@
 import { useSesOlaylari } from '../ses/useSesOlaylari';
+import { dagitmaTitresimi } from '../ses/ses';
 import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as TepkiOlayi } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
@@ -284,6 +285,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
       .sort((a, b) => a.n - b.n)
       .map((a) => a.id);
     const kimden = { x: sutunX(ustSira.deste), y: 0 };
+    // Dağıtma titreşimi: her kart masaya düştüğü an bir tık (Kemal, 8 Aralık; hareketi değiştirmez)
+    dagitmaTitresimi(sira.length, DAGITIM_ADIMI, HAREKET.ucus);
     hareket.baslat(sira.map((id, j) => ({ id, kimden, gecikme: j * DAGITIM_ADIMI, sure: HAREKET.ucus })));
   }, [el, alan.olculdu]);
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { olay } from './ses';
+import { dagitmaTitresiminiDurdur, olay } from './ses';
 
 // Masadaki olayları ses ve titreşim modülüne bağlar (src/ses/ses.ts). Masanın kendisine, hareketlerine,
 // açılışlarına ve oyun sonu akışına dokunmaz; yalnız sayıların artışını izler.
@@ -14,4 +14,6 @@ export function useSesOlaylari(hamle: number, eslesme: number, kazandi: boolean)
     else if (hamle > o.hamle) olay('kart');
     once.current = { hamle, eslesme, kazandi };
   }, [hamle, eslesme, kazandi]);
+  // Masadan çıkınca yarım kalan dağıtma tıkları durur
+  useEffect(() => dagitmaTitresiminiDurdur, []);
 }
