@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tr from './src/metinler/tr.json' with { type: 'json' };
 import en from './src/metinler/en.json' with { type: 'json' };
 import { yerTutucuAnahtarlari } from './src/metinler/yerTutucu.ts';
+import { katalogDenetle } from './src/oyun/kozmetikDenetimi.ts';
 
 // Derlemede ekrana çıkacak yer tutucu yazıları için uyarı (derlemeyi durdurmaz; 1 Aralık 2026)
 function yerTutucuDenetimi(): Plugin {
@@ -19,8 +20,20 @@ function yerTutucuDenetimi(): Plugin {
   };
 }
 
+// Kozmetik kataloğu (src/oyun/kozmetikler.json; KKM'den düzenlenir) bozuksa derleme durur (8 Aralık 2026):
+// her grupta tek varsayılan, varsayılan oyunda ve baştan açık, kimlikler oyunda çizimi olan öğeler.
+function kozmetikDenetimi(): Plugin {
+  return {
+    name: 'kozmetik-denetimi',
+    buildStart() {
+      const hatalar = katalogDenetle();
+      if (hatalar.length) this.error(`kozmetikler.json hatalı:\n- ${hatalar.join('\n- ')}`);
+    },
+  };
+}
+
 // Deneme bağlantısı alt klasörde açılabilsin diye yollar göreli.
 export default defineConfig({
   base: './',
-  plugins: [react(), yerTutucuDenetimi()],
+  plugins: [react(), yerTutucuDenetimi(), kozmetikDenetimi()],
 });

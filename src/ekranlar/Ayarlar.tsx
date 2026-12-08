@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { denemeAcikMi, denemeAyarla, denemeKoduDene, dokunusSayaci } from '../oyun/deneme';
-import { DILLER, MASALAR, MASA_RENKLERI, TEMALAR, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { DILLER, MASA_RENKLERI, TEMALAR, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { OZEL_SECENEKLER } from '../oyun/ozellestirme';
 import { useGeriTusu } from './geriTusu';
 
 // Ayarlar (yol haritası 5; belge 2, "Ayarlar"). Oyun seçiminden ve masadaki küçük düğmeden açılır;
@@ -78,7 +79,8 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
               <small>{m('ayar.masaRengi.aciklama')}</small>
             </span>
             <div className="renk-ornekleri" role="radiogroup" aria-label={m('ayar.masaRengi')}>
-              {MASALAR.map((r, i) => (
+              {/* Yalnız kozmetik kataloğunda oyunda olan renkler (8 Aralık 2026) */}
+              {OZEL_SECENEKLER.masa.map(({ id: r }, i) => (
                 <button
                   key={r}
                   role="radio"

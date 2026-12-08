@@ -1,0 +1,379 @@
+{
+  "_aciklama": "Oyundaki bütün kart kozmetikleri ve açılma yolları (Kemal, 8 Aralık 2026). Oyun yalnız bu dosyadan okur; KKM → Oyunlar bu dosyayı düzenler. oyunda: false olan öğe oyunda hiç görünmez. acilis.tur: hep (baştan açık) | etkinlik (sira: kulüp etkinliğinin numarası; ızgara bitince açılır) | buyukPul (sira: oyuncunun kaçıncı büyük pulu). Her grupta tek varsayilan öğe olur; o öğe oyunda ve baştan açık (hep) olmalı. Kulüp etkinliği arkası etkinlik-N yalnız N. etkinlikle açılır. Öğe kimlikleri (anahtarlar) kodla çizilen kozmetiklere bağlıdır, değiştirilmez; masa rengi dışında yeni öğe eklemek koda iş ister. ad yalnız KKM'de görünür (betim, kozmetiğin adı değil); oyundaki yazılar src/metinler'den gelir.",
+  "gruplar": {
+    "masaRengi": {
+      "ad": "Masa rengi",
+      "ogeler": {
+        "lacivert": {
+          "ad": "Lacivert",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "varsayilan": true,
+          "renk": "#0e1c4f"
+        },
+        "cuha": {
+          "ad": "Çuha yeşili",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "renk": "#1d4b2f"
+        },
+        "cam": {
+          "ad": "Çam yeşili",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "renk": "#336659"
+        },
+        "gri": {
+          "ad": "Gri",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "renk": "#525252"
+        },
+        "bordo": {
+          "ad": "Koyu bordo (DENEME: ton onay bekliyor)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "renk": "#5a2328"
+        }
+      }
+    },
+    "masaDokusu": {
+      "ad": "Masa dokusu",
+      "ogeler": {
+        "duz": {
+          "ad": "Düz",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "cuha": {
+          "ad": "Çuha",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "varsayilan": true
+        },
+        "ahsap": {
+          "ad": "Ahşap",
+          "oyunda": true,
+          "acilis": {
+            "tur": "buyukPul",
+            "sira": 1
+          }
+        },
+        "tas": {
+          "ad": "Taş",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 3
+          }
+        },
+        "keten": {
+          "ad": "Keten",
+          "oyunda": true,
+          "acilis": {
+            "tur": "buyukPul",
+            "sira": 2
+          }
+        }
+      }
+    },
+    "kartOnu": {
+      "ad": "Kartın önü",
+      "ogeler": {
+        "sade": {
+          "ad": "Sade",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "varsayilan": true
+        },
+        "dortRenk": {
+          "ad": "Dört renkli",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "iriKose": {
+          "ad": "İri köşeli",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "dortRenkIri": {
+          "ad": "Dört renkli, iri köşeli",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        }
+      }
+    },
+    "kartArkasi": {
+      "ad": "Kartın arkası",
+      "ogeler": {
+        "gecis-lacivert": {
+          "ad": "Lacivert · çizgi",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "varsayilan": true
+        },
+        "gecis-cam": {
+          "ad": "Çam yeşili · nokta",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "gecis-gece": {
+          "ad": "Lacivert-yeşil · dalga",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "gecis-kiremit": {
+          "ad": "Kiremit · elmas",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "gecis-bal": {
+          "ad": "Bal · kafes",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "gecis-bej": {
+          "ad": "Bej · ince şerit",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "gecis-gri": {
+          "ad": "Gri-lacivert · halka",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "sade": {
+          "ad": "Sade deste",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
+        "etkinlik-1": {
+          "ad": "Kulüp etkinliği 1 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 1
+          }
+        },
+        "etkinlik-2": {
+          "ad": "Kulüp etkinliği 2 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 2
+          }
+        },
+        "etkinlik-3": {
+          "ad": "Kulüp etkinliği 3 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 3
+          }
+        },
+        "etkinlik-4": {
+          "ad": "Kulüp etkinliği 4 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 4
+          }
+        },
+        "etkinlik-5": {
+          "ad": "Kulüp etkinliği 5 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 5
+          }
+        },
+        "etkinlik-6": {
+          "ad": "Kulüp etkinliği 6 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 6
+          }
+        },
+        "etkinlik-7": {
+          "ad": "Kulüp etkinliği 7 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 7
+          }
+        },
+        "etkinlik-8": {
+          "ad": "Kulüp etkinliği 8 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 8
+          }
+        },
+        "etkinlik-9": {
+          "ad": "Kulüp etkinliği 9 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 9
+          }
+        },
+        "etkinlik-10": {
+          "ad": "Kulüp etkinliği 10 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 10
+          }
+        },
+        "etkinlik-11": {
+          "ad": "Kulüp etkinliği 11 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 11
+          }
+        },
+        "etkinlik-12": {
+          "ad": "Kulüp etkinliği 12 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 12
+          }
+        },
+        "etkinlik-13": {
+          "ad": "Kulüp etkinliği 13 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 13
+          }
+        },
+        "etkinlik-14": {
+          "ad": "Kulüp etkinliği 14 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 14
+          }
+        },
+        "etkinlik-15": {
+          "ad": "Kulüp etkinliği 15 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 15
+          }
+        },
+        "etkinlik-16": {
+          "ad": "Kulüp etkinliği 16 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 16
+          }
+        },
+        "etkinlik-17": {
+          "ad": "Kulüp etkinliği 17 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 17
+          }
+        },
+        "etkinlik-18": {
+          "ad": "Kulüp etkinliği 18 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 18
+          }
+        },
+        "etkinlik-19": {
+          "ad": "Kulüp etkinliği 19 arkası (yer tutucu)",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 19
+          }
+        }
+      }
+    },
+    "kazanma": {
+      "ad": "Kazanma hareketi",
+      "ogeler": {
+        "yelpaze": {
+          "ad": "Yelpaze",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          },
+          "varsayilan": true
+        },
+        "akis": {
+          "ad": "Akış",
+          "oyunda": true,
+          "acilis": {
+            "tur": "etkinlik",
+            "sira": 2
+          }
+        },
+        "damga": {
+          "ad": "Damga",
+          "oyunda": true,
+          "acilis": {
+            "tur": "buyukPul",
+            "sira": 1
+          }
+        },
+        "yok": {
+          "ad": "Hareket yok",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        }
+      }
+    }
+  }
+}

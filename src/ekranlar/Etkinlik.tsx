@@ -4,6 +4,7 @@ import { m, type MetinAnahtari } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import { EtkinlikArkasi } from '../kart/etkinlikArkalari';
 import { etkinlikArkasi, type Deste } from '../oyun/oyuncuAyarlari';
+import { oyundaMi } from '../oyun/kozmetikKatalogu';
 import { tarihtenBugun } from '../oyun/gunluk';
 import {
   acilanArkalar,
@@ -353,9 +354,12 @@ function SlaytAlti({
           {m('etkinlik.arkaAcildi')}
           {biten !== undefined && <small> · {tarihYazisi(tarihtenBugun(new Date(biten)))}</small>}
         </p>
-        <button className={`dugme genis ${kullaniliyor ? 'ikincil' : 'ana'}`} onClick={() => kullan(no)} disabled={kullaniliyor}>
-          {m(kullaniliyor ? 'etkinlik.kullaniliyor' : 'etkinlik.kullan')}
-        </button>
+        {/* Kozmetik kataloğunda oyundan çıkarılmış arka seçilemez (8 Aralık 2026) */}
+        {oyundaMi('kartArkasi', etkinlikArkasi(no)) && (
+          <button className={`dugme genis ${kullaniliyor ? 'ikincil' : 'ana'}`} onClick={() => kullan(no)} disabled={kullaniliyor}>
+            {m(kullaniliyor ? 'etkinlik.kullaniliyor' : 'etkinlik.kullan')}
+          </button>
+        )}
       </section>
     );
   }
@@ -413,8 +417,11 @@ function NasilCalisir({ kapat }: { kapat: () => void }) {
 // ---------------------------------------------------------------------------------------------
 // Ben → Ödüller → Kart arkaları (Kemal, 1 Aralık: Kartpostal koleksiyonu bu karta dönüştü).
 
+// Yalnız kozmetik kataloğunda oyunda olan arkalar görünür (8 Aralık 2026)
+const arkasiOyundaMi = (no: number) => oyundaMi('kartArkasi', etkinlikArkasi(no));
+
 export function KartArkalariKarti({ ac }: { ac: () => void }) {
-  const acilan = acilanArkalar(etkinlikOku(localStorage));
+  const acilan = acilanArkalar(etkinlikOku(localStorage)).filter(arkasiOyundaMi);
   return (
     <button className="odul-karti arka-karti" onClick={ac}>
       <span>{m('ben.arkalar')}</span>
@@ -433,7 +440,7 @@ export function KartArkalari() {
   return (
     <div className="arkalar">
       <div className="arkalar-izgara">
-        {ETKINLIKLER.map((e) => {
+        {ETKINLIKLER.filter((e) => arkasiOyundaMi(e.no)).map((e) => {
           const biten = kayit.biten[e.no];
           return (
             <figure key={e.no} className={`arkalar-hucre ${biten === undefined ? 'kilitli' : ''}`}>

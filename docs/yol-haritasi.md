@@ -12,6 +12,14 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 8 Aralık 2026 (öneri, `ajans/kozmetik-katalogu`; Kemal: "bütün kart kozmetikleri KKM'de dursun", "ödül ve tema
+  içerikleri KKM'den düzenlenebilsin"): **kozmetik kataloğu.** Oyundaki bütün kozmetikler (5 masa rengi, 5 doku, 4 kartın
+  önü, 7 renk geçişli arka ve sade deste, 19 kulüp etkinliği arkası, 4 kazanma hareketi) ve açılma yolları koddan çıkıp tek
+  dosyaya geçti: `src/oyun/kozmetikler.json` (belge 4.4). "oyunda: false" olan öğe oyunda görünmez; varsayılan ve açılma
+  yolu (baştan, kulüp etkinliği, büyük pul) dosyadan değişir. Bozuk dosyayla oyun derlenmez. Ekranda değişiklik yok;
+  varsayılanlar ve açılma koşulları aynı, kart açılış hareketi ve oyun sonu ödül akışı aynı. Denendi: `npm test` (178 test)
+  ve `npm run build` temiz; bot tarayıcıda 390 × 844'te Özelleştirme'nin dört sekmesi ana dalla piksel piksel aynı; bozuk
+  dosyayla derlemenin durduğu denendi. Gerçek telefonda denenmedi. KKM'deki düzenleme ekranı ayrı iş (KKM).
 - 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-arkalari`; Kemal'in telefon turu notları 6 ve 7): **kartın önü yeni çizim,
   Sürek destesi kalktı, renk geçişli arkalar.** (6) Ön yüz: köşede kalın değer ve dolgun, kodla çizilen takım simgesi;
   sayı kartlarında klasik simge dizilimi (simgeler dik, birbirine değmez; ters çevrilmiş simge küçük boyda karıştırıyordu);

@@ -1,6 +1,7 @@
 // Özelleştirme seçenekleri (Kemal, 1 Aralık 2026; referans karşılaştırması soru 10): Masa · Kartın önü ·
 // Kartın arkası. Ekrandan ayrı; testleri testler/ozellestirme.test.ts. Bu dosyada yalnız oyunda zaten
-// olan seçenekler var; yeni görsel, ad uydurulmaz. Yeni masa ya da deste gelince buraya bir satır eklenir.
+// olan seçenekler var; yeni görsel, ad uydurulmaz. Yeni masa ya da deste gelince kozmetik kataloğuna
+// (src/oyun/kozmetikler.json) bir satır eklenir.
 //
 // Her seçenek bir kilit durumu taşıyabilir. Kulüp etkinliğiyle açılan kart arkaları (Kemal, 1 Aralık 2026)
 // etkinliğin ızgarası bitene kadar kilitli; bitince seçilebilir. Renk geçişli arkalar ve sade deste hep açık.
@@ -8,27 +9,24 @@
 // etkinlik arkaları için değişti; Kemal, 1 Aralık).
 //
 // Masa dokuları ve kazanma hareketleri (Kemal, 5 Aralık: "1, 2"): kulüp etkinlikleriyle VE çeyreğin büyük pulu kazanılınca açılır.
-// Yeni ödül türü değil: aynı iki kapı (etkinlik ızgarası, büyük pul) bir kozmetiği daha açar. Hangisinin hangi
-// yoldan açıldığı aşağıda (Kemal onaylı, 7 Aralık 2026). Gizli deneme anahtarı açıkken (src/oyun/deneme.ts) bu
-// yeni kilitlerin hepsi açık; kulüp etkinliği arkaları yine etkinlikle açılır (deneme onları açmaz).
+// Yeni ödül türü değil: aynı iki kapı (etkinlik ızgarası, büyük pul) bir kozmetiği daha açar. Gizli deneme anahtarı
+// açıkken (src/oyun/deneme.ts) bu kilitlerin hepsi açık; kart arkaları yine etkinlikle açılır (deneme onları açmaz).
+//
+// Kozmetik kataloğu (Kemal, 8 Aralık 2026; belge 4.4): seçeneklerin listesi, sırası, varsayılanı ve açılma yolu
+// src/oyun/kozmetikler.json'dan gelir; "oyunda: false" olan öğe burada hiç çıkmaz. Bu dosya yalnız kataloğu okur.
 
 import {
-  DESTELER,
-  KART_ONLERI,
-  KAZANMA_HAREKETLERI,
-  MASALAR,
-  MASA_DOKULARI,
   VARSAYILAN_AYARLAR,
-  etkinlikArkasi,
-  etkinlikNo,
   type Depo,
   type Deste,
   type KartOnu,
   type KazanmaHareketi,
   type MasaDokusu,
   type MasaRengi,
+  etkinlikNo,
 } from './oyuncuAyarlari.ts';
-import { ETKINLIKLER, acilanArkalar, etkinlikOku } from './etkinlik.ts';
+import { KATALOG, oyundakiler, type Acilis, type KozmetikGrubu, type KozmetikKatalogu } from './kozmetikKatalogu.ts';
+import { acilanArkalar, etkinlikOku } from './etkinlik.ts';
 import { PUL_ILK_YIL, gunlukOku, pulAylari } from './gunluk.ts';
 import { denemeAcikMi } from './deneme.ts';
 import { pulDurumu } from '../pul/seri.ts';
@@ -63,40 +61,43 @@ function durumu(g: KilitGirdisi = []): KilitDurumu {
   return { etkinlikler: d.etkinlikler ?? [], buyukPul: d.buyukPul ?? 0, deneme: d.deneme ?? false };
 }
 
-// Kemal onaylı (7 Aralık 2026): masa dokularının açılma yolu. Taş etkinlikle, ahşap ve keten büyük pulla; ilk büyük
-// pul en erken bir çeyrek (üç ay) sürer. Çuha 8 Aralık'tan beri varsayılan ve en baştan açık (Kemal: "haklısın";
-// eskiden 1. etkinlikle açılırdı).
-export const DOKU_KILITLERI: Record<MasaDokusu, OzelKilit> = {
-  duz: null,
-  cuha: null,
-  ahsap: { tur: 'pul', sayi: 1 },
-  tas: { tur: 'etkinlik', no: 3 },
-  keten: { tur: 'pul', sayi: 2 },
+// Özelleştirme sekmesi ↔ katalog grubu
+export const KATALOG_GRUBU: Record<OzelTur, KozmetikGrubu> = {
+  masa: 'masaRengi',
+  doku: 'masaDokusu',
+  on: 'kartOnu',
+  arka: 'kartArkasi',
+  hareket: 'kazanma',
 };
 
-// Kemal onaylı (7 Aralık 2026): kazanma hareketlerinin açılma yolu; aynı iki kapı. Yelpaze varsayılan, "yok"
-// her zaman açık (hareketi kapatmak kilitlenmez). Damga pul görüntüsü olduğu için büyük pula bağlandı; pul
-// ödülü değildir, yalnız görüntü.
-export const HAREKET_KILITLERI: Record<KazanmaHareketi, OzelKilit> = {
-  yelpaze: null,
-  akis: { tur: 'etkinlik', no: 2 },
-  damga: { tur: 'pul', sayi: 1 },
-  yok: null,
-};
+// Katalogdaki açılış → ekrandaki kilit. Onaylı yollar (7 ve 8 Aralık 2026) katalogda: çuha baştan açık (varsayılan),
+// taş 3. etkinlik, ahşap 1. büyük pul, keten 2. büyük pul; akış 2. etkinlik, damga 1. büyük pul (pul görüntüsü olduğu
+// için; pul ödülü değil); kulüp etkinliği arkası kendi etkinliğiyle.
+export function acilistanKilit(a: Acilis): OzelKilit {
+  if (a.tur === 'etkinlik') return { tur: 'etkinlik', no: a.sira };
+  if (a.tur === 'buyukPul') return { tur: 'pul', sayi: a.sira };
+  return null;
+}
 
-export const OZEL_SECENEKLER: Record<OzelTur, OzelSecenek[]> = {
-  // Masa: düz renkler (Kemal, 5 Aralık; src/oyun/oyuncuAyarlari.ts → MASA_RENKLERI). Ad yok: ekranda yalnız
-  // renk örneği; "Masa rengi 1" gibi sıra yalnız ekran okuyucu için. Kulüp evi görseli 11. pakette.
-  masa: MASALAR.map((r, i) => ({ id: r, ad: 'ozel.masa.renk', adDeger: i + 1, kilit: null })),
-  // Masa dokusu: kodla çizilen yüzeyler; adları betimleyici (çuha, ahşap…), kozmetiğin adı değil
-  doku: MASA_DOKULARI.map((d) => ({ id: d, ad: `ozel.doku.${d}`, kilit: DOKU_KILITLERI[d] })),
-  // Kartın önü: ön yüzün dört çeşidi, hepsi açık (5 Aralık; 8 Aralık'ta yeni çizim)
-  on: KART_ONLERI.map((o) => ({ id: o, ad: `ozel.on.${o}`, kilit: null })),
-  // Kartın arkası: renk geçişli arkalar ve sade deste (8 Aralık 2026; Sürek kalktı); etkinlik arkaları aşağıda eklenir
-  arka: DESTELER.map((d) => ({ id: d, ad: `ayar.deste.${d}`, kilit: null })),
-  // Kazanma hareketi: adları betimleyici (yelpaze, akış, damga)
-  hareket: KAZANMA_HAREKETLERI.map((h) => ({ id: h, ad: `ozel.hareket.${h}`, kilit: HAREKET_KILITLERI[h] })),
-};
+// Seçeneğin ekrandaki adının metin anahtarı. Masa renklerinin adı yok: "Masa rengi 1" gibi sıra yalnız ekran okuyucu
+// için. Doku, ön yüz ve hareket adları betimleyici; kozmetiğin adı değil.
+function adi(tur: OzelTur, id: string, sira: number): Pick<OzelSecenek, 'ad' | 'adDeger'> {
+  if (tur === 'masa') return { ad: 'ozel.masa.renk', adDeger: sira + 1 };
+  if (tur === 'doku') return { ad: `ozel.doku.${id}` };
+  if (tur === 'on') return { ad: `ozel.on.${id}` };
+  if (tur === 'hareket') return { ad: `ozel.hareket.${id}` };
+  const no = etkinlikNo(id);
+  return no === null ? { ad: `ayar.deste.${id}` } : { ad: 'ozel.arka.etkinlik', adDeger: no };
+}
+
+// Her sekmenin oyundaki seçenekleri, kilitleri açılmamış hâliyle (katalogdaki sırayla)
+export function katalogSecenekleri(tur: OzelTur, k: KozmetikKatalogu = KATALOG): OzelSecenek[] {
+  return oyundakiler(KATALOG_GRUBU[tur], k).map((o, i) => ({ id: o.id, ...adi(tur, o.id, i), kilit: acilistanKilit(o.acilis) }));
+}
+
+export const OZEL_SECENEKLER: Record<OzelTur, OzelSecenek[]> = Object.fromEntries(
+  OZEL_TURLER.map((t) => [t, katalogSecenekleri(t)]),
+) as Record<OzelTur, OzelSecenek[]>;
 
 // Kilit bugünkü duruma göre açıldı mı
 export function kilitAcikMi(k: OzelKilit, g: KilitGirdisi = []): boolean {
@@ -107,19 +108,12 @@ export function kilitAcikMi(k: OzelKilit, g: KilitGirdisi = []): boolean {
 }
 
 // Bir sekmenin seçenekleri, kilitleri bugünkü duruma göre. Kartın arkasında desteleri kulüp etkinliklerinin
-// arkaları izler (deneme bunları açmaz); doku kilitleri açılınca ya da deneme anahtarı açıkken kilitsiz gelir.
-export function secenekler(tur: OzelTur, g: KilitGirdisi = []): OzelSecenek[] {
+// arkaları izler (katalogdaki sıra); deneme anahtarı kart arkalarını açmaz, öbür kilitleri açar.
+// k: başka bir katalog (yalnız testler; oyun her zaman src/oyun/kozmetikler.json'u okur)
+export function secenekler(tur: OzelTur, g: KilitGirdisi = [], k?: KozmetikKatalogu): OzelSecenek[] {
   const d = durumu(g);
-  if (tur === 'arka') {
-    const etkinlik = ETKINLIKLER.map((e) => ({
-      id: etkinlikArkasi(e.no),
-      ad: 'ozel.arka.etkinlik',
-      adDeger: e.no,
-      kilit: d.etkinlikler.includes(e.no) ? null : ({ tur: 'etkinlik', no: e.no } as const),
-    }));
-    return [...OZEL_SECENEKLER.arka, ...etkinlik];
-  }
-  return OZEL_SECENEKLER[tur].map((s) => (d.deneme || kilitAcikMi(s.kilit, d) ? { ...s, kilit: null } : s));
+  const denemeAcar = d.deneme && tur !== 'arka';
+  return (k ? katalogSecenekleri(tur, k) : OZEL_SECENEKLER[tur]).map((s) => (denemeAcar || kilitAcikMi(s.kilit, d) ? { ...s, kilit: null } : s));
 }
 
 export const acikMi = (s: OzelSecenek) => s.kilit === null;
@@ -128,10 +122,10 @@ export const acikMi = (s: OzelSecenek) => s.kilit === null;
 export function seciliId(
   tur: OzelTur,
   deste: Deste,
-  masa: MasaRengi = 'lacivert',
-  on: KartOnu = 'sade',
-  doku: MasaDokusu = 'cuha',
-  kazanma: KazanmaHareketi = 'yelpaze',
+  masa: MasaRengi = VARSAYILAN_AYARLAR.masa,
+  on: KartOnu = VARSAYILAN_AYARLAR.on,
+  doku: MasaDokusu = VARSAYILAN_AYARLAR.doku,
+  kazanma: KazanmaHareketi = VARSAYILAN_AYARLAR.kazanma,
 ): string {
   if (tur === 'arka') return deste;
   if (tur === 'hareket') return kazanma;
@@ -146,17 +140,14 @@ export function secilirMi(tur: OzelTur, id: string, g: KilitGirdisi = []): boole
   return !!s && acikMi(s);
 }
 
-// Kayıtlı deste kilitli bir etkinlik arkasıysa (ör. kayıt silindi) varsayılan arkaya döner
-export function gecerliDeste(d: Deste, acilanlar: number[]): Deste {
-  const no = etkinlikNo(d);
-  return no === null || acilanlar.includes(no) ? d : VARSAYILAN_AYARLAR.deste;
-}
-
-// Kayıtlı doku kilitliyse (ör. deneme anahtarı kapandı, kayıt silindi) varsayılan çuhaya döner (8 Aralık 2026)
-export const gecerliDoku = (d: MasaDokusu, g: KilitGirdisi): MasaDokusu => (secilirMi('doku', d, g) ? d : 'cuha');
-
-// Kayıtlı kazanma hareketi kilitliyse varsayılana (yelpaze) döner
-export const gecerliHareket = (h: KazanmaHareketi, g: KilitGirdisi): KazanmaHareketi => (secilirMi('hareket', h, g) ? h : 'yelpaze');
+// Kayıtlı seçim kilitliyse ya da katalogda oyundan çıkarıldıysa (ör. kayıt silindi, deneme anahtarı kapandı)
+// varsayılana döner (varsayılanlar katalogda: lacivert arka, lacivert masa, sade ön, çuha, yelpaze)
+export const gecerliDeste = (d: Deste, g: KilitGirdisi = []): Deste => (secilirMi('arka', d, g) ? d : VARSAYILAN_AYARLAR.deste);
+export const gecerliMasa = (r: MasaRengi, g: KilitGirdisi = []): MasaRengi => (secilirMi('masa', r, g) ? r : VARSAYILAN_AYARLAR.masa);
+export const gecerliOn = (o: KartOnu, g: KilitGirdisi = []): KartOnu => (secilirMi('on', o, g) ? o : VARSAYILAN_AYARLAR.on);
+export const gecerliDoku = (d: MasaDokusu, g: KilitGirdisi = []): MasaDokusu => (secilirMi('doku', d, g) ? d : VARSAYILAN_AYARLAR.doku);
+export const gecerliHareket = (h: KazanmaHareketi, g: KilitGirdisi = []): KazanmaHareketi =>
+  secilirMi('hareket', h, g) ? h : VARSAYILAN_AYARLAR.kazanma;
 
 // Kilitlerin bugünkü durumu telefonun kayıtlarından: biten etkinlikler, kazanılan büyük pullar
 // (günlük mücadelenin tamamlanan aylarından, src/pul), deneme anahtarı
