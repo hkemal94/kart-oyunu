@@ -12,6 +12,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 9 Aralık 2026 (öneri, `ajans/reklam-karari`; Kemal'in 8 Aralık soru turu ve 9 Aralık'ta onayladığı ödüllü reklam
+  araştırması): **para modeli belgede güncellendi.** Üç oyunda da ücretsiz + yalnız isteğe bağlı ödüllü reklam (AdMob;
+  ek ipucu, ek geri al, kilitli masa ya da deste denemesi); el sonu reklamı ve reklamsız paket yok; hedef yaş 13 ve üstü;
+  web'de ödül reklamsız. Eski kararlar belgede üstü çizili. Oyunda ve kodda değişen yok; yalnız belge (5. bölüm, 7).
+  Açık kalan iki soru 7. bölümde: ödüllü reklamın bu oyundaki karşılığı (günlük ödül ve ikinci şans), deste ve masa
+  paketlerinin satışı.
 - 8 Aralık 2026 (öneri, `ajans/spider-son-kart`; Kemal: en alttaki kart da üstü kapanmış gibi sıkışık): **sütunun en
   alttaki kartı tam boy.** Spider'da ve klasik solitaire'de her sütunun en alttaki (açık, son) kartının gövdesi artık
   şeridin altına itilmez; 9 ve 10'daki simgeler kartın bütün boyuna yayılır. Üstü örtülen kartlar eskisi gibi yalnız
@@ -737,11 +743,20 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ### Sonra: telefon uygulaması
 
-- Telefon paketleme ve dikey ekran kilidi; uygulama içi satın alma; para modeli "örnekteki gibi"
+- Telefon paketleme ve dikey ekran kilidi; ~~uygulama içi satın alma; para modeli "örnekteki gibi"
   (Kemal, 15 Kasım): ipucu reklam izleyerek, el bitince reklam, bir kez satın alınınca reklam
-  kalkar; ödüllü reklamla kilitli masa ya da deste denemesi (reklam sıklığı ve fiyat [Kemal]);
+  kalkar~~ (geçersiz, 9 Aralık); ödüllü reklamla kilitli masa ya da deste denemesi (~~reklam sıklığı~~ ve fiyat [Kemal]);
   mağaza sayfaları, gizlilik metni. Mağaza ve
   reklam hesapları Kemal'in hesabıyla açılır.
+- **Para modeli (Kemal, 9 Aralık):** ücretsiz + yalnız isteğe bağlı ödüllü reklam (belge 5. bölüm). Telefon adımında
+  sırasıyla (araştırmanın önerisi, DK Lite'tan sonra): tek reklam kapısı (`src/reklam/ipucuHakki.ts`, `geriAlHakki.ts`
+  zaten hazır; web'de ödülü reklamsız verir) → AdMob eklentisi, önce yalnız Google'ın deneme reklamları → Avrupa izin
+  penceresi ve Ayarlar'da "Gizlilik seçenekleri" → ödül düğmelerinin yazısı ve "Hayır, teşekkürler"; günlük sınır
+  `DENEME` → app-ads.txt. Hesapları Kemal açar.
+- **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu adı gelince):** gizlilik, KVKK, koşullar, veri güvenliği
+  formu ve yaş anketi. `docs/magaza/` ve oyundaki hukuki taslaklar bugünkü web sürümünü anlatır ("reklam yok, veri
+  toplanmaz"); bu PR'da değişmedi. `docs/magaza/veri-guvenligi.md` başındaki "el sonu ve ödüllü", "reklamsız paket"
+  cümlesi de o yazımda düzelir.
 - Yayından önce: gizli deneme anahtarı (Ayarlar → Sürüm satırına 7 dokunuş, `deneme.kod`) mağaza sürümünden önce kalkar.
 
 ## Bitenler
