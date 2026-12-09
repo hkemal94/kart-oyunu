@@ -12,6 +12,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 9 Aralık 2026, ikinci (öneri, `ajans/kemal-9-aralik-kararlar`; Kemal'in Onay bekleyenler'deki cevapları): **para
+  modelinin iki açık sorusu kapandı.** Deste ve masa paketleri kozmetik olarak satılır (fiyat [Kemal]); ödüllü reklamın
+  karşılığı ek ipucu, ek geri al ve kilitli paketi bir el deneme (günlük ödülü ikiye katlama ve ikinci şans bu oyunda
+  yok). Oyunda ve kodda değişen yok; yalnız belge (5. bölüm, 7).
 - 9 Aralık 2026 (öneri, `ajans/reklam-karari`; Kemal'in 8 Aralık soru turu ve 9 Aralık'ta onayladığı ödüllü reklam
   araştırması): **para modeli belgede güncellendi.** Üç oyunda da ücretsiz + yalnız isteğe bağlı ödüllü reklam (AdMob;
   ek ipucu, ek geri al, kilitli masa ya da deste denemesi); el sonu reklamı ve reklamsız paket yok; hedef yaş 13 ve üstü;
@@ -748,7 +752,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   kalkar~~ (geçersiz, 9 Aralık); ödüllü reklamla kilitli masa ya da deste denemesi (~~reklam sıklığı~~ ve fiyat [Kemal]);
   mağaza sayfaları, gizlilik metni. Mağaza ve
   reklam hesapları Kemal'in hesabıyla açılır.
-- **Para modeli (Kemal, 9 Aralık):** ücretsiz + yalnız isteğe bağlı ödüllü reklam (belge 5. bölüm). Telefon adımında
+- **Para modeli (Kemal, 9 Aralık):** ücretsiz + yalnız isteğe bağlı ödüllü reklam (belge 5. bölüm). Deste ve masa paketleri kozmetik
+  uygulama içi satın alma olarak kalır (Kemal, 9 Aralık; fiyat [Kemal]); yukarıda üstü çizili "uygulama içi satın
+  alma" yalnız reklamı kaldıran satın alma içindi. Telefon adımında
   sırasıyla (araştırmanın önerisi, DK Lite'tan sonra): tek reklam kapısı (`src/reklam/ipucuHakki.ts`, `geriAlHakki.ts`
   zaten hazır; web'de ödülü reklamsız verir) → AdMob eklentisi, önce yalnız Google'ın deneme reklamları → Avrupa izin
   penceresi ve Ayarlar'da "Gizlilik seçenekleri" → ödül düğmelerinin yazısı ve "Hayır, teşekkürler"; günlük sınır
