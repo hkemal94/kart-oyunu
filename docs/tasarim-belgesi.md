@@ -24,6 +24,11 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **9 Aralık, ikinci (Kemal, Onay bekleyenler'den; öneri `ajans/kemal-9-aralik-kararlar`):** 7. bölümdeki iki açık
+  soru kapandı. (1) **Paketler:** "Evet, kozmetik paketler satılabilir." Deste ve masa paketleri (kozmetik) satın
+  alma olarak kalır; fiyat [Kemal] (veri yok). Reklamsız paket yine yok. (2) **Ödüllü reklamın karşılığı:** "Ek
+  ipucu, ek geri al ve kilitli paketi bir el deneme." Günlük ödülü ikiye katlama ve ikinci şans bu oyunda yok.
+  Oyunda ve kodda değişen yok; yalnız belge (5. bölüm, 7).
 - **9 Aralık (para modeli; Kemal, 8 Aralık soru turu ve 9 Aralık'ta ödüllü reklam araştırmasını onayladı; öneri
   `ajans/reklam-karari`):** üç oyunda da (DK Lite, Cards Club, Minigolf) para modeli **ücretsiz + yalnız isteğe bağlı
   ödüllü reklam**. **Zorunlu reklam yok:** el sonu reklamı kalktı. **Reklamsız paket satışı yok.** Ödüllü reklam
@@ -344,7 +349,8 @@ Sabitler (Kemal'in 14-11-2026 ve 15-11-2026 kararları):
   oyuna nasıl gireceğine **görseli gelince karar verilecek**; şimdilik oyunda yok (Kemal, 15 Kasım).
 - **Hava:** Düzada masası. Deste bir Düzada mekânının masasında; arka planda mahallenin sesi.
 - **Para modeli (9 Aralık, Kemal):** **ücretsiz + yalnız isteğe bağlı ödüllü reklam** (AdMob); zorunlu reklam
-  yok, reklamsız paket satışı yok; web sürümünde ödül reklamsız verilir (5. bölüm). Eskisi: ücretsiz; deste ve masa
+  yok, reklamsız paket satışı yok; deste ve masa paketleri kozmetik olarak satılır (fiyat [Kemal]); web sürümünde ödül
+  reklamsız verilir (5. bölüm). Eskisi: ücretsiz; deste ve masa
   paketleri satılır; reklam da olur (Kemal: "çok reklam
   görsünler istemiyorum ama para da lazım"). **15 Kasım, "örnekteki gibi":** ipucu reklam izleyerek
   alınır, ~~el bitince reklam girer, bir kez satın alınınca reklam kalkar~~ (geçersiz, 9 Aralık). Öncesinden kalan: ödüllü
@@ -953,7 +959,11 @@ yerine geçer; eski maddeler üstü çizili, "(geçersiz, 9 Aralık)" diye durur
   Yönlendiren yazı ("bizi desteklemek için izle") yok.
 - **Ödüllü reklamın karşılığı (oyuna uyanlar):** ek ipucu; ek geri al hakkı (elin 3 ücretsiz hakkı bitince); kilitli
   masa ya da desteyi bir el deneme (14–15 Kasım kararı, kilitli paket olursa). Günlük ödülü ikiye katlama ve ikinci
-  şans üç oyunun ortak listesinde; bu oyunda neye karşılık geleceği [Kemal] (7).
+  şans üç oyunun ortak listesinde; **bu oyunda yok** (Kemal, 9 Aralık: "Ek ipucu, ek geri al ve kilitli paketi bir
+  el deneme"). Ödüllü reklamın karşılığı yalnız bu üçü.
+- **Kozmetik paket satışı (Kemal, 9 Aralık: "Evet, kozmetik paketler satılabilir"):** deste ve masa paketleri
+  (kozmetik; 4.4) uygulama içi satın alma olarak kalır. Fiyat [Kemal] (veri yok). Hangi paketin kilitli ve satılık
+  geleceği yayın sürümünden önce konuşulur (aşağıda "Paketler"). Satın alma yalnız telefon uygulamasında; web'de yok.
 - **Reklam ağı:** AdMob (Google). **Hedef yaş:** 13 ve üstü (mağazadaki "Hedef kitle").
 - **Web sürümü:** reklam yok; ödül reklamsız verilir (bugünkü "reklam yerine" kutusu ve reklamsız ipucu aynen kalır).
 - **Sayılar:** günlük ödüllü reklam sınırı, bir izlemede kaç ipucu: `DENEME` / [Kemal]. Gelir tahmini: veri yok.
@@ -1051,6 +1061,8 @@ sıklık açık), deste okunurluğu (birden çok deste; ayrıntı açık).
 9 Aralık kapananlar (Kemal; 8 Aralık soru turu ve ödüllü reklam araştırması): para modeli (ücretsiz + yalnız isteğe
 bağlı ödüllü reklam; zorunlu reklam ve reklamsız paket yok), reklam ağı (AdMob), hedef yaş (13 ve üstü), web'de ödül
 (reklamsız verilir). El sonu reklamının sıklığı ve reklamsız satın almada ipucu sorusu bununla düştü (5. bölüm).
+Aynı gün ikinci turda (Kemal, Onay bekleyenler'den): deste ve masa paketleri kozmetik olarak satılır; ödüllü reklamın
+karşılığı ek ipucu, ek geri al ve kilitli paketi bir el deneme (5. bölüm).
 
 14 Kasım, ikinci turda kapananlar (Kemal): reklam düzeni (~~seyrek geçiş reklamı yalnız oyun sonunda~~
 + isteğe bağlı ödüllü reklam + ~~reklamsız paket~~; üstü çizililer (geçersiz, 9 Aralık)), ilk sürümün desteleri (Sürek Kulübü destesi
@@ -1177,14 +1189,17 @@ Açık kalanlar:
   (#B8383D) kalır. **Kapandı (7 Aralık) 1.0 için: #B8383D.**
 - **Reklam sayıları ve fiyat:** ~~reklam sıklığı~~ (9 Aralık: zorunlu reklam yok, soru düştü), bir izlemede kaç
   ipucu, günlük ödüllü reklam sınırı (`DENEME`), fiyatlar: [Kemal], deneme sonrası.
-- **Ödüllü reklamın bu oyundaki karşılığı (9 Aralık'tan açık):** üç oyunun ortak listesindeki "günlük ödülü ikiye
+- **Ödüllü reklamın bu oyundaki karşılığı (9 Aralık'tan açık):** **Kapandı (Kemal, 9 Aralık): "Ek ipucu, ek geri al
+  ve kilitli paketi bir el deneme";** günlük ödülü ikiye katlama ve ikinci şans bu oyunda yok (5. bölüm). Soru: üç oyunun ortak listesindeki "günlük ödülü ikiye
   katla" ve "bölümde ikinci şans" Cards Club'da neye karşılık gelsin? Adaylar: ipucu, geri al ve kilitli paket
   denemesiyle sınırlı kalsın (önerilen; solitaire'de bölüm ve "ikinci şans" yok) · kulüp etkinliğinde kazanılan
   karenin ikiye katlanması · başka [Kemal].
 - **Deste ve masa paketlerinin satışı (9 Aralık'tan açık):** 9 Aralık kararı "ücretsiz + yalnız ödüllü reklam" ve
   "reklamsız paket yok" diyor; deste ve masa paketlerinin satılıp satılmayacağını açıkça söylemiyor. Adaylar: paket
   satışı da yok, paketler oynayarak ya da ödüllü reklamla açılır (önerilen; kararın "yalnız" sözüne uyar) · paketler
-  yine satılır, yalnız reklamsız paket kalktı. Karar gelene kadar 5. bölümdeki "Paketler" maddesi olduğu gibi durur.
+  yine satılır, yalnız reklamsız paket kalktı. ~~Karar gelene kadar 5. bölümdeki "Paketler" maddesi olduğu gibi
+  durur.~~ **Kapandı (Kemal, 9 Aralık): "Evet, kozmetik paketler satılabilir";** deste ve masa paketleri satın alma
+  olarak kalır, fiyat [Kemal] (5. bölüm).
 - **Oyunun adı:** **kapandı** (Kemal, 15 Kasım gece): Düzada Cards Club; tanıtıcı satır "Solitaire ·
   Spider". Oyun logosu ertelendi.
 - **Sonraki masalar:** 3.3'teki adaylar hangi sırayla paket olur.
