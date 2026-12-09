@@ -24,6 +24,15 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **9 Aralık (para modeli; Kemal, 8 Aralık soru turu ve 9 Aralık'ta ödüllü reklam araştırmasını onayladı; öneri
+  `ajans/reklam-karari`):** üç oyunda da (DK Lite, Cards Club, Minigolf) para modeli **ücretsiz + yalnız isteğe bağlı
+  ödüllü reklam**. **Zorunlu reklam yok:** el sonu reklamı kalktı. **Reklamsız paket satışı yok.** Ödüllü reklam
+  yalnız oyuncu bir düğmeye basınca gelir; izlemeyen hiçbir şey kaybetmez. Karşılığı oyuna uyanlar: ek ipucu, ek geri
+  al hakkı, kilitli masa ya da desteyi bir el deneme (14–15 Kasım'dan kalır); günlük ödülü ikiye katlamanın ve ikinci
+  şansın bu oyunda karşılığı [Kemal]. Reklam ağı **AdMob**; mağazada hedef yaş **13 ve üstü**. **Web sürümünde ödül
+  reklamsız verilir** (web yalnız deneme, reklam yok; bugünkü davranış). Günlük sınır gibi sayılar `DENEME` / [Kemal].
+  Eski "el bitince reklam" ve "bir kez satın alınınca reklam kalkar" kararları aşağıda üstü çizili durur. Kaynak: Kems
+  Ajans, `mesai/oyun/odullu-reklam-arastirma-08-12.md`. Oyunda ve kodda değişen yok; yalnız belge (5. bölüm, 7).
 - **8 Aralık (Kemal: Kennard'lı yüzler de beğenilmedi; örnek bir solitaire'in "Kartın önü" ekranı, yalnız fikir; öneri
   `ajans/kart-yuzleri-kennard`):** Kartın önü **dört tarz** (4.2, 2. madde). Hepsi parlak beyaz zemin, hafif gölge;
   köşede iri değer ve hemen yanında takım simgesi; kırmızı canlı #D3263A (beyazda 5,1:1), siyahlar lacivert. 1) **İri ve
@@ -265,7 +274,7 @@ En yeni üstte.
   alınır; adı, görseli, kupa çizimleri, metinleri alınmaz. Eklenecekler (dördü de): günlük mücadele,
   kartpostal etkinliği (Düzada kartpostalları; Kems'in önerisi, Kemal seçti), puan ve en iyi puan,
   ana ekran ve "Ben" sekmesi (altta üç sekme). Para modeli telefon uygulamasında "örnekteki gibi":
-  ipucu reklam izleyerek alınır, el bitince reklam girer, bir kez satın alınınca reklam kalkar. Web
+  ipucu reklam izleyerek alınır, ~~el bitince reklam girer, bir kez satın alınınca reklam kalkar~~ (geçersiz, 9 Aralık). Web
   deneme sürümünde reklam ve satın alma yine yok; ipucu web'de reklamsız çalışır (8. bölüm).
 - **15 Kasım ("Oyuna başlayalım"):** Spider klasik solitaire'den önce gelir; Spider'da 1, 2 ve 4
   renk. Depo `kart-oyunu` adıyla açıldı; ad geçici çalışma adı. Sade Meyhane masasına görseli
@@ -287,8 +296,8 @@ En yeni üstte.
   sürer; önce web oyunu, sonra telefon uygulaması.
 - **14 Kasım, üçüncü tur:** altı yardımcı ilk sürümde ve ücretsiz; ödüllü reklamın karşılığı
   kilitli masa ya da desteyi deneme; dil Türkçe ve İngilizce.
-- **14 Kasım, ikinci tur:** reklam düzeni (seyrek geçiş reklamı yalnız oyun sonunda + isteğe bağlı
-  ödüllü reklam + reklamsız paket); Sürek Kulübü destesi ücretsiz ve varsayılan, sade deste
+- **14 Kasım, ikinci tur:** reklam düzeni (~~seyrek geçiş reklamı yalnız oyun sonunda~~ + isteğe bağlı
+  ödüllü reklam + ~~reklamsız paket~~; üstü çizililer (geçersiz, 9 Aralık)); Sürek Kulübü destesi ücretsiz ve varsayılan, sade deste
   ücretsiz; kulüp evi masasında taş avlulu çiftlik evi, Kangal, zeytinlik ve yamaç.
 - **14 Kasım:** ekran dikey; ilk masa Küçükçetmi Çiftliği kulüp evi; reklam seyrek ve ölçülü;
   birden çok deste, biri Kems'in satacağı Sürek Kulübü destesi.
@@ -334,12 +343,14 @@ Sabitler (Kemal'in 14-11-2026 ve 15-11-2026 kararları):
   kulübün); **ilk sürümün kilitli masası Sade Meyhane** (Kemal, 15 Kasım ve 15 Kasım gece; 3.2). Masanın
   oyuna nasıl gireceğine **görseli gelince karar verilecek**; şimdilik oyunda yok (Kemal, 15 Kasım).
 - **Hava:** Düzada masası. Deste bir Düzada mekânının masasında; arka planda mahallenin sesi.
-- **Para modeli:** ücretsiz; deste ve masa paketleri satılır; reklam da olur (Kemal: "çok reklam
+- **Para modeli (9 Aralık, Kemal):** **ücretsiz + yalnız isteğe bağlı ödüllü reklam** (AdMob); zorunlu reklam
+  yok, reklamsız paket satışı yok; web sürümünde ödül reklamsız verilir (5. bölüm). Eskisi: ücretsiz; deste ve masa
+  paketleri satılır; reklam da olur (Kemal: "çok reklam
   görsünler istemiyorum ama para da lazım"). **15 Kasım, "örnekteki gibi":** ipucu reklam izleyerek
-  alınır, el bitince reklam girer, bir kez satın alınınca reklam kalkar. Öncesinden kalan: ödüllü
+  alınır, ~~el bitince reklam girer, bir kez satın alınınca reklam kalkar~~ (geçersiz, 9 Aralık). Öncesinden kalan: ödüllü
   reklamla kilitli masa ya da desteyi **bir el boyunca** deneme (Kemal, 15 Kasım). Reklam ve satın
-  alma yalnız telefon uygulamasında; web deneme sürümünde yok (Kemal, 15 Kasım gece). Reklam
-  sıklığı ve fiyat [Kemal] (veri yok; 5. bölüm).
+  alma yalnız telefon uygulamasında; web deneme sürümünde yok (Kemal, 15 Kasım gece). ~~Reklam
+  sıklığı~~ (geçersiz, 9 Aralık) ve fiyat [Kemal] (veri yok; 5. bölüm).
 - **Ton:** sessiz, dinlendirici; bağıran dil, baskı, ünlem yok (marka kiti).
 - **Yazım:** Düzada (ü), Kemsköy (ö). Ekrandaki her yazı tek bir metin dosyasından gelir, Türkçesi
   ve İngilizcesi ayrı dosyada (öneri; öbür oyunlardaki gibi).
@@ -589,8 +600,8 @@ bırakılır (öneri).
   istatistik; "yeni el" ve "oyun seçimi". Kazanınca puan bir sonraki ele taşınır ve yeni aşama
   gösterilir (Kemal, 15 Kasım; 8.3); "yeni el" serinin bir sonraki elidir. Kazanmayınca seri biter,
   puan sıfırdan başlar (Kemal, 15 Kasım); "yeniden dene" ve "yeni el"; başka ceza yok.
-  Telefon uygulamasında el bitince reklam burada girer (Kemal, 15 Kasım; sıklığı [Kemal]; 5.
-  bölüm). Oyun ortasında hiç yok; web deneme sürümünde hiç yok. Deneme elinin
+  ~~Telefon uygulamasında el bitince reklam burada girer (Kemal, 15 Kasım; sıklığı [Kemal]; 5.
+  bölüm).~~ (geçersiz, 9 Aralık): oyun sonunda zorunlu reklam yok; oyun ortasında da yok; web deneme sürümünde hiç yok. Deneme elinin
   sonunda masa ya da deste kendi seçilene döner; yanında sessiz bir "paketi aç" bağlantısı olabilir
   (öneri; baskı dili yok).
 - **Paketler:** iki sekme, desteler ve masalar. Desteler sekmesinde 12 paket deste (beş mahallenin
@@ -598,7 +609,7 @@ bırakılır (öneri).
   15 Kasım gece). Masa ve deste ayrı paketler. Web denemesinde hepsi açık (Kemal, 15 Kasım akşam);
   hangilerinin kilitli geleceği yayın sürümünden önce konuşulacak. Her paket büyük önizlemeyle; sahip olunan "kullan", olmayan "aç" (fiyat: veri
   yok) ve yanında sessiz bir "reklam izle, bir el dene" (Kemal, 14 ve 15 Kasım; 5. bölüm).
-  Reklamsız paket burada. Web deneme sürümünde "aç" ve "reklam izle" düğmeleri gerçek değildir
+  ~~Reklamsız paket burada.~~ (geçersiz, 9 Aralık): reklamsız paket satılmaz. Web deneme sürümünde "aç" ve "reklam izle" düğmeleri gerçek değildir
   (5. bölüm). Sürek Kulübü destesinin kartında fiziksel desteye küçük, sessiz bir bağlantı olabilir
   (öneri; satış yeri ve metni Kemal'in).
 - **Özelleştirme (Kemal, 1 Aralık; referans karşılaştırması soru 10):** masadaki küçük düğmeden, Ben
@@ -931,10 +942,30 @@ Biçim:
 
 ## 5. Para modeli
 
+**Karar (Kemal, 8 Aralık soru turu; 9 Aralık'ta ödüllü reklam araştırmasını onayladı):** üç oyunda da (DK Lite,
+Cards Club, Minigolf) **ücretsiz + yalnız isteğe bağlı ödüllü reklam**. Bu karar aşağıdaki eski reklam düzeninin
+yerine geçer; eski maddeler üstü çizili, "(geçersiz, 9 Aralık)" diye durur.
+- **Zorunlu reklam yok:** el sonu reklamı, geçiş reklamı, alt şerit reklamı yok. Oyun ortasında hiç reklam yok.
+- **Reklamsız paket satışı yok** (reklam zaten zorunlu değil).
+- **Ödüllü reklam yalnız oyuncu isteyince:** bir düğmeye basınca gelir; düğmenin üstünde ne kazanılacağı yazar;
+  "Hayır, teşekkürler" her zaman görünür; izlemeyen hiçbir şey kaybetmez ve oyuna devam eder. Reklam yüklenemezse
+  düğme sakin bir "şu an reklam yok" yazısına döner (araştırmadaki öneri; Google'ın ödüllü reklam kuralları).
+  Yönlendiren yazı ("bizi desteklemek için izle") yok.
+- **Ödüllü reklamın karşılığı (oyuna uyanlar):** ek ipucu; ek geri al hakkı (elin 3 ücretsiz hakkı bitince); kilitli
+  masa ya da desteyi bir el deneme (14–15 Kasım kararı, kilitli paket olursa). Günlük ödülü ikiye katlama ve ikinci
+  şans üç oyunun ortak listesinde; bu oyunda neye karşılık geleceği [Kemal] (7).
+- **Reklam ağı:** AdMob (Google). **Hedef yaş:** 13 ve üstü (mağazadaki "Hedef kitle").
+- **Web sürümü:** reklam yok; ödül reklamsız verilir (bugünkü "reklam yerine" kutusu ve reklamsız ipucu aynen kalır).
+- **Sayılar:** günlük ödüllü reklam sınırı, bir izlemede kaç ipucu: `DENEME` / [Kemal]. Gelir tahmini: veri yok.
+- Mağaza sürümünün gizlilik, veri güvenliği ve yaş formları reklamlı hâle göre yeniden yazılacak (veri sorumlusunun
+  adı gelince; yol haritası). `docs/magaza/` altındaki bugünkü taslaklar web sürümünü anlatır, değişmedi.
+
+Eski kararlar (kayıt için):
+
 Kemal: "1 ve 3 karışık": ücretsiz + deste ve masa paketleri; reklam da olabilir. 14-11-2026:
 "El aralarında her defasında reklam olmasın, çok reklam görsünler istemiyorum ama para da lazım."
 Fiyat ve sıklık sonra (veri yok). 15 Kasım (Kemal, örnek oyun için "örnekteki gibi"): ipucu reklam
-izleyerek alınır, el bitince reklam girer, bir kez satın alınınca reklam kalkar. Reklam sıklığı ve
+izleyerek alınır, ~~el bitince reklam girer, bir kez satın alınınca reklam kalkar~~ (geçersiz, 9 Aralık). ~~Reklam sıklığı~~ ve
 fiyat [Kemal].
 - **Ücretsiz:** iki oyun, bütün zorluklar, iki deste (Sürek Kulübü destesi ve sade deste; Kemal,
   14 Kasım), kulüp evi masası, ipucu dışındaki yardımcılar (geri al her elde birkaç hakla; 1.3), günlük
@@ -945,14 +976,14 @@ fiyat [Kemal].
   ve satılık geleceği yayın sürümünden önce konuşulacak (15 Kasım'daki "bir masa ve bir deste
   kilitli" kararı o konuşmada yeniden ele alınır).
 - **Reklam ilkeleri** (Kemal'in cevabından):
-  - Her el arasında reklam yok (14 Kasım). El sonu reklamı **birkaç elde bir** girer (Kemal, 15
-    Kasım); kaç elde bir olacağı denenip seçilir: [Kemal].
+  - Her el arasında reklam yok (14 Kasım). ~~El sonu reklamı **birkaç elde bir** girer (Kemal, 15
+    Kasım); kaç elde bir olacağı denenip seçilir: [Kemal].~~ (geçersiz, 9 Aralık): el sonu reklamı hiç yok.
   - Oyun ortasında reklam yok.
   - Alt şerit reklamı yok (masanın havasını bozar).
-- **Reklam düzeni (Kemal, 14 Kasım; 15 Kasım'da "örnekteki gibi"):** el sonu reklamı + ödüllü
-  reklam (ipucu ve deneme) + reklamsız satın alma.
-  - **El sonu reklamı:** el bitince, oyun sonu ekranında girer (Kemal, 15 Kasım). Kaç elde bir ve
-    ilk kaç oyunda hiç olmadığı [Kemal]; sayılar deneme sonrası.
+- **Reklam düzeni (Kemal, 14 Kasım; 15 Kasım'da "örnekteki gibi"):** ~~el sonu reklamı~~ + ödüllü
+  reklam (ipucu ve deneme) + ~~reklamsız satın alma~~. Üstü çizililer (geçersiz, 9 Aralık); ödüllü reklam kalır.
+  - ~~**El sonu reklamı:** el bitince, oyun sonu ekranında girer (Kemal, 15 Kasım). Kaç elde bir ve
+    ilk kaç oyunda hiç olmadığı [Kemal]; sayılar deneme sonrası.~~ (geçersiz, 9 Aralık).
   - **İsteğe bağlı ödüllü reklam (Kemal, 14 Kasım):** oyuncu isterse izler, izlemezse hiçbir şey
     kaybetmez. Karşılığı:
     - kilitli masayı (Sade Meyhane) bir el boyunca deneme;
@@ -971,9 +1002,9 @@ fiyat [Kemal].
       ipucu düğmesinde, oyuncu dokununca (öneri). Kendiliğinden çıkmaz.
     - Ödüllü reklamla deneme, kilitli paket olduğu zaman anlam kazanır; neyin kilitleneceği yayın
       sürümünden önce konuşulacak (Kemal, 15 Kasım akşam).
-  - **Reklamsız satın alma:** bir kez satın alınınca reklam kalkar (Kemal, 14 ve 15 Kasım; fiyat
+  - ~~**Reklamsız satın alma:** bir kez satın alınınca reklam kalkar (Kemal, 14 ve 15 Kasım; fiyat
     [Kemal], veri yok). İpucu o zaman reklamsız mı gelir, deneme reklamı durur mu: [Kemal]
-    (öneri: ipucu reklamsız gelir; deneme isteğe bağlı olduğu için durabilir).
+    (öneri: ipucu reklamsız gelir; deneme isteğe bağlı olduğu için durabilir).~~ (geçersiz, 9 Aralık): reklamsız paket satılmaz.
 - **Web sürümü: yalnız deneme** (Kemal, 15 Kasım gece). Kemal ve yakın çevresi bağlantıyla dener;
   **web'de reklam ve satın alma yok**. Gerçek reklam ve satın alma yalnız telefon uygulamasıyla
   gelir (6. bölüm). **İpucu web'de reklamsız çalışır** (Kemal, 15 Kasım). Geri al hakları bitince
@@ -999,8 +1030,9 @@ Sıra (öneri):
    hepsi açık, kilit yok (Kemal, 15 Kasım akşam). Paketler ekranı ve ödüllü reklam düğmesi yalnız yer tutucu; **web'de reklam ve satın
    alma yok**. Kemal ve yakın çevresi telefonun tarayıcısından bağlantıyla dener (öbür oyunlar
    gibi); herkese açık değil.
-2. **Telefon uygulaması:** web oyunu paketlenir; dikey ekran kilidi, gerçek reklam (el sonu,
-   ipucu, deneme), reklamı kaldıran satın alma ve paketler, mağaza sayfaları bu adımda eklenir.
+2. **Telefon uygulaması:** web oyunu paketlenir; dikey ekran kilidi, gerçek ödüllü reklam (AdMob; ipucu, geri al,
+   deneme; 9 Aralık), mağaza sayfaları bu adımda eklenir. ~~Gerçek reklam (el sonu, ipucu, deneme), reklamı kaldıran
+   satın alma ve paketler~~ (geçersiz, 9 Aralık).
 
 Elenen yollar (kayıt için): baştan telefon uygulaması (React Native / Expo); oyun motoru (Godot ya
 da Unity); herkese açık, reklamlı ve satın almalı web oyunu (Kemal, 15 Kasım gece).
@@ -1016,8 +1048,12 @@ https://hkemal94.github.io/kart-oyunu/ (ana dala birleşince GitHub Pages'te yay
 14-11-2026'da kapananlar: ekran yönü (dikey), ilk masa (kulüp evi), reklam türü (seyrek ve ölçülü;
 sıklık açık), deste okunurluğu (birden çok deste; ayrıntı açık).
 
-14 Kasım, ikinci turda kapananlar (Kemal): reklam düzeni (seyrek geçiş reklamı yalnız oyun sonunda
-+ isteğe bağlı ödüllü reklam + reklamsız paket), ilk sürümün desteleri (Sürek Kulübü destesi
+9 Aralık kapananlar (Kemal; 8 Aralık soru turu ve ödüllü reklam araştırması): para modeli (ücretsiz + yalnız isteğe
+bağlı ödüllü reklam; zorunlu reklam ve reklamsız paket yok), reklam ağı (AdMob), hedef yaş (13 ve üstü), web'de ödül
+(reklamsız verilir). El sonu reklamının sıklığı ve reklamsız satın almada ipucu sorusu bununla düştü (5. bölüm).
+
+14 Kasım, ikinci turda kapananlar (Kemal): reklam düzeni (~~seyrek geçiş reklamı yalnız oyun sonunda~~
++ isteğe bağlı ödüllü reklam + ~~reklamsız paket~~; üstü çizililer (geçersiz, 9 Aralık)), ilk sürümün desteleri (Sürek Kulübü destesi
 ücretsiz ve varsayılan + sade deste ücretsiz), kulüp evi masasının görseli (taş, avlulu çiftlik evi
 ve avlu · Kangal · zeytinlik ve yamaç; deniz görünmez).
 
@@ -1037,8 +1073,8 @@ klasik solitaire sonra), depo (`kart-oyunu`, geçici çalışma adı), teknoloji
 TypeScript, 2B). Ertelenen: Sade Meyhane masası, görseli gelince.
 
 15 Kasım (örnek oyun) kapananlar (Kemal): eklenecekler (günlük mücadele, kartpostal etkinliği,
-puan ve en iyi puan, ana ekran ve Ben sekmesi), para modeli (örnekteki gibi: ipucu reklamla, el
-bitince reklam, bir kez satın alınınca reklam kalkar).
+puan ve en iyi puan, ana ekran ve Ben sekmesi), para modeli (örnekteki gibi: ipucu reklamla, ~~el
+bitince reklam, bir kez satın alınınca reklam kalkar~~ (geçersiz, 9 Aralık)).
 
 15 Kasım (puan ve günlük mücadele) kapananlar (Kemal): puanın yapısı (kazandıkça birikir, aşama
 artar; kaybedince ya da el bırakılınca seri biter; en iyi puan en yüksek seri puanı), el yarımken
@@ -1079,7 +1115,7 @@ Açık kalanlar:
 - **Mağaza hazırlığı (8 Aralık; taslaklar `docs/magaza/`):** (1) Gizli deneme anahtarı (sürüm satırına 7 dokunuş)
   mağaza sürümünde kalsın mı? Apple inceleme kuralları gizli özelliğe karşı. Adaylar: mağaza sürümünde kapansın
   (önerilen) · kalsın, inceleme notunda açıklansın. (2) Hedef yaş grubu (Play "Hedef kitle"; 13 yaş altı seçilirse
-  reklam hizmeti sınırlanır). (3) Mağaza kategorisi: Oyunlar → Kart (aday). (4) Play öne çıkan görseli (1024 × 500):
+  reklam hizmeti sınırlanır). **Kapandı (Kemal, 9 Aralık): 13 ve üstü.** (3) Mağaza kategorisi: Oyunlar → Kart (aday). (4) Play öne çıkan görseli (1024 × 500):
   tasarım işi, kim yapsın. (5) Açıklama taslağındaki cümleler ve "Düzada evreninde" mağazada da kalsın mı.
 - **Klasik solitaire'de deste dönüşü:** açılan kartlar destenin altına kaç kez dönebilsin? Şimdilik
   sınırsız (standart; öneri). Adaylar: sınırsız (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede
@@ -1122,8 +1158,9 @@ Açık kalanlar:
   hangi oyun oynanırsa oynansın sürer. **Kapandı (7 Aralık): ayrı.**
 - **Eli bırakma sorusunun metni:** 1 Aralık'ta yazıldı ("Bu eli bırakıp yeni oyuna geçmek istiyor
   musun? Serin biter."); **kapandı (7 Aralık): olduğu gibi** (2. bölüm).
-- **El sonu reklamı:** birkaç elde bir (Kemal, 15 Kasım); kaç elde bir ve ilk kaç oyunda hiç
-  yok: [Kemal]. Reklamsız satın alınınca ipucu reklamsız mı: [Kemal].
+- ~~**El sonu reklamı:** birkaç elde bir (Kemal, 15 Kasım); kaç elde bir ve ilk kaç oyunda hiç
+  yok: [Kemal]. Reklamsız satın alınınca ipucu reklamsız mı: [Kemal].~~ **Kapandı (Kemal, 9 Aralık):** el sonu
+  reklamı ve reklamsız satın alma yok; yalnız isteğe bağlı ödüllü reklam (5. bölüm).
 - **Günlük mücadelede dağıtım:** aynı gün aynı zorlukta herkese aynı dağıtım (8.1). Kemal 15 Kasım'da
   "bunu yap" dedi; 8. paketle kodda. Kapandı.
 - **Günlük mücadelede önceki aylar:** takvim en çok Ocak 2026'ya kadar (Kemal 15 Kasım). Kapandı.
@@ -1138,7 +1175,16 @@ Açık kalanlar:
 - **Kartın kırmızısı:** kiremit (#F26B6F) krem kartın küçük köşesinde zor okunuyor. Kemal (15 Kasım
   soru turu): Sürek Kulübü destesi çizilince karar verilecek; o zamana kadar kiremidin koyusu
   (#B8383D) kalır. **Kapandı (7 Aralık) 1.0 için: #B8383D.**
-- **Reklam sayıları ve fiyat:** reklam sıklığı, bir izlemede kaç ipucu, fiyatlar: [Kemal], deneme sonrası.
+- **Reklam sayıları ve fiyat:** ~~reklam sıklığı~~ (9 Aralık: zorunlu reklam yok, soru düştü), bir izlemede kaç
+  ipucu, günlük ödüllü reklam sınırı (`DENEME`), fiyatlar: [Kemal], deneme sonrası.
+- **Ödüllü reklamın bu oyundaki karşılığı (9 Aralık'tan açık):** üç oyunun ortak listesindeki "günlük ödülü ikiye
+  katla" ve "bölümde ikinci şans" Cards Club'da neye karşılık gelsin? Adaylar: ipucu, geri al ve kilitli paket
+  denemesiyle sınırlı kalsın (önerilen; solitaire'de bölüm ve "ikinci şans" yok) · kulüp etkinliğinde kazanılan
+  karenin ikiye katlanması · başka [Kemal].
+- **Deste ve masa paketlerinin satışı (9 Aralık'tan açık):** 9 Aralık kararı "ücretsiz + yalnız ödüllü reklam" ve
+  "reklamsız paket yok" diyor; deste ve masa paketlerinin satılıp satılmayacağını açıkça söylemiyor. Adaylar: paket
+  satışı da yok, paketler oynayarak ya da ödüllü reklamla açılır (önerilen; kararın "yalnız" sözüne uyar) · paketler
+  yine satılır, yalnız reklamsız paket kalktı. Karar gelene kadar 5. bölümdeki "Paketler" maddesi olduğu gibi durur.
 - **Oyunun adı:** **kapandı** (Kemal, 15 Kasım gece): Düzada Cards Club; tanıtıcı satır "Solitaire ·
   Spider". Oyun logosu ertelendi.
 - **Sonraki masalar:** 3.3'teki adaylar hangi sırayla paket olur.
