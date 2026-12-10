@@ -71,7 +71,7 @@ sistemi kullanılırsa çoğu durumda geliştirici toplamaz). Bunlar **veri yok*
 
 ## Kemal'den beklenen
 
-1. Veri sorumlusu (gizlilik politikasındaki `[Kemal: …]` yeri). Destek e-postası verildi: hkemal94@gmail.com (8 Aralık 2026, Kemal; iki mağaza da iletişim ister).
+1. Veri sorumlusu (gizlilik politikasındaki `[Kemal: …]` yeri). Destek e-postası verildi: contact@kems.company, Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal; iki mağaza da iletişim ister).
 2. Reklam hizmeti ve satın alma yolu seçilince bu formun yeniden doldurulması (ajans hazırlar).
 3. Hedef yaş grubu (Play "Hedef kitle"; 13 yaş altı seçimi reklam hizmetini sınırlar).
 4. Gizli deneme anahtarı mağaza sürümünde kalacak mı (Apple inceleme kuralları gizli özelliğe karşı; bkz.

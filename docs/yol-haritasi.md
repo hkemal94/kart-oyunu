@@ -12,6 +12,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 10 Aralık 2026 (öneri, `ajans/destek-eposta-kurumsal`; Kemal: Kems Company'nin kurumsal postası açıldı): **destek e-postası
+  kurumsal adrese geçti.** Hakkında → Destek e-postası satırında artık contact@kems.company; dokununca telefonun e-posta uygulaması
+  açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda, Türkçe ve İngilizce) aynı adres;
+  mağaza veri güvenliği formunun notu da. Kemal'in kişisel adresi oyunda ve belgelerde kalmadı. Veri sorumlusu yine `[Kemal: …]`.
+  Oynanış değişmedi. Denendi: `npm test` ve `npm run build` temiz; bot tarayıcıda 390 × 844
+  (`docs/ekran-goruntuleri/destek-eposta-kurumsal-hakkinda.png`). Gerçek telefonda ve adrese posta göndermek denenmedi.
 - 9 Aralık 2026, ikinci (öneri, `ajans/kemal-9-aralik-kararlar`; Kemal'in Onay bekleyenler'deki cevapları): **para
   modelinin iki açık sorusu kapandı.** Deste ve masa paketleri kozmetik olarak satılır (fiyat [Kemal]); ödüllü reklamın
   karşılığı ek ipucu, ek geri al ve kilitli paketi bir el deneme (günlük ödülü ikiye katlama ve ikinci şans bu oyunda
@@ -31,7 +37,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   ve klasik solitaire, önce ve sonra (`docs/ekran-goruntuleri/spider-son-kart-*.png`, `klondike-son-kart-*.png`).
   Gerçek telefonda denenmedi.
 - 8 Aralık 2026 (öneri, `ajans/destek-eposta`; Kemal'in soru turundaki isteği: "Şimdilik benim şahsi mailimi kullan"):
-  **destek e-postası yazıldı.** Hakkında → Destek satırında Kemal'in kişisel adresi; dokununca telefonun e-posta uygulaması
+  **destek e-postası yazıldı.** Hakkında → Destek satırında Kemal'in kişisel adresi (10 Aralık'ta kurumsal adrese geçti); dokununca telefonun e-posta uygulaması
   açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda, Türkçe ve İngilizce) aynı adres.
   Veri sorumlusu yine `[Kemal: …]`. Oynanış değişmedi.
 - 8 Aralık 2026 (öneri, `ajans/kart-yuzleri-kennard`; Kemal: Kennard'lı yüzler de beğenilmedi, dört tarz kararı):

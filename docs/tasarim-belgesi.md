@@ -58,7 +58,7 @@ En yeni üstte.
   seviyesi, Yazı boyu (Normal / Büyük), Animasyonları azalt (Sistem / Açık / Kapalı; Sistem eskisi gibi telefonu izler).
   "Mahalle sesi" ekranda "Müzik" oldu. Hakkında tek alt sayfa; Ben'deki "Oyun hakkında" ve "Gizlilik" burada toplandı.
   Hukuki taslaklar (gizlilik, koşullar, KVKK) "TASLAK · hukuki kontrol bekliyor"; veri sorumlusu
-  Kemal'in (yer tutucu); destek e-postası Kemal'in kişisel adresi (8 Aralık 2026, soru turu). Tarayıcı yakınlaştırması açık (masa hariç). Ayrıntı 2. bölüm ve 8.4.
+  Kemal'in (yer tutucu); destek e-postası contact@kems.company, Kems Company'nin kurumsal adresi (10 Aralık 2026). Tarayıcı yakınlaştırması açık (masa hariç). Ayrıntı 2. bölüm ve 8.4.
 - **8 Aralık (Kemal'in telefon turu, notlar 6 ve 7; öneri `ajans/kart-yuzleri-arkalari`):** (6) "Kartların iç yüzleri
   çok zayıf": ön yüz yeniden çizildi (4.2, 2. madde). Köşede kalın değer ve dolgun, kodla çizilen takım simgesi (yazı
   tipinin ince karakteri değil); gövdede sayı kartlarında klasik simge dizilimi (simgeler hep dik), asta tek büyük simge,
