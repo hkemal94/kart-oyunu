@@ -12,6 +12,11 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 10 Aralık 2026 (öneri, `ajans/duzada-yazim`; Kemal: tescil yerine önceki kullanım kanıtı için tek tip yazım): **imza satırı.**
+  Hakkında'da "Kems Company" satırının altında küçük satır "Düzada, bir Kems Company markasıdır." (İngilizcede "Düzada is a Kems
+  Company brand."). Herkese açık gizlilik, koşullar ve KVKK sayfalarında her dilin sonunda ve mağaza uzun açıklamasının sonunda
+  (TR ve EN) aynı satır. İmza yalnız Düzada adının geçtiği yerde. Taramada kapsam içinde yanlış yazım çıkmadı. Görüntü
+  `docs/ekran-goruntuleri/duzada-imza-hakkinda.png`. Denenmedi: gerçek telefon.
 - 10 Aralık 2026 (öneri, `ajans/destek-eposta-kurumsal`; Kemal: Kems Company'nin kurumsal postası açıldı): **destek e-postası
   kurumsal adrese geçti.** Hakkında → Destek e-postası satırında artık contact@kems.company; dokununca telefonun e-posta uygulaması
   açılır. Gizlilik, kullanım koşulları ve KVKK metinlerinde (oyunda ve herkese açık sayfalarda, Türkçe ve İngilizce) aynı adres;

@@ -41,6 +41,8 @@ export function HakkindaIcerik() {
         {/* Oyunun tanıtıcı satırı (Kemal, 15 Kasım) ve şirket */}
         <p className="hakkinda-alt">{m('acilis.altYazi')}</p>
         <p className="hakkinda-sirket">{m('hakkinda.sirket')}</p>
+        {/* İmza satırı (10 Aralık 2026, Kemal: her yerde tek tip yazım "Düzada"; metin Kemal'in) */}
+        <p className="hakkinda-imza">{m('marka.imza')}</p>
         <p className="ben-metin">{m('ben.hakkinda.yerTutucu')}</p>
       </div>
 

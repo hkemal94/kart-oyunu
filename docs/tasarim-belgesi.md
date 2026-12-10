@@ -24,6 +24,10 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **10 Aralık (Kemal; öneri `ajans/duzada-yazim`):** tescil yerine önceki kullanım kanıtı için **tek tip yazım "Düzada"** (ü, D büyük;
+  İngilizcede de). İmza satırı Kemal'in metni, harfiyen: TR "Düzada, bir Kems Company markasıdır." / EN "Düzada is a Kems Company
+  brand." (`marka.imza`). Yalnız Düzada adının geçtiği yerde: Hakkında, herkese açık hukuki sayfalar (başlıkta oyunun adı), mağaza
+  uzun açıklamasının sonu. Oyun içi metinler ve dosya, kimlik adları (`duzada`) değişmez.
 - **9 Aralık, ikinci (Kemal, Onay bekleyenler'den; öneri `ajans/kemal-9-aralik-kararlar`):** 7. bölümdeki iki açık
   soru kapandı. (1) **Paketler:** "Evet, kozmetik paketler satılabilir." Deste ve masa paketleri (kozmetik) satın
   alma olarak kalır; fiyat [Kemal] (veri yok). Reklamsız paket yine yok. (2) **Ödüllü reklamın karşılığı:** "Ek

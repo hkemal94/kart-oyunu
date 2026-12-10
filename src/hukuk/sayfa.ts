@@ -3,7 +3,8 @@ import en from '../metinler/en.json' with { type: 'json' };
 import { bolumler, sayfaBasligi, type HukukiSayfa } from './metinler.ts';
 
 // Herkese açık hukuki sayfalar (public/gizlilik.html, kosullar.html, kvkk.html): tek sayfa düz HTML, Türkçe ve
-// İngilizce alt alta, marka renkleri ve yazı tipi. Yazılar oyunla aynı dosyadan (tr.json, en.json).
+// İngilizce alt alta, marka renkleri ve yazı tipi. Yazılar oyunla aynı dosyadan (tr.json, en.json). Her dilin sonunda
+// imza satırı (marka.imza; 10 Aralık 2026, Kemal).
 // Üretmek için: npm run hukuk. testler/hukuk.test.ts dosyaların güncel olduğunu denetler.
 
 type Sozluk = Record<string, string>;
@@ -19,6 +20,7 @@ function dilBolumu(s: HukukiSayfa, d: Sozluk, dil: 'tr' | 'en'): string {
     <h1>${kacir(d[sayfaBasligi(s)])}</h1>
     <p class="alt">${kacir(d['oyun.ad'])} · ${kacir(d['hukuk.sonGuncelleme'])}</p>
 ${govde}
+    <p class="imza">${kacir(d['marka.imza'])}</p>
   </section>`;
 }
 
@@ -46,6 +48,7 @@ export function hukukiSayfaHtml(s: HukukiSayfa): string {
     .alt { margin: 2px 0 16px; font-size: 13px; opacity: 0.7; }
     h2 { margin: 18px 0 4px; font-size: 16px; font-weight: 600; }
     p { margin: 0; font-size: 15px; }
+    .imza { margin-top: 20px; font-size: 13px; opacity: 0.7; }
     @media (prefers-color-scheme: dark) {
       body { background: #070f2c; color: var(--krem); }
       a { color: var(--krem); }

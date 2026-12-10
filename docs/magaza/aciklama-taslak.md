@@ -11,6 +11,9 @@
 (tasarım belgesi 5. bölüm) "reklam yok", "satın alma yok" gibi bir cümle **yazılmadı**; mağaza sürümü kesinleşince
 bir satır eklenir. Günlük mücadele Ocak 2027'de başlar; yayın tarihi ondan önceyse cümle öyle kalır.
 
+İmza satırı (10 Aralık 2026, Kemal; harfiyen): uzun açıklamanın sonunda Türkçede "Düzada, bir Kems Company
+markasıdır.", İngilizcede "Düzada is a Kems Company brand."
+
 Mağaza sınırları: Google Play kısa açıklama en çok 80, uzun açıklama en çok 4000 harf; App Store alt başlık en çok
 30, tanıtım metni en çok 170, açıklama en çok 4000 harf, anahtar kelimeler en çok 100 harf.
 
@@ -57,6 +60,8 @@ Diğer
 - Türkçe ve İngilizce.
 - Hesap gerekmez; ilerleme yalnız telefonda saklanır.
 
+Düzada, bir Kems Company markasıdır.
+
 **Anahtar kelimeler (App Store, 100):**
 solitaire,spider,klondike,kart,iskambil,kart oyunu,sabır,tek kişilik
 
@@ -102,6 +107,8 @@ Appearance
 Also
 - Turkish and English.
 - No account needed; progress is kept only on your phone.
+
+Düzada is a Kems Company brand.
 
 **Keywords (App Store, 100):**
 solitaire,spider,klondike,cards,card game,patience,single player
