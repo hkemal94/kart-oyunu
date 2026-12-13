@@ -133,13 +133,29 @@ test('desteden dağıtma: her sütuna birer açık kart', () => {
   assert.equal(sonuc.hamle, 1);
 });
 
-test('boş sütunla dağıtma: olmaz', () => {
+// Kemal, 13 Aralık: "boş sütun varken kart dağıtmadı, dağıtabilmeli." Standart kuraldan farklı.
+test('boş sütunla dağıtma: olur, boş sütuna da bir açık kart düşer', () => {
   const s = bos().map(() => [k(5)]);
   s[6] = [];
+  s[8] = [];
   const masa = masaKur(s, { deste: Array.from({ length: 10 }, () => k(2, 'maca', false)) });
-  assert.equal(dagitilabilirMi(masa), 'bosSutun');
+  assert.equal(dagitilabilirMi(masa), 'olur');
+  const sonuc = destedenDagit(masa);
+  assert.ok(sonuc);
+  assert.equal(sonuc.deste.length, 0);
+  assert.equal(sonuc.hamle, 1);
+  sonuc.sutunlar.forEach((sutun, c) => {
+    assert.equal(sutun.length, masa.sutunlar[c].length + 1);
+    assert.equal(sutun[sutun.length - 1].acik, true);
+  });
+  assert.equal(sonuc.sutunlar[6].length, 1);
+  assert.equal(sonuc.sutunlar[8].length, 1);
+});
+
+test('deste bitince dağıtma olmaz', () => {
+  const masa = masaKur(bos().map(() => [k(5)]));
+  assert.equal(dagitilabilirMi(masa), 'desteBos');
   assert.equal(destedenDagit(masa), null);
-  assert.equal(dagitilabilirMi(masaKur(bos().map(() => [k(5)]))), 'desteBos');
 });
 
 test('kazanma: sekiz dizi tamamlanınca', () => {

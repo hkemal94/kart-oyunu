@@ -24,6 +24,14 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **13 Aralık (Kemal, haftanın ilk işi; öneri `ajans/dagitma-ve-cift-dokunus`):** iki Spider kuralı değişti. (1) **Boş
+  sütun varken de dağıtılır.** Kemal: "Kart oyununda boş sütun varken kart dağıtmadı, dağıtabilmeli." Standart Spider
+  kuralında boş sütun varken dağıtılmaz; Kemal'in kararıyla bu oyunda "Dağıt" boş sütun varken de çalışır, boş sütuna da
+  birer açık kart düşer. "Boş sütun varken dağıtılmaz" uyarısı kalktı (1.2). (2) **Çift dokunuşta diziyi tamamlayan yer
+  önce.** Kemal: "Üzerine iki tık basınca bitebilecek bir kart sütunu olmasına rağmen başka kart sütununa gidiyor
+  kartlar." Kart ya da dizi konunca papazdan asa diziyi tamamlayıp masadan kaldıran sütun varsa çift dokunuş oraya
+  gider; yoksa eski sıra aynen kalır (aynı takım, başka takım, boş sütun; aynı öncelikte soldaki). Klasik solitaire'de
+  bir yığını bitiren yer temeldir ve çift dokunuşta temel zaten ilk sırada; orada değişen yok (1.3).
 - **10 Aralık (Kemal; öneri `ajans/duzada-yazim`):** tescil yerine önceki kullanım kanıtı için **tek tip yazım "Düzada"** (ü, D büyük;
   İngilizcede de). İmza satırı Kemal'in metni, harfiyen: TR "Düzada, bir Kems Company markasıdır." / EN "Düzada is a Kems Company
   brand." (`marka.imza`). Yalnız Düzada adının geçtiği yerde: Hakkında, herkese açık hukuki sayfalar (başlıkta oyunun adı), mağaza
@@ -399,6 +407,9 @@ numaraları eski sırada kaldı.
 - Hedef: aynı takımdan papazdan asa tam diziyi sekiz kez kurmak; tamamlanan dizi masadan kalkar.
 - Kartlar sütunda renk fark etmeden büyükten küçüğe dizilir; ama birlikte taşınabilen dizi aynı
   takımdan olmalıdır. Boş sütuna her kart konabilir.
+- **Dağıtma:** deste bitmediyse "Dağıt" her sütuna birer açık kart koyar. **Kemal 13 Aralık: boş sütun varken de
+  dağıtılır** (boş sütuna da bir kart düşer). Standart kuralda boş sütun varken dağıtılmaz; bu oyunda Kemal'in kararıyla
+  dağıtılır.
 - **Zorluk seçeneği:** 1 renk (yalnız maça), 2 renk (maça ve kupa), 4 renk (bütün takımlar).
 - Not: Spider'da iki deste kullanılır; dijital oyunda bu, seçili desteden iki takım demektir.
   Basılı merch destesini etkilemez.
@@ -484,7 +495,8 @@ dokunarak taşıma ana yol olur.
 **Çift dokunuşla hızlı yerleştirme (Kemal, 15 Kasım telefon yorumları):** iki masada da bir karta
 (Spider'da taşınabilir bir dizinin en üst kartına) iki kez dokununca, gidebileceği geçerli bir yer
 varsa kart kısa bir kaymayla oraya gider. Klasik solitaire'de önce temel yığın, yoksa uygun bir
-sütun (dolu sütun boş sütundan önce; öneri). Spider'da öncelik: aynı takımın bir büyük kartının
+sütun (dolu sütun boş sütundan önce; öneri). Spider'da öncelik: **önce konunca papazdan asa diziyi
+tamamlayıp masadan kaldıran sütun (Kemal, 13 Aralık)**, sonra aynı takımın bir büyük kartının
 altı, sonra başka takımın bir büyük kartı, en son boş sütun; aynı öncelikte soldaki sütun (öneri).
 Sütunun tamamını boş sütuna taşımak bir şey değiştirmediği için sayılmaz. Yer yoksa kart hafifçe
 sallanır. Hamle sayılır, geri alınır. Kurallar `src/kart/spider.ts` ve `src/kart/klondike.ts`'te
