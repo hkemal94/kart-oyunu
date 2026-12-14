@@ -47,7 +47,7 @@ export function hukukiSayfaHtml(s: HukukiSayfa): string {
     h1 { margin: 0; font-size: 26px; font-weight: 600; }
     .alt { margin: 2px 0 16px; font-size: 13px; opacity: 0.7; }
     h2 { margin: 18px 0 4px; font-size: 16px; font-weight: 600; }
-    p { margin: 0; font-size: 15px; }
+    p { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
     .imza { margin-top: 20px; font-size: 13px; opacity: 0.7; }
     @media (prefers-color-scheme: dark) {
       body { background: #070f2c; color: var(--krem); }

@@ -24,6 +24,13 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **14 Aralık (gizlilik ve KVKK metinlerinde ödüllü reklam; Kems'in işi, DK Lite #109'daki metin; öneri `ajans/reklam-hukuki`):**
+  oyundaki ve herkese açık gizlilik ve KVKK metinleri (TR, EN) web ve mağaza sürümünü birlikte anlatır: web'de reklam ve satın
+  alma yok; mağaza sürümünde yalnız isteğe bağlı ödüllü reklam (AdMob; karşılığı bu bölüm 5'teki üçü), AB'de Google'ın onay
+  formu, 13 yaş ve üstü. Veri sorumlusu değişmedi. Metinler "TASLAK · hukuki kontrol bekliyor"; hukuki sebep, Türkiye'de onay,
+  yurt dışı aktarım dayanağı ve kozmetik paket satın alma bölümü köşeli parantezle açık. Kullanım koşulları ve `docs/magaza/`
+  değişmedi. Oyunda reklam kodu yok.
+
 - **14 Aralık (mağaza paketinde deneme girişi yok; Kems'in işi, DK Lite #108 ve #110, Minigolf'teki yöntem; öneri
   `ajans/magaza-paketi`):** iki derleme var. Web deneme sürümü (`npm run build`, GitHub Pages): gizli deneme girişi yerinde.
   Mağaza paketi (`npm run build:magaza`, ayarı `.env.magaza` → `VITE_DENEME_GIRISI=kapali`): Hakkında'daki Sürüm satırı düz
@@ -1003,7 +1010,8 @@ yerine geçer; eski maddeler üstü çizili, "(geçersiz, 9 Aralık)" diye durur
 - **Web sürümü:** reklam yok; ödül reklamsız verilir (bugünkü "reklam yerine" kutusu ve reklamsız ipucu aynen kalır).
 - **Sayılar:** günlük ödüllü reklam sınırı, bir izlemede kaç ipucu: `DENEME` / [Kemal]. Gelir tahmini: veri yok.
 - Mağaza sürümünün gizlilik, veri güvenliği ve yaş formları reklamlı hâle göre yeniden yazılacak (veri sorumlusu
-  14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası). `docs/magaza/` altındaki bugünkü taslaklar web sürümünü anlatır, değişmedi.
+  14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası). `docs/magaza/` altındaki bugünkü taslaklar web sürümünü anlatır, değişmedi. Oyundaki gizlilik ve KVKK metinleri 14 Aralık'ta
+  ödüllü reklamı da anlatır (taslak; Kararların geçmişi).
 
 Eski kararlar (kayıt için):
 
