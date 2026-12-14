@@ -12,6 +12,14 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 14 Aralık 2026 (öneri, `ajans/veri-sorumlusu`; Kemal, 14 Aralık): **veri sorumlusu yazıldı: Kems Company ·
+  contact@kems.company** (destek e-postası da aynı adres). Önce `[Kemal: veri sorumlusu]` yer tutucusu vardı. Ayarlar →
+  Hakkında → Gizlilik politikası (Kapsam) ve KVKK aydınlatma metni (Veri sorumlusu); herkese açık `gizlilik.html` ve
+  `kvkk.html` Türkçe ve İngilizce aynı. Test artık yer tutucuyu değil bu satırı arar. Belge 7. bölümdeki soru, çıkış
+  tablosu ve `docs/magaza/veri-guvenligi.md` güncellendi. Metinler yine **TASLAK · hukuki kontrol bekliyor**. Denendi:
+  `npm test` ve `npm run build` temiz; bot tarayıcıda 390 × 844'te Hakkında → Gizlilik politikası
+  (`docs/ekran-goruntuleri/veri-sorumlusu-gizlilik-390x844.png`). Gerçek telefonda ve İngilizce görünüşte denenmedi.
+  Kemal'den: hukuki kontrol.
 - 14 Aralık 2026 (öneri, `ajans/deneme-kodu-iki-asama`; Kemal'in 13 Aralık soru turu, DK Lite #108'deki yöntem): **gizli
   deneme girişi iki aşamalı.** 7 dokunuş ve kod penceresi kalktı. Ayarlar → Hakkında → **Sürüm 1.0** satırı (yanında ok)
   açılır, içinde **Deneme kodu** düğmesi; basınca kod alanı ve **Aç**. Kod `komuta` (DK Lite'la aynı, büyük-küçük harf
@@ -788,7 +796,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   zaten hazır; web'de ödülü reklamsız verir) → AdMob eklentisi, önce yalnız Google'ın deneme reklamları → Avrupa izin
   penceresi ve Ayarlar'da "Gizlilik seçenekleri" → ödül düğmelerinin yazısı ve "Hayır, teşekkürler"; günlük sınır
   `DENEME` → app-ads.txt. Hesapları Kemal açar.
-- **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu adı gelince):** gizlilik, KVKK, koşullar, veri güvenliği
+- **Mağaza sürümünde reklamlı hâli yazılacak (veri sorumlusu 14 Aralık'ta geldi: Kems Company):** gizlilik, KVKK, koşullar, veri güvenliği
   formu ve yaş anketi. `docs/magaza/` ve oyundaki hukuki taslaklar bugünkü web sürümünü anlatır ("reklam yok, veri
   toplanmaz"); bu PR'da değişmedi. `docs/magaza/veri-guvenligi.md` başındaki "el sonu ve ödüllü", "reklamsız paket"
   cümlesi de o yazımda düzelir.
