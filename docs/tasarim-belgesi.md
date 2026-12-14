@@ -24,6 +24,20 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **13 Aralık (gizli deneme girişi iki aşamalı; Kemal'in 13 Aralık soru turu; öneri `ajans/deneme-kodu-iki-asama`):**
+  Kemal: "Oyunlardaki deneme kodları için 7 kere falan basmak istemiyorum. Bulması 2 aşamalı olsun: ayarlardan bir yere
+  girelim, onun içinde bir butona basınca şifre alanı gelsin, orada da basit bir şifre olsun." DK Lite'taki (#108) yöntem:
+  Ayarlar → Hakkında → **Sürüm 1.0** satırı (yanında küçük ok) öbür Hakkında satırları gibi açılır, içinde **Deneme kodu**
+  düğmesi; ona basınca kod alanı ve **Aç** gelir. Doğru kodla o telefon deneme olur, Hakkında'da "Deneme modu açık · Kapat"
+  görünür (eskisi gibi). **Yanlış kodda alan sessizce kapanır**, düğme geri gelir; "Kod yanlış." yazısı ve Vazgeç düğmesi
+  kalktı. 7 dokunuş ve ayrı pencere kalktı. Hakkında tek alt sayfa kaldı (menüler en fazla bir alt seviye, 8 Aralık).
+  **Kod `komuta`** (büyük-küçük harf önemsiz), DK Lite'taki kodla aynı: anahtar 5 Aralık'tan beri "dört oyunda aynı"
+  (DENEME; Kemal bu oyun için başka kod seçerse yalnız `src/oyun/deneme.ts` → `DENEME_KODU` değişir). Kod yazı olduğu için
+  ayar dosyasından (`src/oyun/ayarlar.json` → `deneme`) çıktı: KKM'nin Ayarlar sekmesinde artık görünmez (ayar dosyası yalnız
+  sayı tutar, `testler/ayarlar.test.ts`). **Gerçek bir kilit değil:** kod oyunun kaynağında ve web sürümünün dosyalarında düz yazıyla okunabilir;
+  yalnız sıradan oyuncu yanlışlıkla açmasın diye. Deneme modunun açtığı şeyler değişmedi (kilitli doku ve kazanma
+  hareketleri, Ocak 2027 öncesi günlük mücadele; 4.3, 8.1). DK Lite'taki "mağaza derlemesinde giriş yok" ayarı bu oyuna
+  bu işle gelmedi (bu oyunun mağaza derlemesi yok; anahtar mağaza sürümünden önce kalkar, yol haritası).
 - **13 Aralık (Kemal, haftanın ilk işi; öneri `ajans/dagitma-ve-cift-dokunus`):** iki Spider kuralı değişti. (1) **Boş
   sütun varken de dağıtılır.** Kemal: "Kart oyununda boş sütun varken kart dağıtmadı, dağıtabilmeli." Standart Spider
   kuralında boş sütun varken dağıtılmaz; Kemal'in kararıyla bu oyunda "Dağıt" boş sütun varken de çalışır, boş sütuna da
@@ -672,7 +686,7 @@ bırakılır (öneri).
   çalışır. Kart taşıma (10 ms) ve dizi / temel tamamlama (30 ms) DENEME kalır (Kemal'e soru, 7. bölüm). Web'de iPhone
   titreşimi desteklemez; Android'de ve ileride telefon uygulamasında çalışır. Yazı boyu Büyük:
   menü ve bilgi yazıları büyür, masa değişmez. Animasyonları azalt: Sistem telefonu izler, Açık hep azaltır, Kapalı
-  telefon ayarı açık olsa da oynatır. Sürüm satırı ve gizli deneme anahtarı Hakkında'ya taşındı.
+  telefon ayarı açık olsa da oynatır. Sürüm satırı ve gizli deneme anahtarı Hakkında'ya taşındı (13 Aralık'tan beri iki aşamalı).
 
 ## 3. Düzada masası
 
@@ -1140,7 +1154,7 @@ Açık kalanlar:
   titreşimleri kalsın mı (DENEME; dağıtma ve kazanma desenleri 8 Aralık'ta onaylandı) ·
   seslerin kaynağı (12. paket) · ayrı bir Duraklat ekranı gerekiyor mu (bugün masadaki ayar düğmesi paneli açar, el
   sürer; panel açıkken sürenin durup durmadığı doğrulanmadı) · ses seviyesinin varsayılanı (en yüksek).
-- **Mağaza hazırlığı (8 Aralık; taslaklar `docs/magaza/`):** (1) Gizli deneme anahtarı (sürüm satırına 7 dokunuş)
+- **Mağaza hazırlığı (8 Aralık; taslaklar `docs/magaza/`):** (1) Gizli deneme anahtarı (13 Aralık'tan beri Hakkında → Sürüm → Deneme kodu)
   mağaza sürümünde kalsın mı? Apple inceleme kuralları gizli özelliğe karşı. Adaylar: mağaza sürümünde kapansın
   (önerilen) · kalsın, inceleme notunda açıklansın. (2) Hedef yaş grubu (Play "Hedef kitle"; 13 yaş altı seçilirse
   reklam hizmeti sınırlanır). **Kapandı (Kemal, 9 Aralık): 13 ve üstü.** (3) Mağaza kategorisi: Oyunlar → Kart (aday). (4) Play öne çıkan görseli (1024 × 500):

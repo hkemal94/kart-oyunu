@@ -54,13 +54,6 @@
         "orta": { "ad": "Izgarada orta (Sessiz Bej) kare", "deger": 6, "birim": "kare", "not": "Kemal onaylı (7 Aralık 2026)" },
         "zor": { "ad": "Izgarada zor (kiremit) kare", "deger": 4, "birim": "kare", "not": "Kemal onaylı (7 Aralık 2026). Kiremit az kullanılır: zor kareler azınlıkta" }
       }
-    },
-    "deneme": {
-      "ad": "Gizli deneme anahtarı",
-      "aciklama": "Kemal, 5 Aralık 2026: Ayarlar'daki Sürüm satırına 7 kez art arda dokununca bu kod sorulur; doğruysa o telefon deneme olur. Dört oyunda aynı kod. Mağaza sürümünden önce kalkar.",
-      "ayarlar": {
-        "kod": { "ad": "Deneme kodu (4 hane)", "deger": 4815, "birim": "kod", "not": "Web 1.0'da kalır (7 Aralık 2026); mağaza sürümünden önce kalkar" }
-      }
     }
   }
 }
