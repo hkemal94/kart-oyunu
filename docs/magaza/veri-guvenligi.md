@@ -17,7 +17,7 @@
   topluyorsa o da buraya girer.
 - Gizlilik politikası adresi (iki mağaza da ister):
   `https://hkemal94.github.io/kart-oyunu/gizlilik.html` (ana dalda yayında; içeriği **TASLAK · hukuki kontrol
-  bekliyor**, veri sorumlusu `[Kemal: veri sorumlusu]`).
+  bekliyor**, veri sorumlusu H. Kemal Gündoğdu (Kems Company) · contact@kems.company, Kemal 14 Aralık 2026).
 
 ## Oyunun gerçekten dokunduğu veriler (kanıtlı)
 

@@ -29,8 +29,10 @@ test('public/ altındaki herkese açık sayfalar güncel (değiştiyse: npm run 
   }
 });
 
-test('veri sorumlusu uydurulmadı; destek e-postası yalnız Kemal\'in verdiği adres (8 Aralık 2026)', () => {
-  assert.match(tr['hukuk.kvkk.1.m'], /^\[Kemal: /);
+test('veri sorumlusu ve destek e-postası yalnız Kemal\'in verdiği (8 ve 14 Aralık 2026)', () => {
+  // Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026)
+  assert.equal(tr['hukuk.kvkk.1.m'], 'H. Kemal Gündoğdu (Kems Company) · contact@kems.company');
+  assert.equal(en['hukuk.kvkk.1.m'], tr['hukuk.kvkk.1.m']);
   assert.equal(tr['hakkinda.destekAdres'], en['hakkinda.destekAdres']);
   const adresler = (m: Record<string, string>) => new Set(JSON.stringify(m).match(/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]+/gi) ?? []);
   assert.deepEqual([...adresler(tr)], [tr['hakkinda.destekAdres']]);
