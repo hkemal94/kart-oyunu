@@ -24,6 +24,11 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **14 Aralık (mağaza paketinde deneme girişi yok; Kems'in işi, DK Lite #108 ve #110, Minigolf'teki yöntem; öneri
+  `ajans/magaza-paketi`):** iki derleme var. Web deneme sürümü (`npm run build`, GitHub Pages): gizli deneme girişi yerinde.
+  Mağaza paketi (`npm run build:magaza`, ayarı `.env.magaza` → `VITE_DENEME_GIRISI=kapali`): Hakkında'daki Sürüm satırı düz
+  yazıdır, giriş ve kod pakete girmez, telefonda kayıtlı deneme modu açılmaz; derleme sonunda `araclar/deneme-denetimi.mjs`
+  paketi tarar. Ayrıntı `docs/deneme-girisi.md`. 13 Aralık'taki "anahtar mağaza sürümünden önce kalkar" yerine bu geçer.
 - **13 Aralık (gizli deneme girişi iki aşamalı; Kemal'in 13 Aralık soru turu; öneri `ajans/deneme-kodu-iki-asama`):**
   Kemal: "Oyunlardaki deneme kodları için 7 kere falan basmak istemiyorum. Bulması 2 aşamalı olsun: ayarlardan bir yere
   girelim, onun içinde bir butona basınca şifre alanı gelsin, orada da basit bir şifre olsun." DK Lite'taki (#108) yöntem:

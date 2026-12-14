@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
-import { denemeAcikMi, denemeAyarla, denemeKoduDene } from '../oyun/deneme';
+import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDene } from '../oyun/deneme';
 import { bolumler, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
 import { useGeriTusu } from './geriTusu';
 
@@ -9,6 +9,7 @@ import { useGeriTusu } from './geriTusu';
 // ve emeği geçenler, destek e-postası. Metinler sayfanın içinde açılır kapanır (yeni sayfa açılmaz). Hukuki metinler
 // taslak (src/hukuk/metinler.ts). Gizli deneme girişi iki aşamalı (Kemal, 13 Aralık 2026; 7 dokunuş kalktı): Sürüm
 // satırı öbür satırlar gibi açılır, içinde "Deneme kodu" düğmesi; ona basınca kod alanı ve "Aç" gelir (src/oyun/deneme.ts).
+// Mağaza derlemesinde (VITE_DENEME_GIRISI=kapali; docs/deneme-girisi.md) Sürüm satırı düz yazıdır, giriş pakette yok.
 
 type Acik = HukukiSayfa | 'lisanslar' | 'surum' | null;
 
@@ -46,8 +47,8 @@ export function HakkindaIcerik() {
 
       <section className="ben-bolum liste">
         {/* Sürüm satırı. Deneme modu kapalıyken öbür satırlar gibi açılır: içinde "Deneme kodu" düğmesi (gizli deneme
-            girişinin ilk aşaması); açıkken düz satırdır, altında "Deneme modu açık · Kapat" durur. */}
-        {deneme ? (
+            girişinin ilk aşaması); açıkken ve mağaza derlemesinde düz satırdır; açıkken altında "Deneme modu açık · Kapat". */}
+        {!DENEME_GIRISI || deneme ? (
           <div className="ben-satir surum-satiri" data-deneme="surum-satiri">
             <span>{m('ayar.surum')}</span>
             <b>{m('ayar.surumNo')}</b>
@@ -66,7 +67,7 @@ export function HakkindaIcerik() {
                 <Ok acik={acik === 'surum'} />
               </span>
             </button>
-            {acik === 'surum' && (
+            {DENEME_GIRISI && acik === 'surum' && (
               <DenemeGirisi
                 acildi={() => {
                   setAcik(null);
@@ -76,7 +77,7 @@ export function HakkindaIcerik() {
             )}
           </div>
         )}
-        {deneme && (
+        {DENEME_GIRISI && deneme && (
           <div className="ben-satir deneme-satiri" data-deneme="deneme-acik">
             <span>{m('deneme.acik')}</span>
             <button
