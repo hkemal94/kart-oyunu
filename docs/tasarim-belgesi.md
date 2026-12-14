@@ -998,7 +998,7 @@ yerine geçer; eski maddeler üstü çizili, "(geçersiz, 9 Aralık)" diye durur
 - **Web sürümü:** reklam yok; ödül reklamsız verilir (bugünkü "reklam yerine" kutusu ve reklamsız ipucu aynen kalır).
 - **Sayılar:** günlük ödüllü reklam sınırı, bir izlemede kaç ipucu: `DENEME` / [Kemal]. Gelir tahmini: veri yok.
 - Mağaza sürümünün gizlilik, veri güvenliği ve yaş formları reklamlı hâle göre yeniden yazılacak (veri sorumlusu
-  14 Aralık'ta geldi: Kems Company; yol haritası). `docs/magaza/` altındaki bugünkü taslaklar web sürümünü anlatır, değişmedi.
+  14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası). `docs/magaza/` altındaki bugünkü taslaklar web sürümünü anlatır, değişmedi.
 
 Eski kararlar (kayıt için):
 
@@ -1150,7 +1150,7 @@ Ocak 2027 ile başlar (8.1). Aşağıdaki listede bu konular "**kapandı (7 Aral
 
 Açık kalanlar:
 - **Çıkışa hazırlık (8 Aralık):** ~~veri sorumlusu (ad, adres, iletişim; şirket kurulmadı)~~ **cevaplandı (Kemal, 14 Aralık
-  2026): Kems Company · contact@kems.company** (gizlilik ve KVKK metinlerinde; öneri `ajans/veri-sorumlusu`) · Hakkında →
+  2026): H. Kemal Gündoğdu (Kems Company) · contact@kems.company** (gizlilik ve KVKK metinlerinde; öneri `ajans/veri-sorumlusu`) · Hakkında →
   Lisanslar'daki "emeği geçenler" (kimin adı yazılsın) · hukuki metinlerin hukukçu kontrolü · kart taşıma ve dizi / temel tamamlama
   titreşimleri kalsın mı (DENEME; dağıtma ve kazanma desenleri 8 Aralık'ta onaylandı) ·
   seslerin kaynağı (12. paket) · ayrı bir Duraklat ekranı gerekiyor mu (bugün masadaki ayar düğmesi paneli açar, el
