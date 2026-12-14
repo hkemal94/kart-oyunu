@@ -12,6 +12,15 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 13 Aralık 2026 (öneri, `ajans/dagitma-ve-cift-dokunus`; Kemal'in 13 Aralık soru turunda haftanın ilk işi): **Spider'da iki
+  düzeltme.** (1) **Boş sütun varken de dağıtılır:** "Dağıt"a dokununca boş sütun olsa da her sütuna (boşlara da) birer açık
+  kart düşer; "Boş sütun varken dağıtılmaz" uyarısı kalktı. Standart kuraldan farklı; Kemal'in kararı (belge 1.2). (2)
+  **Çift dokunuşta diziyi tamamlayan sütun önce:** karta ya da diziye iki kez dokununca, konunca papazdan asa diziyi
+  tamamlayan bir sütun varsa kart oraya gider ve dizi kalkar (önceden soldaki aynı takımdan kartın altına gidebiliyordu).
+  Tamamlayan yer yoksa sıra eskisi gibi. Klasik solitaire'de değişen yok: yığını bitiren temel zaten ilk sırada (belge 1.3).
+  Deneme eli `?deneme=tamamla` (yalnız geliştirmede). Denendi: `npm test` (yeni testler: `testler/spider.test.ts`,
+  `testler/oynanabilir.test.ts`) ve `npm run build` temiz; bot tarayıcıda 390 × 844'te önce ve sonra
+  (`docs/ekran-goruntuleri/bos-sutun-dagit-*-390x844.png`, `cift-dokunus-tamamla-*-390x844.png`). Gerçek telefonda denenmedi.
 - 10 Aralık 2026 (öneri, `ajans/duzada-yazim`; Kemal: tescil yerine önceki kullanım kanıtı için tek tip yazım): **imza satırı.**
   Hakkında'da "Kems Company" satırının altında küçük satır "Düzada, bir Kems Company markasıdır." (İngilizcede "Düzada is a Kems
   Company brand."). Herkese açık gizlilik, koşullar ve KVKK sayfalarında her dilin sonunda ve mağaza uzun açıklamasının sonunda
@@ -183,7 +192,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - 15 Kasım 2026 (birleşti #2; `ajans/ornek-oyun-kararlari`): yalnız belge. Kemal'in gösterdiği örnek
   Spider oyunundan gelen kararlar belgeye (8. bölüm) ve buraya işlendi; oyunda bir şey değişmedi.
 - 15 Kasım 2026 (ana dalda, PR #3): 2. paket, Spider kuralları. Kurala uymayan
-  taşıma reddedilir, kart yerine döner; tamamlanan dizi kalkar; boş sütun varken dağıtma uyarısı;
+  taşıma reddedilir, kart yerine döner; tamamlanan dizi kalkar; boş sütun varken dağıtma uyarısı (13 Aralık'ta kalktı: boş sütun varken de dağıtılır);
   üstte süre ve hamle; 8 dizide oyun sonu ekranı. Bilgisayarda telefon boyutunda denendi; gerçek
   telefonda denenmedi.
 - 15 Kasım 2026 (birleşti #5; `ajans/geri-al-ipucu`): 4. paketin ilk iki maddesi, geri al ve ipucu
@@ -483,7 +492,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   taşınan dizi aynı takımdan, sıralı ve açık; boş sütuna her kart ya da dizi. Kurala uymayan
   taşımada kart yumuşakça yerine döner ve hafifçe sallanır. Papazdan asa aynı takım dizisi
   kendiliğinden "Tamamlanan diziler"e gider; en üstte kalan kapalı kart açılır. Boş sütun varken
-  "Dağıt"a dokununca kısa uyarı. Üstte ince satır: süre ve hamle (taşıma ve dağıtma birer hamle).
+  "Dağıt"a dokununca kısa uyarı (13 Aralık'ta kalktı: boş sütun varken de dağıtılır). Üstte ince satır: süre ve hamle (taşıma ve dağıtma birer hamle).
   Sekiz dizide oyun sonu: süre, hamle, "Yeni el", "Oyun seçimi". Ekran görüntüleri:
   `docs/ekran-goruntuleri/spider-*.png`.
 - Bu pakette yok: geri al ve ipucu (4. paket), puan (6. paket), kazanmadan bırakınca "yeniden

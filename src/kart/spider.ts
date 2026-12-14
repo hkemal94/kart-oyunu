@@ -27,8 +27,8 @@ export interface SpiderMasasi {
   hamle: number; // taşıma ve dağıtma sayısı; kendiliğinden kalkan dizi sayılmaz
 }
 
-// Bir dağıtımın sonucu: olur ya da neden olmadığı.
-export type DagitmaDurumu = 'olur' | 'desteBos' | 'bosSutun';
+// Bir dağıtımın sonucu: olur ya da neden olmadığı. Boş sütun dağıtmayı durdurmaz (Kemal, 13 Aralık).
+export type DagitmaDurumu = 'olur' | 'desteBos';
 
 export function spiderKartlari(renk: RenkSayisi): Kart[] {
   const takimlar = ZORLUK_TAKIMLARI[renk];
@@ -110,11 +110,10 @@ export function tasi(masa: SpiderMasasi, kaynak: number, sira: number, hedef: nu
   return ara && toparla(ara);
 }
 
-// Standart kural: deste bitmediyse ve boş sütun yoksa dağıtılır.
+// Deste bitmediyse dağıtılır. Standart kuralda boş sütun varken dağıtılmaz; Kemal 13 Aralık: "boş
+// sütun varken de dağıtılır" (boş sütuna da birer kart düşer).
 export function dagitilabilirMi(masa: SpiderMasasi): DagitmaDurumu {
-  if (masa.deste.length === 0) return 'desteBos';
-  if (masa.sutunlar.some((s) => s.length === 0)) return 'bosSutun';
-  return 'olur';
+  return masa.deste.length === 0 ? 'desteBos' : 'olur';
 }
 
 // Dağıtmanın toparlanmadan önceki hâli (yukarıda tasiToparlamadan gibi)
@@ -196,6 +195,7 @@ export function ipuclari(masa: SpiderMasasi): Ipucu[] {
 // Kemal'in telefon yorumları (15 Kasım). Ekrandan ayrı; testleri testler/oynanabilir.test.ts.
 
 // Çift dokunuş: dizi (sütunun sira'dan sonuna kadarki kartları) nereye gider. Öncelik (Kemal):
+// önce konunca papazdan asa diziyi tamamlayıp masadan kaldıran sütun (Kemal, 13 Aralık), sonra
 // aynı takımdan bir büyük kartın altı, sonra başka takımdan bir büyük kart, en son boş sütun.
 // Aynı öncelikte soldaki sütun. Sütunun tamamını boş sütuna taşımak bir şey değiştirmediği için
 // sayılmaz. Gidecek yer yoksa null (ekran kartı hafifçe sallar).
@@ -209,7 +209,8 @@ export function ciftDokunusHedefi(masa: SpiderMasasi, kaynak: number, sira: numb
     if (!birakilabilirMi(masa, kaynak, sira, hedef)) continue;
     if (h.length === 0 && sira === 0) continue;
     const ust = h[h.length - 1];
-    const oncelik = !ust ? 1 : ust.takim === kart.takim ? 3 : 2;
+    const tamamlar = (tasi(masa, kaynak, sira, hedef)?.tamamlanan.length ?? 0) > masa.tamamlanan.length;
+    const oncelik = tamamlar ? 4 : !ust ? 1 : ust.takim === kart.takim ? 3 : 2;
     if (oncelik > enIyiOncelik) {
       enIyi = hedef;
       enIyiOncelik = oncelik;

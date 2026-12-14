@@ -3,7 +3,7 @@
 // Ekran görüntüsü ve elle deneme için; yayındaki oyunda açılmaz (Uygulama.tsx, import.meta.env.DEV).
 // - kazan: yedi dizi tamam; asa dokunup papazlı sütuna dokununca sekizinci dizi kalkar, oyun biter.
 // - dizi: 2 renk, oyun ortası; kupa asını 4. sütundan 1. sütuna taşıyınca bir dizi kalkar.
-//   Son sütun boş: "Dağıt"a dokununca uyarı çıkar.
+//   Son sütun boş: "Dağıt" yine de dağıtır (Kemal, 13 Aralık; önceden uyarı çıkıyordu).
 // - uzun: Spider, 1 renk, ileri el: üç dizi tamam, desteden iki dağıtım kaldı, sütunlar uzun
 //   (masa düzeni denemesi; Kemal, 15 Kasım).
 // - cift: Spider, 2 renk (Kemal'in telefon yorumları, 15 Kasım). 8♥'ye çift dokununca 9♠ yerine
@@ -16,6 +16,8 @@
 // - klasik-bitir: klasik solitaire, bitmeye yakın el (4. paket, kendiliğinden bitirme): deste ve açılan
 //   kartlar boş, sütunlardaki 30 kartın hepsi açık; masada "Otomatik çöz" düğmesi görünür.
 // - klasik-coz1: klasik-bitir'in 1 kart çekmeli hâli; 9 kart destede ve açılanlarda (Kemal, 5 Aralık, soru 17).
+// - tamamla: Spider, 2 renk (Kemal, 13 Aralık). A♥'ye çift dokununca papazdan ikiliye kupa dizisinin
+//   altına gider ve dizi kalkar (soldaki tek 2♥ değil). Son sütun boş: "Dağıt" yine de dağıtır.
 // - coz: Spider, 2 renk, kalan üç dizi karışık ve hepsi açık, deste boş; "Otomatik çöz" çıkar (5 Aralık).
 // - takvim, gunluk-kazan: günlük mücadele için hazır yıldızlar (aşağıda gunlukDenemesi).
 // - pullar: pul koleksiyonu için hazır yıldızlar (aşağıda pulDenemesi).
@@ -27,7 +29,7 @@ import { ayinGunSayisi, oncekiAy, tarihOku, tarihYaz, type GunlukKaydi } from '.
 import { GUN_MS, kareler, type EtkinlikEli, type EtkinlikKaydi } from '../oyun/etkinlik.ts';
 import { PUL_GORSELLERI } from '../pul/pullar.ts';
 
-export type DenemeTuru = 'kazan' | 'dizi' | 'uzun' | 'cift' | 'coz';
+export type DenemeTuru = 'kazan' | 'dizi' | 'uzun' | 'cift' | 'coz' | 'tamamla';
 
 // Her seferinde aynı eli veren basit sayı üreteci
 function sabitRastgele(tohum: number): () => number {
@@ -52,6 +54,23 @@ export function denemeMasasi(tur: DenemeTuru): { renk: RenkSayisi; masa: SpiderM
     const sutunlar: Kart[][] = Array.from({ length: 10 }, () => []);
     kartlar.forEach((k, i) => sutunlar[i < 10 ? i : Math.floor(r() * 10)].push(k));
     return { renk: 2, masa: { sutunlar, deste: [], tamamlanan: ['maca', 'kupa', 'maca', 'kupa', 'kupa'], hamle: 0 } };
+  }
+  if (tur === 'tamamla') {
+    // Kemal, 13 Aralık: "iki tık basınca bitebilecek bir sütun olmasına rağmen başka sütuna gidiyor".
+    // 2. sütunda tek 2♥, 5. sütunda papazdan ikiliye kupa dizisi, 7. sütunda A♥; son sütun boş.
+    const havuz = karistir(spiderKartlari(2), sabitRastgele(11));
+    const al = (takim: Kart['takim'], deger: number) => {
+      const i = havuz.findIndex((k) => k.takim === takim && k.deger === deger);
+      return ac(havuz.splice(i, 1)[0]);
+    };
+    const dizi = Array.from({ length: 12 }, (_, i) => al('kupa', 13 - i)); // papazdan ikiliye
+    const as = al('kupa', 1);
+    const ust = [al('maca', 9), al('kupa', 2), al('maca', 12), al('maca', 6), null, al('kupa', 7), as, al('maca', 4), al('maca', 11)];
+    const kapali = [4, 4, 3, 4, 2, 4, 3, 4, 4]; // son sütun boş
+    const sutunlar: Kart[][] = kapali.map((n, c) => [...havuz.splice(0, n), ...(c === 4 ? dizi : [ust[c]!])]);
+    sutunlar.push([]);
+    const deste = havuz.splice(0, 40);
+    return { renk: 2, masa: { sutunlar, deste, tamamlanan: [], hamle: 0 } };
   }
   if (tur === 'cift') {
     const havuz = karistir(spiderKartlari(2), sabitRastgele(3));
@@ -100,7 +119,7 @@ export function denemeMasasi(tur: DenemeTuru): { renk: RenkSayisi; masa: SpiderM
     sabitRastgele(7),
   );
   const deste = kalan.splice(0, 40);
-  const adetler = [2, 5, 5, 3, 5, 5, 5, 4, 4, 0]; // son sütun boş: dağıtma uyarısı denensin
+  const adetler = [2, 5, 5, 3, 5, 5, 5, 4, 4, 0]; // son sütun boş: boşken dağıtma denensin
   const sutunlar = adetler.map((a) => kalan.splice(0, a));
   sutunlar.forEach((s, c) => {
     if (c !== 0 && c !== 3 && s.length) s[s.length - 1] = ac(s[s.length - 1]);

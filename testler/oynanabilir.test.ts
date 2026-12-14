@@ -21,6 +21,26 @@ const klondikeMasa = (sutunlar: Kart[][], ek: Partial<klondike.KlondikeMasasi> =
 
 // --- Spider: çift dokunuş -------------------------------------------------------------------
 
+// Kemal, 13 Aralık: "iki tık basınca bitebilecek bir sütun olmasına rağmen başka sütuna gidiyor".
+test('Spider çift dokunuş: diziyi tamamlayan sütun, soldaki aynı takımın bir büyüğünden önce gelir', () => {
+  const kupaDizisi = Array.from({ length: 12 }, (_, i) => k(13 - i, 'kupa')); // papazdan ikiliye
+  const masa = spiderMasa([[k(2, 'kupa')], [k(3, 'karo', false), k(1, 'kupa')], kupaDizisi]);
+  assert.equal(spider.ciftDokunusHedefi(masa, 1, 1), 2);
+  const sonuc = spider.tasi(masa, 1, 1, 2);
+  assert.deepEqual(sonuc?.tamamlanan, ['kupa']);
+});
+
+test('Spider çift dokunuş: birden çok kartlı dizi de tamamlayan sütuna gider', () => {
+  const ust = Array.from({ length: 9 }, (_, i) => k(13 - i, 'maca')); // papazdan beşliye
+  const masa = spiderMasa([[k(5, 'maca')], [k(4, 'maca'), k(3, 'maca'), k(2, 'maca'), k(1, 'maca')], [], ust]);
+  assert.equal(spider.ciftDokunusHedefi(masa, 1, 0), 3);
+});
+
+test('Spider çift dokunuş: tamamlayan yer yoksa eski sıra aynen kalır', () => {
+  const masa = spiderMasa([[k(2, 'kupa')], [k(3, 'karo', false), k(1, 'kupa')], [k(2, 'maca')], []]);
+  assert.equal(spider.ciftDokunusHedefi(masa, 1, 1), 0); // aynı takım, soldaki
+});
+
 test('Spider çift dokunuş: aynı takımın bir büyüğü, başka takımın bir büyüğünden önce gelir', () => {
   const yedi = k(7, 'kupa');
   const masa = spiderMasa([[k(8, 'maca')], [k(5, 'karo', false), yedi], [k(8, 'kupa')]]);
@@ -110,6 +130,13 @@ test('Klasik çift dokunuş: önce temel yığın', () => {
   const as = k(1, 'kupa');
   const masa = klondikeMasa([[as], [k(2, 'maca')]]);
   assert.deepEqual(klondike.ciftDokunusHedefi(masa, { tur: 'sutun', no: 0, sira: 0 }), { tur: 'temel' });
+});
+
+// Kemal, 13 Aralık: tamamlayan yer önce. Klasikte bir yığını bitiren yer temeldir; temel zaten ilk sırada.
+test('Klasik çift dokunuş: temeli papazla bitiren kart boş sütuna değil temele gider', () => {
+  const temeller = klondike.TEMEL_TAKIMLARI.map((t) => (t === 'maca' ? Array.from({ length: 12 }, (_, i) => k(i + 1, 'maca')) : []));
+  const masa = klondikeMasa([[k(4, 'karo', false), k(13, 'maca')], []], { temeller });
+  assert.deepEqual(klondike.ciftDokunusHedefi(masa, { tur: 'sutun', no: 0, sira: 1 }), { tur: 'temel' });
 });
 
 test('Klasik çift dokunuş: temele gidemiyorsa uygun sütun; dolu sütun boş sütundan önce', () => {

@@ -39,7 +39,6 @@ import { AKIS_ADIMI, DAGITIM_ADIMI, DIZI_KART_SAYISI, HAREKET, toplamSure } from
 import type { Kart, RenkSayisi } from '../kart/kart';
 import {
   ciftDokunusHedefi,
-  dagitilabilirMi,
   dagitToparlamadan,
   destedenDagit,
   geriAl,
@@ -404,11 +403,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
 
   const dagit = () => {
     setSecim(null);
-    const durum = dagitilabilirMi(masa);
-    if (durum === 'bosSutun') {
-      setUyari('masa.uyari.bosSutun');
-      return;
-    }
+    // Boş sütun varken de dağıtılır (Kemal, 13 Aralık); deste bitince destedenDagit null döner
     const sonuc = destedenDagit(masa);
     if (!sonuc) return;
     // "Dağıt": on kart desteden teker teker sütunlara uçar
