@@ -12,6 +12,15 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 14 Aralık 2026 (öneri, `ajans/deneme-kodu-iki-asama`; Kemal'in 13 Aralık soru turu, DK Lite #108'deki yöntem): **gizli
+  deneme girişi iki aşamalı.** 7 dokunuş ve kod penceresi kalktı. Ayarlar → Hakkında → **Sürüm 1.0** satırı (yanında ok)
+  açılır, içinde **Deneme kodu** düğmesi; basınca kod alanı ve **Aç**. Kod `komuta` (DK Lite'la aynı, büyük-küçük harf
+  önemsiz; DENEME, Kemal başka kod seçebilir: `src/oyun/deneme.ts` → `DENEME_KODU`). Doğru kodda Hakkında'da "Deneme modu
+  açık · Kapat"; yanlış kodda alan sessizce kapanır. Kod yazı olduğu için ayar dosyasından çıktı (KKM'nin Ayarlar
+  sekmesinde "Gizli deneme anahtarı" bölümü artık yok). Gerçek kilit değil: kod web sürümünün dosyalarında okunabilir.
+  Deneme modunun açtıkları aynı (belge, Kararların geçmişi 13 Aralık). Denendi: `npm test` ve `npm run build` temiz;
+  bot tarayıcıda 390 × 844'te Hakkında, açık Sürüm satırı, kod alanı, yanlış kod, doğru kod ve Kapat
+  (`docs/ekran-goruntuleri/deneme-kodu-*-390x844.png`). Gerçek telefonda denenmedi.
 - 13 Aralık 2026 (öneri, `ajans/dagitma-ve-cift-dokunus`; Kemal'in 13 Aralık soru turunda haftanın ilk işi): **Spider'da iki
   düzeltme.** (1) **Boş sütun varken de dağıtılır:** "Dağıt"a dokununca boş sütun olsa da her sütuna (boşlara da) birer açık
   kart düşer; "Boş sütun varken dağıtılmaz" uyarısı kalktı. Standart kuraldan farklı; Kemal'in kararı (belge 1.2). (2)
@@ -783,7 +792,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   formu ve yaş anketi. `docs/magaza/` ve oyundaki hukuki taslaklar bugünkü web sürümünü anlatır ("reklam yok, veri
   toplanmaz"); bu PR'da değişmedi. `docs/magaza/veri-guvenligi.md` başındaki "el sonu ve ödüllü", "reklamsız paket"
   cümlesi de o yazımda düzelir.
-- Yayından önce: gizli deneme anahtarı (Ayarlar → Sürüm satırına 7 dokunuş, `deneme.kod`) mağaza sürümünden önce kalkar.
+- Yayından önce: gizli deneme anahtarı (Ayarlar → Hakkında → Sürüm → Deneme kodu; kod `src/oyun/deneme.ts` → `DENEME_KODU`)
+  mağaza sürümünden önce kalkar ya da DK Lite'taki gibi mağaza derlemesinden çıkar (`docs/deneme-girisi.md`, DK Lite).
 
 ## Bitenler
 

@@ -1,7 +1,7 @@
-// Gizli deneme anahtarının testleri (Kemal, 5 Aralık 2026). Çalıştırma: npm test
+// Gizli deneme anahtarının testleri (Kemal, 5 Aralık 2026; iki aşamalı giriş 13 Aralık 2026). Çalıştırma: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DENEME_KODU, denemeAcikMi, denemeAyarla, denemeKoduDene, dokunusSayaci, GEREKEN_DOKUNUS } from '../src/oyun/deneme.ts';
+import { DENEME_KODU, denemeAcikMi, denemeAyarla, denemeKoduDene, denemeKoduDogruMu } from '../src/oyun/deneme.ts';
 import type { Depo } from '../src/oyun/oyuncuAyarlari.ts';
 import kkmAyarlari from '../src/oyun/ayarlar.json' with { type: 'json' };
 
@@ -10,9 +10,18 @@ const bellek = (): Depo => {
   return { getItem: (k) => veri.get(k) ?? null, setItem: (k, v) => void veri.set(k, v) };
 };
 
-test('kod ayar dosyasından gelir, 4 hanedir', () => {
-  assert.equal(DENEME_KODU, String(kkmAyarlari.bolumler.deneme.ayarlar.kod.deger));
-  assert.match(DENEME_KODU, /^\d{4}$/);
+test('kod tek yerde (src/oyun/deneme.ts); ayar dosyasında deneme bölümü yok', () => {
+  assert.equal(DENEME_KODU, 'komuta');
+  assert.equal('deneme' in kkmAyarlari.bolumler, false);
+});
+
+test('büyük-küçük harf ve kenar boşluğu önemsiz; başka kod tutmaz', () => {
+  assert.equal(denemeKoduDogruMu('komuta'), true);
+  assert.equal(denemeKoduDogruMu('  KOMUTA '), true);
+  assert.equal(denemeKoduDogruMu('Komuta'), true);
+  assert.equal(denemeKoduDogruMu('4815'), false);
+  assert.equal(denemeKoduDogruMu(''), false);
+  assert.equal(denemeKoduDogruMu('komut'), false);
 });
 
 test('yanlış kod açmaz, doğru kod açar ve telefonda hatırlanır; Kapat kapatır', () => {
@@ -24,15 +33,4 @@ test('yanlış kod açmaz, doğru kod açar ve telefonda hatırlanır; Kapat kap
   assert.equal(denemeAcikMi(depo), true);
   denemeAyarla(depo, false);
   assert.equal(denemeAcikMi(depo), false);
-});
-
-test('pencere yalnız 7 art arda dokunuşta açılır; ara uzarsa sayaç baştan başlar', () => {
-  const dokun = dokunusSayaci();
-  let t = 0;
-  for (let i = 1; i < GEREKEN_DOKUNUS; i++) assert.equal(dokun((t += 300)), false);
-  assert.equal(dokun((t += 300)), true);
-  const dokun2 = dokunusSayaci();
-  t = 0;
-  for (let i = 1; i < GEREKEN_DOKUNUS; i++) dokun2((t += 300));
-  assert.equal(dokun2((t += 5000)), false); // uzun ara: yeniden 1
 });
