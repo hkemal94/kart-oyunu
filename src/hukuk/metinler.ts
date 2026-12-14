@@ -3,6 +3,8 @@ import type { MetinAnahtari } from '../metinler/index.ts';
 // Hukuki taslak sayfalar (çıkışa hazırlık, 8 Aralık 2026): gizlilik politikası, kullanım koşulları, KVKK aydınlatma
 // metni; lisanslar ve emeği geçenler. Yazılar src/metinler/tr.json ve en.json'da (hukuk.*, lisans.*). İçerik oyunun
 // gerçekten yaptığından (docs/cikis-hazirlik.json → veriler); veri sorumlusu H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026); destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026).
+// 14 Aralık 2026: gizlilik ve KVKK metinlerine mağaza sürümünün ödüllü reklamı (AdMob, AB'de onay formu, 13 yaş ve üstü)
+// eklendi (DK Lite #109'daki metin; para modeli belge 5. bölüm); web sürümünde reklam yok.
 // Hepsi "TASLAK · hukuki kontrol bekliyor". Oyun içinde Hakkında sayfası, web'de public/ altındaki düz sayfalar
 // (src/hukuk/sayfa.ts; npm run hukuk → araclar/hukuk-uret.ts) aynı yazıları gösterir.
 
@@ -10,7 +12,7 @@ export type HukukiSayfa = 'gizlilik' | 'kosullar' | 'kvkk';
 export const HUKUKI_SAYFALAR: HukukiSayfa[] = ['gizlilik', 'kosullar', 'kvkk'];
 
 // Her sayfanın bölüm sayısı; bölüm n'in başlığı hukuk.<sayfa>.<n>.b, yazısı hukuk.<sayfa>.<n>.m
-const BOLUM_SAYISI: Record<HukukiSayfa, number> = { gizlilik: 8, kosullar: 5, kvkk: 6 };
+const BOLUM_SAYISI: Record<HukukiSayfa, number> = { gizlilik: 13, kosullar: 5, kvkk: 9 };
 
 export const sayfaBasligi = (s: HukukiSayfa) => `hukuk.${s}.baslik` as MetinAnahtari;
 export const bolumler = (s: HukukiSayfa): { b: MetinAnahtari; m: MetinAnahtari }[] =>
