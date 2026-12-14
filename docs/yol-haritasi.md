@@ -22,6 +22,15 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   düğmesi henüz oyunda yok). Uzun adresler artık kutunun dışına taşmıyor. Kullanım koşulları ve `docs/magaza/` değişmedi.
   Oyunun kendisinde reklam yok (kod gelmedi). Denendi: `npm test` ve `npm run build` temiz; bot tarayıcıda 390 × 844
   (`docs/ekran-goruntuleri/reklam-gizlilik-*-390x844.png`, `reklam-kvkk-*-390x844.png`). Gerçek telefonda denenmedi.
+- 14 Aralık 2026 (öneri, `ajans/magaza-paketi`; DK Lite #108 ve #110, Minigolf'teki yöntem): **mağaza paketinde deneme girişi
+  yok.** Yeni derleme komutu `npm run build:magaza` (ayarı `.env.magaza`). O pakette Ayarlar → Hakkında → Sürüm satırı düz
+  yazıdır, açılmaz; Deneme kodu düğmesi, kod alanı ve kodun kendisi pakete hiç girmez; telefonda eskiden kalmış "deneme açık"
+  kaydı olsa da deneme modu açılmaz. Derlemenin sonunda `araclar/deneme-denetimi.mjs` paketi tarar, giriş kalmışsa derleme
+  hata verir. Web deneme sürümü (`npm run build`, GitHub Pages) değişmedi: giriş yerinde. Ayrıntı `docs/deneme-girisi.md`.
+  Denendi: `npm test`, `npm run build` ve `npm run build:magaza` temiz; denetim web paketinde girişi bulup hata veriyor (doğru),
+  mağaza paketinde temiz. Bot tarayıcıda 390 × 844'te iki paketin Hakkında'sı, Sürüm satırına dokunduktan sonra
+  (`docs/ekran-goruntuleri/magaza-paketi-hakkinda-surum-390x844.png`, `web-surumu-hakkinda-surum-390x844.png`). Gerçek
+  telefonda ve mağaza uygulaması olarak denenmedi (telefon uygulaması paketi henüz yok).
 - 14 Aralık 2026 (öneri, `ajans/veri-sorumlusu`; Kemal, 14 Aralık): **veri sorumlusu yazıldı: H. Kemal Gündoğdu (Kems
   Company) · contact@kems.company** (Kems Company kayıtlı şirket değil; Kemal bireysel geliştirici) (destek e-postası da aynı adres). Önce `[Kemal: veri sorumlusu]` yer tutucusu vardı. Ayarlar →
   Hakkında → Gizlilik politikası (Kapsam) ve KVKK aydınlatma metni (Veri sorumlusu); herkese açık `gizlilik.html` ve
@@ -810,8 +819,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   formu ve yaş anketi. `docs/magaza/` ve oyundaki hukuki taslaklar bugünkü web sürümünü anlatır ("reklam yok, veri
   toplanmaz"); bu PR'da değişmedi (oyundaki gizlilik ve KVKK 14 Aralık'ta ödüllü reklamı da anlatır, `ajans/reklam-hukuki`). `docs/magaza/veri-guvenligi.md` başındaki "el sonu ve ödüllü", "reklamsız paket"
   cümlesi de o yazımda düzelir.
-- Yayından önce: gizli deneme anahtarı (Ayarlar → Hakkında → Sürüm → Deneme kodu; kod `src/oyun/deneme.ts` → `DENEME_KODU`)
-  mağaza sürümünden önce kalkar ya da DK Lite'taki gibi mağaza derlemesinden çıkar (`docs/deneme-girisi.md`, DK Lite).
+- ~~Yayından önce: gizli deneme anahtarı mağaza sürümünden önce kalkar ya da DK Lite'taki gibi mağaza derlemesinden
+  çıkar~~ (14 Aralık, `ajans/magaza-paketi`: mağaza paketi `npm run build:magaza` ile derlenir, giriş içinde yok;
+  `docs/deneme-girisi.md`).
 
 ## Bitenler
 
