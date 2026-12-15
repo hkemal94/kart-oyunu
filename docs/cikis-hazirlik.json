@@ -1,6 +1,126 @@
 {
  "oyun": "Düzada Cards Club",
  "denetim": "2026-12-08",
+ "yayin": {
+  "maddeler": {
+   "play-hesabi": {
+    "durum": "yapilmadi",
+    "not": "Geliştirici hesabı ortak; DK Lite'ta kimlik ve adres incelemesi sürüyor (15 Aralık)."
+   },
+   "tacir-beyani": {
+    "durum": "bilinmiyor",
+    "not": "Hesap düzeyinde; DK Lite'ta verildi (14 Aralık). Bu oyunun aynı hesapla çıkacağı depoda yazmıyor."
+   },
+   "reklam-hesabi": {
+    "durum": "yapilmadi",
+    "not": "AdMob'da bu oyunun uygulaması ve reklam birimleri açılmadı."
+   },
+   "reklam-odeme": {
+    "durum": "yapilmadi",
+    "not": "AdMob ödeme profili girilmedi (DK Lite'taki durum)."
+   },
+   "oyun-ici": {
+    "durum": "taslak",
+    "kanit": "docs/cikis-hazirlik.json",
+    "not": "Menü, titreşim, yazı boyu, renk körlüğü, TR ve EN, yerel kayıt var; ses dosyası yok (oyun sessiz), ayrı duraklat ekranı ve bulut kayıt yok. Mağaza paketinde deneme girişi yok (#63).",
+    "tarih": "2026-12-14"
+   },
+   "reklam-oyunda": {
+    "durum": "yapilmadi",
+    "not": "Oyunda reklam kodu yok."
+   },
+   "reklam-onay-formu": {
+    "durum": "yapilmadi",
+    "not": "Avrupa onay formu kodu yok; gizlilik metni anlatıyor (#64)."
+   },
+   "hukuki-sayfalar": {
+    "durum": "taslak",
+    "kanit": "https://hkemal94.github.io/kart-oyunu/gizlilik.html",
+    "not": "Gizlilik ve KVKK ödüllü reklamla yazıldı (#64), koşullar da yayında; TASLAK, hukuki kontrol yok. Satın alma bölümü ve oyundaki gizlilik seçenekleri düğmesi eksik.",
+    "tarih": "2026-12-14"
+   },
+   "lisanslar": {
+    "durum": "taslak",
+    "kanit": "docs/lisanslar.md",
+    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]."
+   },
+   "app-ads": {
+    "durum": "bilinmiyor",
+    "kanit": "https://kems.company/app-ads.txt",
+    "not": "kems.company/app-ads.txt yayında (DK Lite için); bu oyunun mağaza sayfasına hangi sitenin yazılacağı belli değil."
+   },
+   "magaza-metni": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/aciklama-taslak.md",
+    "not": "TR ve EN ad, kısa ve uzun açıklama taslak (8 Aralık); reklam cümlesi yazılmadı. Kemal onaylayacak.",
+    "tarih": "2026-12-10"
+   },
+   "ikon": {
+    "durum": "yapildi",
+    "kanit": "public/ikon/ikon-512.png",
+    "not": "Kemal onayladı (30 Kasım).",
+    "tarih": "2026-11-30"
+   },
+   "ekran-goruntuleri": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/README.md",
+    "not": "Play ve App Store boyutunda TR ve EN 6'şar ekran, ilk açılıştaki oyundan; mağazaya yüklenmedi.",
+    "tarih": "2026-12-08"
+   },
+   "one-cikan-gorsel": {
+    "durum": "yapilmadi",
+    "kanit": "docs/magaza/README.md",
+    "not": "1024 × 500 öne çıkan görsel yok."
+   },
+   "kategori-iletisim": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/aciklama-taslak.md",
+    "not": "Kategori adayı Oyunlar → Kart, karar Kemal'in; e-posta contact@kems.company. Play'e girilmedi."
+   },
+   "ad-aramasi": {
+    "durum": "yapilmadi",
+    "not": "Depodaki belgelere göre Play'de aynı ad aranmadı."
+   },
+   "veri-guvenligi": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/veri-guvenligi.md",
+    "not": "Reklamsız web sürümüne göre (8 Aralık); ödüllü reklamla yeniden doldurulacak. Play'e girilmedi."
+   },
+   "yas-derecelendirmesi": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/yas-derecelendirmesi.md",
+    "not": "Anket cevapları taslak (8 Aralık; reklamdan önce); Play'e girilmedi."
+   },
+   "icerik-beyanlari": {
+    "durum": "taslak",
+    "kanit": "docs/magaza/veri-guvenligi.md",
+    "not": "Ayrı belge yok; yalnız 'reklam içerir mi' cevabı veri güvenliği taslağında. Play'e girilmedi."
+   },
+   "android-paketi": {
+    "durum": "yapilmadi",
+    "not": "Telefon uygulaması paketi yok; yalnız mağaza için web derlemesi var (#63)."
+   },
+   "yukleme-anahtari": {
+    "durum": "yapilmadi",
+    "not": "Android paketi olmadığı için yükleme anahtarı ve sırlar yok."
+   },
+   "play-uygulama": {
+    "durum": "yapilmadi",
+    "not": "Play'de bu oyunun uygulaması yok; hesap onayı bekleniyor."
+   },
+   "kapali-test": {
+    "durum": "yapilmadi",
+    "not": "Kapalı test başlamadı; hazırlık belgesi de yok."
+   },
+   "acik-yayin": {
+    "durum": "yapilmadi"
+   },
+   "magaza-baglantisi": {
+    "durum": "yapilmadi",
+    "not": "Mağaza sayfası yok; app-ads doğrulaması sonra."
+   }
+  }
+ },
  "gruplar": [
   {
    "id": "menuler",

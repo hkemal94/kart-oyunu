@@ -12,6 +12,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 15 Aralık 2026 (öneri, `ajans/yayin-hazirligi-listesi`; KKM'nin ortak yayın listesi): `docs/cikis-hazirlik.json`'a `yayin.maddeler` geldi: 25 maddenin durumu, kanıtı ve notu (1 yapıldı, 9 taslak, 13 yapılmadı, 2 bilinmiyor). KKM → Oyunlar → Yayın bunu okur. Oyunda değişen yok.
 - 14 Aralık 2026 (öneri, `ajans/reklam-hukuki`; DK Lite #109'daki reklamlı metin, para modeli belge 5. bölüm): **gizlilik ve
   KVKK metinlerinde ödüllü reklam.** Ayarlar → Hakkında → Gizlilik politikası ve KVKK aydınlatma metni (oyunda ve herkese açık
   sayfalarda, Türkçe ve İngilizce) artık web sürümünü ve mağaza sürümünü birlikte anlatır: web'de reklam ve satın alma yok;
