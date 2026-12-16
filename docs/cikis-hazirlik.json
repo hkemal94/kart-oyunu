@@ -4,20 +4,26 @@
  "yayin": {
   "maddeler": {
    "play-hesabi": {
-    "durum": "yapilmadi",
-    "not": "Geliştirici hesabı ortak; DK Lite'ta kimlik ve adres incelemesi sürüyor (15 Aralık)."
+    "durum": "yapildi",
+    "kanit": "https://github.com/hkemal94/DK-Lite/blob/main/docs/cikis-hazirlik.json",
+    "not": "15 Ara: DK Lite ile aynı Play geliştirici hesabı; hesap onaylı (Kemal, Kol kontrol etti).",
+    "tarih": "2026-12-15"
    },
    "tacir-beyani": {
-    "durum": "bilinmiyor",
-    "not": "Hesap düzeyinde; DK Lite'ta verildi (14 Aralık). Bu oyunun aynı hesapla çıkacağı depoda yazmıyor."
+    "durum": "yapildi",
+    "kanit": "https://github.com/hkemal94/DK-Lite/blob/main/docs/cikis-hazirlik.json",
+    "not": "Hesap düzeyinde; DK Lite ile aynı Play hesabında 14 Aralık'ta verildi (Kemal, 15 Ara: aynı hesap).",
+    "tarih": "2026-12-14"
    },
    "reklam-hesabi": {
     "durum": "yapilmadi",
     "not": "AdMob'da bu oyunun uygulaması ve reklam birimleri açılmadı."
    },
    "reklam-odeme": {
-    "durum": "yapilmadi",
-    "not": "AdMob ödeme profili girilmedi (DK Lite'taki durum)."
+    "durum": "yapildi",
+    "kanit": "https://github.com/hkemal94/DK-Lite/blob/main/docs/cikis-hazirlik.json",
+    "not": "15 Ara: DK Lite ile aynı AdMob hesabı (app-ads.txt kems.company'den, Kemal); ödeme profili hesap düzeyinde tamamlandı, reklam sunumu etkin. Bu oyunun AdMob uygulaması ayrı madde (reklam-hesabi).",
+    "tarih": "2026-12-15"
    },
    "oyun-ici": {
     "durum": "taslak",
@@ -45,9 +51,10 @@
     "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]."
    },
    "app-ads": {
-    "durum": "bilinmiyor",
+    "durum": "yapildi",
     "kanit": "https://kems.company/app-ads.txt",
-    "not": "kems.company/app-ads.txt yayında (DK Lite için); bu oyunun mağaza sayfasına hangi sitenin yazılacağı belli değil."
+    "not": "15 Ara: app-ads.txt bu oyun için de kems.company'den gelir (Kemal); dosya yayında (DK Lite için Kems denetledi). Doğrulama mağaza sayfası açılınca.",
+    "tarih": "2026-12-15"
    },
    "magaza-metni": {
     "durum": "taslak",
