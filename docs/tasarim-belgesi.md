@@ -28,6 +28,10 @@ En yeni üstte.
   güneş, ada ve deniz çizgileri; 30 Kasım'ın yeşil çuha ikonunun yerine geçti. Oyunun içindeki ekranlar ve masa renkleri aynı
   (çuha yeşili masa kalır).
 
+- **22 Aralık (kart arkaları tek tek elendi; Kemal: "hepsini cevapladım, uygula ve uygulat"; öneri `ajans/kart-arka-secimleri`):** oyundan
+  iki arka kalktı: **Bal · kafes** ve **Gri-lacivert · halka** (4.2, 5. madde); seçili kaldıkları telefon varsayılan laciverte döner. Kemal'in
+  tuttuğu yedi çizim paket deste etkinliklerinin arkası oldu (4.2, 3. madde; 8.2). Aşağıdaki "bal sarısı arka kalır" kararının yerine geçer.
+
 - **22 Aralık (kart arkaları; Kemal; öneri `ajans/varsayilan-arka-karari`):** varsayılan kart arkası **lacivert** (Lacivert · çizgi),
   bal sarısı arka **kalır**. İkisi de oyundaki hâli; oyunda değişen yok (7. bölüm).
 
@@ -894,12 +898,12 @@ Kemal'in kararı.
    Masada üst üste binen kartta gövde görünen şeridin altından başlar; resimli kartın resmi gövde çok kısaysa çizilmez,
    yalnız köşe görünür. Eski kayıt: Sade ve İri köşeli → İri ve sade; Dört renkli ve Dört renkli, iri köşeli → İri ve sade +
    dört renk açık.
-5. **Renk geçişli arkalar** (Kemal, 8 Aralık 2026; Sürek destesinin yerine): kodla çizilen 7 arka. Her biri iki rengin
+5. **Renk geçişli arkalar** (Kemal, 8 Aralık 2026; Sürek destesinin yerine): kodla çizilen 5 arka (22 Aralık'a kadar 7). Her biri iki rengin
    yumuşak geçişi (ortadan kenara ya da köşeden köşeye), tek sade desen ve ince iç çerçeve; 180° döndürülünce aynı;
    yazı, harf, logo yok. Ekrandaki yazı betim, ad değil: Lacivert · çizgi (varsayılan), Çam yeşili · nokta,
-   Lacivert-yeşil · dalga, Kiremit · elmas, Bal · kafes, Bej · ince şerit, Gri-lacivert · halka. Renkler marka kitinden
-   (lacivert, krem, kiremit tek arkada, Derin Çam Yeşili, Şehir Grisi, Sessiz Bej) ve uyumlu tonlardan (bal sarısı kitte
-   yok: öneri). Hepsi ücretsiz ve açık; sade deste de durur. Spider'ın iki setinde (4.1'deki iki set fikri) 2. setin
+   Lacivert-yeşil · dalga, Kiremit · elmas, Bej · ince şerit. Renkler marka kitinden
+   (lacivert, krem, kiremit tek arkada, Derin Çam Yeşili, Sessiz Bej) ve uyumlu tonlardan. Bal · kafes ve Gri-lacivert · halka
+   22 Aralık 2026'da kalktı (Kemal). Hepsi ücretsiz ve açık; sade deste de durur. Spider'ın iki setinde (4.1'deki iki set fikri) 2. setin
    geçişi ters döner (ortadaki renk kenara); oyuncu set seçmez. Varsayılanın lacivert olması öneri (Kemal'e soru).
    Özelleştirme → Kartın arkası → Deste: dört sütunda iki sıra. Dosyalar `src/oyun/kartArkalari.ts` (liste),
    `src/kart/arkaCizimi.ts` (çizim).
@@ -917,6 +921,8 @@ Kemal'in kararı.
      denemesinde de gerçek çalışır. Hangilerinin kilitli
      geleceği, satılacağı ve fiyatı yayın sürümünden önce konuşulacak (fiyat: veri yok).
    - Sürek Kulübü destesi gibi okunurluk kuralına uyar.
+   - **Arkası hazır olanlar** (Kemal, 22 Aralık 2026): Liman 1 ve 2, İskele 1 ve 2, Çiftlik 1 ve 2, Renk 2. Merkez, Stadyum ve
+     Renk 1 yeni çizim bekliyor; o zamana kadar numaralı yer tutucu.
 4. **Sonraki paket desteler:** yeni arka yüz ve figür tasarımları. İçerikleri, kaç tane oldukları
    ve hangilerinin fiziksel olarak da satılacağı Kemal'in. Ad koyulmadı.
 
@@ -1263,7 +1269,7 @@ Açık kalanlar:
 - **Varsayılan kart arkası: kapandı (Kemal, 22 Aralık 2026): lacivert** (Lacivert · çizgi, oyundaki gibi). Eski soru (8 Aralık,
   Sürek kalkınca): ilk açılışta hangi arka gelsin? Adaylar: Lacivert · çizgi
   (önerilen, şu anki; marka laciverti, Sürek'in lacivert-kiremit hâline en yakın) · Sade deste · başka bir renk geçişli arka.
-- **Bal sarısı arka: kapandı (Kemal, 22 Aralık 2026): kalsın.** Eski soru (8 Aralık): bal sarısı marka kitinde yok, uyumlu ton olarak kondu (#E2B04A → #B47B26). Adaylar:
+- **Bal sarısı arka: kapandı (Kemal, 22 Aralık 2026): kalktı** (önce "kalsın", aynı gün arkaları tek tek elerken "silinsin"). Eski soru (8 Aralık): bal sarısı marka kitinde yok, uyumlu ton olarak kondu (#E2B04A → #B47B26). Adaylar:
   kalsın (önerilen) · kitteki Sessiz Bej'e dönsün · arka kalksın.
 
 1 Aralık (referans oyunla karşılaştırma; sorular Kems Ajans `oneriler/cards-club-referans-karsilastirma-01-12-2026.md`)
@@ -1418,7 +1424,8 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
 - **Görseller:** kart arkalarını İllüstratör taslak çizer, Kemal Canva'da seçip onaylar (Kemal). O
   zamana kadar açıkça yer tutucu kod çizimi: lacivert zemin, kesik krem çerçeve, ortada etkinliğin
   sırası; yer adı ve başka yazı yok. Onaylı görsel gelince yalnız `src/kart/etkinlikArkalari.tsx`
-  değişir. Kart arkaları yazısız; yalnız künyedeki öğeler (4.2). Görsel üretimi Kemal onayıyla.
+  değişir. **22 Aralık 2026:** 8, 9 (Liman), 10, 11 (İskele), 12, 13 (Çiftlik) ve 19. etkinliğin (Renk 2) görseli girdi; 1–7 ve
+  14–18 numaralı yer tutucuda. Kart arkaları yazısız; yalnız künyedeki öğeler (4.2). Görsel üretimi Kemal onayıyla.
 - Eski kararlar: "Resimler Düzada kartpostalları" (Kems'in önerisi, Kemal seçti, 15 Kasım) **değişti
   (Kemal, 1 Aralık):** resim kart arkası; yedi yer kart arkalarının ilk yedi konusu oldu. "Biten resim
   koleksiyona girer" **değişti (Kemal, 1 Aralık):** Ödüller → Kart arkaları. "Kartpostallar yazısız"

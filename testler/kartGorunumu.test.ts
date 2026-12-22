@@ -7,6 +7,7 @@ import { DEGER_YOLU, resimliMi, simgeDizilimi, TAKIM_YOLU } from '../src/kart/ka
 import { GECIS_ARKALARI, GECIS_IDLERI, gecisArkasiMi } from '../src/oyun/kartArkalari.ts';
 import { arkaSvg } from '../src/kart/arkaCizimi.ts';
 import { DESTELER } from '../src/oyun/oyuncuAyarlari.ts';
+import { ETKINLIKLER } from '../src/oyun/etkinlik.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
 
@@ -58,7 +59,9 @@ test('renk geçişli arkalar: 5–8 arka, sade deste de kalır, hepsinin iki dil
     assert.ok(`ayar.deste.${d}` in tr, `tr ${d}`);
     assert.ok(`ayar.deste.${d}` in en, `en ${d}`);
   }
-  assert.ok(gecisArkasiMi('gecis-bal'));
+  assert.ok(gecisArkasiMi('gecis-bej'));
+  // 22 Aralık 2026'da kalkanlar
+  assert.ok(!gecisArkasiMi('gecis-bal') && !gecisArkasiMi('gecis-gri'));
   assert.ok(!gecisArkasiMi('surek'));
 });
 
@@ -70,5 +73,17 @@ test('arka çizimi: yazı ve resim yok, renkler geçerli, iki setin geçişi ter
     assert.ok(!/<text|<image|href=/.test(s1), a.id);
     assert.notEqual(s1, s2);
     assert.ok(s1.includes(a.renkler[0]) && s1.includes(a.renkler[1]));
+  }
+});
+
+test('kulüp etkinliği arkalarının görselleri (22 Aralık 2026): numara konusuyla tutar, dosya var ve küçük', () => {
+  const kaynak = readFileSync(new URL('../src/kart/etkinlikArkalari.tsx', import.meta.url), 'utf8');
+  const bagli = [...kaynak.matchAll(/^ {2}(\d+): etkinlikArka(\d+), \/\/ (\S+)$/gm)].map((e) => [Number(e[1]), Number(e[2]), e[3]] as const);
+  assert.equal(bagli.length, 7);
+  for (const [no, dosya, konu] of bagli) {
+    assert.equal(no, dosya);
+    assert.equal(ETKINLIKLER[no - 1].konu, konu);
+    const boyut = readFileSync(new URL(`../src/assets/etkinlik-arka-${no}.webp`, import.meta.url)).length;
+    assert.ok(boyut > 1000 && boyut < 60_000, `${no}: ${boyut}`);
   }
 });

@@ -87,9 +87,7 @@
   "ayar.deste.gecis-cam": "Çam yeşili · nokta",
   "ayar.deste.gecis-gece": "Lacivert-yeşil · dalga",
   "ayar.deste.gecis-kiremit": "Kiremit · elmas",
-  "ayar.deste.gecis-bal": "Bal · kafes",
   "ayar.deste.gecis-bej": "Bej · ince şerit",
-  "ayar.deste.gecis-gri": "Gri-lacivert · halka",
   "ayar.deste.sade": "Sade deste",
   "masa.anaEkran": "Ana ekran",
   "sekme.ana": "Ana ekran",
@@ -373,10 +371,10 @@
   "lisans.yapimAraclari.m": "Vite: MIT lisansı · TypeScript: Apache 2.0",
   "lisans.kennard": "Kart köşeleri, takım simgeleri, klasik resimli kartlar",
   "lisans.kennard.m": "Adrian Kennard · CC0 (kamu malı) · me.uk/cards; renkler Kems Company",
-  "lisans.kartlar": "Düz çizim karakterler, kart arkaları, masa dokuları, simgeler",
+  "lisans.kartlar": "Düz çizim karakterler, renk geçişli kart arkaları, masa dokuları, simgeler",
   "lisans.kartlar.m": "Kems Company; kodla çizildi",
   "lisans.ikon": "Uygulama ikonu",
   "lisans.ikon.m": "Kems Company · yapay zekâ ile üretildi",
-  "lisans.pullar": "Pul koleksiyonu görselleri",
+  "lisans.pullar": "Pul koleksiyonu ve kulüp etkinliği arkaları",
   "lisans.pullar.m": "Kems Company · yapay zekâ ile üretildi"
 }

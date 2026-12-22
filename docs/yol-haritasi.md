@@ -15,6 +15,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 22 Aralık 2026 (öneri, `ajans/kart-arka-secimleri`; Kemal arkaları tek tek eledi): **kart arkaları.** Bal · kafes ve Gri-lacivert · halka oyundan
+  kalktı; onları seçmiş telefon laciverte döner. Kemal'in tuttuğu yedi çizim kulüp etkinliklerinin arkası oldu: 8, 9 (Liman), 10, 11 (İskele),
+  12, 13 (Çiftlik), 19 (Renk 2). 1–7 ve 14–18. etkinlikler yeni çizim bekliyor, numaralı yer tutucuda. Etkinliklerin sırası ve kilidi aynı.
+  Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/arka-secim-*.png`); gerçek telefonda denenmedi.
 - 22 Aralık 2026 (öneri, `ajans/hukuki-ic-notlar`): **hukuki metinlerdeki iç notlar kalktı.** Hakkında'daki gizlilik ve KVKK metinlerinde ve herkese
   açık sayfalarda köşeli hukukçu notları görünüyordu; çıktı, sorular `docs/hukuki-kontrol.md`'de. Belli olmayan yerde metin "henüz belirlenmedi"
   der; TASLAK işareti durur. Köşeli not yeniden girerse derleme durur. Oyunda başka değişen yok.
@@ -759,6 +763,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   destenin arka yüzü (14. paketle ortak). Yazısız. İllüstratör taslak çizer, Kemal Canva'da seçip
   onaylar (Kemal, 1 Aralık); onaylı görsel `src/kart/etkinlikArkalari.tsx`'e eklenir, başka dosya
   değişmez. Her yer künyede ve vikide yeniden okunur. **Görsel üretimi Kemal onayıyla.**
+- 22 Aralık 2026: yedisi girdi (8–13 ve 19); kalan 12 etkinlik yeni çizim bekliyor.
 - Neye bağlı: 9. paket.
 
 ### 11. Kulüp evi masası (görsel)

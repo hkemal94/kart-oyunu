@@ -150,22 +150,8 @@
             "tur": "hep"
           }
         },
-        "gecis-bal": {
-          "ad": "Bal · kafes",
-          "oyunda": true,
-          "acilis": {
-            "tur": "hep"
-          }
-        },
         "gecis-bej": {
           "ad": "Bej · ince şerit",
-          "oyunda": true,
-          "acilis": {
-            "tur": "hep"
-          }
-        },
-        "gecis-gri": {
-          "ad": "Gri-lacivert · halka",
           "oyunda": true,
           "acilis": {
             "tur": "hep"
@@ -235,7 +221,7 @@
           }
         },
         "etkinlik-8": {
-          "ad": "Kulüp etkinliği 8 arkası (yer tutucu)",
+          "ad": "Kulüp etkinliği 8 arkası",
           "oyunda": true,
           "acilis": {
             "tur": "etkinlik",
@@ -243,7 +229,7 @@
           }
         },
         "etkinlik-9": {
-          "ad": "Kulüp etkinliği 9 arkası (yer tutucu)",
+          "ad": "Kulüp etkinliği 9 arkası",
           "oyunda": true,
           "acilis": {
             "tur": "etkinlik",
@@ -251,7 +237,7 @@
           }
         },
         "etkinlik-10": {
-          "ad": "Kulüp etkinliği 10 arkası (yer tutucu)",
+          "ad": "Kulüp etkinliği 10 arkası",
           "oyunda": true,
           "acilis": {
             "tur": "etkinlik",
@@ -259,7 +245,7 @@
           }
         },
         "etkinlik-11": {
-          "ad": "Kulüp etkinliği 11 arkası (yer tutucu)",
+          "ad": "Kulüp etkinliği 11 arkası",
           "oyunda": true,
           "acilis": {
             "tur": "etkinlik",
@@ -267,7 +253,7 @@
           }
         },
         "etkinlik-12": {
-          "ad": "Kulüp etkinliği 12 arkası (yer tutucu)",
+          "ad": "Kulüp etkinliği 12 arkası",
           "oyunda": true,
           "acilis": {
             "tur": "etkinlik",
@@ -275,7 +261,7 @@
           }
         },
         "etkinlik-13": {
-          "ad": "Kulüp etkinliği 13 arkası (yer tutucu)",
+          "ad": "Kulüp etkinliği 13 arkası",
           "oyunda": true,
           "acilis": {
             "tur": "etkinlik",
@@ -323,7 +309,7 @@
           }
         },
         "etkinlik-19": {
-          "ad": "Kulüp etkinliği 19 arkası (yer tutucu)",
+          "ad": "Kulüp etkinliği 19 arkası",
           "oyunda": true,
           "acilis": {
             "tur": "etkinlik",

@@ -1311,6 +1311,36 @@
       "baslik": "Dört takımın 2–10 kartları, Sade ön yüz, 40 piksel enle (3 kat): simgeler dik, birbirine değmez, maça ve sinek sapı görünür (geçici deneme sayfası; depoya girmedi)",
       "tarih": "2026-12-08",
       "cihaz": "bot tarayıcı, 390 genişlik"
+    },
+    {
+      "dosya": "arka-secim-ozellestirme.png",
+      "baslik": "Özelleştirme → Kartın arkası: iki arka kalktı, kulüp etkinliği arkalarında yedi çizim",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "arka-secim-ben.png",
+      "baslik": "Ben → Kart arkaları: yedi yeni çizim, öbürleri yer tutucu",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "arka-secim-masa-klasik.png",
+      "baslik": "Klasik masada Kulüp etkinliği 8 arkası",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "arka-secim-masa-spider.png",
+      "baslik": "Spider masasında Kulüp etkinliği 10 arkası",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "arka-secim-etkinlik.png",
+      "baslik": "Kulüp etkinliği 9: açılmış arka",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
     }
   ]
 }

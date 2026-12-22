@@ -61,11 +61,25 @@ test('deste: varsayılan lacivert renk geçişli arka; sade seçilince saklanır
   const depo = bellek();
   ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, deste: 'sade' });
   assert.equal(ayarlariOku(depo).deste, 'sade');
-  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, deste: 'gecis-bal' });
-  assert.equal(ayarlariOku(depo).deste, 'gecis-bal');
+  ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, deste: 'gecis-kiremit' });
+  assert.equal(ayarlariOku(depo).deste, 'gecis-kiremit');
   // Sürek destesinden önceki kayıt: sade tek seçenekti, seçilmiş sayılmaz
   depo.setItem(AYAR_ANAHTARI, JSON.stringify({ solEl: true, deste: 'sade' }));
   assert.equal(ayarlariOku(depo).deste, 'gecis-lacivert');
+});
+
+test('Bal · kafes ve Gri-lacivert · halka kalktı (22 Aralık 2026): seçili kayıt varsayılana döner, öbür ayarlar kalır', () => {
+  for (const eski of ['gecis-bal', 'gecis-gri']) {
+    const depo = bellek();
+    ayarlariYaz(depo, { ...VARSAYILAN_AYARLAR, solEl: true, masa: 'cam', deste: eski as never });
+    const o = ayarlariOku(depo);
+    assert.equal(o.deste, 'gecis-lacivert', eski);
+    assert.equal(o.solEl, true);
+    assert.equal(o.masa, 'cam');
+    // Ayarlar yeniden saklanınca eski seçim geri gelmez
+    ayarlariYaz(depo, o);
+    assert.equal(ayarlariOku(depo).deste, 'gecis-lacivert');
+  }
 });
 
 test('Sürek destesi kalktı (8 Aralık 2026): Sürek seçili kayıt bozulmadan varsayılana döner, öbür ayarlar kalır', () => {
