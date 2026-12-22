@@ -24,6 +24,9 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **22 Aralık (kart arkaları; Kemal; öneri `ajans/varsayilan-arka-karari`):** varsayılan kart arkası **lacivert** (Lacivert · çizgi),
+  bal sarısı arka **kalır**. İkisi de oyundaki hâli; oyunda değişen yok (7. bölüm).
+
 - **22 Aralık (mağaza formları ödüllü reklama göre; öneri `ajans/toplu-22-aralik`):** Google Play veri güvenliği, öbür Play beyanları ve
   yaş anketi taslakları 9 Aralık kararına göre yeniden yazıldı (5. bölüm; AdMob, 13 ve üstü, "Reklam içerir: Evet"). Bilinmeyenler
   [Kol/Kemal]; en önemlisi: ilk mağaza sürümünde kozmetik paket satışı olacak mı. Pul koleksiyonunda büyük pul her satırda üstten hizalı
@@ -1253,9 +1256,10 @@ Açık kalanlar:
   Spider". Oyun logosu ertelendi.
 - **Sonraki masalar:** 3.3'teki adaylar hangi sırayla paket olur.
 - **Açılıştaki Sürek Kulübü izi:** **cevaplandı (Kemal, 1 Aralık): konmasın** (2, 8.4).
-- **Varsayılan kart arkası** (8 Aralık 2026, Sürek kalkınca): ilk açılışta hangi arka gelsin? Adaylar: Lacivert · çizgi
+- **Varsayılan kart arkası: kapandı (Kemal, 22 Aralık 2026): lacivert** (Lacivert · çizgi, oyundaki gibi). Eski soru (8 Aralık,
+  Sürek kalkınca): ilk açılışta hangi arka gelsin? Adaylar: Lacivert · çizgi
   (önerilen, şu anki; marka laciverti, Sürek'in lacivert-kiremit hâline en yakın) · Sade deste · başka bir renk geçişli arka.
-- **Bal sarısı arka** (8 Aralık 2026): bal sarısı marka kitinde yok, uyumlu ton olarak kondu (#E2B04A → #B47B26). Adaylar:
+- **Bal sarısı arka: kapandı (Kemal, 22 Aralık 2026): kalsın.** Eski soru (8 Aralık): bal sarısı marka kitinde yok, uyumlu ton olarak kondu (#E2B04A → #B47B26). Adaylar:
   kalsın (önerilen) · kitteki Sessiz Bej'e dönsün · arka kalksın.
 
 1 Aralık (referans oyunla karşılaştırma; sorular Kems Ajans `oneriler/cards-club-referans-karsilastirma-01-12-2026.md`)
