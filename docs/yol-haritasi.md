@@ -12,6 +12,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 22 Aralık 2026 (öneri, `ajans/toplu-22-aralik`): **mağaza formları ödüllü reklama göre; pul koleksiyonu denetlendi.** `docs/magaza/veri-guvenligi.md`
+  ve `yas-derecelendirmesi.md` yeniden yazıldı (AdMob'un aldığı veriler Google'ın kendi sayfasından; Play'e girilmedi). **Oyunda:** pul
+  koleksiyonunda süren ayın satırındaki büyük pul artık öbür satırlardaki gibi üstten hizalı. **Pul denetimi:** Ocak 2027–Aralık 2028'in 24 aylık
+  ve 8 büyük pulunun hepsi çizili ve onaylı kayıtla aynı sayıda; boş çerçeve yalnız henüz kazanılmamış pulda. Üç ay tamamlanınca büyük pul
+  geliyor. Tarayıcıda telefon boyunda dört tarihle denendi (22 Aralık 2026, 15 Ocak, 10 Mart, 2 Nisan 2027); gerçek telefonda denenmedi.
+  Görüntüler `docs/ekran-goruntuleri/pul-denetimi-2026-12-22/`. Kol ve Kemal'den: veri güvenliği belgesinin sonundaki dört madde.
 - 16 Aralık 2026 (öneri, `ajans/yayin-listesi-play-hesabi`; Kemal, 15 Aralık: Cards Club DK Lite ile aynı Google Play geliştirici hesabından çıkar, app-ads.txt kems.company'den gelir): yayın listesinde hesap düzeyindeki dört madde **yapıldı** oldu: Play geliştirici hesabı, tacir beyanı, app-ads.txt, reklam ödeme profili (aynı AdMob hesabı). KKM → Oyunlar → Yayın: 1/25 → 5/25 (5 yapıldı, 9 taslak, 11 yapılmadı). Oyunda değişen yok.
 - 15 Aralık: tanıtım dokümanı için telefon ekran görüntüleri (kod değişikliği yok); `docs/ekran-goruntuleri/tanitim-2026-12-15/` (`ajans/tanitim-ekranlari-2026-12-15`).
 - 15 Aralık 2026 (öneri, `ajans/yayin-hazirligi-listesi`; KKM'nin ortak yayın listesi): `docs/cikis-hazirlik.json`'a `yayin.maddeler` geldi: 25 maddenin durumu, kanıtı ve notu (1 yapıldı, 9 taslak, 13 yapılmadı, 2 bilinmiyor). KKM → Oyunlar → Yayın bunu okur. Oyunda değişen yok.

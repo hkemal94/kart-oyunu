@@ -6,8 +6,8 @@
 
 | Dosya | Ne |
 |---|---|
-| `veri-guvenligi.md` | Google Play "Data safety" ve App Store "App Privacy" cevap taslağı (oyunun gerçek verisine göre) |
-| `yas-derecelendirmesi.md` | IARC (Google Play) ve App Store yaş anketi cevap taslağı |
+| `veri-guvenligi.md` | Google Play "Data safety", öbür Play beyanları ve App Store "App Privacy" cevap taslağı (ödüllü reklamlı mağaza sürümü, 22 Aralık 2026) |
+| `yas-derecelendirmesi.md` | IARC (Google Play) ve App Store yaş anketi cevap taslağı (ödüllü reklamlı mağaza sürümü, 22 Aralık 2026) |
 | `aciklama-taslak.md` | Kısa ve uzun açıklama, alt başlık, anahtar kelimeler (Türkçe ve İngilizce) |
 | `gorseller/` | Mağaza boyutunda ekran görüntüleri |
 
