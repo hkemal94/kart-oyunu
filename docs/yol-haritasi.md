@@ -15,6 +15,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 22 Aralık 2026 (öneri, `ajans/hukuki-ic-notlar`): **hukuki metinlerdeki iç notlar kalktı.** Hakkında'daki gizlilik ve KVKK metinlerinde ve herkese
+  açık sayfalarda köşeli hukukçu notları görünüyordu; çıktı, sorular `docs/hukuki-kontrol.md`'de. Belli olmayan yerde metin "henüz belirlenmedi"
+  der; TASLAK işareti durur. Köşeli not yeniden girerse derleme durur. Oyunda başka değişen yok.
 - 22 Aralık 2026 (öneri, `ajans/yeni-ikon`; Kemal: "Tamam"): **yeni uygulama ikonu.** Tarayıcı sekmesinde ve telefonda "Ana ekrana
   ekle"de lacivert zeminde krem maça, içinde kiremit güneş, ada ve deniz çizgileri görünür; yeşil çuha ikonu kalktı. Android'in
   yuvarlak kesimi için ayrı dosya eklendi (`ikon-maskable-512.png`). Onaylanan görselle yan yana: `docs/ekran-goruntuleri/uygulama-ikonu.png`.

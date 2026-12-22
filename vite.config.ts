@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tr from './src/metinler/tr.json' with { type: 'json' };
@@ -32,8 +33,23 @@ function kozmetikDenetimi(): Plugin {
   };
 }
 
+// Hukuki metinlere köşeli iç not ("[hukuki kontrol: …]") girerse derleme durur; oyuncuya görünür (22 Aralık 2026).
+// Hukukçuya sorulacaklar docs/hukuki-kontrol.md'de durur. Herkese açık sayfalar da taranır.
+function hukukiNotDenetimi(): Plugin {
+  return {
+    name: 'hukuki-not-denetimi',
+    buildStart() {
+      const notlu: string[] = [];
+      for (const [dil, sozluk] of [['tr', tr], ['en', en]] as const)
+        for (const [k, y] of Object.entries(sozluk)) if (k.startsWith('hukuk.') && y.includes('[')) notlu.push(`${dil}.json ${k}`);
+      for (const s of ['gizlilik', 'kosullar', 'kvkk']) if (/<p>[^<]*\[/.test(readFileSync(new URL(`./public/${s}.html`, import.meta.url), 'utf8'))) notlu.push(`public/${s}.html (npm run hukuk)`);
+      if (notlu.length) this.error(`hukuki metinde köşeli not var:\n- ${notlu.join('\n- ')}`);
+    },
+  };
+}
+
 // Deneme bağlantısı alt klasörde açılabilsin diye yollar göreli.
 export default defineConfig({
   base: './',
-  plugins: [react(), yerTutucuDenetimi(), kozmetikDenetimi()],
+  plugins: [react(), yerTutucuDenetimi(), kozmetikDenetimi(), hukukiNotDenetimi()],
 });
