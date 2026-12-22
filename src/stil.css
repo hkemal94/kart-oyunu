@@ -432,7 +432,8 @@ button:disabled { cursor: default; }
 /* Pulun altında ayın adı; süren ayda ince ilerleme çizgisi ve yıldız sayısı (Kemal, 1 Aralık) */
 .pul-seri { align-items: flex-start; }
 .pul-hucre { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 54px; }
-.pul-hucre.buyuk { width: auto; align-self: center; }
+/* Büyük pul her satırda üstten hizalı: süren ayın ilerleme çizgisi satırı uzatınca aşağı kaymasın (22 Aralık 2026) */
+.pul-hucre.buyuk { width: auto; }
 .pul-ay { font-size: 10px; line-height: 1.2; opacity: 0.8; white-space: nowrap; }
 .pul-hucre.gelecek .pul-ay { opacity: 0.35; }
 .pul-ilerleme { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; font-size: 9.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
