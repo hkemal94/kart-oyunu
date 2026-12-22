@@ -1,5 +1,8 @@
 # Kart oyunu · Yol haritası
 
+**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; mağaza yazıları ve formları taslak hâlde.  
+**Sırada:** Kemal oyunu telefonda baştan sona deneyecek; telefon uygulaması DK Lite'tan sonra yapılacak.
+
 > **TASLAK · Kemal onaylamadı.** Paketler Kems Ajans'taki yapım planı taslağından
 > (`oneriler/kart-oyunu-yapim-plani-16-11-2026.md`); sıra Kemal'in 15 Kasım kararıyla değişti:
 > Spider 2. pakette, klasik solitaire ondan sonra. 15 Kasım (örnek oyun): Kemal'in gösterdiği
