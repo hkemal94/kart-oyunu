@@ -742,3 +742,13 @@ body, .sekme-ekrani, .ayarlar, .cerceve > .secim { touch-action: manipulation; }
 .dg-imza { position: relative; flex: none; width: 124px; height: 14px; pointer-events: none; }
 .dg-imza img { position: absolute; left: -8.75px; top: -12px; width: 140px; height: 38.5px; max-width: none; }
 .acilis-alt .dg-imza { margin-bottom: 14px; }
+
+/* Yazı logosu (Kemal, 22 Aralık 2026): açılış, ana ekran, Hakkında. Dosyanın çevresinde küçük boşluk var, kenar payı onu alır. */
+.yazi-logosu { display: block; line-height: 0; }
+.yazi-logosu img { width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.oyun-adi.logolu::after, .acilis .oyun-adi.logolu::after, .ana-orta .oyun-adi.logolu::after { content: none; }
+.acilis .oyun-adi.logolu { width: min(284px, 78%); margin: 0; }
+.ana-orta .oyun-adi.logolu { width: min(216px, 70%); margin: 0; }
+.hakkinda-ad .yazi-logosu { width: 190px; margin: 0 auto; }
+.yazi-logosu .koyuda, :root[data-tema='koyu'] .yazi-logosu .acikta { display: none; }
+:root[data-tema='koyu'] .yazi-logosu .koyuda { display: inline; }

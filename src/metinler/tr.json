@@ -374,7 +374,9 @@
   "lisans.kartlar": "Düz çizim karakterler, renk geçişli kart arkaları, masa dokuları, simgeler",
   "lisans.kartlar.m": "Kems Company; kodla çizildi",
   "lisans.ikon": "Uygulama ikonu",
-  "lisans.ikon.m": "Kems Company · yapay zekâ ile üretildi",
+  "lisans.ikon.m": "Kems Company; kodla çizildi",
+  "lisans.logo": "Yazı logosu",
+  "lisans.logo.m": "Kems Company; harfler Caprasimo yazı tipinden (© 2023 The Caprasimo Project Authors) · SIL Open Font License 1.1; ü harfi Kems Company'nin çizimi",
   "lisans.pullar": "Pul koleksiyonu ve kulüp etkinliği arkaları",
   "lisans.pullar.m": "Kems Company · yapay zekâ ile üretildi"
 }

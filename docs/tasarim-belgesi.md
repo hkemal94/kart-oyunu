@@ -24,6 +24,11 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **22 Aralık (logo ve uygulama simgesi seçildi; Kemal: "açık ve kapalı kartlı simge olsun"; öneri `ajans/yeni-simge-ve-logo`):** ertelenen logo
+  geldi. Simge: lacivert zeminde biri kapalı (mavi) biri açık (krem) iki kart, önlerinde ü'lü kart; ü'nün noktaları iki kiremit karo. Aynı gün
+  konan maça, ada ve deniz simgesinin yerine geçer (`docs/eski/`). Yazı logosu simgesiz, iki satır: açılışta kart yelpazesinin altında, ana ekranda
+  ve Hakkında'da. Oyun seçimindeki küçük yazı, hukuki metinler ve sekme başlığı düz yazı kalır.
+
 - **22 Aralık (uygulama ikonu; Kemal: "Tamam"; öneri `ajans/yeni-ikon`):** ikon artık lacivert zeminde krem maça, içinde kiremit
   güneş, ada ve deniz çizgileri; 30 Kasım'ın yeşil çuha ikonunun yerine geçti. Oyunun içindeki ekranlar ve masa renkleri aynı
   (çuha yeşili masa kalır).
@@ -1266,7 +1271,7 @@ Açık kalanlar:
   durur.~~ **Kapandı (Kemal, 9 Aralık): "Evet, kozmetik paketler satılabilir";** deste ve masa paketleri satın alma
   olarak kalır, fiyat [Kemal] (5. bölüm).
 - **Oyunun adı:** **kapandı** (Kemal, 15 Kasım gece): Düzada Cards Club; tanıtıcı satır "Solitaire ·
-  Spider". Oyun logosu ertelendi.
+  Spider". ~~Oyun logosu ertelendi.~~ Logo seçildi (Kemal, 22 Aralık 2026).
 - **Sonraki masalar:** 3.3'teki adaylar hangi sırayla paket olur.
 - **Açılıştaki Sürek Kulübü izi:** **cevaplandı (Kemal, 1 Aralık): konmasın** (2, 8.4).
 - **Varsayılan kart arkası: kapandı (Kemal, 22 Aralık 2026): lacivert** (Lacivert · çizgi, oyundaki gibi). Eski soru (8 Aralık,

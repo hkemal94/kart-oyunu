@@ -1,9 +1,10 @@
 import { m } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
+import { YaziLogosu } from './YaziLogosu';
 import duzadaGames from '../assets/duzada-games-yatay-ters.svg';
 
-// Açılış (belge 2): kısa; logo yok. Oyunun adı "Düzada Cards Club", altında "Solitaire · Spider"
+// Açılış (belge 2): kısa. Kart yelpazesinin altında oyunun yazı logosu (Kemal, 22 Aralık 2026; önce düz yazıydı), altında "Solitaire · Spider"
 // (Kemal, 15 Kasım). Alt satıra kulüp izi konmaz (Kemal, 1 Aralık). Dokununca oyun seçimi.
 const YELPAZE: Pick<Kart, 'takim' | 'deger' | 'acik'>[] = [
   { takim: 'maca', deger: 1, acik: true },
@@ -26,7 +27,9 @@ export function Acilis({ basla }: { basla: () => void }) {
             />
           ))}
         </div>
-        <h1 className="oyun-adi">{m('oyun.ad')}</h1>
+        <h1 className="oyun-adi logolu">
+          <YaziLogosu zemin="koyu" />
+        </h1>
         <p className="alt-yazi">{m('acilis.altYazi')}</p>
         <button className="dugme ana" onClick={basla}>
           {m('acilis.basla')}

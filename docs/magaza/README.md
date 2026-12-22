@@ -33,6 +33,9 @@ Her boyutta altı ekran, önerilen sıra (sıra Kemal'in):
 6. `6-ozellestirme`: Özelleştirme → Kartın arkası
 
 Bilinmesi gerekenler:
+- **Yenilenecek (22 Aralık 2026):** `1-ana-ekran` görüntüleri oyunun adını düz yazıyla gösteriyor; oyunda artık yazı logosu var.
+- Mağaza simgesi `simge/` altında: `ios-1024.png` (App Store), `play-512.png` (Google Play), Android'in ön, arka ve tek renk katmanları. Afiş henüz yok;
+  yapılınca yeni simge ve logoyla yapılır.
 - Görüntüler **ilk açılıştaki** oyundan: en iyi puan "Henüz yok", günlük mücadele "Ocak 2027 · Yakında" görünür
   (uydurma puan ya da ilerleme konmadı). Oynanmış bir telefondan alınırsa daha dolu görünür; o zaman yenilenir.
 - Masadaki eller rastgele dağıtıldı; boyutlar arasında farklı eller görünür.

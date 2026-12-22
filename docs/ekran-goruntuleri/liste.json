@@ -1353,6 +1353,36 @@
       "baslik": "Kulüp etkinliği 1, 2 ve 18: açılmış arka, büyük kart (yan yana)",
       "tarih": "2026-12-22",
       "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yazi-logosu-acilis-390.jpg",
+      "baslik": "Açılış: önce ve yazı logosuyla (TR, EN; açık, koyu tema)",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yazi-logosu-diger-390.jpg",
+      "baslik": "Ana ekran ve Hakkında: önce ve yazı logosuyla",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "yazi-logosu-acilis-360.jpg",
+      "baslik": "Açılış, küçük telefon: önce ve yazı logosuyla",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "yazi-logosu-diger-360.jpg",
+      "baslik": "Ana ekran ve Hakkında, küçük telefon",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "uygulama-simgesi-once-sonra.png",
+      "baslik": "Uygulama simgesi: önce ve sonra",
+      "tarih": "2026-12-22",
+      "cihaz": "iPhone, Android ve sekme kesimi, çizim"
     }
   ]
 }

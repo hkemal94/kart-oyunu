@@ -374,7 +374,9 @@
   "lisans.kartlar": "Flat-drawn characters, gradient card backs, table textures, icons",
   "lisans.kartlar.m": "Kems Company; drawn in code",
   "lisans.ikon": "App icon",
-  "lisans.ikon.m": "Kems Company · made with AI",
+  "lisans.ikon.m": "Kems Company; drawn in code",
+  "lisans.logo": "Word logo",
+  "lisans.logo.m": "Kems Company; letters from the Caprasimo typeface (© 2023 The Caprasimo Project Authors) · SIL Open Font License 1.1; the letter ü is drawn by Kems Company",
   "lisans.pullar": "Stamp collection and club event card backs",
   "lisans.pullar.m": "Kems Company · made with AI"
 }

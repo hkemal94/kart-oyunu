@@ -15,6 +15,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 22 Aralık 2026 (öneri, `ajans/yeni-simge-ve-logo`; Kemal: "açık ve kapalı kartlı simge olsun"): **yeni uygulama simgesi ve yazı logosu.** Sekmede ve
+  "Ana ekrana ekle"de yeni simge; açılışta, ana ekranda ve Hakkında'da düz yazı yerine yazı logosu. Açılıştaki kart yelpazesi aynı. Yayından önce:
+  marka taraması (Türk Patent'e bakılamadı; `docs/cikis-hazirlik.json`), mağaza ekran görüntülerinin yenilenmesi. Bilgisayarda telefon boyunda
+  denendi (`docs/ekran-goruntuleri/yazi-logosu-*.jpg`, `uygulama-simgesi-once-sonra.png`); gerçek telefonda denenmedi.
 - 22 Aralık 2026 (öneri, `ajans/uc-arka-daha`; Kemal şimdilik onayladı): **üç kart arkası daha.** Kulüp etkinliği 1 (İskele) feribotlu, 2 (Liman)
   fenerli, 18 (Renk 1) lacivert desenli arkayı açar. 3–7 ve 14–17. etkinlikler numaralı yer tutucuda. Kemal ikinci tura çıkışa yakın
   bakacak. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/uc-arka-*.png`); gerçek telefonda denenmedi.
@@ -27,7 +31,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   der; TASLAK işareti durur. Köşeli not yeniden girerse derleme durur. Oyunda başka değişen yok.
 - 22 Aralık 2026 (öneri, `ajans/yeni-ikon`; Kemal: "Tamam"): **yeni uygulama ikonu.** Tarayıcı sekmesinde ve telefonda "Ana ekrana
   ekle"de lacivert zeminde krem maça, içinde kiremit güneş, ada ve deniz çizgileri görünür; yeşil çuha ikonu kalktı. Android'in
-  yuvarlak kesimi için ayrı dosya eklendi (`ikon-maskable-512.png`). Onaylanan görselle yan yana: `docs/ekran-goruntuleri/uygulama-ikonu.png`.
+  yuvarlak kesimi için ayrı dosya eklendi (`ikon-maskable-512.png`). Onaylanan görselle yan yana: `docs/eski/uygulama-ikonu-maca-2026-12-22/karsilastirma.png`.
   Bilgisayarda denendi; gerçek telefonda denenmedi.
 - 22 Aralık 2026 (öneri, `ajans/varsayilan-arka-karari`; Kemal): varsayılan kart arkası lacivert, bal sarısı arka kalır; belgedeki iki açık
   soru kapandı. Oyunda değişen yok.
