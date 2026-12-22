@@ -22,6 +22,11 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - 22 Aralık 2026 (öneri, `ajans/uc-arka-daha`; Kemal şimdilik onayladı): **üç kart arkası daha.** Kulüp etkinliği 1 (İskele) feribotlu, 2 (Liman)
   fenerli, 18 (Renk 1) lacivert desenli arkayı açar. 3–7 ve 14–17. etkinlikler numaralı yer tutucuda. Kemal ikinci tura çıkışa yakın
   bakacak. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/uc-arka-*.png`); gerçek telefonda denenmedi.
+- 22 Aralık 2026 (öneri, `ajans/koyu-tema-basliklar`): **koyu temada okunmayan yazılar düzeldi.** Sayfa başlıkları, notlar ve Hakkında'nın künyesi
+  lacivert üstünde lacivertti; artık krem. Kiremit üstündeki küçük etiketler koyu temada lacivert yazılı. Açık tema aynı. `npm test` artık koyu
+  temadaki menü yazılarının karşıtlığını denetler (`testler/karsitlik.test.ts`, en az 4,5:1). Bilgisayarda 390 × 844'te 38 ekran ölçüldü
+  (`docs/ekran-goruntuleri/koyu-tema-basliklar-1.jpg`, `-2.jpg`); gerçek telefonda denenmedi. **Kemal'e soru:** ana düğmelerde (Başla, Yeni oyun, Oyna)
+  kiremit üstünde krem yazı 2,6:1, iki temada da; lacivert yazıya dönsün mü (5,5:1), kalsın mı?
 - 22 Aralık 2026 (öneri, `ajans/kart-arka-secimleri`; Kemal arkaları tek tek eledi): **kart arkaları.** Bal · kafes ve Gri-lacivert · halka oyundan
   kalktı; onları seçmiş telefon laciverte döner. Kemal'in tuttuğu yedi çizim kulüp etkinliklerinin arkası oldu: 8, 9 (Liman), 10, 11 (İskele),
   12, 13 (Çiftlik), 19 (Renk 2). 1–7 ve 14–18. etkinlikler yeni çizim bekliyor, numaralı yer tutucuda. Etkinliklerin sırası ve kilidi aynı.
