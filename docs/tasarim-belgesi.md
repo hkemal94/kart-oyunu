@@ -24,6 +24,9 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **22 Aralık (düğme yazısı; Kemal onayladı; öneri `ajans/dugme-yazisi-lacivert`):** kiremit zeminli her düğme ve etikette yazı ve simge lacivert
+  (`#0E1C4F`), iki temada da. Krem yazı kiremitte zayıf okunuyordu (2,6:1; lacivert 5,5:1).
+
 - **22 Aralık (logo ve uygulama simgesi seçildi; Kemal: "açık ve kapalı kartlı simge olsun"; öneri `ajans/yeni-simge-ve-logo`):** ertelenen logo
   geldi. Simge: lacivert zeminde biri kapalı (mavi) biri açık (krem) iki kart, önlerinde ü'lü kart; ü'nün noktaları iki kiremit karo. Aynı gün
   konan maça, ada ve deniz simgesinin yerine geçer (`docs/eski/`). Yazı logosu simgesiz, iki satır: açılışta kart yelpazesinin altında, ana ekranda

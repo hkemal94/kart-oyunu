@@ -8,7 +8,7 @@
   --masa: var(--lacivert); /* masa rengi: oyuncu seçer (Ayarlar, Özelleştirme → Masa; 5 Aralık) */
   --masa-doku: none; /* masa dokusu: kodla çizilen yüzey (Özelleştirme → Masa → Doku; src/ekranlar/masaDokulari.ts) */
   --krem: #f3efe8;
-  --kiremit: #f26b6f;
+  --kiremit: #f26b6f; /* üstündeki yazı ve simge her iki temada lacivert (Kemal, 22 Aralık 2026): 5,5:1; krem 2,6:1 kalıyordu */
   --kart-kirmizi: #b8383d; /* kazanma hareketindeki kırmızı simgeler */
   --on-kirmizi: #d3263a; /* kartın ön yüzündeki kırmızı: canlı, beyaz zeminde 5,1:1 (8 Aralık 2026; en az 4,5:1) */
   --kart-mavi: #2a5aa8; /* dört renkli ön yüzde karo (onaylı 7 Aralık) */
@@ -27,7 +27,7 @@ button:disabled { cursor: default; }
 .cerceve { max-width: 480px; height: 100dvh; margin: 0 auto; position: relative; overflow: hidden; }
 
 .dugme { border: none; border-radius: 999px; font-weight: 600; }
-.dugme.ana { background: var(--kiremit); color: var(--krem); padding: 12px 36px; font-size: 16px; }
+.dugme.ana { background: var(--kiremit); color: var(--lacivert); padding: 12px 36px; font-size: 16px; }
 .dugme.genis { width: 100%; }
 .dugme.ince { background: transparent; color: var(--krem); padding: 6px 10px; font-size: 13px; border: 1px solid rgba(243, 239, 232, 0.35); }
 
@@ -248,7 +248,8 @@ button:disabled { cursor: default; }
 .ana-kart-ust { display: flex; align-items: center; gap: 8px; }
 .ana-kart-simge { flex: none; width: 22px; height: 22px; padding: 4px; box-sizing: content-box; border-radius: 9px; background: rgba(243, 239, 232, 0.14); }
 .ana-dugmeler { display: flex; flex-direction: column; gap: 8px; }
-.dugme.ana:disabled { opacity: 0.4; }
+/* Basılamayan düğme soluk; lacivert ekranda lacivert yazı kaybolduğu için yalnız burada yazı krem */
+.dugme.ana:disabled { opacity: 0.4; color: var(--krem); }
 .dugme.ana { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .dugme-alt { font-size: 11px; font-weight: 400; opacity: 0.85; }
 .dugme.ikincil { background: var(--krem); color: var(--lacivert); padding: 12px 36px; font-size: 16px; box-shadow: inset 0 0 0 1.5px var(--lacivert); }
@@ -360,7 +361,7 @@ button:disabled { cursor: default; }
 .takvim-gun { border-radius: 50%; background: transparent; width: min(100%, clamp(32px, 5.2vh, 52px)); max-height: none; }
 .takvim-gun.yildizli { background: var(--krem); }
 .takvim-gun.gelecek { opacity: 0.3; background: transparent; }
-.takvim-gun.bugun:not(.yildizli) { background: var(--kiremit); color: var(--krem); font-weight: 600; }
+.takvim-gun.bugun:not(.yildizli) { background: var(--kiremit); color: var(--lacivert); font-weight: 600; }
 .takvim-gun.secili { font-weight: 600; box-shadow: 0 0 0 2px var(--lacivert), 0 0 0 4px var(--krem); }
 .takvim-gun.yarim span { text-decoration: underline; text-decoration-color: var(--kiremit); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .takvim-odul { margin: 0; text-align: center; font-size: 12px; font-weight: 600; opacity: 0.85; }
@@ -379,8 +380,8 @@ button:disabled { cursor: default; }
 
 .ana-kart.gunluk-kart { border: none; text-align: left; font: inherit; color: var(--krem); }
 .gunluk-kart-tarih { display: flex; align-items: center; gap: 5px; font-size: 13px; opacity: 0.85; }
-.ana-kart.gunluk-kart small { background: var(--kiremit); color: var(--krem); padding: 3px 12px; }
-.ana-kart.gunluk-kart.kazanildi small { background: rgba(243, 239, 232, 0.18); }
+.ana-kart.gunluk-kart small { background: var(--kiremit); color: var(--lacivert); padding: 3px 12px; }
+.ana-kart.gunluk-kart.kazanildi small { background: rgba(243, 239, 232, 0.18); color: var(--krem); }
 
 .gunluk-isaret { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(243, 239, 232, 0.14); font-size: 0.8em; font-weight: 600; vertical-align: 1px; }
 .gunluk-isaret .yildiz { width: 11px; height: 11px; }
@@ -468,7 +469,7 @@ button:disabled { cursor: default; }
 .ozel-bolum { margin: 2px 0 -2px; font-size: 12px; font-weight: 600; opacity: 0.7; }
 .ozel-isaret { position: absolute; right: 6px; top: 6px; width: 20px; height: 20px; }
 .ozel-isaret circle { fill: var(--kiremit); }
-.ozel-isaret path { fill: none; stroke: var(--krem); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ozel-isaret path { fill: none; stroke: var(--lacivert); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ozel-kilit { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; transform: translate(-50%, -60%); fill: none; stroke: var(--krem); stroke-width: 1.3; }
 .ayar-kisayol { border: none; background: transparent; color: inherit; font: inherit; text-align: left; width: 100%; }
 .ayar-kisayol .simge { flex: none; width: 16px; height: 16px; opacity: 0.6; }
@@ -481,8 +482,8 @@ button:disabled { cursor: default; }
 .etkinlik-arka-cerceve { position: absolute; display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(243, 239, 232, 0.7); border-radius: 6%; color: var(--krem); font-weight: 600; line-height: 1; }
 .etkinlik-kart-bilgi { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; opacity: 0.85; font-variant-numeric: tabular-nums; }
 .ana-kart.etkinlik-kart { border: none; text-align: left; font: inherit; color: var(--krem); }
-.ana-kart.etkinlik-kart small { background: var(--kiremit); color: var(--krem); padding: 3px 12px; }
-.ana-kart.etkinlik-kart small.soluk { background: rgba(243, 239, 232, 0.18); }
+.ana-kart.etkinlik-kart small { background: var(--kiremit); color: var(--lacivert); padding: 3px 12px; }
+.ana-kart.etkinlik-kart small.soluk { background: rgba(243, 239, 232, 0.18); color: var(--krem); }
 .mucadeleler .etkinlik-kart.gunluk-etkinlik { flex-direction: row; align-items: center; justify-content: space-between; }
 .mucadeleler .etkinlik-kart .etkinlik-kart-bilgi { flex: 1; justify-content: flex-end; gap: 10px; }
 
@@ -506,7 +507,7 @@ button:disabled { cursor: default; }
 .etkinlik-kare { position: relative; border: none; border-radius: 6px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--lacivert); }
 .etkinlik-kare.kolay { background: var(--krem); }
 .etkinlik-kare.orta { background: var(--sessiz-bej); }
-.etkinlik-kare.zor { background: var(--kiremit); color: var(--krem); }
+.etkinlik-kare.zor { background: var(--kiremit); color: var(--lacivert); }
 .etkinlik-kare.acik { background: transparent; }
 .etkinlik-kare.secili { box-shadow: 0 0 0 2px var(--lacivert), 0 0 0 4px var(--krem); z-index: 1; transform: scale(1.04); }
 /* Süresi bitmiş etkinlik: kare ince lacivert çizgiyle ikiye bölünür; ilk kazanılan el üst yarıyı açar (Kemal, 1 Aralık: A) */
@@ -634,7 +635,7 @@ div.surum-satiri { cursor: default; }
 .ana-ekran .ana-kart.gunluk-kart { border-top-color: var(--kiremit); color: var(--lacivert); }
 .ana-ekran .ana-kart.etkinlik-kart { color: var(--lacivert); }
 .ana-ekran .ana-kart-simge { background: var(--lacivert); color: var(--krem); }
-.ana-ekran .gunluk-kart .ana-kart-simge { background: var(--kiremit); }
+.ana-ekran .gunluk-kart .ana-kart-simge { background: var(--kiremit); color: var(--lacivert); }
 .ana-ekran .ana-kart.gunluk-kart.kazanildi small, .ana-ekran .ana-kart.etkinlik-kart small.soluk { background: rgba(14, 28, 79, 0.08); color: var(--lacivert); }
 .ana-ekran .gunluk-kart.yakinda small { background: rgba(14, 28, 79, 0.08); color: var(--lacivert); }
 .ana-ekran > .ana-orta { position: relative; overflow: hidden; isolation: isolate; color: var(--krem); border-radius: 22px; padding: clamp(14px, 2.4vh, 26px) 12px clamp(14px, 2.2vh, 24px); background: radial-gradient(120% 90% at 50% 0%, #22367f 0%, var(--lacivert) 62%); box-shadow: 0 10px 24px rgba(14, 28, 79, 0.22); }
@@ -650,7 +651,7 @@ div.surum-satiri { cursor: default; }
 
 /* Takvim "yakında" (8 Aralık 2026): oyun Ocak 2027 ile başlar */
 .takvim-baslik strong { display: flex; align-items: center; gap: 8px; }
-.rozet-yakinda { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--kiremit); color: var(--krem); }
+.rozet-yakinda { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--kiremit); color: var(--lacivert); }
 
 /* Koyu tema (Kemal, 8 Aralık 2026; Ayarlar → Görünüm → Tema: Açık, Koyu, Sistem). Yalnız menü ekranları ve
    pencereler: zemin koyu lacivert, bloklar bir ton açık, yazı krem. Masa, kartlar ve oyun sonu kutusu aynı kalır. */
@@ -685,10 +686,6 @@ div.surum-satiri { cursor: default; }
 :root[data-tema='koyu'] .gunluk-kilitli { border-color: rgba(243, 239, 232, 0.25); }
 :root[data-tema='koyu'] .secim-alt button { border-color: rgba(243, 239, 232, 0.25); color: var(--krem); }
 :root[data-tema='koyu'] .deneme-giris { background: var(--blok-koyu); color: var(--krem); border-color: rgba(243, 239, 232, 0.5); }
-/* Kiremit üstündeki küçük yazı (etiketler, takvimde bugün) lacivert: krem 2,6:1, lacivert 5,5:1 */
-:root[data-tema='koyu'] .ana-ekran .ana-kart:not(.kazanildi):not(.yakinda) small:not(.soluk), :root[data-tema='koyu'] .mucadeleler .ana-kart small:not(.soluk),
-:root[data-tema='koyu'] .rozet-yakinda, :root[data-tema='koyu'] .taslak-isareti,
-:root[data-tema='koyu'] .takvim-gun.bugun:not(.yildizli) { color: var(--lacivert); }
 :root[data-tema='koyu'] .pul-hucre.gelecek .pul-ay { opacity: 0.65; }
 :root[data-tema='koyu'] .deneme-kapat { background: var(--krem); color: var(--lacivert); }
 :root[data-tema='koyu'] body, :root[data-tema='koyu'] #kok { background: var(--zemin-koyu); }
@@ -719,7 +716,7 @@ div.surum-satiri { cursor: default; }
 .hukuk-metni p b { display: block; font-weight: 600; }
 .hukuk-metni a { color: inherit; }
 .hukuk-alt { font-size: 11px; opacity: 0.7; }
-.taslak-isareti { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--kiremit); color: var(--krem); font-size: 11px; font-weight: 600; }
+.taslak-isareti { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--kiremit); color: var(--lacivert); font-size: 11px; font-weight: 600; }
 .lisanslar div { display: flex; flex-direction: column; }
 .lisanslar dt { font-weight: 600; }
 .lisanslar dd { margin: 0; opacity: 0.75; font-size: 12px; }
