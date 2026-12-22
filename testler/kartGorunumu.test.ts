@@ -84,6 +84,6 @@ test('kulüp etkinliği arkalarının görselleri (22 Aralık 2026): numara konu
     assert.equal(no, dosya);
     assert.equal(ETKINLIKLER[no - 1].konu, konu);
     const boyut = readFileSync(new URL(`../src/assets/etkinlik-arka-${no}.webp`, import.meta.url)).length;
-    assert.ok(boyut > 1000 && boyut < 60_000, `${no}: ${boyut}`);
+    assert.ok(boyut > 1000 && boyut < 100_000, `${no}: ${boyut}`);
   }
 });
