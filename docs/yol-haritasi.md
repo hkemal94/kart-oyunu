@@ -12,6 +12,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 22 Aralık 2026 (öneri, `ajans/varsayilan-arka-karari`; Kemal): varsayılan kart arkası lacivert, bal sarısı arka kalır; belgedeki iki açık
+  soru kapandı. Oyunda değişen yok.
 - 22 Aralık 2026 (öneri, `ajans/toplu-22-aralik`): **mağaza formları ödüllü reklama göre; pul koleksiyonu denetlendi.** `docs/magaza/veri-guvenligi.md`
   ve `yas-derecelendirmesi.md` yeniden yazıldı (AdMob'un aldığı veriler Google'ın kendi sayfasından; Play'e girilmedi). **Oyunda:** pul
   koleksiyonunda süren ayın satırındaki büyük pul artık öbür satırlardaki gibi üstten hizalı. **Pul denetimi:** Ocak 2027–Aralık 2028'in 24 aylık
