@@ -1,8 +1,7 @@
 // Koyu temada yazı ile zemin arasındaki karşıtlık (22 Aralık 2026: sayfa başlıkları lacivert üstünde lacivert kalmıştı). Tarayıcı
 // gerekmez: stil.css okunur, aşağıdaki her yazı için renk, zemin ve opaklık kuralların sırasına ve ağırlığına göre bulunur.
 // Yeni menü sayfası ya da yeni yazı türü eklenince YAZILAR'a satır girer. Küçük yazı en az 4,5:1.
-// Burada olmayanlar: ana düğmeler (.dugme.ana; kiremitte krem 2,6:1, iki temada aynı, rengi Kemal'in kararı) ve basılamayan soluk
-// ögeler (gelecek günler, kilitli seçenekler).
+// Burada olmayanlar: basılamayan soluk ögeler (gelecek günler, kilitli seçenekler).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -192,9 +191,34 @@ const YAZILAR = [
   'nav.sekme-cubugu button.secili',
 ];
 
+// Kiremit zeminli düğme ve etiketler: yazı iki temada da lacivert (Kemal, 22 Aralık 2026).
+const KIREMIT = [
+  'main.acilis button.dugme.ana',
+  `${ANA} section.ana-dugmeler button.dugme.ana.genis`,
+  `${ANA} button.ana-kart.gunluk-kart small`,
+  `${ANA} button.ana-kart.gunluk-kart svg.simge.ana-kart-simge`,
+  `${ANA} button.ana-kart.etkinlik-kart small`,
+  'main.secim section.oyun-karti button.dugme.ana.genis',
+  `${MUC} section.gunluk-secim button.dugme.ana.genis`,
+  `${MUC} section.takvim div.takvim-baslik small.rozet-yakinda`,
+  `${MUC} section.takvim div.takvim-izgara button.takvim-gun.bugun`,
+  `${MUC} button.ana-kart.etkinlik-kart.gunluk-etkinlik small`,
+  `${AYAR} header.ayarlar-ust button.dugme.ana`,
+  `${ALT} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.taslak-isareti`,
+  'main.etkinlik-ekrani section.etkinlik-alt button.dugme.ana.genis',
+  'main.etkinlik-ekrani div.etkinlik-izgara button.etkinlik-kare.zor',
+  'div.oyun-sonu section.oyun-sonu-kutu button.dugme.ana',
+];
+
 test('koyu tema: menü sayfalarındaki her yazı zemininden en az 4,5:1 ayrılır', () => {
   const dusuk = YAZILAR.map((y) => [y, karsitlik(y, 'koyu')] as const).filter(([, o]) => o < 4.5);
   assert.deepEqual(dusuk.map(([y, o]) => `${o.toFixed(2)} ${y}`), []);
+});
+
+test('kiremit üstündeki yazı iki temada da lacivert, en az 4,5:1', () => {
+  for (const tema of ['acik', 'koyu'] as const) for (const y of KIREMIT) assert.equal(karsitlik(y, tema).toFixed(1), '5.5', `${tema}: ${y}`);
+  // Kiremit zemin yazan hiçbir kural krem yazı vermez
+  for (const k of kurallar) if (k.ozellik.background === 'var(--kiremit)') assert.notEqual(k.ozellik.color, 'var(--krem)', JSON.stringify(k.yol.at(-1)));
 });
 
 test('karşıtlık hesabı: bilinen değerler', () => {

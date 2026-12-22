@@ -15,6 +15,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 22 Aralık 2026 (öneri, `ajans/dugme-yazisi-lacivert`; Kemal onayladı): **kiremit düğme ve etiketlerde yazı lacivert.** Başla, Yeni oyun, Oyna, Tamam,
+  takvimde bugün, etkinliğin zor kareleri, Yakında ve TASLAK etiketleri, kiremit üstündeki simgeler; iki temada da (karşıtlık 2,6'dan 5,5'e).
+  Basılamayan soluk düğme aynı. `testler/karsitlik.test.ts` denetler. Bilgisayarda 390 × 844'te denendi
+  (`docs/ekran-goruntuleri/dugme-yazisi-acik.jpg`, `-koyu.jpg`); gerçek telefonda denenmedi.
 - 22 Aralık 2026 (öneri, `ajans/yeni-simge-ve-logo`; Kemal: "açık ve kapalı kartlı simge olsun"): **yeni uygulama simgesi ve yazı logosu.** Sekmede ve
   "Ana ekrana ekle"de yeni simge; açılışta, ana ekranda ve Hakkında'da düz yazı yerine yazı logosu. Açılıştaki kart yelpazesi aynı. Yayından önce:
   marka taraması (Türk Patent'e bakılamadı; `docs/cikis-hazirlik.json`), mağaza ekran görüntülerinin yenilenmesi. Bilgisayarda telefon boyunda
@@ -25,8 +29,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - 22 Aralık 2026 (öneri, `ajans/koyu-tema-basliklar`): **koyu temada okunmayan yazılar düzeldi.** Sayfa başlıkları, notlar ve Hakkında'nın künyesi
   lacivert üstünde lacivertti; artık krem. Kiremit üstündeki küçük etiketler koyu temada lacivert yazılı. Açık tema aynı. `npm test` artık koyu
   temadaki menü yazılarının karşıtlığını denetler (`testler/karsitlik.test.ts`, en az 4,5:1). Bilgisayarda 390 × 844'te 38 ekran ölçüldü
-  (`docs/ekran-goruntuleri/koyu-tema-basliklar-1.jpg`, `-2.jpg`); gerçek telefonda denenmedi. **Kemal'e soru:** ana düğmelerde (Başla, Yeni oyun, Oyna)
-  kiremit üstünde krem yazı 2,6:1, iki temada da; lacivert yazıya dönsün mü (5,5:1), kalsın mı?
+  (`docs/ekran-goruntuleri/koyu-tema-basliklar-1.jpg`, `-2.jpg`); gerçek telefonda denenmedi. Ana düğmelerin yazı rengi sorusu kapandı (Kemal: lacivert; yukarıda).
 - 22 Aralık 2026 (öneri, `ajans/kart-arka-secimleri`; Kemal arkaları tek tek eledi): **kart arkaları.** Bal · kafes ve Gri-lacivert · halka oyundan
   kalktı; onları seçmiş telefon laciverte döner. Kemal'in tuttuğu yedi çizim kulüp etkinliklerinin arkası oldu: 8, 9 (Liman), 10, 11 (İskele),
   12, 13 (Çiftlik), 19 (Renk 2). 1–7 ve 14–18. etkinlikler yeni çizim bekliyor, numaralı yer tutucuda. Etkinliklerin sırası ve kilidi aynı.

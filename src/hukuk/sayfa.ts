@@ -43,7 +43,7 @@ export function hukukiSayfaHtml(s: HukukiSayfa): string {
     nav { display: flex; justify-content: flex-end; font-size: 14px; }
     a { color: var(--lacivert); }
     section + section { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(14, 28, 79, 0.2); }
-    .taslak { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px; background: var(--kiremit); color: var(--krem); font-size: 13px; font-weight: 600; }
+    .taslak { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px; background: var(--kiremit); color: var(--lacivert); font-size: 13px; font-weight: 600; }
     h1 { margin: 0; font-size: 26px; font-weight: 600; }
     .alt { margin: 2px 0 16px; font-size: 13px; opacity: 0.7; }
     h2 { margin: 18px 0 4px; font-size: 16px; font-weight: 600; }

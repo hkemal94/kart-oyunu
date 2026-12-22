@@ -1395,6 +1395,18 @@
       "baslik": "Uygulama simgesi: önce ve sonra",
       "tarih": "2026-12-22",
       "cihaz": "iPhone, Android ve sekme kesimi, çizim"
+    },
+    {
+      "dosya": "dugme-yazisi-acik.jpg",
+      "baslik": "Kiremit düğmelerde yazı lacivert: önce ve sonra, açık tema",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "dugme-yazisi-koyu.jpg",
+      "baslik": "Kiremit düğmelerde yazı lacivert: önce ve sonra, koyu tema",
+      "tarih": "2026-12-22",
+      "cihaz": "telefon (dikey, 390x844)"
     }
   ]
 }
