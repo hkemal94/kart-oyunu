@@ -24,6 +24,11 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **22 Aralık (mağaza formları ödüllü reklama göre; öneri `ajans/toplu-22-aralik`):** Google Play veri güvenliği, öbür Play beyanları ve
+  yaş anketi taslakları 9 Aralık kararına göre yeniden yazıldı (5. bölüm; AdMob, 13 ve üstü, "Reklam içerir: Evet"). Bilinmeyenler
+  [Kol/Kemal]; en önemlisi: ilk mağaza sürümünde kozmetik paket satışı olacak mı. Pul koleksiyonunda büyük pul her satırda üstten hizalı
+  (süren ayın satırında birkaç piksel aşağı kayıyordu). Pul kuralı değişmedi.
+
 - **14 Aralık (gizlilik ve KVKK metinlerinde ödüllü reklam; Kems'in işi, DK Lite #109'daki metin; öneri `ajans/reklam-hukuki`):**
   oyundaki ve herkese açık gizlilik ve KVKK metinleri (TR, EN) web ve mağaza sürümünü birlikte anlatır: web'de reklam ve satın
   alma yok; mağaza sürümünde yalnız isteğe bağlı ödüllü reklam (AdMob; karşılığı bu bölüm 5'teki üçü), AB'de Google'ın onay
@@ -1010,7 +1015,7 @@ yerine geçer; eski maddeler üstü çizili, "(geçersiz, 9 Aralık)" diye durur
 - **Web sürümü:** reklam yok; ödül reklamsız verilir (bugünkü "reklam yerine" kutusu ve reklamsız ipucu aynen kalır).
 - **Sayılar:** günlük ödüllü reklam sınırı, bir izlemede kaç ipucu: `DENEME` / [Kemal]. Gelir tahmini: veri yok.
 - Mağaza sürümünün gizlilik, veri güvenliği ve yaş formları reklamlı hâle göre yeniden yazılacak (veri sorumlusu
-  14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası). `docs/magaza/` altındaki bugünkü taslaklar web sürümünü anlatır, değişmedi. Oyundaki gizlilik ve KVKK metinleri 14 Aralık'ta
+  14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası). `docs/magaza/` altındaki veri güvenliği ve yaş formları 22 Aralık'ta ödüllü reklama göre yazıldı. Oyundaki gizlilik ve KVKK metinleri 14 Aralık'ta
   ödüllü reklamı da anlatır (taslak; Kararların geçmişi).
 
 Eski kararlar (kayıt için):

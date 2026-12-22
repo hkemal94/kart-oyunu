@@ -1,79 +1,119 @@
-# Veri güvenliği formu ve gizlilik etiketi · cevap taslağı
+# Veri güvenliği formu ve uygulama beyanları · ödüllü reklamlı sürüm (AdMob) · cevap taslağı
 
-> **TASLAK · Kemal gönderir.** Mağazaya girilmedi. Cevaplar oyunun **bugünkü** sürümüne göre (8 Aralık 2026,
-> sürüm 1.0, web). Kaynak: `docs/cikis-hazirlik.json` → `veriler` ve kodun kendisi. Hukuki kontrol yapılmadı.
-> Hazırlayan: Kems Ajans, Oyun Geliştiricisi.
+> **TASLAK · Kemal onaylar ve gönderir.** Play Console'a ve App Store Connect'e hiçbir şey girilmedi. 22 Aralık 2026'da
+> Kemal'in 9 Aralık kararına göre yeniden yazıldı: ücretsiz, yalnız isteğe bağlı **ödüllü reklam** (AdMob), hedef yaş **13 ve
+> üstü**, mağaza hesabı DK Lite ile aynı Google Play hesabı. 8 Aralık'taki reklamsız hâli git geçmişinde.
+> Hukuki kontrol yapılmadı. Hazırlayan: Kems Ajans, Oyun Geliştiricisi.
+>
+> `[Kol/Kemal]` yazan hücre bilinmiyor ya da karar bekliyor; tahminle doldurulmadı.
 
 ## Önce bilinmesi gereken
 
-- Bugünkü oyun **hiç veri toplamaz ve göndermez**: hesap yok, analitik yok, reklam hizmeti yok, satın alma yok,
-  sunucu yok. Kayıtlar yalnız telefonun içinde, tarayıcının yerel kaydında (localStorage) durur.
-- **Mağaza sürümü bugünkü hâliyle gitmeyecek.** Tasarım belgesine göre (5. bölüm) telefon uygulamasında **reklam**
-  (el sonu ve ödüllü) ve **uygulama içi satın alma** (reklamsız paket, deste ve masa paketleri) gelecek. Reklam
-  hizmeti ve satın alma eklenince bu cevapların çoğu **değişir** (reklam hizmetleri genelde cihaz kimliği, yaklaşık
-  konum, uygulama etkileşimi gibi veriler toplar; hangisi olduğu seçilen hizmete bağlıdır). Hizmet seçilmediği için
-  o cevaplar burada yazılmadı: **veri yok**. Hizmet seçilince bu belge yeniden doldurulur.
-- Uygulamanın hangi teknikle paketleneceği (web sarmalayıcı vb.) henüz seçilmedi; paketleyicinin kendisi veri
-  topluyorsa o da buraya girer.
-- Gizlilik politikası adresi (iki mağaza da ister):
-  `https://hkemal94.github.io/kart-oyunu/gizlilik.html` (ana dalda yayında; içeriği **TASLAK · hukuki kontrol
-  bekliyor**, veri sorumlusu H. Kemal Gündoğdu (Kems Company) · contact@kems.company, Kemal 14 Aralık 2026).
+- **Reklam kodu ve telefon paketi henüz yok.** Bugünkü oyun (web) hiçbir veri toplamaz ve göndermez; web'de reklam yok, ödül
+  reklamsız verilir. Aşağıdaki cevaplar reklam kodu girmiş **mağaza sürümü** içindir. Paket hazır olunca içindeki izinlere ve
+  kütüphanelere bakılır, form son kez karşılaştırılır.
+- Oyunun kendisi mağaza sürümünde de bize veri göndermez: ilerleme ve ayarlar telefonda durur. Beyan edilen her şey AdMob'un
+  aldığıdır; Google bunu beyan etmekten uygulama sahibini sorumlu tutar.
+- **Kaynak** (22 Aralık 2026'da açılıp okundu): Google'ın AdMob kütüphanesi için Play veri açıklaması,
+  https://developers.google.com/admob/android/privacy/play-data-disclosure (kütüphane 25.6.0 için yazılmış) ve App Store açıklaması,
+  https://developers.google.com/admob/ios/privacy/data-disclosure (13.12.0). Kütüphanenin sürümü değişince sayfa da değişir; formu
+  doldururken yeniden bakılır, fark varsa **sayfa geçerlidir**.
 
-## Oyunun gerçekten dokunduğu veriler (kanıtlı)
-
-| Ne | Nerede durur | Dışarı gider mi | Kanıt |
-|---|---|---|---|
-| Ayarlar (dil, tema, ses, ses seviyesi, titreşim, yazı boyu, animasyon, seçili deste ve masa) | telefonda, `kartOyunu.ayarlar` | hayır | `src/oyun/oyuncuAyarlari.ts` |
-| Yarım kalan el, puan ve seri, istatistik | telefonda, `kartOyunu.yarimEl`, `kartOyunu.puan.a`, `kartOyunu.istatistik` | hayır | `src/oyun/*.ts`, `src/kart/puan.ts` |
-| Günlük mücadele, kulüp etkinliği, pul ilerlemesi, son oyun seçimi | telefonda, `kartOyunu.gunluk*`, `kartOyunu.etkinlik*`, `kartOyunu.pulAcilislari`, `kartOyunu.secim` | hayır | `src/oyun/*.ts` |
-| Deneme modu işareti (gizli deneme anahtarı) | telefonda, `kartOyunu.denemeModu` | hayır | `src/oyun/deneme.ts` |
-| Telefonun dili, koyu tema ve "hareketi azalt" ayarı | okunur, saklanmaz | hayır | `src/Uygulama.tsx`, `src/stil.css` |
-| Titreşim | yalnız çağrılır (veri değil) | hayır | `src/ses/ses.ts` |
-
-Kodda ağ isteği yok (`fetch`, `XMLHttpRequest`, dış adres yok); yazı tipi oyunun paketinden gelir. Ad, e-posta,
-telefon, konum, kamera, mikrofon, kişiler, fotoğraf, dosya istenmez.
-
-Web sürümüne özel not: GitHub Pages (barındırma) sayfa açılırken IP adresini ve tarayıcı bilgisini kendi sunucu
-kaydına yazabilir. Bu oyunun değil barındırmanın kaydıdır; mağaza sürümünde barındırma değişeceği için mağaza
-formuna girmez (paketleyici uzaktan sayfa açıyorsa yeniden bakılır).
-
-## Google Play · Data safety (Veri güvenliği) taslağı
-
-Play Console → Uygulama içeriği → Veri güvenliği. Bugünkü sürüm için:
+## Google Play · Veri güvenliği · genel sorular
 
 | Soru | Taslak cevap | Not |
 |---|---|---|
-| Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? | **Hayır** | Telefonda kalan ve dışarı gitmeyen veri Google'ın tanımında "toplama" sayılmaz. Reklam ve satın alma eklenince **Evet** olur. |
-| Toplanan tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? | Soru açılmaz (toplama yok) | Reklam eklenince: hizmetin belgesine göre. |
-| Kullanıcılar verilerinin silinmesini isteyebilir mi? | Soru açılmaz (toplama yok) | Oyuncu, uygulamanın verisini silince her şey silinir. |
-| Hesap oluşturma | Uygulamada hesap yok | |
-| Veri türleri (konum, kişisel bilgi, finans, sağlık, mesaj, fotoğraf, ses, dosya, takvim, kişiler, uygulama etkinliği, web geçmişi, uygulama bilgisi ve performans, cihaz kimliği) | **Hiçbiri** | Reklam hizmeti eklenince en az "cihaz ya da diğer kimlikler" ve "uygulama etkileşimleri" yeniden değerlendirilir. |
-| Bağımsız güvenlik incelemesi | Hayır | |
-| Aile politikası / hedef kitle | Ayrı form (Hedef kitle ve içerik) | Hedef yaş grubu Kemal'in kararı; 13 yaş altı seçilirse reklam hizmeti "aile için onaylı" olmak zorunda. |
+| Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? | **Evet** | AdMob toplar ve paylaşır (Google'ın sayfası). |
+| Toplanan bütün veriler aktarım sırasında şifreleniyor mu? | **Evet** | Google'ın sayfası: aktarım TLS ile şifreli. |
+| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sunuyor musunuz? | `[Kol/Kemal]` | Oyunun kendisi veri toplamaz. Oyuncu reklam kimliğini telefonun ayarından sıfırlar ya da siler; destek contact@kems.company. Bunun "Evet" sayılıp sayılmadığı hukuki kontrolde. |
+| Hesap oluşturma | **Hesap yok** | |
+| Bağımsız güvenlik incelemesi | **Hayır** | |
 
-Uygulama içeriği bölümündeki öbür formlar için: **Reklam içerir mi?** bugün Hayır (web'de yalnız "burada reklam
-olacak" yer tutucu kutusu var, gerçek reklam yok); mağaza sürümünde reklam gelince **Evet**.
+## Google Play · veri türleri
 
-## App Store · App Privacy (Gizlilik etiketi) taslağı
+| Veri türü | Toplanıyor | Paylaşılıyor | Amaç | Zorunlu mu, isteğe bağlı mı |
+|---|---|---|---|---|
+| **Konum → Yaklaşık konum** (IP adresinden tahmin) | Evet | Evet | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme, güvenlik ve uyumluluk | `[Kol/Kemal]` (aşağıdaki not) |
+| **Uygulama etkinliği → Uygulama etkileşimleri** (açılış, dokunma, reklam videosu izleme) | Evet | Evet | Aynı üçü | `[Kol/Kemal]` |
+| **Uygulama bilgisi ve performansı → Kilitlenme günlükleri** | Evet | Evet | Aynı üçü | `[Kol/Kemal]` |
+| **Uygulama bilgisi ve performansı → Tanılama** (açılış süresi, takılma, pil) | Evet | Evet | Aynı üçü | `[Kol/Kemal]` |
+| **Cihaz veya diğer kimlikler** (reklam kimliği, uygulama grubu kimliği) | Evet | Evet | Aynı üçü | `[Kol/Kemal]`; Google'ın sayfasına göre reklam kimliğinin toplanması isteğe bağlıdır, oyuncu kimliği sıfırlar ya da siler |
+| Finansal bilgi → **Satın alma geçmişi** | `[Kol/Kemal]` | `[Kol/Kemal]` | | Yalnız kozmetik deste ve masa paketleri ilk mağaza sürümünde satılırsa sorulur (aşağıda) |
+| Ad, e-posta, telefon, kesin konum, kişiler, fotoğraf ve video, ses, dosyalar, takvim, sağlık, mesajlar, web'de gezinme | **Hayır** | Hayır | | Oyun istemez |
 
-App Store Connect → Uygulama Gizliliği. Bugünkü sürüm için:
+**"İsteğe bağlı" hücresi neden boş:** Google, isteğe bağlı demek için oyuncunun o veriyi vermeden oynayabilmesini ister. Reklam
+kütüphanesi oyun açılırken mi, yoksa yalnız ödül düğmesine dokununca mı başlayacak, reklam kodu yazılınca belli olur; hücre o zaman
+dolar. "Uygulama işlevi" amacı işaretlenmez: reklam olmasa da oyun çalışır.
+
+## Bu cevapları değiştirecek şeyler
+
+- **Kozmetik paket satışı** (Kemal, 9 Aralık: "kozmetik paketler satılabilir"): hangi paketin satılacağı ve fiyatı açık. İlk mağaza
+  sürümünde satış olursa satın alma geçmişi satırı ve "Dijital satın alma" cevabı dolar. İlk sürümde satış var mı: `[Kol/Kemal]`.
+- AdMob'a başka reklam ağı bağlanırsa (aracılık) her ağ ayrıca beyan edilir. Öneri: yalnız AdMob.
+- Oyuna analitik, hesap ya da bulut kaydı eklenirse.
+- Paketleme aracı kendi kütüphanesini eklerse.
+
+## Google Play · "Uygulama içeriği"ndeki öbür beyanlar
+
+Seçeneklerin tam adı Play Console'da görülür; ekran farklıysa oradaki soru geçerlidir.
+
+| Beyan | Taslak cevap | Gerekçe |
+|---|---|---|
+| Gizlilik politikası | `https://hkemal94.github.io/kart-oyunu/gizlilik.html` | Metin ödüllü reklamı anlatır; hukuki kontrol bekliyor. DK Lite'ınki kems.company'ye taşındı; bu oyununki de taşınacak mı: `[Kol/Kemal]` |
+| Uygulama erişimi | **Bütün işlevler özel erişim gerekmeden kullanılabilir** | Hesap ve giriş yok; gizli deneme girişi mağaza paketinde yok (`docs/deneme-girisi.md`) |
+| Reklamlar | **Evet, uygulamam reklam içeriyor** | İsteğe bağlı ödüllü reklam da reklamdır; oyun sayfasında "Reklam içerir" yazar |
+| Reklam kimliği | **Evet** · Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme ve güvenlik | AdMob kullanır; paket reklam kimliği iznini taşır |
+| İçerik derecelendirmesi | `yas-derecelendirmesi.md` | |
+| Hedef kitle | **13–15, 16–17, 18 ve üstü** | Kemal, 9 Aralık: 13 ve üstü. 12 ve altı işaretlenmez |
+| Mağaza girişi çocukların ilgisini istemeden çekebilir mi | Öneri: **Hayır** | Sade kart oyunu; çocuk karakteri, oyuncak dili yok |
+| Haber, sağlık, devlet uygulaması | **Hayır** | |
+| Finansal özellikler | **Yok** | Ödeme, kredi, kripto yok; oyunda para ya da jeton yok |
+
+Hesap düzeyindekiler (geliştirici hesabı, tacir beyanı, reklam ödeme profili, app-ads.txt) DK Lite ile ortak ve yapıldı
+(`docs/cikis-hazirlik.json`). Bu oyunun AdMob uygulaması ve ödüllü reklam birimleri açılmadı; kimlikler depoya yazılmaz.
+
+## Ödüllü reklam: Google'ın kuralına uygunluk
+
+Kaynak: AdMob "Ödül sunan reklam birimleri politikası", https://support.google.com/admob/answer/7313578 (22 Aralık 2026'da okundu).
+Ödül üç şey (Kemal, 9 Aralık): ek ipucu, ek geri al hakkı, kilitli desteyi ya da masayı bir el deneme.
+
+| Kural | Bizde |
+|---|---|
+| Ödül para ya da para yerine geçen bir şey olamaz; yalnız oyunun içinde kullanılır, başkasına devredilmez | Uygun: üçü de oyun içi ve devredilmez |
+| Reklamdan önce ne yapılacağı ve ne kazanılacağı açıkça yazar | Tasarımda var (belge 5); reklam koduyla denetlenir |
+| Reklam yalnız oyuncu açıkça isteyince açılır, geçilebilir; istemeyen oyuna aynen devam eder | Tasarımda var; reklam koduyla denetlenir |
+| "Bizi desteklemek için izle" gibi yönlendiren yazı yok | Oyunda yok |
+| Rastgele ödül varsa şansı önceden söylenir | Rastgele ödül yok |
+| Puan ya da yorum karşılığı ödül | Oyunda yok: puan ya da yorum isteyen hiçbir ekran yok |
+
+## App Store · App Privacy (Gizlilik etiketi)
+
+App Store'a çıkış kararı ve sırası `[Kol/Kemal]`; tablo Google'ın iOS sayfasına göre hazırlıktır.
 
 | Soru | Taslak cevap | Not |
 |---|---|---|
-| Siz ya da üçüncü taraf ortaklarınız bu uygulamadan veri topluyor musunuz? | **Hayır, bu uygulamadan veri toplamıyoruz** | Etiket "Data Not Collected" (Veri Toplanmaz) çıkar. Apple'ın tanımında da yalnız cihazda işlenen, dışarı gönderilmeyen veri "toplama" sayılmaz. |
-| İzleme (App Tracking Transparency) | Yok | Reklam hizmeti cihaz kimliği kullanırsa ATT izin penceresi ve "Tracking" bölümü gerekir. |
-| Gizlilik politikası adresi | `https://hkemal94.github.io/kart-oyunu/gizlilik.html` | Hukuki kontrol bekliyor. |
-| Privacy manifest (`PrivacyInfo.xcprivacy`) | Paketleme adımında | Yerel kayıt için kullanılan sistem arayüzleri (ör. UserDefaults) "gerekçeli arayüz" listesine girer; paketleyici seçilince yazılır. |
+| Uygulamadan veri topluyor musunuz (ortaklar dahil)? | **Evet** | AdMob |
+| Veri türleri | Yaklaşık konum · Cihaz kimliği · Ürün etkileşimi · Reklam verisi · Kilitlenme verisi · Performans verisi | Kilitlenme kaydı kullanıcıya bağlı değil; performans verisi kullanıcıyla ilişkili sayılır (Google'ın sayfası) |
+| İzleme (App Tracking Transparency) | `[Kol/Kemal]` | Reklam kimliği kullanılırsa Apple'ın izin penceresi gerekir; kullanılmazsa gerekmez. Reklam koduyla seçilir |
+| Gizlilik bildirimi (`PrivacyInfo.xcprivacy`) | Paketleme adımında | AdMob kütüphanesi kendi bildirimini taşır; oyununki ayrıca yazılır |
 
-Reklam ve satın alma eklenince beklenen değişiklik (hizmet seçilmeden kesinleşmez): "Data Used to Track You" ve
-"Data Linked to You" bölümleri reklam hizmetinin topladıklarıyla, satın alma için "Purchases" (Apple'ın kendi ödeme
-sistemi kullanılırsa çoğu durumda geliştirici toplamaz). Bunlar **veri yok**; hizmet seçilince doldurulur.
+## Oyunun telefonda tuttuğu bilgiler (dışarı gitmez)
 
-## Kemal'den beklenen
+| Ne | Nerede |
+|---|---|
+| Ayarlar (dil, tema, ses, ses seviyesi, titreşim, yazı boyu, animasyon, seçili deste ve masa) | `kartOyunu.ayarlar` |
+| Yarım kalan el, puan ve seri, istatistik | `kartOyunu.yarimEl`, `kartOyunu.puan.a`, `kartOyunu.istatistik` |
+| Günlük mücadele, kulüp etkinliği, pul açılışları, son oyun seçimi | `kartOyunu.gunluk*`, `kartOyunu.etkinlik*`, `kartOyunu.pulAcilislari`, `kartOyunu.secim` |
 
-1. Veri sorumlusu (gizlilik politikasındaki `[Kemal: …]` yeri). Destek e-postası verildi: contact@kems.company, Kems Company'nin kurumsal adresi (10 Aralık 2026, Kemal; iki mağaza da iletişim ister).
-2. Reklam hizmeti ve satın alma yolu seçilince bu formun yeniden doldurulması (ajans hazırlar).
-3. Hedef yaş grubu (Play "Hedef kitle"; 13 yaş altı seçimi reklam hizmetini sınırlar).
-4. Gizli deneme anahtarı mağaza sürümünde kalacak mı (Apple inceleme kuralları gizli özelliğe karşı; bkz.
-   `yas-derecelendirmesi.md` sonundaki not).
-5. Formları mağazaya girmek: geliştirici hesapları Kemal'in; ajans girmez.
+Kodda ağ isteği yok; yazı tipi paketten gelir. Yalnız telefonda kalan bilgi Google'ın tanımında "toplama" sayılmaz. Web sürümünün
+barındırıcısı (GitHub Pages) sayfa açılırken IP adresini kendi kaydına yazabilir; bu mağaza formuna girmez.
+
+## Kol ve Kemal'den beklenen
+
+1. İlk mağaza sürümünde kozmetik paket satışı olacak mı.
+2. Silme isteği sorusunun cevabı ve gizlilik metninin hukuki kontrolü.
+3. Gizlilik sayfası kems.company'ye taşınsın mı (DK Lite gibi).
+4. AdMob'da bu oyunun uygulaması ve ödüllü reklam birimleri (DK Lite'la aynı hesap).
+
+Denenmeyen: Play Console, App Store Connect ve AdMob'a girilmedi; reklam kodu ve paket olmadığı için hiçbir cevap paketle
+karşılaştırılmadı.

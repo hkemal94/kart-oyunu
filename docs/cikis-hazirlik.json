@@ -91,17 +91,20 @@
    "veri-guvenligi": {
     "durum": "taslak",
     "kanit": "docs/magaza/veri-guvenligi.md",
-    "not": "Reklamsız web sürümüne göre (8 Aralık); ödüllü reklamla yeniden doldurulacak. Play'e girilmedi."
+    "not": "Ödüllü reklama (AdMob) göre yeniden yazıldı, Google'ın veri sayfasıyla karşılaştırıldı; açık hücreler [Kol/Kemal]. Play'e girilmedi.",
+    "tarih": "2026-12-22"
    },
    "yas-derecelendirmesi": {
     "durum": "taslak",
     "kanit": "docs/magaza/yas-derecelendirmesi.md",
-    "not": "Anket cevapları taslak (8 Aralık; reklamdan önce); Play'e girilmedi."
+    "not": "Anket cevapları ödüllü reklama göre yenilendi; hedef yaş 13 ve üstü. Dijital satın alma cevabı [Kol/Kemal]. Play'e girilmedi.",
+    "tarih": "2026-12-22"
    },
    "icerik-beyanlari": {
     "durum": "taslak",
     "kanit": "docs/magaza/veri-guvenligi.md",
-    "not": "Ayrı belge yok; yalnız 'reklam içerir mi' cevabı veri güvenliği taslağında. Play'e girilmedi."
+    "not": "Beyan tablosu veri güvenliği belgesinde: Reklam içerir Evet, reklam kimliği Evet, hedef kitle 13 ve üstü. Play'e girilmedi.",
+    "tarih": "2026-12-22"
    },
    "android-paketi": {
     "durum": "yapilmadi",
@@ -113,7 +116,8 @@
    },
    "play-uygulama": {
     "durum": "yapilmadi",
-    "not": "Play'de bu oyunun uygulaması yok; hesap onayı bekleniyor."
+    "not": "Play hesabı onaylı (DK Lite ile aynı); bu oyunun uygulaması henüz oluşturulmadı.",
+    "tarih": "2026-12-22"
    },
    "kapali-test": {
     "durum": "yapilmadi",
@@ -335,13 +339,13 @@
      "id": "veriGuvenligiFormu",
      "ad": "Veri güvenliği formu / gizlilik etiketleri",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/veri-guvenligi.md (Google Play Data safety + App Store App Privacy; bugünkü sürüm: veri toplanmaz, 'Data Not Collected'); Kemal gönderir. Mağaza sürümünde reklam ve satın alma gelince yeniden doldurulur (hizmet seçilmedi, veri yok)"
+     "not": "Taslak docs/magaza/veri-guvenligi.md (22 Aralık): ödüllü reklamlı mağaza sürümü, AdMob; Play veri türleri, öbür Play beyanları (Reklam içerir: Evet), App Store etiketi. Açık hücreler [Kol/Kemal]; Kemal gönderir"
     },
     {
      "id": "yasDerecelendirme",
      "ad": "Yaş derecelendirmesi",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (IARC + App Store anketi; kumar/bahis, gerçek para, şiddet, iletişim yok; beklenen en düşük basamak, kesin değil); Kemal gönderir. Gizli deneme anahtarı mağaza sürümünde kalacak mı: Kemal'e soru (belge 7)"
+     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (22 Aralık): ödüllü reklama göre; kumar, rastgele ödül, puan karşılığı ödül yok; beklenen en düşük basamak, kesin değil; Kemal gönderir"
     },
     {
      "id": "magazaGorselleri",
