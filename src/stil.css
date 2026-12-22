@@ -657,6 +657,9 @@ div.surum-satiri { cursor: default; }
 :root[data-tema='koyu'] { --zemin-koyu: #070f2c; --blok-koyu: #15235a; color-scheme: dark; }
 :root[data-tema='koyu'] .sekme-ekrani, :root[data-tema='koyu'] .cerceve > .secim, :root[data-tema='koyu'] .ayarlar,
 :root[data-tema='koyu'] .sekme-cubugu { background: var(--zemin-koyu); border-top-color: rgba(243, 239, 232, 0.1); }
+/* Bloğun dışındaki yazılar (sayfa başlıkları, notlar, Hakkında'nın künyesi) rengini sayfadan alır: burada krem olmazsa
+   lacivert üstünde lacivert kalır (22 Aralık 2026). testler/karsitlik.test.ts denetler. */
+:root[data-tema='koyu'] .sekme-ekrani, :root[data-tema='koyu'] .cerceve > .secim, :root[data-tema='koyu'] .ayarlar { color: var(--krem); }
 :root[data-tema='koyu'] .sekme-cubugu button, :root[data-tema='koyu'] .sekme-cubugu button.secili { color: var(--krem); }
 :root[data-tema='koyu'] .ana-kart, :root[data-tema='koyu'] .ayar-bolum, :root[data-tema='koyu'] .ben-bolum,
 :root[data-tema='koyu'] .istatistik, :root[data-tema='koyu'] .takvim, :root[data-tema='koyu'] .oyun-karti,
@@ -682,6 +685,11 @@ div.surum-satiri { cursor: default; }
 :root[data-tema='koyu'] .gunluk-kilitli { border-color: rgba(243, 239, 232, 0.25); }
 :root[data-tema='koyu'] .secim-alt button { border-color: rgba(243, 239, 232, 0.25); color: var(--krem); }
 :root[data-tema='koyu'] .deneme-giris { background: var(--blok-koyu); color: var(--krem); border-color: rgba(243, 239, 232, 0.5); }
+/* Kiremit üstündeki küçük yazı (etiketler, takvimde bugün) lacivert: krem 2,6:1, lacivert 5,5:1 */
+:root[data-tema='koyu'] .ana-ekran .ana-kart:not(.kazanildi):not(.yakinda) small:not(.soluk), :root[data-tema='koyu'] .mucadeleler .ana-kart small:not(.soluk),
+:root[data-tema='koyu'] .rozet-yakinda, :root[data-tema='koyu'] .taslak-isareti,
+:root[data-tema='koyu'] .takvim-gun.bugun:not(.yildizli) { color: var(--lacivert); }
+:root[data-tema='koyu'] .pul-hucre.gelecek .pul-ay { opacity: 0.65; }
 :root[data-tema='koyu'] .deneme-kapat { background: var(--krem); color: var(--lacivert); }
 :root[data-tema='koyu'] body, :root[data-tema='koyu'] #kok { background: var(--zemin-koyu); }
 /* Beşinci masa rengi (bordo, 8 Aralık 2026) ile renk ızgarası üç sütun oldu: masa örneği küçülür, taşmaz */
