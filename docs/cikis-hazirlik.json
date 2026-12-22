@@ -65,8 +65,8 @@
    "ikon": {
     "durum": "yapildi",
     "kanit": "public/ikon/ikon-512.png",
-    "not": "Kemal onayladı (30 Kasım).",
-    "tarih": "2026-11-30"
+    "not": "Yeni ikon: maça, ada ve deniz. Kemal onayladı (22 Aralık).",
+    "tarih": "2026-12-22"
    },
    "ekran-goruntuleri": {
     "durum": "taslak",
@@ -363,7 +363,7 @@
      "id": "ikon",
      "ad": "İkon",
      "durum": "var",
-     "not": "public/ikon/ (1024, 512, 192, apple-touch, 32, 16, favicon.ico); Kemal onaylı, lisanslar.md'de kayıtlı"
+     "not": "public/ikon/ (1024, 512, 192, maskable, apple-touch, 32, 16, favicon.ico; kaynağı ikon.svg); maça, ada ve deniz, Kemal onaylı (22 Aralık), lisanslar.md'de kayıtlı"
     },
     {
      "id": "destekEposta",

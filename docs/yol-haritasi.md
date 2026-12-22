@@ -15,6 +15,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 22 Aralık 2026 (öneri, `ajans/yeni-ikon`; Kemal: "Tamam"): **yeni uygulama ikonu.** Tarayıcı sekmesinde ve telefonda "Ana ekrana
+  ekle"de lacivert zeminde krem maça, içinde kiremit güneş, ada ve deniz çizgileri görünür; yeşil çuha ikonu kalktı. Android'in
+  yuvarlak kesimi için ayrı dosya eklendi (`ikon-maskable-512.png`). Onaylanan görselle yan yana: `docs/ekran-goruntuleri/uygulama-ikonu.png`.
+  Bilgisayarda denendi; gerçek telefonda denenmedi.
 - 22 Aralık 2026 (öneri, `ajans/varsayilan-arka-karari`; Kemal): varsayılan kart arkası lacivert, bal sarısı arka kalır; belgedeki iki açık
   soru kapandı. Oyunda değişen yok.
 - 22 Aralık 2026 (öneri, `ajans/toplu-22-aralik`): **mağaza formları ödüllü reklama göre; pul koleksiyonu denetlendi.** `docs/magaza/veri-guvenligi.md`
