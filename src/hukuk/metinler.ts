@@ -34,5 +34,6 @@ export const LISANSLAR: { b: MetinAnahtari; m: MetinAnahtari }[] = [
   { b: 'lisans.kennard', m: 'lisans.kennard.m' },
   { b: 'lisans.kartlar', m: 'lisans.kartlar.m' },
   { b: 'lisans.ikon', m: 'lisans.ikon.m' },
+  { b: 'lisans.logo', m: 'lisans.logo.m' },
   { b: 'lisans.pullar', m: 'lisans.pullar.m' },
 ];

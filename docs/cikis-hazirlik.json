@@ -65,13 +65,13 @@
    "ikon": {
     "durum": "yapildi",
     "kanit": "public/ikon/ikon-512.png",
-    "not": "Yeni ikon: maça, ada ve deniz. Kemal onayladı (22 Aralık).",
+    "not": "Yeni simge: açık ve kapalı kartların önünde ü'lü kart. Kemal seçti (22 Aralık). Mağaza boyları docs/magaza/simge/.",
     "tarih": "2026-12-22"
    },
    "ekran-goruntuleri": {
     "durum": "taslak",
     "kanit": "docs/magaza/README.md",
-    "not": "Play ve App Store boyutunda TR ve EN 6'şar ekran, ilk açılıştaki oyundan; mağazaya yüklenmedi.",
+    "not": "Play ve App Store boyutunda TR ve EN 6'şar ekran, ilk açılıştaki oyundan; mağazaya yüklenmedi. Ana ekran görüntüleri yenilenecek: adı düz yazıyla gösteriyor, oyunda artık yazı logosu var.",
     "tarih": "2026-12-08"
    },
    "one-cikan-gorsel": {
@@ -86,7 +86,7 @@
    },
    "ad-aramasi": {
     "durum": "yapilmadi",
-    "not": "Depodaki belgelere göre Play'de aynı ad aranmadı."
+    "not": "Play'de aynı ad aranmadı. Yayından önce: Türk Patent'te \"Düzada\" araması (elle; sayfada robot denetimi var, bakılamadı). Web'de kısa yazılı aramada aynı ad çıkmadı (22 Aralık)."
    },
    "veri-guvenligi": {
     "durum": "taslak",
@@ -363,13 +363,19 @@
      "id": "ikon",
      "ad": "İkon",
      "durum": "var",
-     "not": "public/ikon/ (1024, 512, 192, maskable, apple-touch, 32, 16, favicon.ico; kaynağı ikon.svg); maça, ada ve deniz, Kemal onaylı (22 Aralık), lisanslar.md'de kayıtlı"
+     "not": "public/ikon/ (1024, 512, 192, maskable, apple-touch, 32, 16, favicon.ico; kaynağı ikon.svg); açık ve kapalı kartlı simge, Kemal seçti (22 Aralık); mağaza boyları ve Android katmanları docs/magaza/simge/; lisanslar.md'de kayıtlı"
     },
     {
      "id": "destekEposta",
      "ad": "Destek e-postası",
      "durum": "var",
      "not": "Hakkında → Destek (dokununca e-posta uygulaması açılır) ve hukuki metinlerde (oyunda ve herkese açık sayfalarda): Kems Company'nin kurumsal adresi contact@kems.company (10 Aralık 2026, Kemal); 8 Aralık'taki geçici kişisel adresin yerine"
+    },
+    {
+     "id": "markaTaramasi",
+     "ad": "Marka taraması (yayından önce)",
+     "durum": "yok",
+     "not": "Türk Patent'e bakılmadı: arama sayfasında robot denetimi var. Elle yapılacak: https://www.turkpatent.gov.tr/arastirma-yap → Marka adı \"Düzada\", içinde geçen (hesap gerekmez). Avrupa kayıtları, mağazalardaki benzer simgeler ve görselle arama da yapılmadı. Yapılan: web'de kısa yazılı arama, aynı ad çıkmadı (22 Aralık 2026)."
     }
    ]
   }

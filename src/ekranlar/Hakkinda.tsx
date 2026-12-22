@@ -3,6 +3,7 @@ import { m, type MetinAnahtari } from '../metinler';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDene } from '../oyun/deneme';
 import { bolumler, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
 import { useGeriTusu } from './geriTusu';
+import { YaziLogosu } from './YaziLogosu';
 
 // Hakkında (çıkışa hazırlık, 8 Aralık 2026; Kemal: menüler en fazla bir alt seviye). Ayarlar'dan ve Ben'den açılan tek
 // alt sayfa: oyunun adı, Kems Company, sürüm; gizlilik politikası, kullanım koşulları, KVKK aydınlatma metni, lisanslar
@@ -36,7 +37,9 @@ export function HakkindaIcerik() {
   return (
     <div className="hakkinda">
       <div className="hakkinda-kunye">
-        <h2 className="hakkinda-ad">{m('oyun.ad')}</h2>
+        <h2 className="hakkinda-ad">
+          <YaziLogosu zemin="tema" />
+        </h2>
         {/* Oyunun tanıtıcı satırı (Kemal, 15 Kasım) ve şirket */}
         <p className="hakkinda-alt">{m('acilis.altYazi')}</p>
         <p className="hakkinda-sirket">{m('hakkinda.sirket')}</p>

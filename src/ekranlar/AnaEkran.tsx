@@ -1,3 +1,4 @@
+import { YaziLogosu } from './YaziLogosu';
 import { m, sayi } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import { enIyiOku, kayitOku, puanAnahtari } from '../kart/puan';
@@ -44,7 +45,9 @@ export function AnaEkran({ secim, yarimEl, devamEt, yeniOyun, takvim, etkinlik }
           <KartYuzu kart={{ takim: 'kupa', deger: 13, acik: true }} genislik={58} stil={{ transform: 'translateY(-6px)' }} />
           <KartYuzu kart={{ takim: 'karo', deger: 12, acik: true }} genislik={58} stil={{ transform: 'rotate(8deg)' }} />
         </div>
-        <h1 className="oyun-adi">{m('oyun.ad')}</h1>
+        <h1 className="oyun-adi logolu">
+          <YaziLogosu zemin="koyu" />
+        </h1>
         <div className="ana-en-iyi">
           <small>
             {m('ana.enIyi')} · {oyunAdi(oyun, zorluk)}
