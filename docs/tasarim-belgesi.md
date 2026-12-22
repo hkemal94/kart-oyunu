@@ -28,6 +28,9 @@ En yeni üstte.
   güneş, ada ve deniz çizgileri; 30 Kasım'ın yeşil çuha ikonunun yerine geçti. Oyunun içindeki ekranlar ve masa renkleri aynı
   (çuha yeşili masa kalır).
 
+- **22 Aralık (üç kart arkası daha; Kemal şimdilik onayladı; öneri `ajans/uc-arka-daha`):** 1. etkinlik (İskele) feribotlu, 2. (Liman)
+  fenerli, 18. (Renk 1) lacivert desenli arkayı açar. Kemal ikinci tura çıkışa yakın bakacak. 3–7 ve 14–17 yer tutucuda (8.2).
+
 - **22 Aralık (kart arkaları tek tek elendi; Kemal: "hepsini cevapladım, uygula ve uygulat"; öneri `ajans/kart-arka-secimleri`):** oyundan
   iki arka kalktı: **Bal · kafes** ve **Gri-lacivert · halka** (4.2, 5. madde); seçili kaldıkları telefon varsayılan laciverte döner. Kemal'in
   tuttuğu yedi çizim paket deste etkinliklerinin arkası oldu (4.2, 3. madde; 8.2). Aşağıdaki "bal sarısı arka kalır" kararının yerine geçer.
@@ -921,8 +924,8 @@ Kemal'in kararı.
      denemesinde de gerçek çalışır. Hangilerinin kilitli
      geleceği, satılacağı ve fiyatı yayın sürümünden önce konuşulacak (fiyat: veri yok).
    - Sürek Kulübü destesi gibi okunurluk kuralına uyar.
-   - **Arkası hazır olanlar** (Kemal, 22 Aralık 2026): Liman 1 ve 2, İskele 1 ve 2, Çiftlik 1 ve 2, Renk 2. Merkez, Stadyum ve
-     Renk 1 yeni çizim bekliyor; o zamana kadar numaralı yer tutucu.
+   - **Arkası hazır olanlar** (Kemal, 22 Aralık 2026): Liman 1 ve 2, İskele 1 ve 2, Çiftlik 1 ve 2, Renk 1 (şimdilik) ve 2. Merkez
+     ve Stadyum yeni çizim bekliyor; o zamana kadar numaralı yer tutucu.
 4. **Sonraki paket desteler:** yeni arka yüz ve figür tasarımları. İçerikleri, kaç tane oldukları
    ve hangilerinin fiziksel olarak da satılacağı Kemal'in. Ad koyulmadı.
 
@@ -1424,8 +1427,8 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
 - **Görseller:** kart arkalarını İllüstratör taslak çizer, Kemal Canva'da seçip onaylar (Kemal). O
   zamana kadar açıkça yer tutucu kod çizimi: lacivert zemin, kesik krem çerçeve, ortada etkinliğin
   sırası; yer adı ve başka yazı yok. Onaylı görsel gelince yalnız `src/kart/etkinlikArkalari.tsx`
-  değişir. **22 Aralık 2026:** 8, 9 (Liman), 10, 11 (İskele), 12, 13 (Çiftlik) ve 19. etkinliğin (Renk 2) görseli girdi; 1–7 ve
-  14–18 numaralı yer tutucuda. Kart arkaları yazısız; yalnız künyedeki öğeler (4.2). Görsel üretimi Kemal onayıyla.
+  değişir. **22 Aralık 2026:** 8, 9 (Liman), 10, 11 (İskele), 12, 13 (Çiftlik) ve 19. etkinliğin (Renk 2) görseli girdi;
+  aynı gün 1 (İskele), 2 (Liman) ve 18 (Renk 1) de girdi (şimdilik onaylı, ikinci tur çıkışa yakın); 3–7 ve 14–17 numaralı yer tutucuda. Kart arkaları yazısız; yalnız künyedeki öğeler (4.2). Görsel üretimi Kemal onayıyla.
 - Eski kararlar: "Resimler Düzada kartpostalları" (Kems'in önerisi, Kemal seçti, 15 Kasım) **değişti
   (Kemal, 1 Aralık):** resim kart arkası; yedi yer kart arkalarının ilk yedi konusu oldu. "Biten resim
   koleksiyona girer" **değişti (Kemal, 1 Aralık):** Ödüller → Kart arkaları. "Kartpostallar yazısız"

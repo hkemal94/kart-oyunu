@@ -79,7 +79,7 @@ test('arka çizimi: yazı ve resim yok, renkler geçerli, iki setin geçişi ter
 test('kulüp etkinliği arkalarının görselleri (22 Aralık 2026): numara konusuyla tutar, dosya var ve küçük', () => {
   const kaynak = readFileSync(new URL('../src/kart/etkinlikArkalari.tsx', import.meta.url), 'utf8');
   const bagli = [...kaynak.matchAll(/^ {2}(\d+): etkinlikArka(\d+), \/\/ (\S+)$/gm)].map((e) => [Number(e[1]), Number(e[2]), e[3]] as const);
-  assert.equal(bagli.length, 7);
+  assert.deepEqual(bagli.map((b) => b[0]), [1, 2, 8, 9, 10, 11, 12, 13, 18, 19]);
   for (const [no, dosya, konu] of bagli) {
     assert.equal(no, dosya);
     assert.equal(ETKINLIKLER[no - 1].konu, konu);

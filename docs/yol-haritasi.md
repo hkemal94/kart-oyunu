@@ -15,6 +15,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 22 Aralık 2026 (öneri, `ajans/uc-arka-daha`; Kemal şimdilik onayladı): **üç kart arkası daha.** Kulüp etkinliği 1 (İskele) feribotlu, 2 (Liman)
+  fenerli, 18 (Renk 1) lacivert desenli arkayı açar. 3–7 ve 14–17. etkinlikler numaralı yer tutucuda. Kemal ikinci tura çıkışa yakın
+  bakacak. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/uc-arka-*.png`); gerçek telefonda denenmedi.
 - 22 Aralık 2026 (öneri, `ajans/kart-arka-secimleri`; Kemal arkaları tek tek eledi): **kart arkaları.** Bal · kafes ve Gri-lacivert · halka oyundan
   kalktı; onları seçmiş telefon laciverte döner. Kemal'in tuttuğu yedi çizim kulüp etkinliklerinin arkası oldu: 8, 9 (Liman), 10, 11 (İskele),
   12, 13 (Çiftlik), 19 (Renk 2). 1–7 ve 14–18. etkinlikler yeni çizim bekliyor, numaralı yer tutucuda. Etkinliklerin sırası ve kilidi aynı.
@@ -763,7 +766,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   destenin arka yüzü (14. paketle ortak). Yazısız. İllüstratör taslak çizer, Kemal Canva'da seçip
   onaylar (Kemal, 1 Aralık); onaylı görsel `src/kart/etkinlikArkalari.tsx`'e eklenir, başka dosya
   değişmez. Her yer künyede ve vikide yeniden okunur. **Görsel üretimi Kemal onayıyla.**
-- 22 Aralık 2026: yedisi girdi (8–13 ve 19); kalan 12 etkinlik yeni çizim bekliyor.
+- 22 Aralık 2026: onu girdi (1, 2, 8–13, 18, 19); kalan dokuzu (3–7, 14–17) yeni çizim bekliyor. İkinci tur çıkışa yakın (Kemal).
 - Neye bağlı: 9. paket.
 
 ### 11. Kulüp evi masası (görsel)
@@ -827,7 +830,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   pullar Ocak 2027 ile başlar (onaylı 12 pul bir yıl ileri).
 - Kalan: **Kemal'in telefon turu** (envanterin 4. bölümü, 12 madde; deneme kodunu girmeden). Takılan değer olursa yalnız o
   değişir.
-- Ayrı iş (İllüstratör): ilk 7 kulüp etkinliğinin kart arkası (şimdilik kodla çizilen yer tutucu) ve eksik pullar.
+- Ayrı iş (İllüstratör): 3–7 ve 14–17. kulüp etkinliklerinin kart arkası (şimdilik kodla çizilen yer tutucu) ve eksik pullar.
 - Mağaza ve telefon uygulaması 1.0'dan sonra (aşağıda).
 
 ### Sonra: telefon uygulaması
