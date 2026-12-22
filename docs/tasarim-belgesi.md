@@ -24,6 +24,10 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **22 Aralık (uygulama ikonu; Kemal: "Tamam"; öneri `ajans/yeni-ikon`):** ikon artık lacivert zeminde krem maça, içinde kiremit
+  güneş, ada ve deniz çizgileri; 30 Kasım'ın yeşil çuha ikonunun yerine geçti. Oyunun içindeki ekranlar ve masa renkleri aynı
+  (çuha yeşili masa kalır).
+
 - **22 Aralık (kart arkaları; Kemal; öneri `ajans/varsayilan-arka-karari`):** varsayılan kart arkası **lacivert** (Lacivert · çizgi),
   bal sarısı arka **kalır**. İkisi de oyundaki hâli; oyunda değişen yok (7. bölüm).
 
