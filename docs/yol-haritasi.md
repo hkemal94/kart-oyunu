@@ -14,6 +14,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 - 16 Aralık 2026 (öneri, `ajans/yayin-listesi-play-hesabi`; Kemal, 15 Aralık: Cards Club DK Lite ile aynı Google Play geliştirici hesabından çıkar, app-ads.txt kems.company'den gelir): yayın listesinde hesap düzeyindeki dört madde **yapıldı** oldu: Play geliştirici hesabı, tacir beyanı, app-ads.txt, reklam ödeme profili (aynı AdMob hesabı). KKM → Oyunlar → Yayın: 1/25 → 5/25 (5 yapıldı, 9 taslak, 11 yapılmadı). Oyunda değişen yok.
 - 15 Aralık: tanıtım dokümanı için telefon ekran görüntüleri (kod değişikliği yok); `docs/ekran-goruntuleri/tanitim-2026-12-15/` (`ajans/tanitim-ekranlari-2026-12-15`).
+- 22 Aralık 2026 (öneri, `ajans/duzada-games-imzasi`; Kemal, 22 Aralık: "muhakkak olmalı"): **açılışın altında "Düzada Games"
+  imzası.** Marka kitindeki yatay logonun açık renkli hâli, küçük; "Kems Company" yazısının üstünde. Başla düğmesinin yeri
+  değişmedi. Görüntü: `docs/ekran-goruntuleri/duzada-games-imzasi-*.png`. Gerçek telefonda denenmedi.
 - 15 Aralık 2026 (öneri, `ajans/yayin-hazirligi-listesi`; KKM'nin ortak yayın listesi): `docs/cikis-hazirlik.json`'a `yayin.maddeler` geldi: 25 maddenin durumu, kanıtı ve notu (1 yapıldı, 9 taslak, 13 yapılmadı, 2 bilinmiyor). KKM → Oyunlar → Yayın bunu okur. Oyunda değişen yok.
 - 14 Aralık 2026 (öneri, `ajans/reklam-hukuki`; DK Lite #109'daki reklamlı metin, para modeli belge 5. bölüm): **gizlilik ve
   KVKK metinlerinde ödüllü reklam.** Ayarlar → Hakkında → Gizlilik politikası ve KVKK aydınlatma metni (oyunda ve herkese açık

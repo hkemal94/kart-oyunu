@@ -57,8 +57,9 @@ button:disabled { cursor: default; }
 .yelpaze .kart { margin: 0 -20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
 .oyun-adi { font-size: 34px; font-weight: 600; margin: 8px 0 0; letter-spacing: 0.02em; }
 .alt-yazi { margin: 0 0 10px; opacity: 0.75; font-size: 14px; }
-.acilis-alt { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; opacity: 0.7; }
+.acilis-alt { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; }
 .acilis-alt .sirket { font-weight: 600; letter-spacing: 0.08em; }
+.acilis-alt span { opacity: 0.7; }
 
 /* Oyun seçimi */
 .secim { height: 100%; background: var(--krem); display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 16px calc(14px + env(safe-area-inset-bottom)); overflow-y: auto; }
@@ -734,3 +735,9 @@ body, .sekme-ekrani, .ayarlar, .cerceve > .secim { touch-action: manipulation; }
 /* Kartın önü (8 Aralık 2026): Düzada özel tarzının kilitli "Yakında" yeri ve her tarza açılan dört renk anahtarı */
 .ozel-yakinda-kart { width: 46px; height: 65px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(14, 28, 79, 0.35); }
 .ozel-dort-renk { margin-top: 8px; padding: 8px 12px; border-radius: 14px; background: var(--lacivert); color: var(--krem); }
+
+/* "Düzada Games" imzası (Kemal, 22 Aralık 2026): açılışın altında, şirket adının üstünde. Logo dosyası marka kitinden, değiştirilmedi; dosyanın çevresi
+   boş olduğu için kutu yalnız görünen kısım kadardır (124 × 14), resim boşluğuyla taşar. Dokunmayı engellemez. */
+.dg-imza { position: relative; flex: none; width: 124px; height: 14px; pointer-events: none; }
+.dg-imza img { position: absolute; left: -8.75px; top: -12px; width: 140px; height: 38.5px; max-width: none; }
+.acilis-alt .dg-imza { margin-bottom: 14px; }

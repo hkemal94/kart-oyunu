@@ -1467,7 +1467,7 @@ politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği 
 Hukuki metinler taslak ("TASLAK · hukuki kontrol bekliyor"), içerik yalnız oyunun gerçekten yaptığı
 (`docs/cikis-hazirlik.json` → veriler); herkese açık hâlleri `public/gizlilik.html`, `kosullar.html`, `kvkk.html`
 (aynı yazılardan üretilir: `npm run hukuk`). Açılıştaki kulüp izi
-**cevaplandı (Kemal, 1 Aralık): konmasın**; açılışın alt satırında yalnız Kems Company ve sürüm. Derleme, dil dosyalarında
+**cevaplandı (Kemal, 1 Aralık): konmasın**; açılışın alt satırında yalnız Kems Company ve sürüm (22 Aralık 2026, Kemal: üstlerinde "Düzada Games" imzası da var). Derleme, dil dosyalarında
 `[YER TUTUCU` ya da `[PLACEHOLDER` kalırsa uyarı yazar.
 "Nasıl oynanır" (7. paket; Kems'in işi, 15 Kasım): Spider ve klasik solitaire'in standart
 kurallarının kısa özeti ve iki oyunda ortak üç madde (dokunarak taşıma, geri al ve ipucu, puan).
