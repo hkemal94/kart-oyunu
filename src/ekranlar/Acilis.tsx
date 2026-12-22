@@ -1,6 +1,7 @@
 import { m } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
+import duzadaGames from '../assets/duzada-games-yatay-ters.svg';
 
 // Açılış (belge 2): kısa; logo yok. Oyunun adı "Düzada Cards Club", altında "Solitaire · Spider"
 // (Kemal, 15 Kasım). Alt satıra kulüp izi konmaz (Kemal, 1 Aralık). Dokununca oyun seçimi.
@@ -32,6 +33,10 @@ export function Acilis({ basla }: { basla: () => void }) {
         </button>
       </div>
       <footer className="acilis-alt">
+        {/* "Düzada Games" imzası (Kemal, 22 Aralık 2026) */}
+        <div className="dg-imza">
+          <img src={duzadaGames} alt={m('acilis.duzadaGames')} draggable={false} />
+        </div>
         <span className="sirket">{m('acilis.sirket')}</span>
         <span className="surum">{m('acilis.surum')}</span>
       </footer>
