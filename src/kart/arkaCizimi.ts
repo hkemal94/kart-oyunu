@@ -31,9 +31,6 @@ function desenYolu(d: ArkaDesen): string {
       p.push(`M${s(OX + c - 90)} ${s(OY - 90 * 1.4)}L${s(OX + c + 90)} ${s(OY + 90 * 1.4)}`);
       p.push(`M${s(OX + c + 90)} ${s(OY - 90 * 1.4)}L${s(OX + c - 90)} ${s(OY + 90 * 1.4)}`);
     }
-  } else if (d === 'kafes') {
-    for (const c of adimlar(10, 80)) p.push(`M${s(OX + c)} 0V${BOY}`);
-    for (const c of adimlar(10, 80)) p.push(`M0 ${s(OY + c)}H${EN}`);
   } else if (d === 'serit') {
     for (const c of adimlar(6, 60)) p.push(`M${s(OX + c)} 0V${BOY}`);
   } else if (d === 'dalga') {
@@ -45,9 +42,6 @@ function desenYolu(d: ArkaDesen): string {
       for (let x = -4; x <= EN + 4; x += 2) noktalar.push(`${s(x)} ${s(OY + c + A * Math.sin(k * (x - OX)))}`);
       p.push(`M${noktalar.join('L')}`);
     }
-  } else if (d === 'halka') {
-    // Ortadan dışa iç içe halkalar (kart oranında elips)
-    for (let r = 7; r <= 95; r += 7) p.push(`M${s(OX - r)} ${OY}a${r} ${s(r * 1.42)} 0 1 0 ${s(2 * r)} 0a${r} ${s(r * 1.42)} 0 1 0 ${s(-2 * r)} 0`);
   }
   return p.join('');
 }

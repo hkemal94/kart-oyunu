@@ -556,7 +556,7 @@ button:disabled { cursor: default; }
 .ozel-izgara.cok { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ozel-izgara.cok .ozel-secenek { min-width: 0; padding-inline: 4px; }
 .ozel-izgara.cok .ozel-ikili { zoom: 0.82; }
-/* Kartın arkası → Deste: sekiz arka, dört sütun (8 Aralık 2026) */
+/* Kartın arkası → Deste: altı arka, dört sütun (8 ve 22 Aralık 2026) */
 .ozel-izgara.cok.desteler { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .ozel-izgara.desteler .ozel-secenek { gap: 4px; padding: 8px 3px 7px; border-radius: 12px; }
 .ozel-izgara.desteler .ozel-ikili { zoom: 0.66; }

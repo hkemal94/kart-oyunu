@@ -87,9 +87,7 @@
   "ayar.deste.gecis-cam": "Pine green · dots",
   "ayar.deste.gecis-gece": "Navy-green · waves",
   "ayar.deste.gecis-kiremit": "Terracotta · diamonds",
-  "ayar.deste.gecis-bal": "Honey · grid",
   "ayar.deste.gecis-bej": "Beige · pinstripe",
-  "ayar.deste.gecis-gri": "Grey-navy · rings",
   "ayar.deste.sade": "Plain deck",
   "masa.anaEkran": "Home",
   "sekme.ana": "Home",
@@ -373,10 +371,10 @@
   "lisans.yapimAraclari.m": "Vite: MIT licence · TypeScript: Apache 2.0",
   "lisans.kennard": "Card indices, suit symbols, classic picture cards",
   "lisans.kennard.m": "Adrian Kennard · CC0 (public domain) · me.uk/cards; colours by Kems Company",
-  "lisans.kartlar": "Flat-drawn characters, card backs, table textures, icons",
+  "lisans.kartlar": "Flat-drawn characters, gradient card backs, table textures, icons",
   "lisans.kartlar.m": "Kems Company; drawn in code",
   "lisans.ikon": "App icon",
   "lisans.ikon.m": "Kems Company · made with AI",
-  "lisans.pullar": "Stamp collection images",
+  "lisans.pullar": "Stamp collection and club event card backs",
   "lisans.pullar.m": "Kems Company · made with AI"
 }

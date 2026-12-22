@@ -2,12 +2,12 @@
 // kaldırılsın"; yerine daha sade desenli, renk geçişli arkalar). Kodla çizilir (src/kart/arkaCizimi.ts), görsel
 // dosya ve lisans yok. Her arka: iki rengin yumuşak geçişi + tek sade desen + ince iç çerçeve; yazı, harf, logo
 // yok; 180° döndürülünce aynı (kart ters dursa da aynı görünür). Renkler marka kitinden (KKM docs/02-marka-kiti.md:
-// lacivert, krem, kiremit, Derin Çam Yeşili, Şehir Grisi, Sessiz Bej) ve onlarla uyumlu tonlardan (bal sarısı kitte
-// yok; uyumlu ton, öneri). Ad yok: ekrandaki yazı yalnız betim (renk · desen), masa dokuları gibi.
+// lacivert, krem, kiremit, Derin Çam Yeşili, Sessiz Bej) ve onlarla uyumlu tonlardan. Bal sarısı · kafes ve
+// gri-lacivert · halka 22 Aralık 2026'da kalktı (Kemal tek tek eledi); seçili kaldıkları telefon varsayılana döner. Ad yok: ekrandaki yazı yalnız betim (renk · desen), masa dokuları gibi.
 // Spider'ın iki seti (4.1'deki iki set kuralı): 2. sette aynı arkanın geçişi ters döner (ortadaki renk kenara,
 // kenardaki ortaya); oyuncu set seçmez. Bu dosya hiçbir şey içe almaz (testler).
 
-export type ArkaDesen = 'cizgi' | 'nokta' | 'dalga' | 'elmas' | 'kafes' | 'serit' | 'halka';
+export type ArkaDesen = 'cizgi' | 'nokta' | 'dalga' | 'elmas' | 'serit';
 export type Gecis = 'orta' | 'capraz'; // orta: ortadan kenara; capraz: köşeden köşeye, ortada öbür renk
 
 export interface GecisArkasi {
@@ -28,12 +28,8 @@ export const GECIS_ARKALARI: GecisArkasi[] = [
   { id: 'gecis-gece', desen: 'dalga', gecis: 'capraz', renkler: ['#336659', '#0e1c4f'], cizgi: '#f3efe8', saydam: 0.24 },
   // Dinamik Kiremit ve koyusu (az kullanılır: tek arka); krem elmas kafes
   { id: 'gecis-kiremit', desen: 'elmas', gecis: 'orta', renkler: ['#f26b6f', '#b8383d'], cizgi: '#f3efe8', saydam: 0.28 },
-  // Bal sarısı (uyumlu ton); lacivert kare kafes
-  { id: 'gecis-bal', desen: 'kafes', gecis: 'orta', renkler: ['#e2b04a', '#b47b26'], cizgi: '#0e1c4f', saydam: 0.2 },
   // Krem'den Sessiz Bej'e; lacivert ince dikey şerit
   { id: 'gecis-bej', desen: 'serit', gecis: 'orta', renkler: ['#f3efe8', '#bba591'], cizgi: '#0e1c4f', saydam: 0.2 },
-  // Şehir Grisi'nden laciverte; krem halkalar
-  { id: 'gecis-gri', desen: 'halka', gecis: 'orta', renkler: ['#525252', '#0e1c4f'], cizgi: '#f3efe8', saydam: 0.22 },
 ];
 
 export type GecisId = GecisArkasi['id'];
