@@ -15,6 +15,11 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 23 Aralık 2026 (öneri, `ajans/hamle-kalmadi`; Kemal onayladı): **klasik solitaire'de "Hamle kalmadı" uyarısı, ayarlar açıkken duran süre.**
+  Deste bir tur hamlesiz dönünce ve el gerçekten kilitliyse pencere çıkar (Geri al, Yeni el, Masaya bak); kapatınca oyun sürer. İpucu artık sonsuza
+  kadar "kart çek" demez. Ayarlar, Hakkında ya da Özelleştirme açıkken süre durur. Kartın arkasında altı deste üç sütunda, boş yer yok. Uyarının
+  doğruluğu 1 ve 3 kart çekmede 5000'er elde sınandı (`testler/klondikeKilit.test.ts`): uyarı verilen hiçbir elde sonradan hamle çıkmadı. Bilgisayarda
+  telefon boyunda denendi (`docs/ekran-goruntuleri/hamle-kalmadi.jpg`); gerçek telefonda denenmedi.
 - 23 Aralık 2026 (öneri, `ajans/hata-avi-23-12`): **hata avı; dokuz hata düzeldi.** Oyun kuralı, puan ve süre sayıları aynı. (1) Spider kazanılınca
   oyun sonu kutusu görünüp kayboluyor, sonra yeniden geliyordu; artık bir kez gelir. (2) Oyun arka plandayken süre durur; önceden bir saat sonra dönen
   oyuncunun puanı en aza iniyordu. (3) Gece açık kalan oyun sabah yeni günü gösterir. (4) Tarayıcı saklamayı yasaklamışsa beyaz ekran yerine oyun açılır

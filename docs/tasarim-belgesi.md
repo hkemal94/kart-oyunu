@@ -24,6 +24,13 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **23 Aralık (klasikte "Hamle kalmadı" ve duran süre; Kemal onayladı; öneri `ajans/hamle-kalmadi`):** (1) Klasik solitaire'de deste bir tur
+  döner, arada kart oynanmaz ve el gerçekten kilitliyse küçük bir pencere çıkar: Geri al · Yeni el · Masaya bak. El bitmez, seri değişmez; pencere
+  yeni bir hamle yapılana kadar bir kez çıkar. "Kilitli": kapalı kart açtıran, desteden kart oynatan ya da temeli büyüten hiçbir yol yok (temelden
+  kart indirmek dahil hepsi denenir; arama yetmezse uyarı verilmez). İpucu kilitli elde "kart çek" yerine hamle kalmadığını söyler; yol temelden kart
+  indirmekten geçiyorsa o adımı gösterir. Spider aynı. (2) Ayarlar, Hakkında ya da Özelleştirme masanın üstünde açıkken süre durur. (3) Kartın
+  arkasında altı deste üç sütunda.
+
 - **22 Aralık (düğme yazısı; Kemal onayladı; öneri `ajans/dugme-yazisi-lacivert`):** kiremit zeminli her düğme ve etikette yazı ve simge lacivert
   (`#0E1C4F`), iki temada da. Krem yazı kiremitte zayıf okunuyordu (2,6:1; lacivert 5,5:1).
 
@@ -489,7 +496,7 @@ kalır.
   soru turu):** önce diziyi tamamlayan hamle (papazdan asa aynı takım diziyi kuran), sonra aynı
   takıma konan, sonra kapalı kartı açan, sonra öbürleri. Bu sıra Spider içindir. **Klasik
   solitaire'de (öneri; Kemal'in onayı yok):** önce temele giden, sonra kapalı kartı açan, sonra
-  öbürleri; hamle yoksa desteden çekmeyi gösterir.
+  öbürleri; hamle yoksa desteden çekmeyi gösterir; el kilitliyse hamle kalmadığını söyler (Kemal, 23 Aralık).
 - **Kendiliğinden bitirme:** bütün kartlar açılınca oyun kalanları kendisi yerleştirir.
   **Yapılan (4. paket, `ajans/kendiliginden-bitirme`; Kemal, 15 Kasım):** klasik solitaire'de
   bütün kartlar açık, deste ve açılan kartlar boşken (el bu durumda her zaman biter) masanın
@@ -536,7 +543,7 @@ kalır.
   (öneri, standart çözüm: uzun Spider elinde geçmiş tarayıcının saklama yerini doldurabilir); el
   açılınca "Geri al" ilk yeni hamleye kadar soluk durur. Kazanınca ya da bırakınca silinir.
 - **Süre ve hamle sayacı:** masanın üst satırında; ayarlardan kapatılabilir. Oyun arka plandayken (başka uygulama,
-  kilitli ekran) süre durur; oyun kapanıp açılınca zaten sayılmıyordu (23 Aralık, hata düzeltmesi).
+  kilitli ekran) ya da masanın üstünde Ayarlar / Özelleştirme açıkken (Kemal, 23 Aralık) süre durur; oyun kapanıp açılınca zaten sayılmıyordu (23 Aralık, hata düzeltmesi).
 - **Basit istatistik:** oynanan, kazanılan, en iyi süre; oyun sonu ekranında ve menüde.
   **Yapılan (7. paket):** Ben sekmesinde "İstatistik": oyun ve zorluk başına (Spider 1, 2, 4 renk;
   klasik 1, 3 kart) oynanan, kazanılan, en iyi süre. Bir el ilk hamlede oynanan sayılır (öneri);

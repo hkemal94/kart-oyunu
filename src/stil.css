@@ -559,9 +559,9 @@ button:disabled { cursor: default; }
 .ozel-izgara.cok .ozel-secenek { min-width: 0; padding-inline: 4px; }
 .ozel-izgara.cok .ozel-ikili { zoom: 0.82; }
 /* Kartın arkası → Deste: altı arka, dört sütun (8 ve 22 Aralık 2026) */
-.ozel-izgara.cok.desteler { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ozel-izgara.cok.desteler { gap: 6px; } /* altı deste, üç sütunda iki tam sıra (Kemal, 23 Aralık 2026) */
 .ozel-izgara.desteler .ozel-secenek { gap: 4px; padding: 8px 3px 7px; border-radius: 12px; }
-.ozel-izgara.desteler .ozel-ikili { zoom: 0.66; }
+.ozel-izgara.desteler .ozel-ikili { zoom: 0.82; }
 .ozel-izgara.desteler .ozel-ad { font-size: 10px; line-height: 1.25; text-align: center; }
 .ozel-izgara.desteler .ozel-isaret { right: 3px; top: 3px; width: 15px; height: 15px; }
 .mucadeleler .etkinlik-kart .etkinlik-kart-bilgi span { white-space: nowrap; }

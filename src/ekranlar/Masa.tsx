@@ -127,6 +127,7 @@ interface Ozellik {
   oyunSecimi: () => void; // oyun sonundan
   ayarlar: OyuncuAyarlari;
   ayarAc: () => void;
+  ustAcik: boolean; // Ayarlar ya da Özelleştirme masanın üstünde açık: süre durur
   ozelAc: () => void; // Özelleştirme (masa, kartın önü, kartın arkası; 1 Aralık 2026)
   devam?: YarimEl; // kaldığı yerden açılan el (7. paket)
   baslangic?: SpiderMasasi; // yalnız geliştirmedeki deneme eli için
@@ -135,7 +136,7 @@ interface Ozellik {
   arkaKullan?: (no: number) => void; // ızgara bitince oyun sonundaki "Şimdi kullan"
 }
 
-export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
+export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, ozelAc, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
   // Günlük elde "Yeni el" aynı günün elini baştan dağıtır (8. paket)
   const dagitim = () => spiderDagit(renk, gunluk ? gunlukRastgele(gunluk) : undefined);
   const [masa, setMasa] = useState<SpiderMasasi>(() => (devam?.masa as SpiderMasasi | undefined) ?? baslangic ?? dagitim());
@@ -169,7 +170,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
   // Ses ve titreşim (src/ses/ses.ts): hamle, eşleşme ve kazanma; ses dosyası yokken sessiz
   useSesOlaylari(masa.hamle, masa.tamamlanan.length, kazandi);
   // Süre: el başında başlar, kazanınca durur
-  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye);
+  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('spider', renk, spiderOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)
