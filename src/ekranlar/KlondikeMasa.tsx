@@ -22,7 +22,6 @@ import {
   cekmeDurumu,
   ciftDokunusHedefi,
   geriAl,
-  ipuclari,
   kazandiMi,
   klondikeDagit,
   KLONDIKE_SUTUN_SAYISI,
@@ -37,9 +36,11 @@ import {
   type KlondikeMasasi,
   type Yer,
 } from '../kart/klondike';
+import { hamleKalmadiMi, klondikeIpucu, turUzunlugu, type Yol } from '../kart/klondikeKilit';
 import {
   BilgiSatiri,
   ElBirakmaSorusu,
+  HamleKalmadi,
   HareketKalkani,
   hareketAzMi,
   konumYazisi,
@@ -140,6 +141,7 @@ interface Ozellik {
   oyunSecimi: () => void; // oyun sonundan
   ayarlar: OyuncuAyarlari;
   ayarAc: () => void;
+  ustAcik: boolean; // Ayarlar ya da Özelleştirme masanın üstünde açık: süre durur
   ozelAc: () => void; // Özelleştirme (masa, kartın önü, kartın arkası; 1 Aralık 2026)
   devam?: YarimEl; // kaldığı yerden açılan el (7. paket)
   baslangic?: KlondikeMasasi; // yalnız geliştirmedeki deneme eli için
@@ -148,7 +150,7 @@ interface Ozellik {
   arkaKullan?: (no: number) => void; // ızgara bitince oyun sonundaki "Şimdi kullan"
 }
 
-export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
+export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, ozelAc, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
   // Günlük elde "Yeni el" aynı günün elini baştan dağıtır (8. paket)
   const dagitim = () => klondikeDagit(cekme, gunluk ? gunlukRastgele(gunluk) : undefined);
   const [masa, setMasa] = useState<KlondikeMasasi>(() => (devam?.masa as KlondikeMasasi | undefined) ?? baslangic ?? dagitim());
@@ -161,6 +163,10 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   const geriAlHak = useGeriAlHakki(devam?.hak);
   const [ipucu, setIpucu] = useState<{ ipucu: KlondikeIpucu; sayi: number } | null>(null);
   const ipucuSirasi = useRef(0); // arka arkaya basınca sıradaki ipucu
+  const ipucuYolu = useRef<Yol | null>(null); // ara adımlı ipucunun kalan adımları
+  // Hamle kalmadı uyarısı: son taşımadan beri art arda kaç kez desteye dokunuldu, bu turda bakıldı mı
+  const tur = useRef({ cekis: 0, bakildi: false });
+  const [kalmadi, setKalmadi] = useState(false);
   const sonDokunus = useRef<{ id: string; zaman: number } | null>(null);
   // Masa ekranı doldurur; kart alanı bilgi satırı ile alt şerit arasındaki yükseklik (masaOrtak.tsx)
   const { masaRef, blokRef, alanRef, alan } = useMasaBlogu();
@@ -179,7 +185,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   useGeriTusuEtkisiz(kazandi);
   // Ses ve titreşim (src/ses/ses.ts): hamle, eşleşme ve kazanma; ses dosyası yokken sessiz
   useSesOlaylari(masa.hamle, masa.temeller.reduce((t, y) => t + y.length, 0), kazandi);
-  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye);
+  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('klasik', masa.cekme, klondikeOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)
@@ -271,7 +277,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
     yer.tur === 'sutun' ? { tur: 'sutun', no: yer.no } : yer.tur === 'temel' ? { tur: 'temel' } : null;
 
   // Her hamlede önceki masa geçmişe girer
-  const hamleYap = (yeni: KlondikeMasasi) => {
+  const hamleYap = (yeni: KlondikeMasasi, cekis = false) => {
+    tur.current = cekis ? { ...tur.current, cekis: tur.current.cekis + 1 } : { cekis: 0, bakildi: false };
     setGecmis((g) => [...g, masa]);
     kayan.isaretle(yerler(masa), yerler(yeni));
     setMasa(yeni);
@@ -294,10 +301,22 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
     hareket.baslat(sira.map((id, j) => ({ id, kimden, gecikme: j * DAGITIM_ADIMI, sure: HAREKET.ucus })));
   }, [el, alan.olculdu]);
 
+  // Deste bir tur döndü, arada kart oynanmadı: el gerçekten kilitliyse uyarı çıkar, o turda bir kez (Kemal, 23 Aralık 2026)
+  useEffect(() => {
+    const t = tur.current;
+    if (t.bakildi || t.cekis === 0 || t.cekis < turUzunlugu(masa)) return;
+    const z = setTimeout(() => {
+      tur.current = { ...tur.current, bakildi: true };
+      if (hamleKalmadiMi(masa)) setKalmadi(true);
+    }, HAREKET.kayma);
+    return () => clearTimeout(z);
+  }, [masa]);
+
   const geriAlBas = () => {
     setSecim(null);
     const sonuc = geriAl(masa, gecmis);
     if (!sonuc || !geriAlHak.kullan()) return;
+    tur.current = { cekis: 0, bakildi: false };
     setMasa(sonuc.masa);
     setGecmis(sonuc.gecmis);
   };
@@ -306,9 +325,10 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
     setSecim(null);
     // Telefon uygulamasında burada reklam izlenir; web'de hep serbest (src/reklam/ipucuHakki.ts)
     if (!(await ipucuHakkiAl())) return;
-    const liste = ipuclari(masa);
+    const { liste, yol, bilinmiyor } = klondikeIpucu(masa, ipucuYolu.current, tur.current.cekis >= turUzunlugu(masa));
+    ipucuYolu.current = yol;
     if (liste.length === 0) {
-      setUyari('masa.uyari.hamleYok');
+      setUyari(bilinmiyor ? 'masa.uyari.ipucuYok' : 'masa.uyari.hamleYok');
       return;
     }
     const sira = ipucuSirasi.current % liste.length;
@@ -348,6 +368,9 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   const yeniEl = () => {
     setBitirme([]);
     hareket.bitir();
+    tur.current = { cekis: 0, bakildi: false };
+    ipucuYolu.current = null;
+    setKalmadi(false);
     setMasa(dagitim());
     setEl((e) => e + 1);
     setGecmis([]);
@@ -373,7 +396,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   const desteyeBas = () => {
     setSecim(null);
     const sonuc = cek(masa);
-    if (sonuc) hamleYap(sonuc);
+    if (sonuc) hamleYap(sonuc, true);
   };
 
   const kartBas = (e: TepkiOlayi<HTMLDivElement>, yer: Yer | null) => {
@@ -610,6 +633,21 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
       {bitirme.length > 0 && <HareketKalkani bitir={bitirmeyiBitir} />}
 
       {birakma.soruAcik && <ElBirakmaSorusu evet={birakma.evet} hayir={birakma.hayir} />}
+
+      {kalmadi && (
+        <HamleKalmadi
+          geriAl={() => {
+            setKalmadi(false);
+            geriAlBas();
+          }}
+          geriAlKapali={gecmis.length === 0}
+          yeniEl={() => {
+            setKalmadi(false);
+            birakma.sor(yeniEl);
+          }}
+          kapat={() => setKalmadi(false)}
+        />
+      )}
 
       {geriAlHak.kutu && <ReklamKutusu kapat={geriAlHak.kutuyuKapat} hakAl={geriAlHak.reklamlaAl} />}
 

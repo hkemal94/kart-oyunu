@@ -195,24 +195,27 @@ export function masaPayi(kartBoy: number) {
 // Süre: el başında başlar, el bitince durur; yeni elde sıfırlanır. Kaldığı yerden açılan elde
 // saklanan süreden sürer (7. paket).
 // Oyun arka plandayken süre durur (23 Aralık 2026; src/oyun/sure.ts).
-export function useSure(bitti: boolean, baslangicSaniye = 0) {
+// durdu: masanın üstünde Ayarlar, Hakkında ya da Özelleştirme açıkken de süre durur (Kemal, 23 Aralık 2026).
+export function useSure(bitti: boolean, baslangicSaniye = 0, durdu = false) {
   const [sure, setSure] = useState(() => sureBaslat(Date.now(), baslangicSaniye));
   const [simdi, setSimdi] = useState(() => Date.now());
   const [bitis, setBitis] = useState<number | null>(null);
   useEffect(() => {
     if (bitis !== null) return;
     const z = setInterval(() => setSimdi(Date.now()), 1000);
+    // İki durdurma nedeni birlikte çalışır: ikisi de bitince süre sürer
     const gorunum = () => {
       const an = Date.now();
-      setSure((s) => (document.visibilityState === 'hidden' ? sureDurdur(s, an) : sureSurdur(s, an)));
+      setSure((s) => (durdu || document.visibilityState === 'hidden' ? sureDurdur(s, an) : sureSurdur(s, an)));
       setSimdi(an);
     };
+    gorunum();
     document.addEventListener('visibilitychange', gorunum);
     return () => {
       clearInterval(z);
       document.removeEventListener('visibilitychange', gorunum);
     };
-  }, [bitis]);
+  }, [bitis, durdu]);
   useEffect(() => {
     if (bitti && bitis === null) setBitis(Date.now());
   }, [bitti, bitis]);
@@ -543,6 +546,30 @@ export function MasaDugmeleri(o: {
         {m('masa.anaEkran')}
       </button>
     </nav>
+  );
+}
+
+// Klasik solitaire'de deste bir tur hamlesiz dönüp el kilitlenince (Kemal, 23 Aralık 2026). Oyunu bitirmez.
+export function HamleKalmadi(o: { geriAl: () => void; geriAlKapali: boolean; yeniEl: () => void; kapat: () => void }) {
+  useGeriTusu(o.kapat);
+  return (
+    <div className="oyun-sonu hizli" onClick={o.kapat}>
+      <section className="oyun-sonu-kutu" role="alertdialog" aria-label={m('masa.kalmadi.baslik')} onClick={(e) => e.stopPropagation()}>
+        <h2 className="kucuk">{m('masa.kalmadi.baslik')}</h2>
+        <p className="reklam-yeri">{m('masa.kalmadi.metin')}</p>
+        <div className="birak-dugmeler">
+          <button className="dugme ikincil" onClick={o.geriAl} disabled={o.geriAlKapali}>
+            {m('masa.geriAl')}
+          </button>
+          <button className="dugme ana" onClick={o.yeniEl}>
+            {m('masa.yeniEl')}
+          </button>
+        </div>
+        <button className="dugme ikincil genis" onClick={o.kapat}>
+          {m('masa.kalmadi.kapat')}
+        </button>
+      </section>
+    </div>
   );
 }
 

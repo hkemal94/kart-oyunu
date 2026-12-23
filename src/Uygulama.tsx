@@ -450,6 +450,7 @@ export function Uygulama() {
           }}
           ayarlar={ayarlar}
           ayarAc={ayarAc}
+          ustAcik={ayarAcik || ozelAcik}
           ozelAc={ozelAc}
           devam={devam?.oyun === 'spider' ? devam : undefined}
           baslangic={deneme?.oyun === 'spider' && elNo === 0 ? deneme.masa : undefined}
@@ -469,6 +470,7 @@ export function Uygulama() {
           }}
           ayarlar={ayarlar}
           ayarAc={ayarAc}
+          ustAcik={ayarAcik || ozelAcik}
           ozelAc={ozelAc}
           devam={devam?.oyun === 'klasik' ? devam : undefined}
           baslangic={deneme?.oyun === 'klasik' && elNo === 0 ? deneme.masa : undefined}

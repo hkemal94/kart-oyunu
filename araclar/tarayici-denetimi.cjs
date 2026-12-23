@@ -2,6 +2,7 @@
 // Gerçek telefonun yerine geçmez. Bakılanlar: oyun sonu kutusu bir kez gelir; arka planda süre durur; gece açık kalan oyun
 // sabah yeni günü gösterir; saklama yasakken oyun açılır; bozuk puan kaydı ekrana çıkmaz; dağıtım geçilince titreşim biter;
 // Hakkında baştan açılır; Mücadeleler'de kart taşmaz; günlük el sayfa yenilenince kaldığı yerden sürer ve yıldız gelir.
+// Ayrıca klasikte "hamle kalmadı" uyarısı ve ayarlar açıkken duran süre.
 // Çalıştırma: npm run build, npx vite preview --port 4173, node araclar/tarayici-denetimi.cjs   (ADRES=… başka adres)
 // Playwright bu depoda kurulu değildir; bilgisayarda kurulu olanı kullanır (gerekirse NODE_PATH=$(npm root -g)).
 const { chromium } = require('playwright');
@@ -43,7 +44,7 @@ const SPIDER_SONU = {
   const basla = (p) => p.locator('.acilis .dugme.ana').click({ timeout: 3000 });
   const sekme = (p, i) => p.locator('.sekme-cubugu button').nth(i).click();
   const devamEt = (p) => p.locator('.ana-dugmeler .dugme').first().click();
-  const cek = (p, ad) => (CIKTI ? p.screenshot({ path: `${CIKTI}/${ad}.png` }) : null);
+  const cek = async (p, ad) => { if (CIKTI) { await p.waitForTimeout(600); await p.screenshot({ path: `${CIKTI}/${ad}.png` }); } }; // önce belirme biter
   const bitir = async (p) => { await p.locator('[data-kart="7-maca-1"]').click(); await p.locator('[data-kart="7-maca-2"]').click(); };
 
   // 1. Oyun sonu kutusu bir kez gelir (son sıra akarken görünüp kaybolmaz)
@@ -156,6 +157,61 @@ const SPIDER_SONU = {
     for (let i = 0; i < 10; i++) await p.clock.runFor(500);
     await p.locator('.oyun-sonu-kutu .dugme').click();
     bekle((await p.locator('.takvim-gun.bugun.yildizli').count()) === 1, 'günün yıldızı gelmedi');
+    await p.context().close();
+  }
+  // 9. Klasik: deste bir tur hamlesiz dönünce uyarı bir kez çıkar; kapatınca oyun sürer; ipucu "kart çek" demez
+  {
+    const k = (takim, deger, acik) => ({ id: `${takim}-${deger}`, takim, deger, acik });
+    const kapali = [k('maca', 1, false), k('kupa', 1, false), k('karo', 1, false), k('sinek', 1, false)];
+    const ust = [k('maca', 13, true), k('kupa', 13, true), k('karo', 13, true), k('sinek', 13, true), k('maca', 11, true), k('sinek', 11, true), k('maca', 9, true)];
+    const kullanilan = new Set([...kapali, ...ust].map((x) => x.id));
+    const kalan = ['maca', 'kupa', 'karo', 'sinek'].flatMap((t) => Array.from({ length: 13 }, (_, i) => k(t, i + 1, false))).filter((x) => !kullanilan.has(x.id));
+    // Papazların üstüne gidecek kızlar, on ve sekizler asların yanında kapalı kalır; destede yalnız oynanamayan kartlar
+    const gider = kalan.filter((x) => x.deger === 12 || x.deger === 10 || x.deger === 8);
+    const deste = kalan.filter((x) => !gider.includes(x));
+    const sutunlar = ust.map((u) => [u]);
+    [...kapali, ...gider].forEach((x, i) => sutunlar[i % 7].unshift(x));
+    for (const cekme of [1, 3]) {
+      const p = await ac({ boy: [360, 640], kayit: { yarimEl: { surum: 1, oyun: 'klasik', zorluk: cekme, saniye: 65, hak: { elBasi: 3, kalan: 3 }, masa: { sutunlar, temeller: [[], [], [], []], deste, acilan: [], cekme, hamle: 9 } } } });
+      await basla(p); await devamEt(p); await p.clock.runFor(500);
+      const tur = Math.ceil(deste.length / cekme) + 1;
+      const kutu = p.locator('.oyun-sonu [role], .oyun-sonu-kutu');
+      for (let i = 1; i <= tur; i++) {
+        bekle((await kutu.count()) === 0, `${cekme} kart: uyarı erken çıktı (${i})`);
+        await p.locator('.deste.klasik').click(); await p.clock.runFor(400);
+      }
+      bekle((await kutu.count()) === 1, `${cekme} kart: bir tur sonunda uyarı çıkmadı`);
+      await p.clock.runFor(400);
+      await cek(p, `hamle-kalmadi-${cekme}`);
+      await p.goBack(); await p.clock.runFor(300);
+      bekle((await kutu.count()) === 0, 'geri tuşu uyarıyı kapatmadı');
+      for (let i = 0; i < tur; i++) { await p.locator('.deste.klasik').click(); await p.clock.runFor(400); }
+      bekle((await kutu.count()) === 0, `${cekme} kart: kapatılan uyarı yeniden çıktı`);
+      await p.locator('.masa-dugmeler .dugme').nth(1).click(); await p.clock.runFor(200);
+      bekle((await p.locator('.uyari').count()) === 1, 'ipucu hâlâ "kart çek" diyor');
+      await cek(p, `hamle-kalmadi-ipucu-${cekme}`);
+      await p.context().close();
+    }
+  }
+  // 10. Ayarlar ve Özelleştirme masanın üstündeyken süre durur; arka planla birlikte de
+  for (const no of [0, 1]) {
+    const p = await ac({ kayit: { yarimEl: SPIDER_SONU } });
+    await basla(p); await devamEt(p); await p.clock.runFor(1000);
+    const sure = async () => { const [, dk, s] = (await p.locator('.masa-sayaclar').innerText()).match(/(\d+):(\d+)/); return dk * 60 + +s; };
+    await p.locator('.ayar-dugmesi').nth(no).click(); await p.clock.runFor(100);
+    const once = await sure();
+    await p.clock.runFor(30e3);
+    await p.evaluate(() => window.arkaPlan(true)); await p.clock.fastForward(60e3); await p.evaluate(() => window.arkaPlan(false));
+    await p.clock.runFor(30e3);
+    bekle((await sure()) === once, `üstte ekran açıkken süre işledi (${once} → ${await sure()})`);
+    if (no === 0) {
+      await p.locator('.ozel-sekmeler button').nth(2).click(); await p.clock.runFor(300);
+      const satir = await p.evaluate(() => [...document.querySelectorAll('.desteler .ozel-secenek')].map((e) => Math.round(e.getBoundingClientRect().top)));
+      bekle(satir.length % satir.filter((t) => t === satir[0]).length === 0, `destelerde boş yer var: ${satir}`);
+      await cek(p, 'kart-arkasi');
+    }
+    await p.locator('.ayarlar-ust .dugme.ana').click(); await p.clock.runFor(5000);
+    bekle(Math.abs((await sure()) - once - 5) <= 1, `kapanınca süre kaldığı yerden sürmedi (${once} → ${await sure()})`);
     await p.context().close();
   }
   await b.close();

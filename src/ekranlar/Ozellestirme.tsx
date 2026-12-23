@@ -176,7 +176,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
         {sekme === 'arka' ? (
           <>
             <h2 className="ozel-bolum">{m('ozel.arka.deste')}</h2>
-            {/* Sekiz arka dört sütunda iki tam sıra (boş hücre kalmaz); hangileri görünür, kozmetik kataloğunda */}
+            {/* Altı deste üç sütunda iki tam sıra (boş hücre kalmaz); hangileri görünür, kozmetik kataloğunda */}
             {izgara('arka', arkalar.filter((s) => etkinlikNo(s.id) === null), 'desteler')}
             <h2 className="ozel-bolum">{m('ozel.arka.etkinlikler')}</h2>
             {izgara('arka', arkalar.filter((s) => etkinlikNo(s.id) !== null))}

@@ -1413,6 +1413,12 @@
       "baslik": "Hata avı: gece açık kalan takvim, dar ekranda etkinlik kartı ve Hakkında, önce ve sonra (öneri dalı ajans/hata-avi-23-12)",
       "tarih": "2026-12-23",
       "cihaz": "telefon (dikey, 390x844 ve 360x640)"
+    },
+    {
+      "dosya": "hamle-kalmadi.jpg",
+      "baslik": "Klasik solitaire'de Hamle kalmadı uyarısı, kilitli elde ipucu, Kartın arkası üç sütun (öneri dalı ajans/hamle-kalmadi)",
+      "tarih": "2026-12-23",
+      "cihaz": "telefon (dikey, 360x640 ve 390x844)"
     }
   ]
 }
