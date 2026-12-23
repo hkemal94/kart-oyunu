@@ -15,6 +15,14 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 23 Aralık 2026 (öneri, `ajans/hata-avi-23-12`): **hata avı; dokuz hata düzeldi.** Oyun kuralı, puan ve süre sayıları aynı. (1) Spider kazanılınca
+  oyun sonu kutusu görünüp kayboluyor, sonra yeniden geliyordu; artık bir kez gelir. (2) Oyun arka plandayken süre durur; önceden bir saat sonra dönen
+  oyuncunun puanı en aza iniyordu. (3) Gece açık kalan oyun sabah yeni günü gösterir. (4) Tarayıcı saklamayı yasaklamışsa beyaz ekran yerine oyun açılır
+  (kayıt kalmaz). (5) Bozuk puan kaydı masada "NaN" göstermez. (6) Dağıtıma dokunup geçince titreşim de biter. (7) 360 genişlikte Mücadeleler'deki
+  etkinlik kartında "Oyna" taşmaz. (8) Büyük yazıda Hakkında baştan açılır, e-posta adresi ortasından bölünmez. (9) "Nasıl oynanır"daki eski dağıtma
+  kuralı 13 Aralık kararına uydu (boş sütuna da kart gelir). Hepsi önce eski sürümde tekrarlandı: `araclar/tarayici-denetimi.cjs`, `testler/sure.test.ts`,
+  `depo.test.ts`, `puan.test.ts`. Kural botu 4200 el oynadı, kural hatası çıkmadı. Bilgisayarda telefon boyunda denendi
+  (`docs/ekran-goruntuleri/hata-avi-once-sonra.jpg`); gerçek telefonda denenmedi.
 - 22 Aralık 2026 (öneri, `ajans/dugme-yazisi-lacivert`; Kemal onayladı): **kiremit düğme ve etiketlerde yazı lacivert.** Başla, Yeni oyun, Oyna, Tamam,
   takvimde bugün, etkinliğin zor kareleri, Yakında ve TASLAK etiketleri, kiremit üstündeki simgeler; iki temada da (karşıtlık 2,6'dan 5,5'e).
   Basılamayan soluk düğme aynı. `testler/karsitlik.test.ts` denetler. Bilgisayarda 390 × 844'te denendi

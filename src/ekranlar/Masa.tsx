@@ -490,7 +490,9 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
   const destedenKalan = masa.deste.length / SPIDER_SUTUN_SAYISI;
 
   // Kazanma hareketi (5 Aralık): el kazanılınca, öbür hareketler bitince; sonra oyun sonu kutusu
-  const kutlama = useKazanmaHareketi(kazandi && !hareket.kilitli && kuyruk.length === 0);
+  // Oyun sonu kutusu da aynı ana kadar bekler: son sıra akarken görünüp kaybolmasın (23 Aralık 2026)
+  const elBitti = kazandi && !hareket.kilitli && kuyruk.length === 0;
+  const kutlama = useKazanmaHareketi(elBitti);
 
   return (
     <main className="masa" ref={masaRef}>
@@ -664,7 +666,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ozelAc, deva
       {geriAlHak.kutu && <ReklamKutusu kapat={geriAlHak.kutuyuKapat} hakAl={geriAlHak.reklamlaAl} />}
 
       {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
-      {kazandi && !kutlama.goster && (
+      {elBitti && !kutlama.goster && (
         <OyunSonu altBaslik={m('masa.baslik', renk)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
       )}
     </main>

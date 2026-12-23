@@ -4,6 +4,8 @@ import { HAREKET } from '../kart/hareket';
 import { m, sayi } from '../metinler';
 import { geriAlHakkiAl } from '../reklam/geriAlHakki';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { sureBaslat, sureDurdur, sureSaniye, sureSurdur } from '../oyun/sure';
+import { dagitmaTitresiminiDurdur } from '../ses/ses';
 import { yarimElSil, yarimElYaz, yarimMi, type YarimEl } from '../oyun/yarimEl';
 import { GUNLUK_YARIM_ANAHTARI } from '../oyun/gunluk';
 import { EtkinlikSimgesi } from './etkinlikSimgesi';
@@ -159,6 +161,7 @@ export function HareketKalkani({ bitir }: { bitir: () => void }) {
       onPointerDown={(e) => {
         e.preventDefault();
         e.stopPropagation();
+        dagitmaTitresiminiDurdur(); // kartlar yerine oturunca dağıtma tıkları da biter (23 Aralık 2026)
         bitir();
       }}
     />
@@ -191,24 +194,34 @@ export function masaPayi(kartBoy: number) {
 
 // Süre: el başında başlar, el bitince durur; yeni elde sıfırlanır. Kaldığı yerden açılan elde
 // saklanan süreden sürer (7. paket).
+// Oyun arka plandayken süre durur (23 Aralık 2026; src/oyun/sure.ts).
 export function useSure(bitti: boolean, baslangicSaniye = 0) {
-  const [basladi, setBasladi] = useState(() => Date.now() - baslangicSaniye * 1000);
+  const [sure, setSure] = useState(() => sureBaslat(Date.now(), baslangicSaniye));
   const [simdi, setSimdi] = useState(() => Date.now());
   const [bitis, setBitis] = useState<number | null>(null);
   useEffect(() => {
     if (bitis !== null) return;
     const z = setInterval(() => setSimdi(Date.now()), 1000);
-    return () => clearInterval(z);
+    const gorunum = () => {
+      const an = Date.now();
+      setSure((s) => (document.visibilityState === 'hidden' ? sureDurdur(s, an) : sureSurdur(s, an)));
+      setSimdi(an);
+    };
+    document.addEventListener('visibilitychange', gorunum);
+    return () => {
+      clearInterval(z);
+      document.removeEventListener('visibilitychange', gorunum);
+    };
   }, [bitis]);
   useEffect(() => {
     if (bitti && bitis === null) setBitis(Date.now());
   }, [bitti, bitis]);
   const sifirla = () => {
     setBitis(null);
-    setBasladi(Date.now());
+    setSure(sureBaslat(Date.now()));
     setSimdi(Date.now());
   };
-  return { saniye: Math.max(0, Math.floor(((bitis ?? simdi) - basladi) / 1000)), sifirla };
+  return { saniye: sureSaniye(sure, bitis ?? simdi), sifirla };
 }
 
 // Geri al hakkı (Kemal, 15 Kasım soru turu): her elde sınırlı hak; bitince "reklam yerine" kutusu

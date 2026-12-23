@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Acilis } from './ekranlar/Acilis';
 import { OyunSecimi } from './ekranlar/OyunSecimi';
 import { Masa } from './ekranlar/Masa';
@@ -226,6 +226,24 @@ export function Uygulama() {
     return { yil, ay };
   };
   const [gorulenAy, setGorulenAy] = useState(() => ayi(tarihtenBugun()));
+  // Oyuna geri dönülünce ekran yenilenir (23 Aralık 2026): gece açık kalan oyun sabah hâlâ dünü "bugün" gösteriyor,
+  // yeni gün takvimde kilitli duruyordu. Takvimde dünün "bugün"ü seçiliyse yeni güne geçilir.
+  const [, yenile] = useState(0);
+  const sonBugun = useRef(tarihtenBugun());
+  useEffect(() => {
+    const donuldu = () => {
+      if (document.visibilityState === 'hidden') return;
+      const dun = sonBugun.current;
+      const bugun = tarihtenBugun();
+      sonBugun.current = bugun;
+      yenile((n) => n + 1); // etkinliğin kalan süresi de
+      if (bugun === dun) return;
+      setSeciliGun((g) => (g === takvimGunu(dun) ? takvimGunu(bugun) : g));
+      setGorulenAy((a) => (a.yil === ayi(dun).yil && a.ay === ayi(dun).ay ? ayi(bugun) : a));
+    };
+    document.addEventListener('visibilitychange', donuldu);
+    return () => document.removeEventListener('visibilitychange', donuldu);
+  }, []);
   // Başka bir günlük yarım el varken yeni günlük el: önce eli bırakma sorusu (bekleyen el burada)
   const [gunlukBirak, setGunlukBirak] = useState<GunlukEl | null>(null);
 

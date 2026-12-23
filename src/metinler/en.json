@@ -120,7 +120,7 @@
   "nasil.spider.baslik": "Spider",
   "nasil.spider.1": "Two decks, ten columns. Only the top card of each column is face up; the rest of the cards are in the stock.",
   "nasil.spider.2": "A card goes on a card one rank higher, any suit. A run moved together must be in sequence and of one suit.",
-  "nasil.spider.3": "Any card or run can go into an empty column. Tap the stock to deal one card to each column; no column may be empty.",
+  "nasil.spider.3": "Any card or run can go into an empty column. Tap the stock to deal one card to each column, empty ones too.",
   "nasil.spider.4": "A full run from king to ace in one suit leaves the table. Clear eight runs to win.",
   "nasil.spider.5": "Difficulty: 1 suit (spades only), 2 suits (spades and hearts), 4 suits (all suits).",
   "nasil.klasik.baslik": "Classic solitaire",

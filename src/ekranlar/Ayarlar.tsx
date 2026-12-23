@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { ANIMASYONLAR, DILLER, MASA_RENKLERI, TEMALAR, YAZI_BOYLARI, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import { OZEL_SECENEKLER } from '../oyun/ozellestirme';
@@ -30,6 +30,11 @@ const Ok = ({ geri }: { geri?: boolean }) => (
 export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
   const [sayfa, setSayfa] = useState<'ayarlar' | 'hakkinda'>('ayarlar');
   const hakkindaAcik = sayfa === 'hakkinda';
+  // Sayfa değişince baştan görünür; yoksa Hakkında kaydırılmış açılıyor, "Geri" ve "Tamam" üstte kalıyordu (23 Aralık 2026)
+  const kutu = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (kutu.current) kutu.current.scrollTop = 0;
+  }, [sayfa]);
   // Telefonun geri tuşu önce Hakkında'dan Ayarlar'a döner
   useGeriTusu(() => setSayfa('ayarlar'), hakkindaAcik);
 
@@ -77,7 +82,7 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
 
   return (
     <div className="ayarlar-katman" onClick={kapat}>
-      <main className="ayarlar" role="dialog" aria-label={m(hakkindaAcik ? 'ayar.hakkinda' : 'ayar.baslik')} onClick={(e) => e.stopPropagation()}>
+      <main className="ayarlar" ref={kutu} role="dialog" aria-label={m(hakkindaAcik ? 'ayar.hakkinda' : 'ayar.baslik')} onClick={(e) => e.stopPropagation()}>
         <header className="ayarlar-ust">
           {hakkindaAcik ? (
             <button className="geri-dugmesi" onClick={() => setSayfa('ayarlar')}>
