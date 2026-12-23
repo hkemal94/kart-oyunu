@@ -120,3 +120,14 @@ test('deneme günlerinden kalan a kaydı korunur; b ve c kayıtları yok sayıl�
   assert.equal(enIyiOku(kayitOku(depo), anahtar), 1150);
   assert.ok(bellek.get('kartOyunu.puan.b')?.includes('99999'));
 });
+
+test('bozuk puan satırı atlanır, sağlam olan kalır (yoksa ekranda "NaN" çıkar)', () => {
+  const oku = (v: unknown) => kayitOku({ getItem: () => JSON.stringify(v), setItem: () => {} });
+  const k = oku({
+    seriler: { 'spider-1': {}, 'spider-2': null, 'klasik-1': { puan: '9', asama: 2 }, 'klasik-3': { puan: 500, asama: 2 } },
+    enIyi: { 'spider-1': 'x', 'spider-2': null, 'klasik-3': 900 },
+  });
+  assert.deepEqual(k, { seriler: { 'klasik-3': { puan: 500, asama: 2 } }, enIyi: { 'klasik-3': 900 } });
+  assert.deepEqual(oku(null), bosKayit());
+  assert.deepEqual(oku([]), bosKayit());
+});

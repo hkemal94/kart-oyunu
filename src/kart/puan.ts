@@ -132,7 +132,11 @@ export function kayitOku(depo: Depo): PuanKaydi {
     const ham = depo.getItem(DEPO_ANAHTARI);
     if (!ham) return bosKayit();
     const v = JSON.parse(ham) as Partial<PuanKaydi>;
-    return { seriler: v.seriler ?? {}, enIyi: v.enIyi ?? {} };
+    // Bozuk satır atlanır: yoksa masada ve ana ekranda "NaN" görünür, yeni puanlar da ona eklenirdi (23 Aralık 2026)
+    const puanMi = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+    const seriler = Object.entries(v.seriler ?? {}).filter(([, s]) => puanMi(s?.puan) && Number.isInteger(s.asama) && s.asama >= 1);
+    const enIyi = Object.entries(v.enIyi ?? {}).filter(([, n]) => puanMi(n));
+    return { seriler: Object.fromEntries(seriler), enIyi: Object.fromEntries(enIyi) };
   } catch {
     return bosKayit();
   }

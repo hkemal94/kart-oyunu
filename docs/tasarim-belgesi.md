@@ -535,7 +535,8 @@ kalır.
   zorluk, masanın hâli, süre, kalan geri al hakkı. Tek yarım el olur. Geri al geçmişi saklanmaz
   (öneri, standart çözüm: uzun Spider elinde geçmiş tarayıcının saklama yerini doldurabilir); el
   açılınca "Geri al" ilk yeni hamleye kadar soluk durur. Kazanınca ya da bırakınca silinir.
-- **Süre ve hamle sayacı:** masanın üst satırında; ayarlardan kapatılabilir.
+- **Süre ve hamle sayacı:** masanın üst satırında; ayarlardan kapatılabilir. Oyun arka plandayken (başka uygulama,
+  kilitli ekran) süre durur; oyun kapanıp açılınca zaten sayılmıyordu (23 Aralık, hata düzeltmesi).
 - **Basit istatistik:** oynanan, kazanılan, en iyi süre; oyun sonu ekranında ve menüde.
   **Yapılan (7. paket):** Ben sekmesinde "İstatistik": oyun ve zorluk başına (Spider 1, 2, 4 renk;
   klasik 1, 3 kart) oynanan, kazanılan, en iyi süre. Bir el ilk hamlede oynanan sayılır (öneri);

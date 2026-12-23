@@ -471,7 +471,9 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
   const surukIlk = surukleme?.basladi ? cizimler.find((c) => c.yer && icindeMi(c.yer, surukleme.yer) && icindeMi(surukleme.yer, c.yer)) : undefined;
 
   // Kazanma hareketi (5 Aralık): el kazanılınca, öbür hareketler bitince; sonra oyun sonu kutusu
-  const kutlama = useKazanmaHareketi(kazandi && !hareket.kilitli && bitirme.length === 0);
+  // Oyun sonu kutusu da aynı ana kadar bekler: son sıra akarken görünüp kaybolmasın (23 Aralık 2026)
+  const elBitti = kazandi && !hareket.kilitli && bitirme.length === 0;
+  const kutlama = useKazanmaHareketi(elBitti);
 
   return (
     <main className="masa" ref={masaRef}>
@@ -612,7 +614,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, oze
       {geriAlHak.kutu && <ReklamKutusu kapat={geriAlHak.kutuyuKapat} hakAl={geriAlHak.reklamlaAl} />}
 
       {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
-      {kazandi && !kutlama.goster && (
+      {elBitti && !kutlama.goster && (
         <OyunSonu altBaslik={m('masa.baslikKlasik', masa.cekme)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
       )}
     </main>
