@@ -70,7 +70,7 @@ Sırlar girilince imza kendiliğinden çalışır.
 | İmza | Tek kullanımlık deneme anahtarıyla doğrulandı, anahtar silindi |
 | Android taklidi (`araclar/telefon-denetimi.cjs`) | Geri tuşu, çıkış, arka plan, internetsiz açılış, kapatılan oyunda yarım el, büyük yazı, kamera deliği payı; 360 × 640 ve 412 × 915, iki dil |
 | Eski tarayıcı (gerçek eski Chromium'lar) | 79'da oyun açılmaz, "Tarayıcını güncelle" sayfası çıkar. 80, 84, 87, 88, 100, 107, 109'da açılır ve masa kurulur; 80–83'te düğme araları dar |
-| Açılış denemesi (GitHub, Android 13–16 simülatörü) | Dört sürümde de çökme ve "yanıt vermiyor" yok; yukarıdaki adımların hepsi geçti |
+| Açılış denemesi (GitHub, Android 13–16 simülatörü) | Dört sürümde de çökme ve "yanıt vermiyor" yok; yukarıdaki adımların hepsi geçti (`docs/ekran-goruntuleri/acilis-android-13-16.jpg`) |
 
 **Simülatörün çizim hatası:** ilk turda Android 15 ve 16'da ekranlar bozuk çizildi (logonun yarısı iki kez, oyun seçiminin üstü boş). Aynı paket
 simülatörün başka bir ekran kartı ayarında düzgün; tarayıcının ekran kartıyla çizmesi kapatılınca da düzeliyor. Neden simülatörün o ayarı; oyunda
