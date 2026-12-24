@@ -1,6 +1,6 @@
 {
  "oyun": "Düzada Cards Club",
- "denetim": "2026-12-08",
+ "denetim": "2026-12-24",
  "yayin": {
   "maddeler": {
    "play-hesabi": {
@@ -58,31 +58,33 @@
    },
    "magaza-metni": {
     "durum": "taslak",
-    "kanit": "docs/magaza/aciklama-taslak.md",
-    "not": "TR ve EN ad, kısa ve uzun açıklama taslak (8 Aralık); reklam cümlesi yazılmadı. Kemal onaylayacak.",
-    "tarih": "2026-12-10"
+    "kanit": "docs/magaza/magaza-girisi.md",
+    "not": "24 Ara: ad kesin, Düzada Cards Club. TR ve EN kısa ve uzun açıklama reklamsız pakete uygun taslak; reklamlı sürümün cümlesi de yazılı. Kemal onaylayacak.",
+    "tarih": "2026-12-24"
    },
    "ikon": {
     "durum": "yapildi",
-    "kanit": "public/ikon/ikon-512.png",
-    "not": "Yeni simge: açık ve kapalı kartların önünde ü'lü kart. Kemal seçti (22 Aralık). Mağaza boyları docs/magaza/simge/.",
-    "tarih": "2026-12-22"
+    "kanit": "docs/magaza/simge/play-512.png",
+    "not": "Yeni simge: açık ve kapalı kartların önünde ü'lü kart. Kemal seçti (22 Aralık). Play dosyası 512, 32 bit PNG.",
+    "tarih": "2026-12-24"
    },
    "ekran-goruntuleri": {
     "durum": "taslak",
-    "kanit": "docs/magaza/README.md",
-    "not": "Play ve App Store boyutunda TR ve EN 6'şar ekran, ilk açılıştaki oyundan; mağazaya yüklenmedi. Ana ekran görüntüleri yenilenecek: adı düz yazıyla gösteriyor, oyunda artık yazı logosu var.",
-    "tarih": "2026-12-08"
+    "kanit": "docs/magaza/magaza-girisi.md",
+    "not": "24 Ara: Play boyutunda TR ve EN 7'şer ekran bugünkü oyundan yeniden çekildi; mağazaya yüklenmedi. App Store görüntüleri eski (8 Aralık).",
+    "tarih": "2026-12-24"
    },
    "one-cikan-gorsel": {
-    "durum": "yapilmadi",
-    "kanit": "docs/magaza/README.md",
-    "not": "1024 × 500 öne çıkan görsel yok."
+    "durum": "taslak",
+    "kanit": "docs/magaza/gorseller/one-cikan",
+    "not": "24 Ara: 1024 × 500 iki taslak (A lacivert, B krem), oyunun logosu ve kartlarından. Kemal seçecek.",
+    "tarih": "2026-12-24"
    },
    "kategori-iletisim": {
     "durum": "taslak",
-    "kanit": "docs/magaza/aciklama-taslak.md",
-    "not": "Kategori adayı Oyunlar → Kart, karar Kemal'in; e-posta contact@kems.company. Play'e girilmedi."
+    "kanit": "docs/magaza/magaza-ayarlari.md",
+    "not": "Kategori önerisi Kart, karar Kemal'in; e-posta contact@kems.company, site kems.company. Play'e girilmedi.",
+    "tarih": "2026-12-24"
    },
    "ad-aramasi": {
     "durum": "yapilmadi",
@@ -90,40 +92,45 @@
    },
    "veri-guvenligi": {
     "durum": "taslak",
-    "kanit": "docs/magaza/veri-guvenligi.md",
-    "not": "Ödüllü reklama (AdMob) göre yeniden yazıldı, Google'ın veri sayfasıyla karşılaştırıldı; açık hücreler [Kol/Kemal]. Play'e girilmedi.",
-    "tarih": "2026-12-22"
+    "kanit": "docs/magaza/play-console-beyanlari.md",
+    "not": "24 Ara: iki sütun. Kapalı test (reklamsız): veri toplanmıyor. Reklamlı sürüm: AdMob, açık hücreler veri-guvenligi.md'de. Play'e girilmedi.",
+    "tarih": "2026-12-24"
    },
    "yas-derecelendirmesi": {
     "durum": "taslak",
     "kanit": "docs/magaza/yas-derecelendirmesi.md",
-    "not": "Anket cevapları ödüllü reklama göre yenilendi; hedef yaş 13 ve üstü. Dijital satın alma cevabı [Kol/Kemal]. Play'e girilmedi.",
-    "tarih": "2026-12-22"
+    "not": "24 Ara: kapalı test için ayrı bölüm (reklam ve satın alma Hayır); hedef yaş 13 ve üstü. Reklamlı sürümde anket yenilenir. Play'e girilmedi.",
+    "tarih": "2026-12-24"
    },
    "icerik-beyanlari": {
     "durum": "taslak",
-    "kanit": "docs/magaza/veri-guvenligi.md",
-    "not": "Beyan tablosu veri güvenliği belgesinde: Reklam içerir Evet, reklam kimliği Evet, hedef kitle 13 ve üstü. Play'e girilmedi.",
-    "tarih": "2026-12-22"
+    "kanit": "docs/magaza/play-console-beyanlari.md",
+    "not": "24 Ara: \"Şimdi gir\" sütunu reklamsız pakete göre (reklam Hayır, reklam kimliği Hayır); reklamlı sürüm ayrı sütun. Play'e girilmedi.",
+    "tarih": "2026-12-24"
    },
    "android-paketi": {
     "durum": "taslak",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "24 Ara: Android paketi (1.0.0) hazır, yerelde derlendi; reklamsız. Telefonda açılmadı. Uygulama kimliği aday, Kemal onaylayacak.",
+    "not": "24 Ara: Android paketi (1.0.0) hazır, yerelde derlendi; reklamsız. Uygulama kimliği kesin: company.kems.cardsclub (Kemal). GitHub'da üretilmedi, telefonda açılmadı.",
     "tarih": "2026-12-24"
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
-    "not": "İş akışı hazır; dört sır girilmedi (docs/magaza/android-paketi.md → Yükleme anahtarı). Sır yokken paket imzasız çıkar."
+    "not": "DK Lite'tan ayrı anahtar (Kemal, 24 Ara). İş akışı hazır; Kemal anahtarı üretip dört sırrı girecek. Sır yokken paket imzasız çıkar.",
+    "kanit": "docs/magaza/kapali-test.md",
+    "tarih": "2026-12-24"
    },
    "play-uygulama": {
     "durum": "yapilmadi",
-    "not": "Play hesabı onaylı (DK Lite ile aynı); bu oyunun uygulaması henüz oluşturulmadı.",
-    "tarih": "2026-12-22"
+    "not": "Play hesabı onaylı (DK Lite ile aynı); ekranda yazılacaklar hazır, uygulama henüz oluşturulmadı.",
+    "tarih": "2026-12-24",
+    "kanit": "docs/magaza/magaza-ayarlari.md"
    },
    "kapali-test": {
     "durum": "yapilmadi",
-    "not": "Kapalı test başlamadı; hazırlık belgesi de yok."
+    "not": "24 Ara: tek sıralı liste hazır, test başlamadı. Testçi yolu (ücretli hizmet) ödeme anında Kemal'e sorulacak.",
+    "kanit": "docs/magaza/kapali-test.md",
+    "tarih": "2026-12-24"
    },
    "acik-yayin": {
     "durum": "yapilmadi"
@@ -341,25 +348,25 @@
      "id": "veriGuvenligiFormu",
      "ad": "Veri güvenliği formu / gizlilik etiketleri",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/veri-guvenligi.md (22 Aralık): ödüllü reklamlı mağaza sürümü, AdMob; Play veri türleri, öbür Play beyanları (Reklam içerir: Evet), App Store etiketi. Açık hücreler [Kol/Kemal]; Kemal gönderir"
+     "not": "docs/magaza/play-console-beyanlari.md (24 Aralık): kapalı test (reklamsız) ve reklamlı sürüm iki sütun; reklamlı ayrıntı ve App Store etiketi docs/magaza/veri-guvenligi.md. Play'e girilmedi"
     },
     {
      "id": "yasDerecelendirme",
      "ad": "Yaş derecelendirmesi",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (22 Aralık): ödüllü reklama göre; kumar, rastgele ödül, puan karşılığı ödül yok; beklenen en düşük basamak, kesin değil; Kemal gönderir"
+     "not": "Taslak docs/magaza/yas-derecelendirmesi.md (24 Aralık): kapalı test için ayrı bölüm (reklam ve satın alma yok); reklamlı sürüm cevapları aynı dosyada. Kumar, rastgele ödül, puan karşılığı ödül yok"
     },
     {
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/gorseller/: gerçek oyun ekranları, yazı/çerçeve yok, TR ve EN, her boyutta 6 ekran: Play 1080x1920, App Store 1290x2796 ve 1242x2688 (README'de hangi boyut nereye); Kemal gönderir. Play öne çıkan görseli (1024x500) yok (tasarım işi)"
+     "not": "Play: 1080x1920, TR ve EN 7'şer ekran, 24 Aralık'ta bugünkü oyundan (docs/magaza/magaza-girisi.md); öne çıkan görsel iki taslak, Kemal seçecek. App Store görüntüleri 8 Aralık'tan, eski"
     },
     {
      "id": "aciklama",
      "ad": "Mağaza açıklaması",
      "durum": "yarim",
-     "not": "Taslak docs/magaza/aciklama-taslak.md ('TASLAK · Kemal onaylayacak'; kısa ve uzun açıklama, alt başlık, anahtar kelimeler; TR+EN; nesnel, slogan yok); Kemal onaylar ve gönderir. manifest.webmanifest'e oyunun Hakkında'daki nesnel cümlesi açıklama olarak eklendi"
+     "not": "Google Play metni docs/magaza/magaza-girisi.md, App Store metni docs/magaza/aciklama-taslak.md; ikisi de taslak, TR+EN, nesnel, slogan yok. Kemal onaylar"
     },
     {
      "id": "ikon",

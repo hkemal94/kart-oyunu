@@ -1419,6 +1419,18 @@
       "baslik": "Klasik solitaire'de Hamle kalmadı uyarısı, kilitli elde ipucu, Kartın arkası üç sütun (öneri dalı ajans/hamle-kalmadi)",
       "tarih": "2026-12-23",
       "cihaz": "telefon (dikey, 360x640 ve 390x844)"
+    },
+    {
+      "dosya": "kapali-test-play-goruntuleri.jpg",
+      "baslik": "Google Play ekran görüntüleri, TR ve EN, bugünkü oyundan (öneri dalı ajans/kapali-test-hazirlik)",
+      "tarih": "2026-12-24",
+      "cihaz": "telefon (dikey, 360x640)"
+    },
+    {
+      "dosya": "kapali-test-one-cikan.jpg",
+      "baslik": "Google Play öne çıkan görsel: iki taslak, A lacivert ve B krem (öneri dalı ajans/kapali-test-hazirlik)",
+      "tarih": "2026-12-24",
+      "cihaz": "çizim, 1024x500"
     }
   ]
 }

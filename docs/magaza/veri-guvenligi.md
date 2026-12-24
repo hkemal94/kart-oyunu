@@ -9,13 +9,10 @@
 
 ## Önce bilinmesi gereken
 
-- **Kapalı testin paketi reklamsız (24 Aralık 2026).** 1.0.0 paketinde AdMob ve reklam kimliği izni yok; paket okundu, izinler
-  internet ve titreşim. Aşağıdaki cevaplar **reklamlı** sürüm içindir. Kapalı test reklamsız paketle açılırsa: veri toplanıyor mu
-  **Hayır**, Reklamlar **Hayır**, Reklam kimliği **Hayır**; reklamlı sürüm yüklenmeden önce hepsi aşağıdakine çevrilir.
-
-- **Reklam kodu ve telefon paketi henüz yok.** Bugünkü oyun (web) hiçbir veri toplamaz ve göndermez; web'de reklam yok, ödül
-  reklamsız verilir. Aşağıdaki cevaplar reklam kodu girmiş **mağaza sürümü** içindir. Paket hazır olunca içindeki izinlere ve
-  kütüphanelere bakılır, form son kez karşılaştırılır.
+- **Şimdi bu belgeden form doldurulmaz.** Kapalı testin paketi (1.0.0) reklamsız: Play'e `play-console-beyanlari.md` → "Şimdi gir" sütunu
+  girilir (veri toplanmıyor). Aşağıdaki cevaplar reklam kodu girmiş **sonraki sürüm** içindir.
+- **Reklam kodu henüz yok** (Android paketi 24 Aralık'tan beri var, reklamsız). Reklamlı paket hazır olunca içindeki izinlere ve kütüphanelere
+  bakılır, form son kez karşılaştırılır.
 - Oyunun kendisi mağaza sürümünde de bize veri göndermez: ilerleme ve ayarlar telefonda durur. Beyan edilen her şey AdMob'un
   aldığıdır; Google bunu beyan etmekten uygulama sahibini sorumlu tutar.
 - **Kaynak** (22 Aralık 2026'da açılıp okundu): Google'ın AdMob kütüphanesi için Play veri açıklaması,
@@ -59,19 +56,7 @@ dolar. "Uygulama işlevi" amacı işaretlenmez: reklam olmasa da oyun çalışı
 
 ## Google Play · "Uygulama içeriği"ndeki öbür beyanlar
 
-Seçeneklerin tam adı Play Console'da görülür; ekran farklıysa oradaki soru geçerlidir.
-
-| Beyan | Taslak cevap | Gerekçe |
-|---|---|---|
-| Gizlilik politikası | `https://hkemal94.github.io/kart-oyunu/gizlilik.html` | Metin ödüllü reklamı anlatır; hukuki kontrol bekliyor. DK Lite'ınki kems.company'ye taşındı; bu oyununki de taşınacak mı: `[Kol/Kemal]` |
-| Uygulama erişimi | **Bütün işlevler özel erişim gerekmeden kullanılabilir** | Hesap ve giriş yok; gizli deneme girişi mağaza paketinde yok (`docs/deneme-girisi.md`) |
-| Reklamlar | **Evet, uygulamam reklam içeriyor** | İsteğe bağlı ödüllü reklam da reklamdır; oyun sayfasında "Reklam içerir" yazar |
-| Reklam kimliği | **Evet** · Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme ve güvenlik | AdMob kullanır; paket reklam kimliği iznini taşır |
-| İçerik derecelendirmesi | `yas-derecelendirmesi.md` | |
-| Hedef kitle | **13–15, 16–17, 18 ve üstü** | Kemal, 9 Aralık: 13 ve üstü. 12 ve altı işaretlenmez |
-| Mağaza girişi çocukların ilgisini istemeden çekebilir mi | Öneri: **Hayır** | Sade kart oyunu; çocuk karakteri, oyuncak dili yok |
-| Haber, sağlık, devlet uygulaması | **Hayır** | |
-| Finansal özellikler | **Yok** | Ödeme, kredi, kripto yok; oyunda para ya da jeton yok |
+`play-console-beyanlari.md`: reklamsız ve reklamlı sürüm iki sütun, hangisinin şimdi girileceği yazılı (24 Aralık 2026).
 
 Hesap düzeyindekiler (geliştirici hesabı, tacir beyanı, reklam ödeme profili, app-ads.txt) DK Lite ile ortak ve yapıldı
 (`docs/cikis-hazirlik.json`). Bu oyunun AdMob uygulaması ve ödüllü reklam birimleri açılmadı; kimlikler depoya yazılmaz.
@@ -119,5 +104,5 @@ barındırıcısı (GitHub Pages) sayfa açılırken IP adresini kendi kaydına 
 3. Gizlilik sayfası kems.company'ye taşınsın mı (DK Lite gibi).
 4. AdMob'da bu oyunun uygulaması ve ödüllü reklam birimleri (DK Lite'la aynı hesap).
 
-Denenmeyen: Play Console, App Store Connect ve AdMob'a girilmedi; reklam kodu ve paket olmadığı için hiçbir cevap paketle
+Denenmeyen: Play Console, App Store Connect ve AdMob'a girilmedi; reklam kodu olmadığı için bu cevaplar paketle
 karşılaştırılmadı.
