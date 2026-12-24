@@ -1,4 +1,5 @@
 import { useSesOlaylari } from '../ses/useSesOlaylari';
+import { masayaAit } from '../kart/ortak';
 import { dagitmaTitresimi } from '../ses/ses';
 import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useGeriTusuEtkisiz } from './geriTusu';
@@ -119,6 +120,8 @@ interface Surukleme extends Secim {
   tutX: number; // parmağın kartın sol üst köşesine uzaklığı
   tutY: number;
   basladi: boolean;
+  isaretci: number; // sürükleyen parmak; ikinci bir parmak bu kartı oynatamaz, bırakamaz (24 Aralık 2026)
+  masa: SpiderMasasi; // hangi masada tutuldu
 }
 
 interface Ozellik {
@@ -142,13 +145,15 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
   const [masa, setMasa] = useState<SpiderMasasi>(() => (devam?.masa as SpiderMasasi | undefined) ?? baslangic ?? dagitim());
   const [el, setEl] = useState(0); // yeni elde kartlar yeniden dağıtılarak gelsin diye
   const [secim, setSecim] = useState<Secim | null>(null);
-  const [surukleme, setSurukleme] = useState<Surukleme | null>(null);
+  const [tutulan, setSurukleme] = useState<Surukleme | null>(null);
+  const surukleme = masayaAit(tutulan, masa); // masa değiştiyse sürükleme düşer
   const [red, setRed] = useState<Secim | null>(null);
   const [uyari, setUyari] = useState<MetinAnahtari | null>(null);
   const [gecmis, setGecmis] = useState<SpiderMasasi[]>([]); // geri al için önceki masalar
   // Bir eldeki ücretsiz geri al hakkı ve haklar bitince "reklam yerine" kutusu (masaOrtak.tsx)
   const geriAlHak = useGeriAlHakki(devam?.hak);
-  const [ipucu, setIpucu] = useState<{ ipucu: Ipucu; sayi: number } | null>(null);
+  const [yananIpucu, setIpucu] = useState<{ masa: SpiderMasasi; ipucu: Ipucu; sayi: number } | null>(null);
+  const ipucu = masayaAit(yananIpucu, masa); // ipucu yalnız ait olduğu masada yanar
   const ipucuSirasi = useRef(0); // arka arkaya basınca sıradaki ipucu
   const sonDokunus = useRef<{ id: string; zaman: number } | null>(null);
   const [akanlar, setAkanlar] = useState<Akan[]>([]);
@@ -189,10 +194,10 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
     return () => clearTimeout(z);
   }, [uyari]);
   useEffect(() => {
-    if (!ipucu) return;
+    if (!yananIpucu) return;
     const z = setTimeout(() => setIpucu(null), IPUCU_SURESI);
     return () => clearTimeout(z);
-  }, [ipucu]);
+  }, [yananIpucu]);
   // Masa değişince ipucu baştan sayılır
   useEffect(() => {
     ipucuSirasi.current = 0;
@@ -367,7 +372,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
     }
     const sira = ipucuSirasi.current % liste.length;
     ipucuSirasi.current = sira + 1;
-    setIpucu((o) => ({ ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
+    setIpucu((o) => ({ masa, ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
   };
 
   const yeniEl = () => {
@@ -417,6 +422,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
   const kartBas = (e: TepkiOlayi<HTMLDivElement>, sutun: number, sira: number) => {
     e.stopPropagation();
     // Yalnız birlikte taşınabilen dizi (açık, aynı takım, sıralı) sürüklenir
+    if (surukleme && !e.isPrimary) return; // bir parmak kart tutarken öbürü ikinci kart alamaz
     if (!tasinabilirMi(masa, sutun, sira)) return;
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -430,11 +436,13 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
       tutX: e.clientX - r.left,
       tutY: e.clientY - r.top,
       basladi: false,
+      isaretci: e.pointerId,
+      masa,
     });
   };
 
   const kartKay = (e: TepkiOlayi<HTMLDivElement>) => {
-    if (!surukleme) return;
+    if (!surukleme || surukleme.isaretci !== e.pointerId) return;
     const basladi =
       surukleme.basladi ||
       Math.hypot(e.clientX - surukleme.baslaX, e.clientY - surukleme.baslaY) > SURUKLEME_ESIGI;
@@ -442,10 +450,15 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
     if (basladi && !surukleme.basladi) setSecim(null);
   };
 
+  // Sistem dokunuşu kesti (ya da kart parmaktan koptu): yalnız o parmağın sürüklemesi biter
+  const kartIptal = (e: TepkiOlayi<HTMLDivElement>) => setSurukleme((o) => (o?.isaretci === e.pointerId ? null : o));
+
   const kartBirak = (e: TepkiOlayi<HTMLDivElement>, sutun: number, sira: number) => {
     e.stopPropagation();
+    if (tutulan && tutulan.isaretci !== e.pointerId) return; // kartı tutan öbür parmak
     const s = surukleme;
     setSurukleme(null);
+    if (tutulan && !s) return; // kart tutulurken masa değişti: bırakış hamle sayılmaz
     if (s && s.basladi) {
       dene(s.sutun, s.sira, sutunBul(e.clientX));
       return;
@@ -568,7 +581,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
                   onPointerDown={(e) => kartBas(e, c, i)}
                   onPointerMove={kartKay}
                   onPointerUp={(e) => kartBirak(e, c, i)}
-                  onPointerCancel={() => setSurukleme(null)}
+                  onPointerCancel={kartIptal}
+                  onLostPointerCapture={kartIptal}
                 >
                   {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir. Gövde şeridin altından yalnız
                       üstü örtülen kartta başlar; sütunun en alttaki kartı tam boy (Kemal, 8 Aralık) */}

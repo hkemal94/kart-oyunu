@@ -23,3 +23,9 @@ export function geriAl<T extends { hamle: number }>(masa: T, gecmis: T[]): GeriA
   const onceki = gecmis[gecmis.length - 1];
   return { masa: { ...onceki, hamle: masa.hamle + 1 }, gecmis: gecmis.slice(0, -1) };
 }
+
+// İpucu ışığı, sürüklenen kart gibi yalnız o anki masa için doğru olan bilgiler ait oldukları masayla birlikte saklanır; masa
+// değiştiği an (hamle, geri al, yeni el, otomatik çöz) kendiliğinden düşer. Önceden bir sonraki çizimden sonra siliniyordu: klasikte
+// yanan ipucu eski masadaki kartı yeni masada arıyor, bulamayınca oyun boş ekrana düşüyordu (24 Aralık 2026).
+export const masayaAit = <T extends { masa: unknown }>(bilgi: T | null, masa: T['masa']): T | null =>
+  bilgi && bilgi.masa === masa ? bilgi : null;
