@@ -17,10 +17,11 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
-- 24 Aralık 2026 (öneri, `ajans/acilis-denemesi`): **paket ilk kez Android'de açıldı; imza açılış denemesine bağlandı.** Android 13, 14, 15 ve 16
-  simülatöründe iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca aynı el, ipucu yanarken hamle ve geri al. Pakette reklam kodu ve reklam
-  kimliği izni yok. İlk turda Android 15–16 görüntüleri bozuktu; neden simülatörün ekran kartı ayarı, artık görüntüler de karşılaştırılıyor.
-  Oyunda değişen yok. Gerçek telefonda denenmedi (`docs/magaza/android-paketi.md`).
+- 24 Aralık 2026 (öneri, `ajans/acilis-denemesi`): **paket ilk kez Android'de denendi; iki oyun hatası bulundu ve düzeldi. İmza artık bu denemeye bağlı.**
+  (1) Yavaş telefonda kısa sürükleme boşa gidiyordu: oyun dokunuş sanıyor, kart yalnız seçiliyordu. (2) Android 13'te bazı açılışlarda geri tuşu
+  hiç çalışmıyordu. "Android paketi" önce Android 13–16 simülatöründe dener: iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca
+  aynı el, geri tuşu, ipucu yanarken hamle. Yeşil değilse imzalamaz. Pakette reklam kodu ve reklam kimliği izni yok. Gerçek telefonda denenmedi
+  (`docs/magaza/android-paketi.md`).
 - 24 Aralık 2026 (öneri, `ajans/ipucu-cokmesi`; hata avı): **ipucundan sonra gelen boş ekran düzeldi.** Klasik solitaire'de ipucu yanarken masa
   değişince (ipucunun dediği hamle, Geri al, Yeni el, Otomatik çöz, elin son kartı) oyun boş lacivert ekrana düşüyordu. İpucu artık yalnız ait
   olduğu masada yanar. Emniyet: masada beklenmeyen bir hata olursa "Bir sorun oldu" kutusu gelir, "Oyuna devam et" kayıtlı eli açar. Günlük

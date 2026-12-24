@@ -6,6 +6,15 @@ import { bekle, kabuk } from './ortak.mjs';
 import * as spider from '../../src/kart/spider.ts';
 import * as klondike from '../../src/kart/klondike.ts';
 
+// Eller her çalıştırmada aynı dağıtılır ki kırmızı olunca aynı el kurulabilsin: oyunun rastgele sayısı deneme boyunca sabit tohumdan
+// gelir (başka el için TOHUM=…). Masanın kendisi de çıktıya yazılır (<adım>-el.json).
+const TOHUM = Number(process.env.TOHUM ?? 20261224);
+const rastgele = (tohum) => () => {
+  tohum = (tohum + 0x6d2b79f5) | 0;
+  let t = Math.imul(tohum ^ (tohum >>> 15), 1 | tohum);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
 const EL = `JSON.parse(localStorage.getItem('kartOyunu.yarimEl') ?? 'null')`;
 const HAMLE = `Number(/\\d+/.exec([...document.querySelectorAll('.masa-sayaclar span')].map((e) => e.textContent).find((y) => /^Moves/.test(y)) ?? '')?.[0] ?? NaN)`;
 // Ekrandaki masa: hangi kart nerede (yarım el aynı mı buradan anlaşılır).
@@ -42,14 +51,16 @@ async function ipucuHamlesi(d) {
   await bas(s, '.acilis .dugme.ana', '.ana-ekran');
   const el = await s.oku(EL); // bir önceki adımın klasik eli; yalnız masası değişir
   let masa, h;
+  const r = rastgele(TOHUM);
   do {
-    masa = klondike.cek(klondike.klondikeDagit(1));
+    masa = klondike.cek(klondike.klondikeDagit(1, r));
     h = klondike.ipuclari(masa)[0];
   } while (h.tur !== 'tasi' || h.yer.tur !== 'acilan' || h.hedef.tur !== 'temel');
   await s.oku(`localStorage.setItem('kartOyunu.yarimEl', ${JSON.stringify(JSON.stringify({ ...el, masa }))})`);
   await bas(s, '.ana-dugmeler .dugme', '.masa');
   await hamleBekle(s, masa.hamle, 'ipucu eli açılmadı');
   await s.oku(`addEventListener('pointerup', () => (window.ipucuYaniyor = !!document.querySelector('.oyun-alani .ipucu')), true)`);
+  d.yaz('8-ipucu-el.json', JSON.stringify({ ...el, masa }));
   const kart = masa.acilan[0];
   const orta = (k) => [k.x + k.w / 2, k.y + k.h / 2];
   let hamle = masa.hamle;
@@ -81,6 +92,8 @@ async function birEl(d, oyun, ad, onceDevam = false) {
   await d.ac(ad, 8);
   let s = await d.sayfa();
   await bas(s, '.acilis .dugme.ana', '.ana-ekran');
+  await geriTusu(s, '.acilis'); // her açılışta yeniden: hata yalnız bazı açılışlarda çıkıyordu
+  await bas(s, '.acilis .dugme.ana', '.ana-ekran');
   if (onceDevam) {
     // İnternet varken başlanan el, internetsiz de sürer.
     const el = await s.oku(EL);
@@ -92,6 +105,7 @@ async function birEl(d, oyun, ad, onceDevam = false) {
   await bas(s, '.ana-dugmeler .dugme:last-child', eskiEl ? '.birak-soru' : '.secim');
   if (eskiEl) await bas(s, '.birak-dugmeler .dugme.ana', '.secim');
   await bekle(1);
+  await s.oku(`{ let tohum = ${TOHUM + Number(ad[0])}; Math.random = ${rastgele(0).toString()}; } 1`);
   if (ad.startsWith('4')) await s.cizildi();
   if (ad.startsWith('4')) d.goruntu(`${ad}-secim`);
   await bas(s, `.oyun-karti:nth-of-type(${o.sira}) .dugme.ana`, '.masa');
@@ -107,6 +121,7 @@ async function birEl(d, oyun, ad, onceDevam = false) {
     await bekle(1);
   };
   await desteden();
+  d.yaz(`${ad}-el.json`, JSON.stringify(await s.oku(EL)));
 
   // Kural bir taşıma bulana kadar desteden kart; sonra kart parmakla sürüklenir.
   let beklenen;
@@ -135,6 +150,8 @@ async function birEl(d, oyun, ad, onceDevam = false) {
   await d.ac(`${ad}-devam`, 8);
   s = await d.sayfa();
   await bas(s, '.acilis .dugme.ana', '.ana-ekran');
+  await geriTusu(s, '.acilis');
+  await bas(s, '.acilis .dugme.ana', '.ana-ekran');
   await bekle(0.5);
   const yazi = await s.oku(`document.querySelector('.ana-dugmeler .dugme').innerText`);
   if (!yazi.includes('Continue game')) throw new Error(`${o.ad}: kapatıp açınca "Continue game" yok ("${yazi}")`);
@@ -161,17 +178,11 @@ async function bas(s, dugme, gelen) {
   if (!(await s.dokunOlana(dugme, `!!document.querySelector(${JSON.stringify(gelen)})`, 8))) throw new Error(`"${dugme}" düğmesinden sonra ekran gelmedi: ${gelen}`);
 }
 
-// Telefonun geri tuşu. Capacitor tuşu alınca sayfaya "backbutton" olayını da gönderir: olay geldi ama ekran değişmediyse
-// oyunun hatasıdır; hiç gelmediyse tuş simülatörde kaybolmuştur (Android 13'te bir kez oldu), yeniden basılır.
+// Telefonun geri tuşu. Sayfaya hiçbir şey eklenmez: Capacitor'ın "backbutton" olayını dinlemek kendi başına bir dinleyici kaydeder ve
+// oyunun dinleyicisinin silindiği hatayı gizler (24 Aralık 2026: Android 13'te açılışların üçte birinde geri tuşu ölüydü).
 async function geriTusu(s, gelen) {
-  await s.oku(`(() => { window.geriOlayi = 0; document.addEventListener('backbutton', () => window.geriOlayi++); })()`);
-  for (let i = 1; i <= 3; i++) {
-    kabuk('input keyevent 4');
-    if (await s.olana(`!!document.querySelector(${JSON.stringify(gelen)})`, 6)) return;
-    if (await s.oku('window.geriOlayi')) throw new Error(`geri tuşu oyuna geldi ama ekran değişmedi: ${gelen}`);
-    console.log(`geri tuşu uygulamaya ulaşmadı (${i}. basış)`);
-  }
-  throw new Error('geri tuşu üç basışta da uygulamaya ulaşmadı');
+  kabuk('input keyevent 4');
+  if (!(await s.olana(`!!document.querySelector(${JSON.stringify(gelen)})`, 8))) throw new Error(`geri tuşu çalışmadı, gelmeyen ekran: ${gelen}`);
 }
 
 async function hamleBekle(s, sayi, hata) {

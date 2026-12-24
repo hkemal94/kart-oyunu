@@ -1,6 +1,7 @@
 package company.kems.cardsclub;
 
 import android.os.Bundle;
+import androidx.activity.OnBackPressedCallback;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -17,6 +18,19 @@ public class MainActivity extends BridgeActivity {
         // Büyük yazı isteyen için Ayarlar → Görünüm → Yazı boyu var.
         getBridge().getWebView().getSettings().setTextZoom(100);
         cubuklariGizle();
+        geriTusunuOyunaVer();
+    }
+
+    // Geri tuşu doğrudan oyuna haber verilir (src/ekranlar/geriTusu.ts). Capacitor'ın "backButton" dinleyicisi kullanılmaz: sayfa
+    // açılırken Capacitor bütün dinleyicileri siler (Bridge.reset); oyun ondan önce kaydolduysa geri tuşu o açılışta hiç çalışmazdı.
+    // En son eklenen geri çağrısı önce gelir, Capacitor'ınki çalışmaz.
+    private void geriTusunuOyunaVer() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                getBridge().getWebView().evaluateJavascript("window.dispatchEvent(new Event('telefonGeri'))", null);
+            }
+        });
     }
 
     @Override

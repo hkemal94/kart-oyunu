@@ -29,3 +29,9 @@ export function geriAl<T extends { hamle: number }>(masa: T, gecmis: T[]): GeriA
 // yanan ipucu eski masadaki kartı yeni masada arıyor, bulamayınca oyun boş ekrana düşüyordu (24 Aralık 2026).
 export const masayaAit = <T extends { masa: unknown }>(bilgi: T | null, masa: T['masa']): T | null =>
   bilgi && bilgi.masa === masa ? bilgi : null;
+
+// Parmak kartı sürüklüyor mu, yoksa yalnız dokundu mu: tutulduğu yerden bu kadar uzaklaşınca sürüklemedir. Bir kez başlayınca
+// parmak geri dönse de sürükleme sayılır.
+export const SURUKLEME_ESIGI = 8;
+export const surukleniyor = (s: { basladi: boolean; baslaX: number; baslaY: number }, parmak: { clientX: number; clientY: number }): boolean =>
+  s.basladi || Math.hypot(parmak.clientX - s.baslaX, parmak.clientY - s.baslaY) > SURUKLEME_ESIGI;
