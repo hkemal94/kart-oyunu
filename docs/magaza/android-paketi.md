@@ -29,9 +29,11 @@ davranışın aynısı, yalnız web'i anlatan cümle yok. Reklam gelince `src/re
 ## Paketi üretmek
 
 1. GitHub → **Actions** → **"Android paketi"** → **Run workflow** → `main`.
-2. Bitince **Summary** boyutu ve **imzalı mı** yazar. **Artifacts → cards-club-play**: zip'in içinde `app-release.aab`.
+2. Bitince **Summary** boyutu ve "İMZASIZ" yazar. **Artifacts → cards-club-imzasiz**: zip'in içinde `app-release.aab`.
 
-Sırlar yoksa paket **imzasız** çıkar, özet bunu söyler; imzasız paket Play'e yüklenemez. Sonraki her sürümde `versionCode` bir artar.
+**Açılış denemesi kurulana kadar imzalı paket üretilmez** (Kemal, 24 Aralık 2026). İş akışı imza sırlarını okumaz; sırlar girilse de paket
+**imzasız** çıkar ve Play'e yüklenemez. Android simülatöründe (13–16) açılış denemesi DK Lite'ta yeşil olunca buraya ayrı öneriyle gelir, imza o
+zaman geri açılır. Sonraki her sürümde `versionCode` bir artar.
 
 ## Yükleme anahtarı (bir kez; Kemal yapar)
 
@@ -40,6 +42,7 @@ Yeri: KKM → Oyunlar → **Düzada Cards Club** → Yayın → **Anahtarı olu�
 yedeği güvenli yere konur, **bu deponun**
 Settings → Secrets and variables → Actions sayfasına dört sır girilir: `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`,
 `UPLOAD_KEY_ALIAS` (sayfada yazan ad), `UPLOAD_KEY_PASSWORD`. DK Lite'ın sırları bu depoya kendiliğinden geçmez.
+Anahtar şimdiden hazırlanabilir; imza geri açılana kadar kullanılmaz.
 
 ## Play'e yüklemeden önce
 

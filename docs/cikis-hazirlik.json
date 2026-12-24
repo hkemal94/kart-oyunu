@@ -129,6 +129,12 @@
     "not": "24 Ara: Android paketi (1.0.0) hazır, yerelde derlendi; reklamsız. Uygulama kimliği kesin: company.kems.cardsclub (Kemal). GitHub'da üretilmedi, telefonda açılmadı.",
     "tarih": "2026-12-24"
    },
+   "acilis-denemesi": {
+    "durum": "yapilmadi",
+    "sira": "Ajans",
+    "not": "Paket daha simülatörde açılmadı; deneme iş akışı kurulacak. Yeşil olmadan imzalı paket üretilmez, Play'e yüklenmez (Kemal, 24 Aralık).",
+    "tarih": "2026-12-24"
+   },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
     "sira": "Kemal",

@@ -15,14 +15,14 @@ Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve
 | 1 | Kemal | Yapıldı (24 Aralık 2026) | "Kemal'in kararları" (aşağıda) | Mağaza metni, öne çıkan görsel, gizlilik cümlesi, kategori: onaylı |
 | 2 | Kemal | KKM → Oyunlar → **Düzada Cards Club** → Yayın → **Anahtarı oluştur** | Yeni parola (en az 12 karakter, Türkçe harf ve boşluk yok). DK Lite'ın dosyası ve parolası kullanılmaz. Yedek dosya indirilir, parola yöneticisine konur | Hiçbir yere onay yok; anahtar yalnız Kemal'de durur |
 | 3 | Kemal | GitHub → `kart-oyunu` → Settings → Secrets and variables → Actions → **New repository secret** (dört kez) | `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`; değerler sayfadan kopyalanır | Paketin bu anahtarla imzalanmasına |
-| 4 | Kol | GitHub → `kart-oyunu` → Actions → **Android paketi** → Run workflow → `main` | Özette **"İmzalı"** yazmalı. Artifacts → `cards-club-play` indirilir, zip'ten `app-release.aab` çıkar | |
+| 4 | Kol | **Açılış denemesi kurulunca** (tablonun altında). GitHub → `kart-oyunu` → Actions → **Android paketi** → Run workflow → `main` | Özette açılış denemesi geçti ve **"İmzalı"** yazmalı; bugün hep "İMZASIZ" yazar, o paket yüklenmez. Artifacts'taki paket indirilir, zip'ten `app-release.aab` çıkar | |
 | 5 | Kol, Kemal | Play Console → Ana sayfa → **Uygulama oluştur** | `magaza-ayarlari.md` → 1. **Paket adı kalıcıdır:** `company.kems.cardsclub` harf harf bakılır | Üç kutu: Geliştirici Program Politikaları · ABD ihracat yasaları · Play App Signing Hizmet Şartları |
 | 6 | Kol | İzle ve iyileştir → Politika ve programlar → **Uygulama içeriği** | `play-console-beyanlari.md`, **"Şimdi gir"** sütunu, oradaki sırayla | Beyanların doğruluğuna: reklam yok, veri toplanmıyor, 13 yaş ve üstü |
 | 7 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza ayarları** | `magaza-ayarlari.md` → 2 ve 3 | |
 | 8 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza girişi** | `magaza-girisi.md`: ad, iki açıklama, simge, öne çıkan görsel, ekran görüntüleri; önce Türkçe, sonra "Çeviri ekle → İngilizce" | Metin ve görsellere (1. adımda verilmiş olur) |
 | 9 | Kol | Test ve sürüm → Test → **Kapalı test** → hazır gelen Alpha kanalı → Ülkeler | DK Lite'taki ülkelerin aynısı (öneri) | |
 | 10 | Kol, Kemal | Aynı kanal → **Test kullanıcıları** → Google Grupları | Grup adresi (depoya yazılmaz). Geri bildirim: contact@kems.company | Testçi yolu: **karar bekliyor** (aşağıda) |
-| 11 | Kol | **Önce açılış denemesi (tablonun altında).** Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.0`, kod `1`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
+| 11 | Kol | Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.0`, kod `1`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
 | 12 | Kol, Kemal | İleri → hata yoksa Kaydet → Yayınlama genel bakışı → **İncelemeye gönder** | Uyarı çıkarsa metni not edilir; hata çıkarsa durulur, ajansa yazılır | Google'ın incelemesine |
 | 13 | Kol | Test kullanıcıları → **katılım bağlantısını kopyala** (inceleme geçince) | Gruba "Davet yazısı" ile gider | Davetin gönderilmesine |
 | 14 | Testçiler | Bağlantı → **Test kullanıcısı ol** → Play'den indir | En az **12 kişi** katılınca 14 gün başlar | |
@@ -30,8 +30,10 @@ Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve
 | 16 | Kemal, Kol | Play Console → Kontrol paneli → **Üretim erişimi için başvur** | Üç bölüm: kapalı test, oyun, hazır olma. Cevap taslağını ajans test bitince gerçek geri bildirimle yazar | Başvuruya |
 | 17 | Ajans | | Reklamlı sürüm ayrı iştir: önce AdMob ve kod, sonra beyanlar değişir ("Reklam eklenince") | |
 
-**11. adımın koşulu:** paket Play'e yüklenmeden önce Android simülatöründe açılış denemesinden geçmiş olmalı (DK Lite'ın 24 Aralık'taki
-açılış çökmesinden ders). Bu depoda deneme iş akışı henüz kurulmadı; kurulup geçmeden 11. adıma geçilmez.
+**4. ve 11. adımın koşulu (Kemal, 24 Aralık 2026):** paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz, Play'e
+yüklenmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü (DK Lite'ın 24 Aralık'taki açılış çökmesinden ders). Bu depoda
+deneme iş akışı henüz kurulmadı; o yüzden "Android paketi" yalnız imzasız paket üretir. Her yüklemeden sonra Play'in **lansman öncesi raporuna**
+bakılır.
 
 Menü adları Google'ın İngilizce yardım sayfalarından (24 Aralık 2026) çevrildi; Türkçe Play Console'da biraz farklı görünebilir.
 
