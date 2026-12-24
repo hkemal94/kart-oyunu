@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  gosterilenSecim,
   aydakiYildizlar,
   ayinGunSayisi,
   ayTamamMi,
@@ -203,4 +204,13 @@ test('oyun Ocak 2027 ile başlar: takvim oradan, önceki günler oynanmaz, 2026 
   depo.setItem('kartOyunu.gunluk', JSON.stringify({ yildizlar: ['2026-11-02', '2026-12-01', '2027-01-03'] }));
   assert.deepEqual(gunlukOku(depo).yildizlar, ['2027-01-03']);
   assert.equal(aydakiYildizlar(gunlukOku(depo), 2026, 11), 0);
+});
+
+test('günün yarım eli varken oyuncu başka oyun ya da zorluk seçebilir (24 Aralık 2026)', () => {
+  const secim = { oyun: 'klasik', renk: 2, cekme: 3 } as const;
+  const yarim = { tarih: '2027-03-10', el: { oyun: 'spider', zorluk: 4 } } as unknown as Parameters<typeof gosterilenSecim>[1];
+  assert.deepEqual(gosterilenSecim(secim, yarim, '2027-03-10', false), { oyun: 'spider', renk: 4, cekme: 3 }); // önce yarım elin oyunu
+  assert.deepEqual(gosterilenSecim(secim, yarim, '2027-03-10', true), secim); // oyuncu seçti
+  assert.deepEqual(gosterilenSecim(secim, yarim, '2027-03-09', false), secim); // başka gün
+  assert.deepEqual(gosterilenSecim(secim, null, '2027-03-10', false), secim);
 });

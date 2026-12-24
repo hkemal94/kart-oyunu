@@ -12,6 +12,7 @@
 // Belgedeki öneri (Kemal "bunu yap" dedi): aynı gün, aynı oyun ve zorlukta herkese aynı dağıtım.
 // Dağıtım tarih, oyun ve zorluktan türeyen sabit bir sayıyla karıştırılır (gunlukRastgele).
 
+import type { SonSecim } from './sonSecim.ts';
 import { yarimElOku, yarimElSil, yarimElYaz, type Depo, type YarimEl } from './yarimEl.ts';
 
 export type GunlukOyun = 'spider' | 'klasik';
@@ -227,6 +228,13 @@ export const gunlukYarimElYaz = (depo: Depo, tarih: string, el: YarimEl) =>
   yarimElYaz(depo, { ...el, tarih } as unknown as YarimEl, GUNLUK_YARIM_ANAHTARI);
 
 export const gunlukYarimElSil = (depo: Depo) => yarimElSil(depo, GUNLUK_YARIM_ANAHTARI);
+
+// Takvimde seçili görünen oyun ve zorluk: günün yarım eli varsa onunki, yoksa oyuncunun son seçimi. Oyuncu o gün kendisi seçtiyse
+// (elle) onun seçimi geçerli; yoksa yarım el varken başka oyun ya da zorluk hiç seçilemiyordu (24 Aralık 2026).
+export function gosterilenSecim(secim: SonSecim, yarim: GunlukYarimEl | null, gun: string, elle: boolean): SonSecim {
+  if (elle || !yarim || yarim.tarih !== gun) return secim;
+  return yarim.el.oyun === 'spider' ? { ...secim, oyun: 'spider', renk: yarim.el.zorluk } : { ...secim, oyun: 'klasik', cekme: yarim.el.zorluk };
+}
 
 // Yarım el bu günün bu oyun ve zorluktaki eli mi
 export const ayniElMi = (y: GunlukYarimEl, el: GunlukEl) =>

@@ -3,6 +3,7 @@ import { Acilis } from './ekranlar/Acilis';
 import { OyunSecimi } from './ekranlar/OyunSecimi';
 import { Masa } from './ekranlar/Masa';
 import { KlondikeMasa } from './ekranlar/KlondikeMasa';
+import { HataSiniri } from './ekranlar/HataSiniri';
 import { AnaEkran } from './ekranlar/AnaEkran';
 import { Ben, type BenSayfasi } from './ekranlar/Ben';
 import { SekmeCubugu, type Sekme } from './ekranlar/Sekmeler';
@@ -356,6 +357,13 @@ export function Uygulama() {
     setEkran('sekmeler');
   };
   const masada = ekran === 'spider' || ekran === 'klasik';
+  // Masa hata verirse (HataSiniri): bu elin kaydı (normal, günlük ya da etkinlik) varsa onu yeniden açar
+  const kayittanAc = () => {
+    const g = gunluk && gunlukYarimElOku(localStorage);
+    const e = etkinlik && etkinlikYarimElOku(localStorage);
+    const y = gunluk ? (g && ayniElMi(g, gunluk) ? g.el : null) : etkinlik ? (e && ayniKareMi(e, etkinlik) ? e.el : null) : yarimElOku(localStorage);
+    return y && y.oyun === ekran ? () => masayaGit(y.oyun, y, gunluk, etkinlik) : null;
+  };
 
   // Telefonun geri tuşu (Kemal, 8 Aralık 2026; src/ekranlar/geriTusu.ts): oyunun içinde bir önceki yere döner.
   // Önce üstte açık pencere kapanır (Özelleştirme, Ayarlar; soru pencereleri kendileri kapanır), sonra: masadan ana
@@ -399,12 +407,7 @@ export function Uygulama() {
           ayDegistir={(a) => setGorulenAy(takvimAyi(a.yil, a.ay))}
           seciliGun={seciliGun}
           gunSec={setSeciliGun}
-          secim={(() => {
-            // Seçili günün yarım eli varsa onun oyunu ve zorluğu seçili gelir
-            const y = gunlukYarimElOku(localStorage);
-            if (!y || y.tarih !== seciliGun) return gunlukSecim;
-            return y.el.oyun === 'spider' ? { ...gunlukSecim, oyun: 'spider', renk: y.el.zorluk } : { ...gunlukSecim, oyun: 'klasik', cekme: y.el.zorluk };
-          })()}
+          secim={gunlukSecim}
           secimDegistir={gunlukSecimDegistir}
           oyna={gunlukOyna}
           etkinlikAc={() => etkinlikAc('mucadeleler')}
@@ -436,45 +439,47 @@ export function Uygulama() {
           }}
         />
       )}
-      {ekran === 'spider' && (
-        <Masa
-          key={elNo}
-          renk={etkinlik && etkinlikKare ? (etkinlikKare.oyunZorluk as SonSecim['renk']) : gunluk ? (gunluk.zorluk as SonSecim['renk']) : secim.renk}
-          anaEkran={anaEkranaDon}
-          oyunSecimi={etkinlik ? etkinligeDon : gunluk ? takvimeDon : () => setEkran('secim')}
-          gunluk={gunluk}
-          etkinlik={etkinlik}
-          arkaKullan={(no) => {
-            arkaKullan(no);
-            etkinligeDon();
-          }}
-          ayarlar={ayarlar}
-          ayarAc={ayarAc}
-          ustAcik={ayarAcik || ozelAcik}
-          ozelAc={ozelAc}
-          devam={devam?.oyun === 'spider' ? devam : undefined}
-          baslangic={deneme?.oyun === 'spider' && elNo === 0 ? deneme.masa : undefined}
-        />
-      )}
-      {ekran === 'klasik' && (
-        <KlondikeMasa
-          key={elNo}
-          cekme={etkinlik && etkinlikKare ? (etkinlikKare.oyunZorluk as SonSecim['cekme']) : gunluk ? (gunluk.zorluk as SonSecim['cekme']) : secim.cekme}
-          anaEkran={anaEkranaDon}
-          oyunSecimi={etkinlik ? etkinligeDon : gunluk ? takvimeDon : () => setEkran('secim')}
-          gunluk={gunluk}
-          etkinlik={etkinlik}
-          arkaKullan={(no) => {
-            arkaKullan(no);
-            etkinligeDon();
-          }}
-          ayarlar={ayarlar}
-          ayarAc={ayarAc}
-          ustAcik={ayarAcik || ozelAcik}
-          ozelAc={ozelAc}
-          devam={devam?.oyun === 'klasik' ? devam : undefined}
-          baslangic={deneme?.oyun === 'klasik' && elNo === 0 ? deneme.masa : undefined}
-        />
+      {masada && (
+        <HataSiniri key={elNo} devam={kayittanAc} anaEkran={anaEkranaDon}>
+          {ekran === 'spider' && (
+            <Masa
+              renk={etkinlik && etkinlikKare ? (etkinlikKare.oyunZorluk as SonSecim['renk']) : gunluk ? (gunluk.zorluk as SonSecim['renk']) : secim.renk}
+              anaEkran={anaEkranaDon}
+              oyunSecimi={etkinlik ? etkinligeDon : gunluk ? takvimeDon : () => setEkran('secim')}
+              gunluk={gunluk}
+              etkinlik={etkinlik}
+              arkaKullan={(no) => {
+                arkaKullan(no);
+                etkinligeDon();
+              }}
+              ayarlar={ayarlar}
+              ayarAc={ayarAc}
+              ustAcik={ayarAcik || ozelAcik}
+              ozelAc={ozelAc}
+              devam={devam?.oyun === 'spider' ? devam : undefined}
+              baslangic={deneme?.oyun === 'spider' && elNo === 0 ? deneme.masa : undefined}
+            />
+          )}
+          {ekran === 'klasik' && (
+            <KlondikeMasa
+              cekme={etkinlik && etkinlikKare ? (etkinlikKare.oyunZorluk as SonSecim['cekme']) : gunluk ? (gunluk.zorluk as SonSecim['cekme']) : secim.cekme}
+              anaEkran={anaEkranaDon}
+              oyunSecimi={etkinlik ? etkinligeDon : gunluk ? takvimeDon : () => setEkran('secim')}
+              gunluk={gunluk}
+              etkinlik={etkinlik}
+              arkaKullan={(no) => {
+                arkaKullan(no);
+                etkinligeDon();
+              }}
+              ayarlar={ayarlar}
+              ayarAc={ayarAc}
+              ustAcik={ayarAcik || ozelAcik}
+              ozelAc={ozelAc}
+              devam={devam?.oyun === 'klasik' ? devam : undefined}
+              baslangic={deneme?.oyun === 'klasik' && elNo === 0 ? deneme.masa : undefined}
+            />
+          )}
+        </HataSiniri>
       )}
       {!masada && ekran !== 'acilis' && ekran !== 'etkinlik' && (
         <SekmeCubugu secili={ekran === 'secim' ? 'ana' : sekme} sec={sekmeSec} />
