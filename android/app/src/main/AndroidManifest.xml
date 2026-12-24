@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:appCategory="game"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+    </application>
+
+    <!-- Oyun internete bir şey göndermez; izni Android'in içindeki tarayıcı (Capacitor) ister. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Kart dağıtma ve kazanma titreşimi (src/ses/ses.ts, navigator.vibrate). Bu izin olmadan titreşim sessizce atlanır.
+         İki izinde de oyuncuya soru çıkmaz. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+</manifest>

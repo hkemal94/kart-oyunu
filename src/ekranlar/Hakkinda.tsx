@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDene } from '../oyun/deneme';
 import { bolumler, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
+import { MAGAZA, SURUM } from '../oyun/surum';
 import { useGeriTusu } from './geriTusu';
 import { YaziLogosu } from './YaziLogosu';
 
@@ -45,7 +46,7 @@ export function HakkindaIcerik() {
         <p className="hakkinda-sirket">{m('hakkinda.sirket')}</p>
         {/* İmza satırı (10 Aralık 2026, Kemal: her yerde tek tip yazım "Düzada"; metin Kemal'in) */}
         <p className="hakkinda-imza">{m('marka.imza')}</p>
-        <p className="ben-metin">{m('ben.hakkinda.yerTutucu')}</p>
+        <p className="ben-metin">{m(MAGAZA ? 'ben.hakkinda.magaza' : 'ben.hakkinda.yerTutucu')}</p>
       </div>
 
       <section className="ben-bolum liste">
@@ -54,7 +55,7 @@ export function HakkindaIcerik() {
         {!DENEME_GIRISI || deneme ? (
           <div className="ben-satir surum-satiri" data-deneme="surum-satiri">
             <span>{m('ayar.surum')}</span>
-            <b>{m('ayar.surumNo')}</b>
+            <b>{SURUM}</b>
           </div>
         ) : (
           <div className="hakkinda-oge">
@@ -66,7 +67,7 @@ export function HakkindaIcerik() {
             >
               <span>{m('ayar.surum')}</span>
               <span className="surum-sag">
-                <b>{m('ayar.surumNo')}</b>
+                <b>{SURUM}</b>
                 <Ok acik={acik === 'surum'} />
               </span>
             </button>

@@ -1,7 +1,7 @@
 # Kart oyunu · Yol haritası
 
-**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; mağaza yazıları ve formları taslak hâlde.  
-**Sırada:** Kemal oyunu telefonda baştan sona deneyecek; telefon uygulaması DK Lite'tan sonra yapılacak.
+**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android paketinin ilk hâli hazır, telefonda henüz açılmadı.  
+**Sırada:** Kemal uygulama kimliğini onaylayıp yükleme anahtarını girecek; sonra Play'de kapalı test.
 
 > **TASLAK · Kemal onaylamadı.** Paketler Kems Ajans'taki yapım planı taslağından
 > (`oneriler/kart-oyunu-yapim-plani-16-11-2026.md`); sıra Kemal'in 15 Kasım kararıyla değişti:
@@ -15,6 +15,11 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 24 Aralık 2026 (öneri, `ajans/android-paketi`): **Android paketinin ilk hâli (1.0.0, reklamsız).** Telefonda yeni simge, lacivert açılış, dikey ve
+  tam ekran. Geri tuşu uygulamada çalışır, "Evet" uygulamayı kapatır; arka planda süre ve titreşim durur; internetsiz açılır; Ayarlar kamera
+  deliğinin altına girmez. Web'i anlatan yazılar, iç notlar ve deneme girişi pakette yok. Eski telefonlar için iki hata düzeldi (web'de de):
+  Chrome 108'den eskisinde ekranlar yarım boydaydı, 84'ten eskisinde masa boş kalıyordu. Paket yerelde derlendi ve içi okundu; gerçek telefonda
+  denenmedi (`docs/magaza/android-paketi.md`, `docs/ekran-goruntuleri/android-paketi-*.jpg`; denetim `araclar/telefon-denetimi.cjs`).
 - 23 Aralık 2026 (öneri, `ajans/hamle-kalmadi`; Kemal onayladı): **klasik solitaire'de "Hamle kalmadı" uyarısı, ayarlar açıkken duran süre.**
   Deste bir tur hamlesiz dönünce ve el gerçekten kilitliyse pencere çıkar (Geri al, Yeni el, Masaya bak); kapatınca oyun sürer. İpucu artık sonsuza
   kadar "kart çek" demez. Ayarlar, Hakkında ya da Özelleştirme açıkken süre durur. Kartın arkasında altı deste üç sütunda, boş yer yok. Uyarının
@@ -858,7 +863,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - Ayrı iş (İllüstratör): 3–7 ve 14–17. kulüp etkinliklerinin kart arkası (şimdilik kodla çizilen yer tutucu) ve eksik pullar.
 - Mağaza ve telefon uygulaması 1.0'dan sonra (aşağıda).
 
-### Sonra: telefon uygulaması
+### Telefon uygulaması · ilk adım önerildi (Android paketi, `ajans/android-paketi`, 24 Aralık 2026)
+
+- Kalan: uygulama kimliği onayı, yükleme anahtarı, Play'de uygulama ve kapalı test, telefonda deneme; sonra ödüllü reklam.
 
 - Telefon paketleme ve dikey ekran kilidi; ~~uygulama içi satın alma; para modeli "örnekteki gibi"
   (Kemal, 15 Kasım): ipucu reklam izleyerek, el bitince reklam, bir kez satın alınınca reklam

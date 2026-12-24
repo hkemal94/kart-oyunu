@@ -48,8 +48,35 @@ function hukukiNotDenetimi(): Plugin {
   };
 }
 
+// Oyunda yazan sürüm mağazadakiyle hep aynı olsun: tek yerden, Android paketinin ayarından okunur (src/oyun/surum.ts).
+const surum = /versionName "([\d.]+)"/.exec(readFileSync(new URL('./android/app/build.gradle', import.meta.url), 'utf8'))?.[1]?.replace(/^(\d+\.\d+)\.0$/, '$1');
+if (!surum) throw new Error('android/app/build.gradle içinde versionName bulunamadı');
+
+// Ayar dosyalarındaki iç notlar (kim, ne zaman, neden) ve yalnız KKM'de görünen adlar kaynakta kalır, pakete girmez; index.html'deki notlar da çıkar. Telefon
+// uygulamasında hiç görünmeyen yazılar (web sürümünü anlatanlar, gizli deneme girişi) da onun paketine girmez (24 Aralık 2026;
+// DK Lite'taki yöntem). Denetim: araclar/paket-denetimi.mjs.
+const NOT_ALANLARI = ['_aciklama', 'aciklama', 'not', 'ad', 'birim'];
+const WEB_YAZISI = /^(deneme\.|masa\.reklam\.yerTutucu$|ben\.hakkinda\.yerTutucu$|ayar\.titresim\.not$)/;
+function pakettenCikar(magaza: boolean): Plugin {
+  const ayikla = (kod: string, at: (ad: string) => boolean) => ({ code: JSON.stringify(JSON.parse(kod, (ad, x) => (at(ad) ? undefined : x))), map: null });
+  return {
+    name: 'paketten-cikar',
+    enforce: 'pre',
+    transform(kod, id) {
+      if (/\/src\/oyun\/(ayarlar|kozmetikler)\.json$/.test(id)) return ayikla(kod, (ad) => NOT_ALANLARI.includes(ad));
+      if (magaza && /\/src\/metinler\/(tr|en)\.json$/.test(id)) return ayikla(kod, (ad) => WEB_YAZISI.test(ad));
+    },
+    transformIndexHtml: (html) => html.replace(/[ \t]*<!--[\s\S]*?-->\n?/g, ''),
+  };
+}
+
+// En eski tarayıcı: Chrome 80 (Android'in içindeki tarayıcı da odur). index.html'deki bakış bu sınırla aynı olmalı.
+const TARAYICILAR = ['es2020', 'chrome80', 'edge88', 'firefox78', 'safari14'];
+
 // Deneme bağlantısı alt klasörde açılabilsin diye yollar göreli.
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: [react(), yerTutucuDenetimi(), kozmetikDenetimi(), hukukiNotDenetimi()],
-});
+  plugins: [react(), pakettenCikar(mode === 'magaza'), yerTutucuDenetimi(), kozmetikDenetimi(), hukukiNotDenetimi()],
+  build: { target: TARAYICILAR },
+  define: { __SURUM__: JSON.stringify(surum) },
+}));

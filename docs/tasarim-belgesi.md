@@ -24,6 +24,14 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **24 Aralık (Android paketi; öneri `ajans/android-paketi`):** telefon uygulamasının ilk adımı. Yöntem DK Lite'taki gibi Capacitor. Uygulama
+  kimliği `company.kems.cardsclub` **aday**, Kemal onaylar; Play'e ilk yüklemeden sonra değişmez. Telefondaki ad "Cards Club" (web bildirgesindeki
+  kısa ad). Kapalı test reklamsız (Kemal, 6 Aralık): pakette reklam kodu ve reklam kimliği izni yok; geri al hakkı bitince kutuda "Dokununca bir hak
+  gelir." yazar, ipucu serbest. Bu geçici hâldir, ödüllü reklam kararı (5. bölüm) aynı. Geri tuşu 8 Aralık kararı gibi: masadan ana ekrana, el
+  saklanır, soru yok; çıkış sorusu yalnız açılışta. Telefonun yazı boyutu ayarı oyunu etkilemez (oyunda Yazı boyu var). Yedekleme DK Lite'taki
+  gibi açık, hukuki metinlere cümlesi girdi. Emeği geçenler satırında yalnız "Kems Company" (DK Lite'taki karar). En eski tarayıcı Chrome 80;
+  daha eskisinde "Tarayıcını güncelle" sayfası. Oyun kuralı, puan ve sayılar aynı.
+
 - **23 Aralık (klasikte "Hamle kalmadı" ve duran süre; Kemal onayladı; öneri `ajans/hamle-kalmadi`):** (1) Klasik solitaire'de deste bir tur
   döner, arada kart oynanmaz ve el gerçekten kilitliyse küçük bir pencere çıkar: Geri al · Yeni el · Masaya bak. El bitmez, seri değişmez; pencere
   yeni bir hamle yapılana kadar bir kez çıkar. "Kilitli": kapalı kart açtıran, desteden kart oynatan ya da temeli büyüten hiçbir yol yok (temelden
@@ -1120,7 +1128,7 @@ Sıra (öneri):
    hepsi açık, kilit yok (Kemal, 15 Kasım akşam). Paketler ekranı ve ödüllü reklam düğmesi yalnız yer tutucu; **web'de reklam ve satın
    alma yok**. Kemal ve yakın çevresi telefonun tarayıcısından bağlantıyla dener (öbür oyunlar
    gibi); herkese açık değil.
-2. **Telefon uygulaması:** web oyunu paketlenir; dikey ekran kilidi, gerçek ödüllü reklam (AdMob; ipucu, geri al,
+2. **Telefon uygulaması** (Android paketi 24 Aralık 2026'da hazırlandı, reklamsız; `docs/magaza/android-paketi.md`): web oyunu paketlenir; dikey ekran kilidi, gerçek ödüllü reklam (AdMob; ipucu, geri al,
    deneme; 9 Aralık), mağaza sayfaları bu adımda eklenir. ~~Gerçek reklam (el sonu, ipucu, deneme), reklamı kaldıran
    satın alma ve paketler~~ (geçersiz, 9 Aralık).
 

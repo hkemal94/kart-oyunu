@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Marka laciverti: simgenin zemini, açılış ekranı ve oyunun ilk ekranı aynı renk. -->
+    <color name="lacivert">#0E1C4F</color>
+</resources>

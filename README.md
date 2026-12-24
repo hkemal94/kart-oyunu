@@ -9,7 +9,7 @@ Kems Company'nin tek kişilik kart oyunu (Spider, sonra klasik solitaire). Oyunu
 - Deneme bağlantısı (ana dala birleşince): https://hkemal94.github.io/kart-oyunu/
 
 Çalıştırmak için: `npm install`, sonra `npm run dev`. Derleme: `npm run build` (web deneme sürümü); mağaza paketi
-`npm run build:magaza` (gizli deneme girişi yok, `docs/deneme-girisi.md`). Kural testleri:
+`npm run build:magaza` (Android paketi: `docs/magaza/android-paketi.md`; gizli deneme girişi yok, `docs/deneme-girisi.md`). Kural testleri:
 `npm test`. Geliştirmede hazır deneme elleri: adres sonuna `?deneme=dizi` (oyun ortası) ya da
 `?deneme=kazan` (bir hamlede oyun sonu), `?deneme=takvim` (günlük mücadele takvimine hazır yıldızlar),
 `?deneme=gunluk-kazan` (bugünün günlük eli, bir hamlede oyun sonu), `?deneme=cift` (çift dokunuş ve koyu

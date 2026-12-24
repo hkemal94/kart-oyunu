@@ -4,6 +4,7 @@ import { HAREKET } from '../kart/hareket';
 import { m, sayi } from '../metinler';
 import { geriAlHakkiAl } from '../reklam/geriAlHakki';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
+import { MAGAZA } from '../oyun/surum';
 import { sureBaslat, sureDurdur, sureSaniye, sureSurdur } from '../oyun/sure';
 import { dagitmaTitresiminiDurdur } from '../ses/ses';
 import { yarimElSil, yarimElYaz, yarimMi, type YarimEl } from '../oyun/yarimEl';
@@ -93,6 +94,10 @@ export interface Ucus {
   sure: number;
 }
 
+// Hareketin bittiği (ya da kesildiği) an. Chrome 84'ten eskisinde "finished" yok, masa boş ekran veriyordu (24 Aralık 2026).
+const bitisi = (a: Animation): Promise<unknown> =>
+  a.finished?.catch(() => undefined) ?? new Promise((bitti) => (a.onfinish = a.oncancel = bitti));
+
 // Uçuşları başlatır; sürerken masa dokunmaya kapalıdır (kilitli). Masaya tek dokunuş (bitir) hepsini
 // hemen sonuna getirir. Kartlar data-kart özelliğiyle bulunur.
 export function useHareket(alanRef: RefObject<HTMLDivElement | null>) {
@@ -138,7 +143,7 @@ export function useHareket(alanRef: RefObject<HTMLDivElement | null>) {
       return;
     }
     setKilitli(true);
-    Promise.all(yeni.map((a) => a.finished.catch(() => undefined))).then(() => {
+    Promise.all(yeni.map(bitisi)).then(() => {
       if (parti.current === no) {
         animler.current = [];
         setKilitli(false);
@@ -585,7 +590,7 @@ export function ReklamKutusu({ kapat, hakAl }: { kapat: () => void; hakAl: () =>
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="kucuk">{m('masa.reklam.baslik')}</h2>
-        <p className="reklam-yeri">{m('masa.reklam.yerTutucu')}</p>
+        <p className="reklam-yeri">{m(MAGAZA ? 'masa.reklam.magaza' : 'masa.reklam.yerTutucu')}</p>
         <button className="dugme ana genis" onClick={hakAl}>
           {m('masa.reklam.hakAl')}
         </button>

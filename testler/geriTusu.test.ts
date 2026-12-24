@@ -1,7 +1,7 @@
 // Telefonun geri tuşu (Kemal, 8 Aralık 2026). Çalıştırma: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { derinlikOku, geriYigini } from '../src/oyun/geriYigini.ts';
+import { derinlikOku, geriYigini, uygulamaGecmisi, type GeriYigini } from '../src/oyun/geriYigini.ts';
 
 // Tarayıcı geçmişinin küçük taklidi: ara kayıtlar sayılır; geri alınca "popstate" sonra gelir (gerçekte de öyle)
 function sahte(state: unknown = null) {
@@ -140,4 +140,21 @@ test('derinlik okuma: oyunun kaydı değilse 0, derinliksiz eski ara kayıt 1', 
   assert.equal(derinlikOku({ baska: 1 }), 0);
   assert.equal(derinlikOku({ kartOyunuGeri: true }), 1);
   assert.equal(derinlikOku({ kartOyunuGeri: true, derinlik: 4 }), 4);
+});
+
+// Android paketi (24 Aralık 2026): geçmiş yok, geri tuşu doğrudan yığına gelir; yalnız "Evet" uygulamayı kapatır
+test('telefon uygulamasında geri tuşu yığını çalıştırır, "Evet" kapatır', () => {
+  let kapandi = 0;
+  const y: GeriYigini = geriYigini(uygulamaGecmisi(() => y.geriBasildi(), () => kapandi++), hemen);
+  const yapilan: string[] = [];
+  const kaldir = y.ekle(() => yapilan.push('ekran'));
+  kaldir(); // yığın boşalıp yeniden dolarsa sıradaki geri tuşu yutulmaz
+  y.ekle(() => yapilan.push('ekran'));
+  y.ekle(() => yapilan.push('pencere'));
+  y.geriBasildi();
+  y.geriBasildi();
+  assert.deepEqual(yapilan, ['pencere', 'pencere']);
+  assert.equal(kapandi, 0);
+  y.cik();
+  assert.equal(kapandi, 1);
 });

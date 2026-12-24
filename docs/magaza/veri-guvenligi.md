@@ -9,6 +9,10 @@
 
 ## Önce bilinmesi gereken
 
+- **Kapalı testin paketi reklamsız (24 Aralık 2026).** 1.0.0 paketinde AdMob ve reklam kimliği izni yok; paket okundu, izinler
+  internet ve titreşim. Aşağıdaki cevaplar **reklamlı** sürüm içindir. Kapalı test reklamsız paketle açılırsa: veri toplanıyor mu
+  **Hayır**, Reklamlar **Hayır**, Reklam kimliği **Hayır**; reklamlı sürüm yüklenmeden önce hepsi aşağıdakine çevrilir.
+
 - **Reklam kodu ve telefon paketi henüz yok.** Bugünkü oyun (web) hiçbir veri toplamaz ve göndermez; web'de reklam yok, ödül
   reklamsız verilir. Aşağıdaki cevaplar reklam kodu girmiş **mağaza sürümü** içindir. Paket hazır olunca içindeki izinlere ve
   kütüphanelere bakılır, form son kez karşılaştırılır.

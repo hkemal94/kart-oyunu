@@ -1,3 +1,4 @@
+import { SURUM } from '../oyun/surum';
 import { m } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
@@ -41,7 +42,7 @@ export function Acilis({ basla }: { basla: () => void }) {
           <img src={duzadaGames} alt={m('acilis.duzadaGames')} draggable={false} />
         </div>
         <span className="sirket">{m('acilis.sirket')}</span>
-        <span className="surum">{m('acilis.surum')}</span>
+        <span className="surum">{m('acilis.surum', SURUM)}</span>
       </footer>
     </main>
   );
