@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+const UZUN_BASMA_MS = 400; // tarayıcının sınırı 400–500 ms
 export const bekle = (sn) => new Promise((r) => setTimeout(r, sn * 1000));
 export const adb = (...a) => execFileSync('adb', a, { maxBuffer: 1 << 28, timeout: 90000 }).toString().replaceAll('\r', '');
 export const kabuk = (komut) => {
@@ -102,6 +103,12 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
       return n.map(([x, y]) => `${Math.round(x * k)} ${Math.round(y * k + ust)}`).join(' ');
     };
     const surukle = async (nereden, nereye, ms = 700) => kabuk(`input swipe ${await noktalar(nereden, nereye)} ${ms}`);
+    // Düğmeye dokunur, hemen ardından (yeni bir şey okumadan) bir kartı sürükler.
+    const dokunVeSurukle = async (secici, nereden, nereye) => {
+      const d = await oku(`(() => { const r = document.querySelector(${JSON.stringify(secici)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+      const [a, b] = [await noktalar(d), await noktalar(nereden, nereye)];
+      kabuk(`input tap ${a}; input swipe ${b} 250`);
+    };
     // Parmak: düğmenin ortası. Üstünde başka şey varsa dokunmaz, hata verir.
     const dokun = async (secici) => {
       const y = await oku(`(() => { const d = document.querySelector(${JSON.stringify(secici)}); if (!d) return null; const r = d.getBoundingClientRect();
@@ -110,6 +117,27 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
       if (!y.acik) throw new Error(`düğmenin üstü kapalı: ${secici}`);
       kabuk(`input tap ${await noktalar([y.x, y.y])}`);
     };
+    // Dokunur, `kosul` gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile kalkması arasına yarım saniye
+    // girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Basma süresi sayfada ölçülür; yalnız
+    // uzun basma olduysa yeniden dokunulur. Kısa dokunuştan sonra koşul gerçekleşmezse oyunun hatasıdır.
+    const dokunOlana = async (secici, kosul, sn) => {
+      for (let i = 0; i < 3; i++) {
+        await oku(`(() => { const b = (window.denemeBasma ??= {}); b.sure = 0; if (b.kurulu) return; b.kurulu = true;
+          addEventListener('pointerdown', (e) => (b.an = e.timeStamp), true);
+          for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => (b.sure = e.timeStamp - b.an), true); })()`);
+        await dokun(secici);
+        if (await olana(kosul, sn)) return true;
+        const sure = Math.round(await oku('window.denemeBasma.sure'));
+        console.log(`${secici}: sonuç gelmedi; basma süresi ${sure} ms`);
+        if (sure < UZUN_BASMA_MS) return false;
+      }
+      return false;
+    };
+    // Yavaş simülatörde ekran, sayfanın birkaç saniye gerisinde kalır: görüntüden önce yeni kareler beklenir.
+    const cizildi = async () => {
+      await oku('new Promise((r) => { let n = 4; const k = () => (n-- ? requestAnimationFrame(k) : r(1)); k(); })');
+      await bekle(3);
+    };
     const olana = async (kosul, sn) => {
       for (let i = 0; i < sn * 2; i++) {
         if (await oku(kosul)) return true;
@@ -117,7 +145,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
       }
       return false;
     };
-    return { oku, dokun, surukle, olana, kapat: () => ws.close() };
+    return { oku, dokun, dokunOlana, dokunVeSurukle, surukle, olana, cizildi, kapat: () => ws.close() };
   };
   const ekranAgaci = () => {
     kabuk('uiautomator dump /sdcard/ekran.xml');
