@@ -140,7 +140,7 @@ function yardimci() {
       await gec(400);
       await dugme(p, 1); await gec(100);
       await yap(p);
-      // Sınır tur sayısı değil gerçek süre: yavaş bilgisayarda 60 tur yetmiyor, yanlış kırmızı çıkıyordu (24 Aralık 2026)
+      // Sınır tur sayısı değil gerçek süre: yavaş bilgisayarda 60 tur yetmiyor, yanlış kırmızı çıkıyordu (25 Aralık 2026)
       for (const son = Date.now() + 120e3; Date.now() < son && !(await p.locator('.oyun-sonu-kutu').count()); ) { await gec(500); await p.waitForTimeout(80); } // kart hareketleri gerçek zamanla akar
       if (!bekle((await p.locator('.oyun-sonu-kutu').count()) === 1, `${baslik}: oyun sonu gelmedi`)) return p;
       const a = `${oyun}-${zorluk}`;

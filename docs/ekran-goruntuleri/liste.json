@@ -1443,6 +1443,12 @@
       "baslik": "Paketin Android simülatöründe denenmesi: satırlar Android 13, 14, 15, 16; giriş, oyun seçimi, Spider ve klasikte kart taşıma, kapatıp açınca aynı el, ipucu yanarken hamle, uçak modu",
       "tarih": "2026-12-24",
       "cihaz": "Android simülatörü (dikey, 1080x2400)"
+    },
+    {
+      "dosya": "test-oncesi-duzeltme.jpg",
+      "baslik": "Kapalı test öncesi küçük düzeltmeler: telefonun saati 100 gün geriyken etkinliğin kalan günü (önce 113, sonra 14), gizlilik metninin başındaki cümle, tarayıcısı eski Android 10 simülatöründe çıkan uyarı",
+      "tarih": "2026-12-25",
+      "cihaz": "telefon (dikey, 390x844)"
     }
   ]
 }

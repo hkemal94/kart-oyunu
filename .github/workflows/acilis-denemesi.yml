@@ -51,7 +51,7 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
       - run: npm ci
-      - run: npm test # kural testleri kırmızıysa paket üretilmez, denenmez, imzalanmaz (24 Aralık 2026)
+      - run: npm test # kural testleri kırmızıysa paket üretilmez, denenmez, imzalanmaz (25 Aralık 2026)
       - run: npm run build:magaza
       - run: npx cap sync android
       - name: Paketi üret (bundleRelease, küçültme açık)
@@ -106,10 +106,10 @@ jobs:
         # Emülatörün ekran kartı ayarı (24 Aralık 2026'da ölçüldü). "swangle_indirect" hızlı, ama Android 15 ve 16'da bu oyunun
         # ekranlarını bozuk çiziyor (logonun yarısı iki kez, boş alanlar); "lavapipe" de öyle. Aynı paket "swiftshader_indirect"
         # ile düzgün; o da yavaş ve DK Lite'ta Android 13–14'te emülatörü kapatıyordu. Oyunun değil emülatörün sorunu.
+        # Daha eski Android'ler 25 Aralık 2026'da denendi, eklenmedi: simülatörün içindeki tarayıcı orada kalmış, Play'den güncellenmiyor.
+        # API 26 (Chrome 69) ve 29 (74): oyun 80'den eskisinde bilerek "Update your browser" der. API 30 (83): oyun açılıyor, ama
+        # düğme araları dar çizildiği için görüntü karşılaştırmasından geçmez.
         include:
-          - { api: 26, gpu: swiftshader_indirect } # GEÇİCİ DENEME
-          - { api: 29, gpu: swiftshader_indirect } # GEÇİCİ DENEME
-          - { api: 30, gpu: swiftshader_indirect } # GEÇİCİ DENEME
           - { api: 33, gpu: swangle_indirect }
           - { api: 34, gpu: swangle_indirect }
           - { api: 35, gpu: swiftshader_indirect }

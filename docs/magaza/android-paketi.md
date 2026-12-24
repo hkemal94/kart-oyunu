@@ -80,6 +80,14 @@ Sırlar girilince imza kendiliğinden çalışır.
 - **Geri tuşu bazı açılışlarda ölüydü.** Android 13'te 56 açılışın 20'sinde. Capacitor sayfa açılırken bütün dinleyicileri siler; oyun ondan
   önce kaydolunca geri tuşunun haberi gelmiyordu. Artık telefon haberi oyuna doğrudan verir (`MainActivity.java`).
 
+**25 Aralık 2026'da eklenen:** paket üretilmeden önce kural testleri (`npm test`) koşar; kırmızıysa paket üretilmez, denenmez, imzalanmaz. Deneme
+sayfadaki yakalanmamış betik hatalarını da toplar; biri bile varsa kırmızıdır. Toplayıcı her denemede bilerek çıkarılan bir hatayla sınanır.
+
+**Eski Android'ler neden yok (25 Aralık 2026'da denendi):** simülatörün içindeki tarayıcı eski kalmış, güncellenmiyor. Android 8 (Chrome 69) ve 10
+(Chrome 74): uygulama çökmedi, ama oyun açılmadı; tasarlandığı gibi "Update your browser" sayfası çıktı. Android 11 (Chrome 83): üç açılış
+temiz, el denenemedi (deneme betiğinin yazımı o tarayıcıya yeni) ve düğme araları dar olduğu için öbür sürümlerle aynı görünmüyor. Tarayıcısı güncel
+eski bir telefonda oyun denenmedi. Deneme gevşetilmedi; Android 13–16 zorunlu.
+
 **Simülatörün çizim hatası:** ilk turda Android 15 ve 16'da ekranlar bozuk çizildi (logonun yarısı iki kez, oyun seçiminin üstü boş). Aynı paket
 simülatörün başka bir ekran kartı ayarında düzgün; tarayıcının ekran kartıyla çizmesi kapatılınca da düzeliyor. Neden simülatörün o ayarı; oyunda
 değişen yok. Deneme düzgün çizen ayara geçti ve görüntüleri artık kendisi karşılaştırıyor.
