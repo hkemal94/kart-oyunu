@@ -30,11 +30,15 @@ Kaynak: [Uygulamanı oluştur ve ayarla](https://support.google.com/googleplay/a
 | E-posta (sayfada görünür) | **contact@kems.company** | Kesin |
 | Web sitesi | **https://kems.company** | DK Lite'taki gibi; AdMob, app-ads.txt'yi burada arar |
 | Telefon | Boş | İsteğe bağlı |
-| Dış pazarlama (Google oyunu Play dışında tanıtabilir) | DK Lite'ta ne seçildiyse o | Kol bakar; depoda kayıt yok |
+| Dış pazarlama (Google oyunu Play dışında tanıtabilir) | **Açık** | DK Lite'taki gibi (Kol baktı, 24 Aralık 2026) |
 
 - Tacir beyanı hesap düzeyinde verildi: herkese açık sayfada "Sağlayıcı hakkında" bölümünde hesaptaki ad, adres ve telefon görünür. Bu bilgiler
   depoya yazılmaz.
 - Ücretsiz oyunlar **Google Play Games on PC**'de de kendiliğinden görünür (Google, aynı sayfa). Oyun dikey telefon için yapıldı, bilgisayarda
   denenmedi. Öneri: kapalı testte dokunma; herkese açık yayından önce Kemal'e sorulur.
+
+## 4. Ad araması (Kol, 24 Aralık 2026)
+
+Play'de birebir aynı ad yok. Benzerler: Cards CLUB, Card Club: Euchre & Solitaire, Card.Club. Türk Patent araması yapılmadı.
 
 Play Console'a girilmedi; etiket listesinin tam hâli orada görülür.
