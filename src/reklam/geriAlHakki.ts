@@ -4,6 +4,7 @@
 // dokununca bu işlev true döner ve bir hak gelir. Telefon uygulaması adımında yalnız bu dosya
 // değişir: reklam gösterilir, izlenince true döner. Reklam sağlayıcısı [Kemal]; burada hiçbir
 // reklam kodu yok.
+// Kapalı testin Android paketinde de reklam yok (Kemal, 6 Aralık): hak web'deki gibi hemen gelir.
 
 export async function geriAlHakkiAl(): Promise<boolean> {
   return true;

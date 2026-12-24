@@ -21,7 +21,7 @@ sürümünün dosyalarında da okunabilir. Amacı yalnız sıradan oyuncunun yan
 | Derleme | Komut | Giriş |
 |---|---|---|
 | Web deneme sürümü (GitHub Pages, `.github/workflows/yayinla.yml`) | `npm run build` | **Var** |
-| Mağaza paketi (ileride; Play, App Store) | `npm run build:magaza` | **Yok** |
+| Mağaza paketi (Android paketi, `docs/magaza/android-paketi.md`; ileride App Store) | `npm run build:magaza` | **Yok** |
 
 Ayar tek bir derleme değişkeni: `VITE_DENEME_GIRISI` (`src/oyun/deneme.ts` → `DENEME_GIRISI`). Değeri `kapali` ise
 giriş yok; başka her değerde ya da hiç yazılmamışsa var. `npm run build:magaza` değişkeni depodaki `.env.magaza`
@@ -35,5 +35,5 @@ Mağaza paketinde:
 - Derlemenin sonunda `araclar/deneme-denetimi.mjs` paketi tarar: kod ya da girişin parçaları kalmışsa derleme
   hata verir.
 
-Not: girişin yazıları ("Deneme kodu", "Deneme modu açık" gibi) bütün yazıların durduğu `src/metinler/tr.json` ve
+24 Aralık 2026'dan beri girişin yazıları da mağaza paketine girmez (`vite.config.ts` → `pakettenCikar`). Eskiden: girişin yazıları ("Deneme kodu", "Deneme modu açık" gibi) bütün yazıların durduğu `src/metinler/tr.json` ve
 `en.json` ile pakete girer ama ekranda hiçbir yerde gösterilmez; kod ve giriş yoktur.

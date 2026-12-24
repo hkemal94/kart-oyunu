@@ -12,6 +12,11 @@
     <link rel="manifest" href="./manifest.webmanifest" />
   </head>
   <body>
+    <!-- Eski tarayıcı oyunun kodunu okuyamaz, ekran boş kalırdı: oyundan önce bakılır, uyarı sayfasına gidilir.
+         Bakılan iki yazım (?. ve ??) derlenen kodda geçer; Chrome 80'den eskisi bilmez. Bu betik eski yazımla kalmalı. -->
+    <script>
+      try { new Function('a', 'return a?.b ?? 0'); } catch (e) { location.replace('tarayici-guncelle.html'); }
+    </script>
     <div id="kok"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

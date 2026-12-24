@@ -24,7 +24,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:disabled { cursor: default; }
 
 /* Dikey ekran: bilgisayarda da telefon genişliğinde ortada durur */
-.cerceve { max-width: 480px; height: 100dvh; margin: 0 auto; position: relative; overflow: hidden; }
+/* 100%: 100dvh'yi bilmeyen eski tarayıcı (Chrome 108'den eskisi); orada ekranlar yarım boyda kalıyordu */
+.cerceve { max-width: 480px; height: 100%; height: 100dvh; margin: 0 auto; position: relative; overflow: hidden; }
 
 .dugme { border: none; border-radius: 999px; font-weight: 600; }
 .dugme.ana { background: var(--kiremit); color: var(--lacivert); padding: 12px 36px; font-size: 16px; }
@@ -306,7 +307,7 @@ button:disabled { cursor: default; }
 .ana-ekran .ana-dugmeler .dugme { min-height: clamp(48px, 7.4vh, 64px); }
 .sekme-cubugu { padding-left: calc(var(--kenar) + env(safe-area-inset-left)); padding-right: calc(var(--kenar) + env(safe-area-inset-right)); }
 
-.ayarlar-katman { align-items: center; justify-content: center; padding: var(--kenar); }
+.ayarlar-katman { align-items: center; justify-content: center; padding: calc(var(--kenar) + env(safe-area-inset-top)) var(--kenar) calc(var(--kenar) + env(safe-area-inset-bottom)); }
 .ayarlar { max-width: var(--icerik-en); border-radius: 18px; padding: 14px; }
 
 /* Masa: çerçeve yok, ekranın tamamı. Üstte bilgi satırı, hemen altında kartlar (üstten başlar),

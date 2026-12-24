@@ -32,6 +32,9 @@ Yazılım kütüphaneleri (8 Aralık 2026'da oyundaki listeyle karşılaştırı
 | Ne | Nerede | Kaynak | Lisans |
 |---|---|---|---|
 | React, React DOM ve Scheduler (React DOM'un parçası) | oyunun içinde, derlenen pakette | `react`, `react-dom`, `scheduler` paketleri (Meta Platforms, Inc.) | MIT |
+| Capacitor (çekirdek, Android, App eklentisi; 24 Aralık 2026) | Android paketinin içinde; çekirdeğin küçük bir parçası web'de de | `@capacitor/core`, `@capacitor/android`, `@capacitor/app` paketleri | MIT |
+| AndroidX (appcompat, core, splashscreen, webkit ve bağlı parçalar) | Android paketinin içinde | Google | Apache 2.0 |
+| Capacitor CLI, Gradle, Android Gradle eklentisi | yapım aracı; oyunun içine girmez | `@capacitor/cli` paketi; gradle.org; Google | MIT; Apache 2.0; Apache 2.0 |
 | Vite | yapım aracı; derlenen pakete yalnız küçük bir yükleme yardımcısı girer | `vite` paketi | MIT |
 | @vitejs/plugin-react | yapım aracı; oyunun içine girmez | `@vitejs/plugin-react` paketi | MIT |
 | TypeScript | yapım aracı; oyunun içine girmez | `typescript` paketi (Microsoft) | Apache 2.0 |

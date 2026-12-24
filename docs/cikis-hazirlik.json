@@ -48,7 +48,7 @@
    "lisanslar": {
     "durum": "taslak",
     "kanit": "docs/lisanslar.md",
-    "not": "Oyunda Hakkında'da lisanslar var; emeği geçenler boş [Kemal]."
+    "not": "Oyunda Hakkında'da lisanslar var; Yapım satırında yalnız Kems Company (DK Lite'taki karar; 24 Ara)."
    },
    "app-ads": {
     "durum": "yapildi",
@@ -107,12 +107,14 @@
     "tarih": "2026-12-22"
    },
    "android-paketi": {
-    "durum": "yapilmadi",
-    "not": "Telefon uygulaması paketi yok; yalnız mağaza için web derlemesi var (#63)."
+    "durum": "taslak",
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "24 Ara: Android paketi (1.0.0) hazır, yerelde derlendi; reklamsız. Telefonda açılmadı. Uygulama kimliği aday, Kemal onaylayacak.",
+    "tarih": "2026-12-24"
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
-    "not": "Android paketi olmadığı için yükleme anahtarı ve sırlar yok."
+    "not": "İş akışı hazır; dört sır girilmedi (docs/magaza/android-paketi.md → Yükleme anahtarı). Sır yokken paket imzasız çıkar."
    },
    "play-uygulama": {
     "durum": "yapilmadi",
@@ -381,9 +383,9 @@
   }
  ],
  "veriler": [
-  "localStorage (tarayıcıda, cihazdan çıkmaz): kartOyunu.ayarlar (ayarlar, dil, tema, ses, ses seviyesi, titreşim, yazı boyu, animasyon, seçili deste/masa), kartOyunu.yarimEl, kartOyunu.puan.a (puan ve seri), kartOyunu.istatistik, kartOyunu.etkinlik ve etkinlikYarimEl, kartOyunu.gunluk, gunlukYarimEl ve gunlukSecim (günlük mücadele ve takvim), kartOyunu.secim (son oyun seçimi), kartOyunu.pulAcilislari, kartOyunu.denemeModu (gizli deneme anahtarı). Kanıt: src/oyun/*.ts, src/kart/puan.ts",
+  "localStorage (tarayıcıda, cihazdan çıkmaz): kartOyunu.ayarlar (ayarlar, dil, tema, ses, ses seviyesi, titreşim, yazı boyu, animasyon, seçili deste/masa), kartOyunu.yarimEl, kartOyunu.puan.a (puan ve seri), kartOyunu.istatistik, kartOyunu.etkinlik ve etkinlikYarimEl, kartOyunu.gunluk, gunlukYarimEl ve gunlukSecim (günlük mücadele ve takvim), kartOyunu.secim (son oyun seçimi), kartOyunu.pulAcilislari, kartOyunu.denemeModu (gizli deneme anahtarı). Kanıt: src/oyun/*.ts, src/kart/puan.ts Android paketinde (24 Ara): telefonda Google yedeklemesi açıksa Android bu kaydı oyuncunun kendi yedeğine alabilir.",
   "Ağ isteği yok: kodda fetch/XMLHttpRequest ve dış adres yok; yazı tipi paketten gelir (@fontsource/poppins). Kanıt: git grep fetch(|https:// src index.html boş",
-  "Analitik, reklam SDK'sı, Firebase, hesap, kimlik: yok. Reklam yalnız yer tutucu kutu (masaOrtak.tsx ReklamKutusu: 'burada reklam olacak', gerçek reklam çağrısı yok); satın alma yok",
+  "Analitik, reklam SDK'sı, Firebase, hesap, kimlik: yok. Reklam yalnız yer tutucu kutu (masaOrtak.tsx ReklamKutusu: gerçek reklam çağrısı yok); satın alma yok",
   "Cihazdan okunanlar: navigator.language (ilk dil seçimi), matchMedia (koyu tema ve hareketi azalt); URL parametresi ?geriAlHak deneme için okunur. 8 Aralık: navigator.vibrate yazılır (titreşim; veri değil)",
   "Dolaylı: GitHub Pages barındırması ziyaretçinin IP ve tarayıcı bilgisini sunucu günlüğüne düşürür (oyun toplamaz); mağaza sürümünde barındırma değişecek",
   "Yaş/kişisel veri alanı (ad, e-posta, konum, mikrofon, kamera) yok"

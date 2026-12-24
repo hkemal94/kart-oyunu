@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Düzada Cards Club</title>
+    <!-- Tarayıcısı oyunu açamayacak kadar eski telefonda çıkar (index.html yollar). Eski yazımla kalmalı: yeni
+         JavaScript ve CSS kullanma. Dil: oyunda seçilen, yoksa telefonun dili. -->
+    <style>
+      body { margin: 0; background: #0e1c4f; font-family: sans-serif; color: #0e1c4f; }
+      div { max-width: 300px; margin: 90px auto 0; padding: 24px 20px; background: #f3efe8; border-radius: 22px; text-align: center; }
+      h1 { margin: 0 0 12px; font-size: 21px; }
+      p { margin: 0; font-size: 16px; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1 id="baslik">Tarayıcını güncelle</h1>
+      <p id="yazi">Oyun bu tarayıcıda açılamıyor. Tarayıcını güncelle, sonra oyunu yeniden aç.</p>
+    </div>
+    <script>
+      var METIN = {
+        tr: ['Tarayıcını güncelle', 'Oyun bu tarayıcıda açılamıyor. Tarayıcını güncelle, sonra oyunu yeniden aç.', 'Oyun bu telefonda açılamıyor. Google Play\'den Chrome\'u ve Android System WebView\'u güncelle, sonra oyunu yeniden aç.'],
+        en: ['Update your browser', 'The game can\'t open in this browser. Update your browser, then open the game again.', 'The game can\'t open on this phone. Update Chrome and Android System WebView on Google Play, then open the game again.']
+      };
+      var dil = null;
+      try { dil = JSON.parse(localStorage.getItem('kartOyunu.ayarlar')).dil; } catch (e) {}
+      if (!METIN[dil]) dil = String(navigator.language || '').slice(0, 2).toLowerCase();
+      if (!METIN[dil]) dil = 'en';
+      document.documentElement.lang = dil;
+      document.getElementById('baslik').textContent = METIN[dil][0];
+      document.getElementById('yazi').textContent = METIN[dil][/Android/.test(navigator.userAgent) ? 2 : 1];
+    </script>
+  </body>
+</html>

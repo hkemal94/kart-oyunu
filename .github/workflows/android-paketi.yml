@@ -1,0 +1,105 @@
+# Google Play için Android paketini (.aab) üretir. Elle çalışır:
+# GitHub → Actions → "Android paketi" → "Run workflow".
+# Ayrıntı: docs/magaza/android-paketi.md
+#
+# İmza: Play'e yüklenen paket "yükleme anahtarı" ile imzalanır (Play App Signing).
+# Anahtar ve parolalar depoda yok; GitHub Secrets'tan okunur:
+#   UPLOAD_KEYSTORE_BASE64, UPLOAD_KEYSTORE_PASSWORD, UPLOAD_KEY_ALIAS, UPLOAD_KEY_PASSWORD
+# Bu dört sır yoksa paket imzasız üretilir ve özet bunu açıkça yazar (imzasız paket Play'e yüklenemez).
+name: Android paketi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paketle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          # Capacitor 9 Node 24 ister.
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Android SDK, GitHub'ın bilgisayarında hazır gelir (ANDROID_HOME). Yalnız lisanslar kabul edilir; eksik
+      # sürüm olursa Gradle kendisi indirir (android/variables.gradle). Dışarıdan hazır eylem kullanılmaz: bu
+      # işte imza sırları var. (`< <(yes)`: `yes | …` borusu pipefail'de işi yanlışlıkla durdurur.)
+      - name: Android SDK
+        shell: bash
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+          ls "$ANDROID_HOME/licenses" "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
+
+      - name: Bağımlılıklar
+        run: npm ci
+
+      # Mağaza derlemesi: gizli deneme girişi yok (derlemenin sonunda denetlenir).
+      - name: Mağaza derlemesi
+        run: npm run build:magaza
+
+      - name: Web dosyalarını Android projesine kopyala
+        run: npx cap sync android
+
+      - name: Yükleme anahtarını hazırla (sırlar varsa)
+        id: anahtar
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ -n "$UPLOAD_KEYSTORE_PASSWORD" ] && [ -n "$UPLOAD_KEY_ALIAS" ] && [ -n "$UPLOAD_KEY_PASSWORD" ]; then
+            echo "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/yukleme-anahtari.jks"
+            echo "imzali=evet" >> "$GITHUB_OUTPUT"
+          else
+            echo "imzali=hayir" >> "$GITHUB_OUTPUT"
+            echo "::warning::Yükleme anahtarı sırları yok: paket İMZASIZ üretilecek ve Play'e yüklenemez (docs/magaza/android-paketi.md → 'Yükleme anahtarı')."
+          fi
+
+      - name: Paketi üret (bundleRelease)
+        working-directory: android
+        env:
+          CARDSCLUB_UPLOAD_STORE_FILE: ${{ steps.anahtar.outputs.imzali == 'evet' && format('{0}/yukleme-anahtari.jks', runner.temp) || '' }}
+          CARDSCLUB_UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          CARDSCLUB_UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          CARDSCLUB_UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+
+      - name: Anahtar dosyasını sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/yukleme-anahtari.jks"
+
+      - name: Özet
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          BOYUT=$(du -h "$AAB" | cut -f1)
+          if [ "${{ steps.anahtar.outputs.imzali }}" = "evet" ]; then
+            DURUM="İmzalı (yükleme anahtarı). Play Console'a yüklenebilir."
+          else
+            DURUM="İMZASIZ. Play Console'a yüklenemez; önce yükleme anahtarı sırlarını ekle."
+          fi
+          {
+            echo "## Düzada Cards Club Android paketi"
+            echo ""
+            echo "- Dosya: cards-club-play (indirilen zip'in içinde app-release.aab)"
+            echo "- Boyut: $BOYUT"
+            echo "- İmza: $DURUM"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cards-club-play
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error

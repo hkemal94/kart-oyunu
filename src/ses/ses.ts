@@ -117,6 +117,15 @@ export function dagitmaTitresimi(adet: number, adim: number, ucus: number): void
   );
 }
 
+// Oyun arka plana gidince (başka uygulama, kilitli ekran) ses ve titreşim durur; dönünce müzik sürer.
+if (typeof document !== 'undefined')
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      dagitmaTitresiminiDurdur();
+      muzikCalar?.pause();
+    } else if (muzikCalar) muzikGuncelle();
+  });
+
 // Müzik kanalı: dosya varsa döngüde çalar; kapalıysa durur. Tarayıcı ilk dokunuştan önce çalmaya izin vermeyebilir.
 function muzikGuncelle(): void {
   const duzey = kanalDuzeyi(ayar, 'muzik');

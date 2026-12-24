@@ -31,6 +31,10 @@ export interface GeriYigini {
   yeniden(): void;
 }
 
+// Telefon uygulamasında (Android paketi) geçmiş kullanılmaz: ara kayıt boş yere konur, geri alınınca yığın hemen haber alır,
+// "Evet" uygulamayı kapatır.
+export const uygulamaGecmisi = (geriAlindi: () => void, kapat: () => void): Gecmis => ({ pushState() {}, back: geriAlindi, go: kapat });
+
 export interface AraKayit {
   kartOyunuGeri: true;
   derinlik: number; // oyunun ilk kaydından bu kayda kaç adım

@@ -1,12 +1,20 @@
 import { useEffect, useRef } from 'react';
-import { geriYigini, type GeriYigini } from '../oyun/geriYigini';
+import { Capacitor } from '@capacitor/core';
+import { geriYigini, uygulamaGecmisi, type GeriYigini } from '../oyun/geriYigini';
 
 // Telefonun geri tuşu (Kemal, 8 Aralık 2026; kurallar src/oyun/geriYigini.ts). Bir ekran ya da pencere açıkken
 // useGeriTusu(kapat) der; geri tuşu en son açılanın işini çalıştırır.
 
 let yigin: GeriYigini | null = null;
 function ortakYigin(): GeriYigini {
-  if (!yigin) {
+  if (yigin) return yigin;
+  if (Capacitor.isNativePlatform()) {
+    // Telefon uygulaması: geri tuşu tarayıcı geçmişinden değil doğrudan Android'den gelir; "Evet" uygulamayı kapatır
+    const app = import('@capacitor/app');
+    const y: GeriYigini = geriYigini(uygulamaGecmisi(() => y.geriBasildi(), () => void app.then(({ App }) => App.exitApp())));
+    void app.then(({ App }) => App.addListener('backButton', () => y.geriBasildi()));
+    yigin = y;
+  } else {
     const y = geriYigini(window.history);
     window.addEventListener('popstate', () => y.geriBasildi());
     // İleri tuşuyla önbellekten geri gelen sayfada geri tuşu yeniden oyunun olur
@@ -18,7 +26,7 @@ function ortakYigin(): GeriYigini {
   return yigin;
 }
 
-// "Çıkmak istiyor musun?" → Evet: geri tuşu tarayıcıya bırakılır, bir önceki sayfaya dönülür
+// "Çıkmak istiyor musun?" → Evet: web'de bir önceki sayfaya dönülür, telefon uygulamasında uygulama kapanır
 export function oyundanCik() {
   ortakYigin().cik();
 }

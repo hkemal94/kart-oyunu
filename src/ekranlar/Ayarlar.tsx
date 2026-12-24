@@ -3,6 +3,7 @@ import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { ANIMASYONLAR, DILLER, MASA_RENKLERI, TEMALAR, YAZI_BOYLARI, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import { OZEL_SECENEKLER } from '../oyun/ozellestirme';
 import { HakkindaIcerik } from './Hakkinda';
+import { MAGAZA } from '../oyun/surum';
 import { useGeriTusu } from './geriTusu';
 
 // Ayarlar (yol haritası 5; belge 2, "Ayarlar"). Oyun seçiminden, Ben'den ve masadaki küçük düğmeden açılır;
@@ -129,7 +130,7 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
             <section className="ayar-bolum">
               <h2>{m('ayar.bolum.titresim')}</h2>
               {satir('titresim')}
-              <small className="ayar-not">{m('ayar.titresim.not')}</small>
+              {!MAGAZA && <small className="ayar-not">{m('ayar.titresim.not')}</small>}
             </section>
 
             {/* Görünüm: tema (8 Aralık 2026; masa kendi renginde), yazı boyu ve animasyonları azalt (çıkışa hazırlık) */}
