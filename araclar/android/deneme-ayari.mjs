@@ -7,6 +7,8 @@ export default {
   // Paketin içinde kurucusuyla durması gereken, uygulamanın kendi sınıfları (öbürlerini aab-denetimi kendisi bulur).
   siniflar: ['company.kems.cardsclub.MainActivity'],
   enAzSinif: 3, // ekran, App eklentisi, androidx sağlayıcısı; daha azsa denetim boşa çalışıyor demektir
+  // Oyuncunun kaydına bağlı olmayan, bütün Android sürümlerinde aynı çizilmesi gereken ekranlar (goruntu-karsilastir.mjs).
+  ayniEkranlar: ['1-ilk-acilis', '2-ikinci-acilis', '3-ucak-modu', '4-spider-secim'],
   akis: './oyun-akisi.mjs',
   // Kapalı test paketinde reklam yok (Kemal, 6 Aralık 2026). Reklam eklenince bu iki satır kalkar, ödül akışı eklenir.
   yasak: {

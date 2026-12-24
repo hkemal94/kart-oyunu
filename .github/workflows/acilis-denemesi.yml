@@ -102,7 +102,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [33, 34, 35, 36]
+        # Emülatörün ekran kartı ayarı (24 Aralık 2026'da ölçüldü). "swangle_indirect" hızlı, ama Android 15 ve 16'da bu oyunun
+        # ekranlarını bozuk çiziyor (logonun yarısı iki kez, boş alanlar); "lavapipe" de öyle. Aynı paket "swiftshader_indirect"
+        # ile düzgün; o da yavaş ve DK Lite'ta Android 13–14'te emülatörü kapatıyordu. Oyunun değil emülatörün sorunu.
+        include:
+          - { api: 33, gpu: swangle_indirect }
+          - { api: 34, gpu: swangle_indirect }
+          - { api: 35, gpu: swiftshader_indirect }
+          - { api: 36, gpu: swiftshader_indirect }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -128,9 +135,7 @@ jobs:
       - name: Emülatörü aç
         timeout-minutes: 12
         run: |
-          # Ekran kartı ayarı 24 Aralık 2026'da DK Lite'ta ölçüldü. "swiftshader_indirect": ilk kare
-          # 4–8 sn bekletiyor, Android "yanıt vermiyor" diyor. "swangle_indirect": 0,5–2,5 sn.
-          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu swangle_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
+          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu ${{ matrix.gpu }} -memory 4096 -cores 4 > emulator.log 2>&1 &
           timeout 120 adb wait-for-device || { cat emulator.log; exit 1; }
           for i in $(seq 1 160); do
             [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
@@ -152,3 +157,15 @@ jobs:
             emulator.log
           if-no-files-found: ignore
           retention-days: 14
+
+  goruntu:
+    name: Görüntüler aynı mı
+    needs: ac
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: acilis-api-*
+          path: goruntuler
+      - run: node araclar/android/goruntu-karsilastir.mjs goruntuler

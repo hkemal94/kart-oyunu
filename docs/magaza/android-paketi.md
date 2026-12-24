@@ -29,11 +29,19 @@ davranışın aynısı, yalnız web'i anlatan cümle yok. Reklam gelince `src/re
 ## Paketi üretmek
 
 1. GitHub → **Actions** → **"Android paketi"** → **Run workflow** → `main`.
-2. Bitince **Summary** boyutu ve "İMZASIZ" yazar. **Artifacts → cards-club-imzasiz**: zip'in içinde `app-release.aab`.
+2. Önce **açılış denemesi** çalışır; hepsi yeşilse aynı paket imzalanır. **Summary** "İmzalı" yazar.
+   **Artifacts → cards-club-play**: zip'in içinde `app-release.aab`. Yalnız bu yüklenir; `deneme-paketi` Play'e yüklenmez.
 
-**Açılış denemesi kurulana kadar imzalı paket üretilmez** (Kemal, 24 Aralık 2026). İş akışı imza sırlarını okumaz; sırlar girilse de paket
-**imzasız** çıkar ve Play'e yüklenemez. Android simülatöründe (13–16) açılış denemesi DK Lite'ta yeşil olunca buraya ayrı öneriyle gelir, imza o
-zaman geri açılır. Sonraki her sürümde `versionCode` bir artar.
+**Açılış denemesinden geçmeyen paket imzalanmaz** (Kemal, 24 Aralık 2026). Paket bir kez üretilir; içi denetlenir (adıyla kurulan sınıflar
+yerinde mi; reklam kodu ve reklam kimliği izni yok mu) ve Android 13, 14, 15, 16 simülatöründe denenir:
+
+- ilk açılış, ikinci açılış, uçak modunda açılış;
+- Spider'dan ve klasikten birer el: desteden kart, bir kart parmakla sürüklenir, uygulama kapatılıp açılır, "Oyuna devam et" aynı eli açar;
+- aynısı uçak modunda; ekran görüntüleri dört sürümde aynı mı.
+
+Biri kırmızıysa imza işi hiç çalışmaz; bunu atlatan ayar yoktur. Dört sır girilmemişse deneme yine çalışır, imza işi "sırlar eksik" diye durur.
+İmza sırlarını yalnız imza işi görür. Sonraki her sürümde `versionCode` bir artar. Dosyalar: `araclar/android/`, `acilis-denemesi.yml`,
+`android-paketi.yml`; yöntem DK Lite'taki gibi.
 
 ## Yükleme anahtarı (bir kez; Kemal yapar)
 
@@ -42,7 +50,7 @@ Yeri: KKM → Oyunlar → **Düzada Cards Club** → Yayın → **Anahtarı olu�
 yedeği güvenli yere konur, **bu deponun**
 Settings → Secrets and variables → Actions sayfasına dört sır girilir: `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`,
 `UPLOAD_KEY_ALIAS` (sayfada yazan ad), `UPLOAD_KEY_PASSWORD`. DK Lite'ın sırları bu depoya kendiliğinden geçmez.
-Anahtar şimdiden hazırlanabilir; imza geri açılana kadar kullanılmaz.
+Sırlar girilince imza kendiliğinden çalışır.
 
 ## Play'e yüklemeden önce
 
@@ -60,6 +68,11 @@ Anahtar şimdiden hazırlanabilir; imza geri açılana kadar kullanılmaz.
 | İmza | Tek kullanımlık deneme anahtarıyla doğrulandı, anahtar silindi |
 | Android taklidi (`araclar/telefon-denetimi.cjs`) | Geri tuşu, çıkış, arka plan, internetsiz açılış, kapatılan oyunda yarım el, büyük yazı, kamera deliği payı; 360 × 640 ve 412 × 915, iki dil |
 | Eski tarayıcı (gerçek eski Chromium'lar) | 79'da oyun açılmaz, "Tarayıcını güncelle" sayfası çıkar. 80, 84, 87, 88, 100, 107, 109'da açılır ve masa kurulur; 80–83'te düğme araları dar |
+| Açılış denemesi (GitHub, Android 13–16 simülatörü) | Dört sürümde de çökme ve "yanıt vermiyor" yok; yukarıdaki adımların hepsi geçti |
 
-**Denenmedi:** paket hiçbir telefonda ya da sanal telefonda açılmadı (simge, açılış ekranı, tam ekran, kamera deliği, geri hareketi, titreşim,
-telefonun yazı ayarı). GitHub'daki iş akışı ana dalda, henüz çalıştırılmadı.
+**Simülatörün çizim hatası:** ilk turda Android 15 ve 16'da ekranlar bozuk çizildi (logonun yarısı iki kez, oyun seçiminin üstü boş). Aynı paket
+simülatörün başka bir ekran kartı ayarında düzgün; tarayıcının ekran kartıyla çizmesi kapatılınca da düzeliyor. Neden simülatörün o ayarı; oyunda
+değişen yok. Deneme düzgün çizen ayara geçti ve görüntüleri artık kendisi karşılaştırıyor.
+
+**Denenmedi:** paket hiçbir gerçek telefonda açılmadı (simge, kamera deliği, titreşim, telefonun yazı ayarı). İlk kurulumda Android 15 ve 16'lı
+bir telefonda giriş ekranına ve oyun seçimine bakılsın. İmza işi bu depoda çalışmadı; dört sır bekleniyor.

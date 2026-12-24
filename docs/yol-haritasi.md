@@ -1,7 +1,7 @@
 # Kart oyunu · Yol haritası
 
-**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android paketinin ilk hâli hazır, telefonda henüz açılmadı.  
-**Sırada:** Kemal yükleme anahtarını üretip girecek; ajans açılış denemesini kuracak; sonra paket, Play'de uygulama ve 14 günlük kapalı test.
+**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android paketi simülatörde (13–16) açılıp oynandı, gerçek telefonda henüz açılmadı.  
+**Sırada:** Kemal yükleme anahtarını üretip girecek; sonra imzalı paket, Play'de uygulama ve 14 günlük kapalı test.
 
 > **TASLAK · Kemal onaylamadı.** Paketler Kems Ajans'taki yapım planı taslağından
 > (`oneriler/kart-oyunu-yapim-plani-16-11-2026.md`); sıra Kemal'in 15 Kasım kararıyla değişti:
@@ -13,10 +13,14 @@ Yazan: Oyun Geliştiricisi (Kems Ajans), 15 Kasım 2026. Onay Kemal'in. Kararlar
 her paketin sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Önce "oynanış oturdu mu",
 sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
-**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Deneme bu depoda henüz kurulmadı; kurulana kadar "Android paketi" iş akışı yalnız imzasız paket üretir.
+**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. "Android paketi" iş akışı bunu kendisi yapar; deneme yeşil değilse paket imzalanmaz.
 
 ## Neredeyiz
 
+- 24 Aralık 2026 (öneri, `ajans/acilis-denemesi`): **paket ilk kez Android'de açıldı; imza açılış denemesine bağlandı.** Android 13, 14, 15 ve 16
+  simülatöründe iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca aynı el. Oyunda hata çıkmadı. Pakette reklam kodu ve reklam
+  kimliği izni yok. İlk turda Android 15–16 görüntüleri bozuktu; neden simülatörün ekran kartı ayarı, artık görüntüler de karşılaştırılıyor.
+  Oyunda değişen yok. Gerçek telefonda denenmedi (`docs/magaza/android-paketi.md`).
 - 24 Aralık 2026 (öneri, `ajans/yayin-listesi-24-aralik`): **yayın listesi güncellendi, imzalı paket kilitlendi.** Üç reklam maddesi "gerekmiyor" (kapalı test reklamsız), dört madde "yapıldı"; kalan işlerde sıranın kimde olduğu yazıyor. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri, `ajans/kapali-test-gizlilik`; Kemal onayladı): **gizlilik ve KVKK metninin başında yeni cümle:** kapalı test sürümünde
   reklam yok (oyunda ve web sayfalarında, iki dilde). Mağaza metni, lacivert öne çıkan görsel, Kart kategorisi onaylı yazıldı; krem görsel silindi.

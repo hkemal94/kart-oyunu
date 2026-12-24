@@ -96,5 +96,5 @@ if (sorunlar.length) {
   process.exit(1);
 }
 console.log(`Pakette adıyla kurulan ${gereken.size} sınıfın hepsi ve kurucuları yerinde; olmaması gereken yok: ${Object.keys(AYAR.yasak).join(', ')}`);
-console.log(`İzinler: ${[...new Set(manifest.match(/(?:android|com|company)\.[\w.]*permission\.\w+|company\.[\w.]+_PERMISSION/g))].join(', ')}`);
+console.log(`Manifestte geçen izin adları: ${[...new Set(manifest.match(/(?:android|com|company)\.[\w.]*permission\.\w+|company\.[\w.]+_PERMISSION/g))].join(', ')}`);
 if (process.argv.includes('--ayrinti')) console.log([...gereken.keys()].join('\n'));
