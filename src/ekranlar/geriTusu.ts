@@ -9,10 +9,11 @@ let yigin: GeriYigini | null = null;
 function ortakYigin(): GeriYigini {
   if (yigin) return yigin;
   if (Capacitor.isNativePlatform()) {
-    // Telefon uygulaması: geri tuşu tarayıcı geçmişinden değil doğrudan Android'den gelir; "Evet" uygulamayı kapatır
+    // Telefon uygulaması: geri tuşu tarayıcı geçmişinden değil doğrudan Android'den gelir (MainActivity.java → "telefonGeri");
+    // "Evet" uygulamayı kapatır
     const app = import('@capacitor/app');
     const y: GeriYigini = geriYigini(uygulamaGecmisi(() => y.geriBasildi(), () => void app.then(({ App }) => App.exitApp())));
-    void app.then(({ App }) => App.addListener('backButton', () => y.geriBasildi()));
+    window.addEventListener('telefonGeri', () => y.geriBasildi());
     yigin = y;
   } else {
     const y = geriYigini(window.history);

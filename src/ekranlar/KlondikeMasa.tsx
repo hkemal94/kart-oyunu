@@ -15,7 +15,7 @@ import { tarihYazisi, useGunlukYildiz } from './Gunluk';
 import { ekranaGoreAralik, kartOlcusu, sutunKonumlari } from '../kart/duzen';
 import { TAKIM_SIMGESI, type Kart } from '../kart/kart';
 import { DAGITIM_ADIMI, HAREKET } from '../kart/hareket';
-import { masayaAit } from '../kart/ortak';
+import { masayaAit, surukleniyor } from '../kart/ortak';
 import {
   bitirmeAdimlari,
   temeleGidenAdimlar,
@@ -77,7 +77,6 @@ import { klondikeOzeti } from '../kart/puan';
 
 const ARALIK = 4; // sütunlar arası boşluk (piksel)
 const UST_ARALIK = 12; // üst sıra ile sütunlar arası boşluk
-const SURUKLEME_ESIGI = 8; // bu kadar kayınca dokunuş değil sürükleme sayılır
 const CIFT_DOKUNMA = 350; // iki dokunuş arası bu kadar kısaysa çift dokunuş (milisaniye)
 const UYARI_SURESI = 2600; // uyarı ekranda bu kadar kalır (milisaniye)
 const RED_SURESI = 380; // reddedilen kartın sallanma süresi (milisaniye)
@@ -426,9 +425,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
 
   const kartKay = (e: TepkiOlayi<HTMLDivElement>) => {
     if (!surukleme || surukleme.isaretci !== e.pointerId) return;
-    const basladi =
-      surukleme.basladi ||
-      Math.hypot(e.clientX - surukleme.baslaX, e.clientY - surukleme.baslaY) > SURUKLEME_ESIGI;
+    const basladi = surukleniyor(surukleme, e);
     setSurukleme({ ...surukleme, x: e.clientX, y: e.clientY, basladi });
     if (basladi && !surukleme.basladi) setSecim(null);
   };
@@ -442,7 +439,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
     const s = surukleme;
     setSurukleme(null);
     if (tutulan && !s) return; // kart tutulurken masa değişti: bırakış hamle sayılmaz
-    if (s && s.basladi) {
+    // Kısa sürüklemede parmak, ekran yeni konumu çizmeden kalkabilir: bırakılan yere de bakılır, yoksa dokunuş sanılırdı
+    if (s && surukleniyor(s, e)) {
       dene(s.yer, hedefBul(e.clientX, e.clientY));
       return;
     }

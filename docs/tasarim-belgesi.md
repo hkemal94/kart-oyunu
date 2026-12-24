@@ -24,6 +24,8 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **24 Aralık (açılış denemesi; Kemal'in kalıcı kuralı):** hiçbir oyun paketi Android simülatöründe (13–16) denenmeden imzalanmaz. Bu oyunda
+  deneme: iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca aynı el (`docs/magaza/android-paketi.md`).
 - **24 Aralık (kapalı test; Kemal):** yayına ikinci girecek oyun bu. Uygulama kimliği `company.kems.cardsclub` **kesin**. Mağaza ve yayın adı **Düzada
   Cards Club**. Yükleme anahtarı DK Lite'tan ayrı. Kapalı test paketi reklamsız (6 Aralık kararı sürer); Play beyanları yüklenen pakete göre girilir.
   Testçi hizmeti ücretli, ödeme anında Kemal'e sorulur. Simgenin altındaki ad bugün "Cards Club"; uzun ad kesilir, böyle kalır

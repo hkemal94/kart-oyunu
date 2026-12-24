@@ -1,6 +1,6 @@
 // Android paketinin bilgisayarda denetimi (24 Aralık 2026; DK Lite'taki yöntem): oyun kendini telefon uygulamasında sansın
 // diye Android köprüsü taklit edilir. Gerçek telefonun yerine geçmez. Bakılanlar: geri tuşu ve çıkış, arka planda süre ve
-// titreşim, internetsiz açılış, kapatılan oyunda yarım el, büyük yazı, kamera deliği ve alt çubuk payı, web'i anlatan yazılar.
+// titreşim, meşgul sayfada kısa sürükleme, internetsiz açılış, kapatılan oyunda yarım el, büyük yazı, kamera deliği ve alt çubuk payı, web'i anlatan yazılar.
 // Çalıştırma: npm run build:magaza, npx vite preview --port 4173, node araclar/telefon-denetimi.cjs
 //   (ADRES=… başka adres, CIKTI=klasör: görüntüleri kaydeder). Playwright bilgisayarda kurulu olmalı.
 const { chromium } = require('playwright');
@@ -31,8 +31,8 @@ function taklit(kayit) {
     nativePromise: (e, m, o) => (m === 'removeListener' ? (delete g.dinleyen[o.eventName]?.[o.callbackId], Promise.resolve()) : cevap[e][m](o)),
     nativeCallback: async (e, m, o, f) => { const id = String(++sira); (g.dinleyen[o.eventName] ??= {})[id] = f; return id; },
   };
-  // AppPlugin.java: dinleyen yoksa sayfanın geçmişinde geri gider
-  g.geri = () => { const d = Object.values(g.dinleyen.backButton ?? {}); if (d.length) d.forEach((f) => f({ canGoBack: false })); else history.back(); };
+  // MainActivity.java: geri tuşu sayfaya bu olayla gelir
+  g.geri = () => window.dispatchEvent(new Event('telefonGeri'));
   let gizli = false;
   Object.defineProperty(document, 'visibilityState', { get: () => (gizli ? 'hidden' : 'visible') });
   g.arkaPlan = (b) => { gizli = b; document.dispatchEvent(new Event('visibilitychange')); };
@@ -112,6 +112,22 @@ function taklit(kayit) {
     bekle((await sure()) !== s, 'dönünce süre sürmedi');
     await p.context().close();
   }
+  // 2b. Yavaş telefonda kısa sürükleme: sayfa meşgulken bas, kaydır, kalk birikir ve art arda işlenir; yine hamle sayılır
+  //     (24 Aralık 2026: dokunuş sanılıyor, kart yalnız seçiliyordu). Hamle eli bitirir, yarım el silinir.
+  {
+    const p = await ac({ kayit: { yarimEl: YARIM() } });
+    await basla(p); await devamEt(p);
+    const orta = (id) => p.locator(`[data-kart="${id}"]`).boundingBox().then((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 }));
+    const a = await orta('7-maca-1'), z = await orta('7-maca-2');
+    const o = await p.context().newCDPSession(p);
+    void p.evaluate(() => setTimeout(() => { const t = performance.now(); while (performance.now() - t < 300); }, 0));
+    await new Promise((r) => setTimeout(r, 30));
+    const parmak = (type, q) => o.send('Input.dispatchTouchEvent', { type, touchPoints: q ? [q] : [] });
+    await Promise.all([parmak('touchStart', a), parmak('touchMove', { x: (a.x + z.x) / 2, y: (a.y + z.y) / 2 }), parmak('touchMove', z), parmak('touchEnd')]);
+    await p.waitForTimeout(1500);
+    bekle((await p.evaluate(() => localStorage.getItem('kartOyunu.yarimEl'))) === null, 'yavaş telefonda kısa sürükleme hamle sayılmadı');
+    await p.context().close();
+  }
   // 3. İnternetsiz: paketin dışına hiçbir istek gitmez (oyun dosyaları paketin içinde)
   {
     const c = await b.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true });
@@ -138,6 +154,7 @@ function taklit(kayit) {
   //    (MainActivity.java); burada oyunun "Büyük" ayarı denenir. YAZI_ZOOM=130: ayar etkisiz olmasaydı ne olurdu.
   const java = readFileSync(path.join(__dirname, '../android/app/src/main/java/company/kems/cardsclub/MainActivity.java'), 'utf8');
   bekle(/setTextZoom\(100\)/.test(java), 'telefonun yazı boyutu ayarı oyunu etkiliyor (MainActivity.java)');
+  bekle(/OnBackPressedCallback\(true\)/.test(java) && java.includes("new Event('telefonGeri')"), 'geri tuşu oyuna haber verilmiyor (MainActivity.java)');
   for (const boy of [[360, 640], [412, 915]]) for (const dil of ['tr', 'en']) for (const yaziBoyu of ['normal', 'buyuk']) {
     const p = await ac({ boy, dil, kayit: { yarimEl: YARIM(0), ayarlar: { yaziBoyu } }, pay: true, yaziZoom: process.env.YAZI_ZOOM });
     const bak = async (ad) => {

@@ -126,20 +126,20 @@
     "durum": "taslak",
     "sira": "Ajans",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "24 Ara: Android paketi (1.0.0) hazır, yerelde derlendi; reklamsız. Uygulama kimliği kesin: company.kems.cardsclub (Kemal). GitHub'da üretilmedi, telefonda açılmadı.",
+    "not": "24 Ara: Android paketi (1.0.0) hazır, yerelde derlendi; reklamsız. Uygulama kimliği kesin: company.kems.cardsclub (Kemal). GitHub'da üretildi, Android 13–16 simülatöründe açılıp oynandı. İmzalı paket için dört sır bekleniyor; gerçek telefonda açılmadı.",
     "tarih": "2026-12-24"
    },
    "acilis-denemesi": {
-    "durum": "yapilmadi",
-    "sira": "Ajans",
-    "not": "Paket daha simülatörde açılmadı; deneme iş akışı kurulacak. Yeşil olmadan imzalı paket üretilmez, Play'e yüklenmez (Kemal, 24 Aralık).",
+    "durum": "yapildi",
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "Android 13–16: iki açılış, uçak modu, Spider ve klasik birer el, kapat-aç, ipucu ve geri al. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
     "tarih": "2026-12-24"
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
     "sira": "Kemal",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "DK Lite'tan ayrı anahtar (Kemal, 24 Ara). Yeri: KKM → Oyunlar → Düzada Cards Club → Yayın → Anahtarı oluştur. Dört sır girilmedi; sır yokken paket imzasız çıkar.",
+    "not": "DK Lite'tan ayrı anahtar (Kemal, 24 Ara). Yeri: KKM → Oyunlar → Düzada Cards Club → Yayın → Anahtarı oluştur. Dört sır girilmedi; sır yokken imza işi durur, imzalı paket çıkmaz.",
     "tarih": "2026-12-24"
    },
    "play-uygulama": {

@@ -19,26 +19,10 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Yükleme anahtarı (Play App Signing): anahtar ve parolalar depoya yazılmaz.
-    // GitHub iş akışı onları GitHub Secrets'tan ortam değişkeni olarak verir
-    // (docs/magaza/android-paketi.md). Değişkenler yoksa paket imzasız çıkar.
-    def anahtarDosyasi = System.getenv("CARDSCLUB_UPLOAD_STORE_FILE")
-    def imzaVar = anahtarDosyasi && file(anahtarDosyasi).exists()
-    signingConfigs {
-        if (imzaVar) {
-            yukleme {
-                storeFile file(anahtarDosyasi)
-                storePassword System.getenv("CARDSCLUB_UPLOAD_STORE_PASSWORD")
-                keyAlias System.getenv("CARDSCLUB_UPLOAD_KEY_ALIAS")
-                keyPassword System.getenv("CARDSCLUB_UPLOAD_KEY_PASSWORD")
-            }
-        }
-    }
+    // Paket burada hep imzasız çıkar; imzayı yalnız "Android paketi" iş akışı, açılış denemesi yeşil olunca atar
+    // (docs/magaza/android-paketi.md).
     buildTypes {
         release {
-            if (imzaVar) {
-                signingConfig signingConfigs.yukleme
-            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

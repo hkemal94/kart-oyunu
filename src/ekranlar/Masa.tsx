@@ -1,5 +1,5 @@
 import { useSesOlaylari } from '../ses/useSesOlaylari';
-import { masayaAit } from '../kart/ortak';
+import { masayaAit, surukleniyor } from '../kart/ortak';
 import { dagitmaTitresimi } from '../ses/ses';
 import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useGeriTusuEtkisiz } from './geriTusu';
@@ -83,7 +83,6 @@ const BEKLENEN_KAPALI = 5;
 const BEKLENEN_ACIK = 10;
 // Alt şeritteki dar yelpaze: her kart bir öncekinin bu kadarını açık bırakır (kart eninin payı)
 const YELPAZE_ADIMI = 0.3;
-const SURUKLEME_ESIGI = 8; // bu kadar kayınca dokunuş değil sürükleme sayılır
 const UYARI_SURESI = 2600; // boş sütun uyarısı ekranda bu kadar kalır (milisaniye)
 const RED_SURESI = 380; // reddedilen kartın sallanma süresi (milisaniye)
 const IPUCU_SURESI = 1600; // ipucunun parlama süresi (milisaniye)
@@ -443,9 +442,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
 
   const kartKay = (e: TepkiOlayi<HTMLDivElement>) => {
     if (!surukleme || surukleme.isaretci !== e.pointerId) return;
-    const basladi =
-      surukleme.basladi ||
-      Math.hypot(e.clientX - surukleme.baslaX, e.clientY - surukleme.baslaY) > SURUKLEME_ESIGI;
+    const basladi = surukleniyor(surukleme, e);
     setSurukleme({ ...surukleme, x: e.clientX, y: e.clientY, basladi });
     if (basladi && !surukleme.basladi) setSecim(null);
   };
@@ -459,7 +456,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
     const s = surukleme;
     setSurukleme(null);
     if (tutulan && !s) return; // kart tutulurken masa değişti: bırakış hamle sayılmaz
-    if (s && s.basladi) {
+    // Kısa sürüklemede parmak, ekran yeni konumu çizmeden kalkabilir: bırakılan yere de bakılır, yoksa dokunuş sanılırdı
+    if (s && surukleniyor(s, e)) {
       dene(s.sutun, s.sira, sutunBul(e.clientX));
       return;
     }

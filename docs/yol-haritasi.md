@@ -1,7 +1,7 @@
 # Kart oyunu · Yol haritası
 
-**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android paketinin ilk hâli hazır, telefonda henüz açılmadı.  
-**Sırada:** Kemal yükleme anahtarını üretip girecek; ajans açılış denemesini kuracak; sonra paket, Play'de uygulama ve 14 günlük kapalı test.
+**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android paketi simülatörde (13–16) açılıp oynandı, gerçek telefonda henüz açılmadı.  
+**Sırada:** Kemal yükleme anahtarını üretip girecek; sonra imzalı paket, Play'de uygulama ve 14 günlük kapalı test.
 
 > **TASLAK · Kemal onaylamadı.** Paketler Kems Ajans'taki yapım planı taslağından
 > (`oneriler/kart-oyunu-yapim-plani-16-11-2026.md`); sıra Kemal'in 15 Kasım kararıyla değişti:
@@ -13,10 +13,15 @@ Yazan: Oyun Geliştiricisi (Kems Ajans), 15 Kasım 2026. Onay Kemal'in. Kararlar
 her paketin sonunda Kemal'in telefonda açıp deneyebileceği bir şey olur. Önce "oynanış oturdu mu",
 sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
-**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. Deneme bu depoda henüz kurulmadı; kurulana kadar "Android paketi" iş akışı yalnız imzasız paket üretir.
+**Kural (Kemal, 24 Aralık 2026):** hiçbir paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz ve testçilere gitmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü. Her Play yüklemesinden sonra lansman öncesi rapora bakılır. "Android paketi" iş akışı bunu kendisi yapar; deneme yeşil değilse paket imzalanmaz.
 
 ## Neredeyiz
 
+- 24 Aralık 2026 (öneri, `ajans/acilis-denemesi`): **paket ilk kez Android'de denendi; iki oyun hatası bulundu ve düzeldi. İmza artık bu denemeye bağlı.**
+  (1) Yavaş telefonda kısa sürükleme boşa gidiyordu: oyun dokunuş sanıyor, kart yalnız seçiliyordu. (2) Android 13'te bazı açılışlarda geri tuşu
+  hiç çalışmıyordu. "Android paketi" önce Android 13–16 simülatöründe dener: iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca
+  aynı el, geri tuşu, ipucu yanarken hamle. Yeşil değilse imzalamaz. Pakette reklam kodu ve reklam kimliği izni yok. Gerçek telefonda denenmedi
+  (`docs/magaza/android-paketi.md`).
 - 24 Aralık 2026 (öneri, `ajans/ipucu-cokmesi`; hata avı): **ipucundan sonra gelen boş ekran düzeldi.** Klasik solitaire'de ipucu yanarken masa
   değişince (ipucunun dediği hamle, Geri al, Yeni el, Otomatik çöz, elin son kartı) oyun boş lacivert ekrana düşüyordu. İpucu artık yalnız ait
   olduğu masada yanar. Emniyet: masada beklenmeyen bir hata olursa "Bir sorun oldu" kutusu gelir, "Oyuna devam et" kayıtlı eli açar. Günlük
