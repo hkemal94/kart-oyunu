@@ -140,12 +140,12 @@ async function birEl(d, oyun, ad, onceDevam = false) {
   if (JSON.stringify(saklanan.masa) !== JSON.stringify(beklenen)) throw new Error(`${o.ad}: masa, oyunun kuralının dediği gibi değil`);
   await s.cizildi();
   d.goruntu(`${ad}-kart-tasindi`);
-  s.kapat();
 
   // Kapat, yeniden aç: "Oyuna devam et" aynı eli açar. Tarayıcı kaydı diske birkaç saniye sonra yazar; oyuncu gibi önce ana
   // ekrana çıkılır, sonra uygulama kapatılır.
   kabuk('input keyevent KEYCODE_HOME');
   await bekle(12);
+  s.kapat(); // buraya kadar çıkan betik hataları da toplanır
   d.gunlukBak(); // açılış günlüğü siler
   await d.ac(`${ad}-devam`, 8);
   s = await d.sayfa();

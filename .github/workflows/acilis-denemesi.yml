@@ -1,5 +1,5 @@
 # Mağaza paketi telefonda açılıyor ve oynanıyor mu (24 Aralık 2026; DK Lite'taki yöntem: 1.0.1 ve 1.0.2 açılışta çöktü, bilgisayardaki
-# denetimler görmedi). Burada paket Play'deki gibi üretilir, içi denetlenir, dört Android sürümünde emülatöre kurulup denenir
+# denetimler görmedi). Burada kural testleri koşar (npm test), paket Play'deki gibi üretilir, içi denetlenir, dört Android sürümünde emülatöre kurulup denenir
 # (araclar/android/acilis-denemesi.mjs; oyunun kendi akışı oyun-akisi.mjs).
 # "Android paketi" iş akışı bunu çağırır ve ancak hepsi yeşilse AYNI paketi imzalar. Kural (Kemal, 24 Aralık 2026): hiçbir oyun
 # paketi bu denemeden geçmeden imzalanmaz.
@@ -14,7 +14,7 @@ on:
         value: ${{ jobs.paket.outputs.sha256 }}
   push:
     branches: ['ajans/**']
-    paths: &yollar ['android/**', 'package*.json', 'capacitor.config.json', 'vite.config.ts', 'index.html', 'src/**', 'araclar/android/**', '.github/workflows/acilis-denemesi.yml', '.github/workflows/android-paketi.yml']
+    paths: &yollar ['android/**', 'package*.json', 'capacitor.config.json', 'vite.config.ts', 'index.html', 'src/**', 'public/**', 'testler/**', 'araclar/android/**', '.github/workflows/acilis-denemesi.yml', '.github/workflows/android-paketi.yml']
   pull_request:
     paths: *yollar
   workflow_dispatch:
@@ -51,6 +51,7 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
       - run: npm ci
+      - run: npm test # kural testleri kırmızıysa paket üretilmez, denenmez, imzalanmaz (25 Aralık 2026)
       - run: npm run build:magaza
       - run: npx cap sync android
       - name: Paketi üret (bundleRelease, küçültme açık)
@@ -105,6 +106,9 @@ jobs:
         # Emülatörün ekran kartı ayarı (24 Aralık 2026'da ölçüldü). "swangle_indirect" hızlı, ama Android 15 ve 16'da bu oyunun
         # ekranlarını bozuk çiziyor (logonun yarısı iki kez, boş alanlar); "lavapipe" de öyle. Aynı paket "swiftshader_indirect"
         # ile düzgün; o da yavaş ve DK Lite'ta Android 13–14'te emülatörü kapatıyordu. Oyunun değil emülatörün sorunu.
+        # Daha eski Android'ler 25 Aralık 2026'da denendi, eklenmedi: simülatörün içindeki tarayıcı orada kalmış, Play'den güncellenmiyor.
+        # API 26 (Chrome 69) ve 29 (74): oyun 80'den eskisinde bilerek "Update your browser" der. API 30 (83): oyun açılıyor, ama
+        # düğme araları dar çizildiği için görüntü karşılaştırmasından geçmez.
         include:
           - { api: 33, gpu: swangle_indirect }
           - { api: 34, gpu: swangle_indirect }

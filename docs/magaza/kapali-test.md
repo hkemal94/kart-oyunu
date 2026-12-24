@@ -112,7 +112,7 @@ toplamını anlatmasını ister. Mağaza metninde reklam cümlesi de değişir (
 
 | Konu | Karar | Tarih |
 |---|---|---|
-| Gizlilik ve KVKK metninin başına cümle | **Onaylı:** "Kapalı test sürümünde (1.0.0) reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur." Reklamlı sürümle birlikte kalkar | 24 Aralık 2026 |
+| Gizlilik ve KVKK metninin başına cümle | **Onaylı:** "Kapalı test sürümünde reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur." Reklamlı sürümle birlikte kalkar | 24 Aralık 2026 |
 | Öne çıkan görsel | **Lacivert** (`gorseller/play-one-cikan-1024x500.png`) | 24 Aralık 2026 |
 | Mağaza metni (`magaza-girisi.md`) | **Onaylı** | 24 Aralık 2026 |
 | Kategori | **Kart** | 24 Aralık 2026 |

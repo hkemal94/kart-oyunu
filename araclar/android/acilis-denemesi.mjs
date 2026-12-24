@@ -2,6 +2,7 @@
 // bu denemeden geçmeden imzalanmaz). Emülatörü ve paketi .github/workflows/acilis-denemesi.yml hazırlar.
 //   node araclar/android/acilis-denemesi.mjs <çıktı klasörü>
 // Sırayla: ilk açılış, ikinci açılış, uçak modunda açılış; oyunun kendi akışı (deneme-ayari.mjs → akis).
+// Her adımda sayfadaki yakalanmamış betik hataları da toplanır; biri bile varsa kırmızı.
 // Biri tutmazsa çıkış kodu 1.
 import { appendFileSync } from 'node:fs';
 import AYAR from './deneme-ayari.mjs';
@@ -46,6 +47,11 @@ async function acilis(ad, sn) {
   }
   d.goruntu(ad);
   d.gunlukBak();
+  try {
+    await d.betikDenetimi(ad.startsWith('1'));
+  } catch (e) {
+    d.sorun(`betik hatalarına bakılamadı: ${e.message}`);
+  }
   if (eksik.length) d.sorun(`giriş ekranında yazmıyor: ${eksik.join(', ')}`);
   ozet.push([ad, d.hatalar.length === once ? 'temiz' : 'HATA']);
 }

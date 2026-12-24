@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+const BILEREK = 'deneme: bilerek çıkarılan hata';
 const UZUN_BASMA_MS = 400; // tarayıcının sınırı 400–500 ms
 export const bekle = (sn) => new Promise((r) => setTimeout(r, sn * 1000));
 export const adb = (...a) => execFileSync('adb', a, { maxBuffer: 1 << 28, timeout: 90000 }).toString().replaceAll('\r', '');
@@ -23,6 +24,14 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
   const sorun = (m) => {
     hatalar.push(`${adim}: ${m}`);
     console.log(`::error::${adim}: ${m}`);
+  };
+  // Sayfadaki yakalanmamış betik hataları (yakalanmamış söz reddi de). Tarayıcı, bağlanmadan önce çıkanları da saklar ve
+  // bağlanınca verir. Toplayıcının çalıştığı bilerek çıkarılan bir hatayla sınanır (betikDenetimi); o hata sayılmaz.
+  let bilerek = 0;
+  const betikHatasi = (e) => {
+    const yazi = e.exception?.description ?? `${e.text} ${e.exception?.value ?? ''}`;
+    if (yazi.includes(BILEREK)) bilerek++;
+    else sorun(`sayfada yakalanmamış betik hatası: ${yazi.split('\n').slice(0, 4).join(' | ')} (${e.url ?? ''}:${e.lineNumber + 1}:${e.columnNumber + 1})`);
   };
   const surec = () => kabuk(`pidof ${uygulama}`).split(' ')[0];
   const goruntu = (ad) => yaz(`${ad}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28, timeout: 90000 }));
@@ -83,6 +92,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     const bekleyen = new Map();
     ws.onmessage = (e) => {
       const m = JSON.parse(e.data);
+      if (m.method === 'Runtime.exceptionThrown') betikHatasi(m.params.exceptionDetails);
       bekleyen.get(m.id)?.(m);
       bekleyen.delete(m.id);
     };
@@ -96,6 +106,12 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
         });
         ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: kod, returnByValue: true, awaitPromise: true } }));
       });
+    await new Promise((r, h) => {
+      const id = ++no;
+      const sure = setTimeout(() => h(new Error('sayfanın betik hataları okunamadı')), 15000);
+      bekleyen.set(id, (m) => (clearTimeout(sure), m.error ? h(new Error(m.error.message)) : r()));
+      ws.send(JSON.stringify({ id, method: 'Runtime.enable' })); // saklanan hatalar cevaptan önce gelir
+    });
     // Sayfadaki noktayı (css birimi) ekrandaki noktaya çevirir.
     const noktalar = async (...n) => {
       const k = await oku('devicePixelRatio');
@@ -147,11 +163,24 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     };
     return { oku, dokun, dokunOlana, dokunVeSurukle, surukle, olana, cizildi, kapat: () => ws.close() };
   };
+  // Açılıştaki betik hatalarını okur. `sina`: toplayıcı, bağlı değilken çıkan bir hatayı gerçekten görüyor mu.
+  const betikDenetimi = async (sina) => {
+    let s = await sayfa();
+    if (sina) {
+      await s.oku(`setTimeout(() => { throw new Error('${BILEREK}'); }, 1000); 1`);
+      s.kapat();
+      await bekle(3);
+      s = await sayfa();
+      await bekle(1);
+      if (!bilerek) sorun('betik hatası toplayıcısı çalışmıyor: bilerek çıkarılan hata görülmedi');
+    }
+    s.kapat();
+  };
   const ekranAgaci = () => {
     kabuk('uiautomator dump /sdcard/ekran.xml');
     return kabuk('cat /sdcard/ekran.xml');
   };
-  return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
+  return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, betikDenetimi, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
 }
 
 // Emülatör açılınca bir süre kendi işlerini yapar (yük 20'nin üstünde). O sırada ölçülen, uygulama değil emülatördür.

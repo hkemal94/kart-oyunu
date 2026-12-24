@@ -211,9 +211,10 @@ export const arkaAcikMi = (k: EtkinlikKaydi, no: number) => k.biten[no] !== unde
 export const acilanArkalar = (k: EtkinlikKaydi) =>
   ETKINLIKLER.filter((e) => arkaAcikMi(k, e.no)).map((e) => e.no);
 
-// Kalan süre: gün, saat, dakika (aşağı yuvarlanır)
-export function kalanSure(bitis: number, simdi: number): { gun: number; saat: number; dakika: number } {
-  const dk = Math.max(0, Math.floor((bitis - simdi) / 60000));
+// Kalan süre: gün, saat, dakika (aşağı yuvarlanır). Telefonun saati geri alınmışsa bir etkinliğin süresini aşmaz
+// (önceden "113 gün kaldı" diyebiliyordu; 25 Aralık 2026).
+export function kalanSure(bitis: number, simdi: number, sureGun = etkinlikGunu()): { gun: number; saat: number; dakika: number } {
+  const dk = Math.max(0, Math.floor(Math.min(bitis - simdi, sureGun * GUN_MS) / 60000));
   return { gun: Math.floor(dk / 1440), saat: Math.floor((dk % 1440) / 60), dakika: dk % 60 };
 }
 
