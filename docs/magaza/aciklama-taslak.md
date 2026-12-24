@@ -1,4 +1,6 @@
-# Mağaza açıklaması · taslak
+# Mağaza açıklaması · taslak (App Store)
+
+> **Google Play'e bu dosyadan metin girilmez;** Play metni `magaza-girisi.md`'de (24 Aralık 2026). Bu dosya App Store alanları için durur.
 
 > **TASLAK · Kemal onaylayacak.** Mağazaya girilmedi; oyunun içine konmaz. Yazılar nesnel: yalnız oyunda gerçekten
 > olanı anlatır; slogan, kurgu, uydurma sayı yok. Oyunun adı **Düzada Cards Club**, tanıtıcı satır

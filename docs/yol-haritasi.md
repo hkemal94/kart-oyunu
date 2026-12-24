@@ -1,7 +1,7 @@
 # Kart oyunu · Yol haritası
 
 **Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android paketinin ilk hâli hazır, telefonda henüz açılmadı.  
-**Sırada:** Kemal uygulama kimliğini onaylayıp yükleme anahtarını girecek; sonra Play'de kapalı test.
+**Sırada:** Kemal yükleme anahtarını üretip girecek; sonra paket, Play'de uygulama ve 14 günlük kapalı test.
 
 > **TASLAK · Kemal onaylamadı.** Paketler Kems Ajans'taki yapım planı taslağından
 > (`oneriler/kart-oyunu-yapim-plani-16-11-2026.md`); sıra Kemal'in 15 Kasım kararıyla değişti:
@@ -15,6 +15,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 24 Aralık 2026 (öneri, `ajans/kapali-test-hazirlik`): **kapalı test hazırlığı.** Uygulama kimliği `company.kems.cardsclub` ve mağaza adı "Düzada
+  Cards Club" kesin (Kemal). Anahtardan üretim başvurusuna tek sıralı liste (`docs/magaza/kapali-test.md`), Play beyanları reklamsız paket ve
+  reklamlı sürüm diye iki sütun, mağaza ayarları ve girişi (taslak). Play ekran görüntüleri bugünkü oyundan yeniden çekildi (yedi ekran, iki
+  dil), öne çıkan görsel için iki taslak. Oyunda değişen bir şey yok. Play'e hiçbir şey girilmedi.
 - 24 Aralık 2026 (öneri, `ajans/android-paketi`): **Android paketinin ilk hâli (1.0.0, reklamsız).** Telefonda yeni simge, lacivert açılış, dikey ve
   tam ekran. Geri tuşu uygulamada çalışır, "Evet" uygulamayı kapatır; arka planda süre ve titreşim durur; internetsiz açılır; Ayarlar kamera
   deliğinin altına girmez. Web'i anlatan yazılar, iç notlar ve deneme girişi pakette yok. Eski telefonlar için iki hata düzeldi (web'de de):
@@ -865,7 +869,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ### Telefon uygulaması · ilk adım önerildi (Android paketi, `ajans/android-paketi`, 24 Aralık 2026)
 
-- Kalan: uygulama kimliği onayı, yükleme anahtarı, Play'de uygulama ve kapalı test, telefonda deneme; sonra ödüllü reklam.
+- Kalan: yükleme anahtarı, Play'de uygulama ve kapalı test, telefonda deneme; sonra ödüllü reklam.
 
 - Telefon paketleme ve dikey ekran kilidi; ~~uygulama içi satın alma; para modeli "örnekteki gibi"
   (Kemal, 15 Kasım): ipucu reklam izleyerek, el bitince reklam, bir kez satın alınınca reklam

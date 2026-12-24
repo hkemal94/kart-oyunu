@@ -4,6 +4,11 @@
 > isteğe bağlı ödüllü reklam, AdMob, hedef yaş 13 ve üstü). Dereceyi anket verir; aşağıdaki "beklenen" yalnız tahmindir.
 > `[Kol/Kemal]` yazan hücre karar bekliyor. Hazırlayan: Kems Ajans, Oyun Geliştiricisi.
 
+## Şimdi gir: kapalı test (reklamsız, 1.0.0)
+
+Aşağıdaki IARC tablosu aynen girilir, **iki satır farklı**: Dijital satın alma **Hayır** · Reklam (sorulursa) **Hayır**. Reklamlı sürüm yüklenmeden önce anket yeniden doldurulur: Google, cevabı değiştiren her güncellemede yenisini ister
+([kaynak](https://support.google.com/googleplay/android-developer/answer/9859655), 24 Aralık 2026).
+
 ## Oyunun içeriği (doğrulandı)
 
 - Tek kişilik kart dizme oyunu: Spider (1, 2, 4 renk) ve klasik solitaire (1 ya da 3 kart çekme). Standart kurallar.
@@ -14,7 +19,8 @@
 - **Puan ya da yorum karşılığı ödül yok:** oyunda mağaza puanı ya da yorum isteyen ekran yok.
 - Şiddet, korku, kan, cinsellik, küfür, uyuşturucu, alkol, tütün yok. Pullarda manzara görselleri (zeytin, deniz, tekne, fener).
 - Sohbet, çok oyunculu, paylaşım, kullanıcı içeriği, hesap, konum paylaşımı yok.
-- **Reklam:** yalnız oyuncunun ödül düğmesine dokunup izlediği ödüllü reklam; zorunlu reklam ve alt şerit yok. Kod henüz yazılmadı.
+- **Reklam:** yalnız oyuncunun ödül düğmesine dokunup izlediği ödüllü reklam; zorunlu reklam ve alt şerit yok. Kod henüz yazılmadı; kapalı
+  testin paketinde reklam yok.
 
 ## IARC (Google Play) · taslak cevaplar
 
@@ -42,7 +48,7 @@ Beklenen sonuç (tahmin): en düşük basamak (ör. PEGI 3, ESRB Everyone, USK 0
 paket satılırsa "Uygulama içi satın alma" da.
 
 **Derece ile hedef yaş ayrı şeylerdir:** anket sonucu düşük çıksa da hedef kitle beyanı **13 ve üstü** kalır
-(`veri-guvenligi.md` → "Uygulama içeriği"ndeki öbür beyanlar). Reklamların yaşa uygunluğu ankette değil AdMob panelinde ayarlanır:
+(`play-console-beyanlari.md`). Reklamların yaşa uygunluğu ankette değil AdMob panelinde ayarlanır:
 en yüksek içerik sınıfı bu oyun için `[Kol/Kemal]` (DK Lite'ta PG, Kemal 14 Aralık).
 
 ## App Store · Age Rating · taslak cevaplar

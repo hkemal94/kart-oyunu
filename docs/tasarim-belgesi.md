@@ -24,8 +24,12 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **24 Aralık (kapalı test; Kemal):** yayına ikinci girecek oyun bu. Uygulama kimliği `company.kems.cardsclub` **kesin**. Mağaza ve yayın adı **Düzada
+  Cards Club**. Yükleme anahtarı DK Lite'tan ayrı. Kapalı test paketi reklamsız (6 Aralık kararı sürer); Play beyanları yüklenen pakete göre girilir.
+  Testçi hizmeti ücretli, ödeme anında Kemal'e sorulur. Simgenin altındaki ad bugün "Cards Club"; uzun ad kesilir, öneri böyle kalması
+  (`docs/magaza/android-paketi.md`). Sıra: `docs/magaza/kapali-test.md`.
 - **24 Aralık (Android paketi; öneri `ajans/android-paketi`):** telefon uygulamasının ilk adımı. Yöntem DK Lite'taki gibi Capacitor. Uygulama
-  kimliği `company.kems.cardsclub` **aday**, Kemal onaylar; Play'e ilk yüklemeden sonra değişmez. Telefondaki ad "Cards Club" (web bildirgesindeki
+  kimliği `company.kems.cardsclub` (24 Aralık'ta kesinleşti). Telefondaki ad "Cards Club" (web bildirgesindeki
   kısa ad). Kapalı test reklamsız (Kemal, 6 Aralık): pakette reklam kodu ve reklam kimliği izni yok; geri al hakkı bitince kutuda "Dokununca bir hak
   gelir." yazar, ipucu serbest. Bu geçici hâldir, ödüllü reklam kararı (5. bölüm) aynı. Geri tuşu 8 Aralık kararı gibi: masadan ana ekrana, el
   saklanır, soru yok; çıkış sorusu yalnız açılışta. Telefonun yazı boyutu ayarı oyunu etkilemez (oyunda Yazı boyu var). Yedekleme DK Lite'taki
@@ -1217,7 +1221,7 @@ Açık kalanlar:
   mağaza sürümünde kalsın mı? Apple inceleme kuralları gizli özelliğe karşı. Adaylar: mağaza sürümünde kapansın
   (önerilen) · kalsın, inceleme notunda açıklansın. (2) Hedef yaş grubu (Play "Hedef kitle"; 13 yaş altı seçilirse
   reklam hizmeti sınırlanır). **Kapandı (Kemal, 9 Aralık): 13 ve üstü.** (3) Mağaza kategorisi: Oyunlar → Kart (aday). (4) Play öne çıkan görseli (1024 × 500):
-  tasarım işi, kim yapsın. (5) Açıklama taslağındaki cümleler ve "Düzada evreninde" mağazada da kalsın mı.
+  iki taslak var, Kemal seçecek (24 Aralık; `docs/magaza/magaza-girisi.md`). (5) Açıklama taslağındaki cümleler ve "Düzada evreninde" mağazada da kalsın mı.
 - **Klasik solitaire'de deste dönüşü:** açılan kartlar destenin altına kaç kez dönebilsin? Şimdilik
   sınırsız (standart; öneri). Adaylar: sınırsız (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede
   bir kez (bazı oyunlardaki gibi) · ayarlardan seçilsin. **Kapandı (7 Aralık): sınırsız.**
