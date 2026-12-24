@@ -1,0 +1,154 @@
+# Mağaza paketi telefonda açılıyor ve oynanıyor mu (24 Aralık 2026; DK Lite'taki yöntem: 1.0.1 ve 1.0.2 açılışta çöktü, bilgisayardaki
+# denetimler görmedi). Burada paket Play'deki gibi üretilir, içi denetlenir, dört Android sürümünde emülatöre kurulup denenir
+# (araclar/android/acilis-denemesi.mjs; oyunun kendi akışı oyun-akisi.mjs).
+# "Android paketi" iş akışı bunu çağırır ve ancak hepsi yeşilse AYNI paketi imzalar. Kural (Kemal, 24 Aralık 2026): hiçbir oyun
+# paketi bu denemeden geçmeden imzalanmaz.
+# Sır kullanmaz: denenen kopya burada üretilen, iş bitince yok olan bir anahtarla imzalanır; Play'e yüklenemez.
+name: Açılış denemesi
+
+on:
+  workflow_call:
+    outputs:
+      sha256:
+        description: Denenen imzasız paketin (.aab) SHA-256 özeti
+        value: ${{ jobs.paket.outputs.sha256 }}
+  push:
+    branches: ['ajans/**']
+    paths: &yollar ['android/**', 'package*.json', 'capacitor.config.json', 'vite.config.ts', 'index.html', 'src/**', 'araclar/android/**', '.github/workflows/acilis-denemesi.yml', '.github/workflows/android-paketi.yml']
+  pull_request:
+    paths: *yollar
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acilis-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+env:
+  BUNDLETOOL: https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+  BUNDLETOOL_SHA256: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29
+
+jobs:
+  paket:
+    name: Paketi üret
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sha256: ${{ steps.ozet.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Android SDK lisansları
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+      - run: npm ci
+      - run: npm run build:magaza
+      - run: npx cap sync android
+      - name: Paketi üret (bundleRelease, küçültme açık)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+      - name: Telefona kurulacak parçalar (tek kullanımlık anahtarla)
+        run: |
+          curl -sSfL -o bundletool.jar "$BUNDLETOOL"
+          echo "$BUNDLETOOL_SHA256  bundletool.jar" | sha256sum -c
+          PAROLA=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore deneme.jks -alias deneme -storepass "$PAROLA" -keypass "$PAROLA" -dname CN=deneme -keyalg RSA -keysize 2048 -validity 2
+          java -jar bundletool.jar build-apks --bundle=android/app/build/outputs/bundle/release/app-release.aab --output=deneme.apks \
+            --ks=deneme.jks --ks-key-alias=deneme --ks-pass="pass:$PAROLA" --key-pass="pass:$PAROLA"
+          rm deneme.jks
+          cp android/app/build/outputs/bundle/release/app-release.aab deneme-imzasiz.aab
+      - name: Paketin özeti
+        id: ozet
+        run: |
+          OZET=$(sha256sum deneme-imzasiz.aab | cut -d' ' -f1)
+          echo "sha256=$OZET" >> "$GITHUB_OUTPUT"
+          echo "Denenen imzasız paket: \`$OZET\`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deneme-paketi
+          path: |
+            deneme.apks
+            bundletool.jar
+            deneme-imzasiz.aab
+          retention-days: 3
+
+  dex:
+    name: Paketin içi
+    needs: paket
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: deneme-paketi
+      - run: node araclar/android/aab-denetimi.mjs deneme-imzasiz.aab --ayrinti
+
+  ac:
+    name: Android API ${{ matrix.api }}
+    needs: paket
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 34, 35, 36]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        with:
+          name: deneme-paketi
+      - name: Emülatörü kur
+        run: |
+          sudo chmod 666 /dev/kvm
+          # Emülatörü kuran ve açan araç aynı klasöre baksın (yoksa "Unknown AVD" der).
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$SDK/sdkmanager" --licenses < <(yes 2>/dev/null) > /dev/null
+          "$SDK/sdkmanager" "platform-tools" "emulator" "system-images;android-${{ matrix.api }};google_apis;x86_64" > /dev/null
+          echo no | "$SDK/avdmanager" create avd -n deneme -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_6
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - name: Emülatörü aç
+        timeout-minutes: 12
+        run: |
+          # Ekran kartı ayarı 24 Aralık 2026'da DK Lite'ta ölçüldü. "swiftshader_indirect": ilk kare
+          # 4–8 sn bekletiyor, Android "yanıt vermiyor" diyor. "swangle_indirect": 0,5–2,5 sn.
+          nohup "$ANDROID_HOME/emulator/emulator" -avd deneme -no-window -no-audio -no-boot-anim -no-snapshot -feature -HardwareDecoder -gpu swangle_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
+          timeout 120 adb wait-for-device || { cat emulator.log; exit 1; }
+          for i in $(seq 1 160); do
+            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
+            sleep 3
+          done
+          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
+      - name: Paketi kur
+        run: java -jar bundletool.jar install-apks --apks=deneme.apks
+      - name: Oyunu dene (açılışlar, uçak modu, Spider ve klasik birer el)
+        env:
+          DENEME_ADI: Android API ${{ matrix.api }}
+        run: node araclar/android/acilis-denemesi.mjs cikti
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }} # yalnız kanıt: ekran görüntüleri ve günlük; sonucu değiştirmez
+        with:
+          name: acilis-api-${{ matrix.api }}
+          path: |
+            cikti
+            emulator.log
+          if-no-files-found: ignore
+          retention-days: 14
