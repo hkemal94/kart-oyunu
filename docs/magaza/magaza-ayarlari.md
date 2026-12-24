@@ -1,6 +1,6 @@
 # Google Play · Uygulama oluşturma ve mağaza ayarları
 
-**TASLAK · Kemal onaylar, Kol girer. Play'e girilmedi (24 Aralık 2026).** Hazırlayan: Kems Ajans, Oyun Geliştiricisi.
+**Ad, paket adı ve kategori onaylı (Kemal, 24 Aralık 2026). Kol girer; Play'e henüz girilmedi.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi.
 
 ## 1. "Uygulama oluştur" ekranı
 
@@ -20,7 +20,7 @@ Kaynak: [Uygulamanı oluştur ve ayarla](https://support.google.com/googleplay/a
 
 | Alan | Değer | Durum |
 |---|---|---|
-| Kategori | **Kart** (İngilizce arayüzde "Card") | Öneri, Kemal'in kararı |
+| Kategori | **Kart** (İngilizce arayüzde "Card") | **Onaylı** (Kemal, 24 Aralık 2026) |
 | Etiketler (en çok 5) | Adaylar: **Solitaire** · **Kart** · **Tek oyunculu** · **Çevrimdışı** | Listeden seçilir; olmayan atlanır, "Casino" ve kumar etiketi seçilmez |
 
 ## 3. İletişim ve tanıtım

@@ -29,6 +29,18 @@ test('public/ altındaki herkese açık sayfalar güncel (değiştiyse: npm run 
   }
 });
 
+test('kapalı test notu gizlilik ve KVKK metninin başında, iki dilde (Kemal, 24 Aralık 2026)', () => {
+  assert.equal(tr['hukuk.kapaliTest'], 'Kapalı test sürümünde (1.0.0) reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur.');
+  for (const s of HUKUKI_SAYFALAR) {
+    const html = hukukiSayfaHtml(s);
+    for (const d of [tr, en]) {
+      const yer = html.indexOf(d['hukuk.kapaliTest']);
+      if (s === 'kosullar') assert.equal(yer, -1);
+      else assert.ok(yer > 0 && yer < html.indexOf(sozluk(d)[`hukuk.${s}.1.b`], html.indexOf(d['hukuk.sonGuncelleme'])), s);
+    }
+  }
+});
+
 test('veri sorumlusu ve destek e-postası yalnız Kemal\'in verdiği (8 ve 14 Aralık 2026)', () => {
   // Veri sorumlusu: H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026)
   assert.equal(tr['hukuk.kvkk.1.m'], 'H. Kemal Gündoğdu (Kems Company) · contact@kems.company');

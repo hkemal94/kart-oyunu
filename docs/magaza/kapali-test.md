@@ -12,8 +12,8 @@ Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve
 
 | # | Kim | Nereye basılır | Ne yazılır, ne seçilir | Kemal neye onay verir |
 |---|---|---|---|---|
-| 1 | Kemal | KKM → Onay bekleyenler | "Kemal'in kararları" (aşağıda) | Mağaza metni, öne çıkan görsel, gizlilik cümlesi, kategori |
-| 2 | Kemal | KKM'deki yükleme anahtarı sayfası; **Düzada Cards Club** için olanı (KKM'ye ayrı öneriyle geliyor) | Yeni parola (en az 12 karakter, Türkçe harf ve boşluk yok). DK Lite'ın dosyası ve parolası kullanılmaz. Yedek dosya indirilir, parola yöneticisine konur | Hiçbir yere onay yok; anahtar yalnız Kemal'de durur |
+| 1 | Kemal | Yapıldı (24 Aralık 2026) | "Kemal'in kararları" (aşağıda) | Mağaza metni, öne çıkan görsel, gizlilik cümlesi, kategori: onaylı |
+| 2 | Kemal | KKM → Oyunlar → **Düzada Cards Club** → Yayın → **Anahtarı oluştur** | Yeni parola (en az 12 karakter, Türkçe harf ve boşluk yok). DK Lite'ın dosyası ve parolası kullanılmaz. Yedek dosya indirilir, parola yöneticisine konur | Hiçbir yere onay yok; anahtar yalnız Kemal'de durur |
 | 3 | Kemal | GitHub → `kart-oyunu` → Settings → Secrets and variables → Actions → **New repository secret** (dört kez) | `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`; değerler sayfadan kopyalanır | Paketin bu anahtarla imzalanmasına |
 | 4 | Kol | GitHub → `kart-oyunu` → Actions → **Android paketi** → Run workflow → `main` | Özette **"İmzalı"** yazmalı. Artifacts → `cards-club-play` indirilir, zip'ten `app-release.aab` çıkar | |
 | 5 | Kol, Kemal | Play Console → Ana sayfa → **Uygulama oluştur** | `magaza-ayarlari.md` → 1. **Paket adı kalıcıdır:** `company.kems.cardsclub` harf harf bakılır | Üç kutu: Geliştirici Program Politikaları · ABD ihracat yasaları · Play App Signing Hizmet Şartları |
@@ -41,8 +41,9 @@ Menü adları Google'ın İngilizce yardım sayfalarından (24 Aralık 2026) çe
 ## Google'ın kuralı (24 Aralık 2026'da okundu)
 
 - 13 Kasım 2023'ten sonra açılan kişisel hesapta herkese açık yayından önce kapalı test zorunlu: başvuru anında **en az 12 kişi, son 14 gün
-  kesintisiz** kayıtlı. ([kaynak](https://support.google.com/googleplay/android-developer/answer/14151465)) Kural her uygulama için ayrıdır:
-  DK Lite'ın testçileri bu oyuna sayılmaz, bu oyunun bağlantısından ayrıca katılırlar.
+  kesintisiz** kayıtlı. ([kaynak](https://support.google.com/googleplay/android-developer/answer/14151465)) Sayfa "must run a closed test
+  for their app" (uygulaması için kapalı test yapmalı) diyor; hesaptaki her uygulama için ayrı sayılıp sayılmadığını açıkça yazmıyor. **Ayrı
+  sayılacağını varsayıyoruz:** DK Lite'ın testçileri bu oyuna sayılmaz, bu oyunun bağlantısından ayrıca katılırlar.
 - Başvuru incelemesi genelde en çok 7 gün sürer, uzayabilir. Testçi az oynarsa test uzatılabilir (aynı sayfa).
 - Kapalı testteki uygulama da veri güvenliği formunu doldurur ([kaynak](https://support.google.com/googleplay/android-developer/answer/10787469)).
 - Gizlilik politikası, uygulama veri toplamasa da hem Play'de hem oyunun içinde bulunur
@@ -91,11 +92,17 @@ toplamını anlatmasını ister. Mağaza metninde reklam cümlesi de değişir (
 
 ## Kemal'in kararları
 
+| Konu | Karar | Tarih |
+|---|---|---|
+| Gizlilik ve KVKK metninin başına cümle | **Onaylı:** "Kapalı test sürümünde (1.0.0) reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur." Reklamlı sürümle birlikte kalkar | 24 Aralık 2026 |
+| Öne çıkan görsel | **Lacivert** (`gorseller/play-one-cikan-1024x500.png`) | 24 Aralık 2026 |
+| Mağaza metni (`magaza-girisi.md`) | **Onaylı** | 24 Aralık 2026 |
+| Kategori | **Kart** | 24 Aralık 2026 |
+| Simgenin altındaki ad | **Cards Club** | 24 Aralık 2026 |
+
+Açık:
+
 | Konu | Seçenekler (ilk sıradaki öneri) | Ne zamana kadar |
 |---|---|---|
-| Gizlilik metni: bugünkü metin mağaza sürümünde reklam olduğunu söylüyor, kapalı testin paketinde yok | **Başa tek cümle eklensin: "Kapalı test sürümünde (1.0.0) reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur."** · Reklam bölümleri bu pakette hiç görünmesin · Olduğu gibi kalsın | 4. adımdan önce (metin paketin içinde) |
-| Öne çıkan görsel | **A, lacivert** · B, krem · İllüstratör yeni çizsin | 8 |
-| Mağaza metni (`magaza-girisi.md`) | **Onay** · Düzelt (notla) | 8 |
-| Kategori | **Kart** · Bulmaca · Gündelik | 7 |
-| Gizlilik sayfasının adresi | **Şimdi bugünkü adres, herkese açık yayından önce kems.company** · Hemen kems.company (Kems Ajans'ta ayrı PR; test onu bekler) · Hep bugünkü adres | 6 |
-| Testçi yolu | Ödeme anında sorulacak | 10 |
+| Gizlilik sayfasının adresi | **Şimdi bugünkü adres, herkese açık yayından önce kems.company** · Hemen kems.company (Kems Ajans'ta ayrı PR; test onu bekler) · Hep bugünkü adres | 6. adım |
+| Testçi yolu | Ödeme anında sorulacak | 10. adım |

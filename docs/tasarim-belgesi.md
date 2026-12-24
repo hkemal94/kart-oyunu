@@ -26,8 +26,9 @@ En yeni üstte.
 
 - **24 Aralık (kapalı test; Kemal):** yayına ikinci girecek oyun bu. Uygulama kimliği `company.kems.cardsclub` **kesin**. Mağaza ve yayın adı **Düzada
   Cards Club**. Yükleme anahtarı DK Lite'tan ayrı. Kapalı test paketi reklamsız (6 Aralık kararı sürer); Play beyanları yüklenen pakete göre girilir.
-  Testçi hizmeti ücretli, ödeme anında Kemal'e sorulur. Simgenin altındaki ad bugün "Cards Club"; uzun ad kesilir, öneri böyle kalması
-  (`docs/magaza/android-paketi.md`). Sıra: `docs/magaza/kapali-test.md`.
+  Testçi hizmeti ücretli, ödeme anında Kemal'e sorulur. Simgenin altındaki ad bugün "Cards Club"; uzun ad kesilir, böyle kalır
+  (`docs/magaza/android-paketi.md`). Mağaza metni, lacivert öne çıkan görsel ve Kart kategorisi onaylı. Gizlilik ve KVKK metninin başına kapalı
+  testte reklam olmadığını söyleyen cümle girdi; reklamlı sürümle birlikte kalkar. Sıra: `docs/magaza/kapali-test.md`.
 - **24 Aralık (Android paketi; öneri `ajans/android-paketi`):** telefon uygulamasının ilk adımı. Yöntem DK Lite'taki gibi Capacitor. Uygulama
   kimliği `company.kems.cardsclub` (24 Aralık'ta kesinleşti). Telefondaki ad "Cards Club" (web bildirgesindeki
   kısa ad). Kapalı test reklamsız (Kemal, 6 Aralık): pakette reklam kodu ve reklam kimliği izni yok; geri al hakkı bitince kutuda "Dokununca bir hak
@@ -1220,8 +1221,8 @@ Açık kalanlar:
 - **Mağaza hazırlığı (8 Aralık; taslaklar `docs/magaza/`):** (1) Gizli deneme anahtarı (13 Aralık'tan beri Hakkında → Sürüm → Deneme kodu)
   mağaza sürümünde kalsın mı? Apple inceleme kuralları gizli özelliğe karşı. Adaylar: mağaza sürümünde kapansın
   (önerilen) · kalsın, inceleme notunda açıklansın. (2) Hedef yaş grubu (Play "Hedef kitle"; 13 yaş altı seçilirse
-  reklam hizmeti sınırlanır). **Kapandı (Kemal, 9 Aralık): 13 ve üstü.** (3) Mağaza kategorisi: Oyunlar → Kart (aday). (4) Play öne çıkan görseli (1024 × 500):
-  iki taslak var, Kemal seçecek (24 Aralık; `docs/magaza/magaza-girisi.md`). (5) Açıklama taslağındaki cümleler ve "Düzada evreninde" mağazada da kalsın mı.
+  reklam hizmeti sınırlanır). **Kapandı (Kemal, 9 Aralık): 13 ve üstü.** (3) Mağaza kategorisi: Oyunlar → Kart. **Kapandı (Kemal, 24 Aralık).** (4) Play öne çıkan görseli (1024 × 500):
+  **kapandı (Kemal, 24 Aralık): lacivert.** (5) Google Play açıklaması: **kapandı (Kemal, 24 Aralık): onaylı** (`docs/magaza/magaza-girisi.md`).
 - **Klasik solitaire'de deste dönüşü:** açılan kartlar destenin altına kaç kez dönebilsin? Şimdilik
   sınırsız (standart; öneri). Adaylar: sınırsız (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede
   bir kez (bazı oyunlardaki gibi) · ayarlardan seçilsin. **Kapandı (7 Aralık): sınırsız.**

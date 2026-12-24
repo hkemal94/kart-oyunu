@@ -14,7 +14,7 @@
 | `veri-guvenligi.md` | Google Play "Data safety", öbür Play beyanları ve App Store "App Privacy" cevap taslağı (ödüllü reklamlı mağaza sürümü, 22 Aralık 2026) |
 | `yas-derecelendirmesi.md` | IARC (Google Play) ve App Store yaş anketi cevap taslağı (ödüllü reklamlı mağaza sürümü, 22 Aralık 2026) |
 | `aciklama-taslak.md` | App Store açıklaması, alt başlık, anahtar kelimeler (Türkçe ve İngilizce) |
-| `gorseller/` | Mağaza boyutunda ekran görüntüleri; `one-cikan/` Play öne çıkan görsel taslakları |
+| `gorseller/` | Mağaza boyutunda ekran görüntüleri ve Play öne çıkan görseli |
 
 ## Görseller: hangi boyut nereye
 

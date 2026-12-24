@@ -1,6 +1,6 @@
 # Google Play · Mağaza girişi (tek yer)
 
-**TASLAK · Kemal onaylayacak; onaydan önce Play'e girilmez.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 24 Aralık 2026. Metin 8 Aralık
+**Onaylı (Kemal, 24 Aralık 2026): ad, kısa ve uzun açıklama, öne çıkan görsel. Play'e henüz girilmedi; Kol girer.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 24 Aralık 2026. Metin 8 Aralık
 taslağından; yalnız oyunda olanı anlatır, slogan yok. Oyunun adı Kemal'in kesin kararı. App Store metni `aciklama-taslak.md`'de kalır.
 
 Yer: Play Console → Kullanıcı artır → Mağaza varlığı → **Mağaza girişi**. Önce Türkçe (varsayılan), sonra "Çeviri ekle → İngilizce (ABD)".
@@ -10,10 +10,10 @@ Yer: Play Console → Kullanıcı artır → Mağaza varlığı → **Mağaza gi
 | Alan | Sınır | Değer | Durum |
 |---|---|---|---|
 | Uygulama adı, iki dilde | 30 | **Düzada Cards Club** (17) | Kesin (Kemal, 24 Aralık 2026) |
-| Kısa açıklama | 80 | Aşağıda (TR 57, EN 59) | Taslak |
-| Uzun açıklama | 4000 | Aşağıda (TR 1222, EN 1257) | Taslak |
+| Kısa açıklama | 80 | Aşağıda (TR 57, EN 59) | **Onaylı** (Kemal, 24 Aralık 2026) |
+| Uzun açıklama | 4000 | Aşağıda (TR 1222, EN 1257) | **Onaylı** (Kemal, 24 Aralık 2026) |
 | Simge | 512 × 512, 32 bit PNG, en çok 1 MB | `simge/play-512.png` | Hazır (Kemal seçti, 22 Aralık) |
-| Öne çıkan görsel (zorunlu) | 1024 × 500, saydamsız | `gorseller/one-cikan/`, A ya da B | Taslak; Kemal seçer |
+| Öne çıkan görsel (zorunlu) | 1024 × 500, saydamsız | `gorseller/play-one-cikan-1024x500.png` | **Onaylı** (Kemal, 24 Aralık 2026) |
 | Telefon ekran görüntüleri, TR | 2–8, 9:16 | `gorseller/play-1080x1920-tr-1…7` | Hazır (24 Aralık) |
 | Telefon ekran görüntüleri, EN | 2–8, 9:16 | `gorseller/play-1080x1920-en-1…7` | Hazır (24 Aralık) |
 | Tablet görüntüleri, video | isteğe bağlı | Yok | Boş geçilir |
@@ -139,11 +139,8 @@ Oyunun gerçek ekranı, mağaza derlemesinden (`araclar/magaza-goruntuleri.cjs`)
 
 ## Öne çıkan görsel
 
-İki taslak, oyunun kendi yazı logosu ve kendi çizdiği kartlardan (`araclar/one-cikan-gorsel.cjs`); yapay zekâ çizimi, yeni yazı yok.
-
-- **A, lacivert** (`play-one-cikan-1024x500-a-lacivert.png`): logo ve açılıştaki kart yelpazesi. **Öneri:** Google, mağazanın açık renk
-  zeminine karışan görselden kaçınılmasını söylüyor.
-- **B, krem** (`play-one-cikan-1024x500-b-krem.png`): logo ve klasik solitaire dizilişi.
+`gorseller/play-one-cikan-1024x500.png`: lacivert zemin, oyunun yazı logosu ve açılıştaki kart yelpazesi. Kemal seçti (24 Aralık 2026). Oyunun
+kendi parçalarından kuruldu (`araclar/one-cikan-gorsel.cjs`); yapay zekâ çizimi, yeni yazı yok.
 
 ## Bakılacak
 

@@ -42,8 +42,8 @@
    "hukuki-sayfalar": {
     "durum": "taslak",
     "kanit": "https://hkemal94.github.io/kart-oyunu/gizlilik.html",
-    "not": "Gizlilik ve KVKK ödüllü reklamla yazıldı (#64), koşullar da yayında; TASLAK, hukuki kontrol yok. Satın alma bölümü ve oyundaki gizlilik seçenekleri düğmesi eksik.",
-    "tarih": "2026-12-14"
+    "not": "Gizlilik ve KVKK ödüllü reklamla yazıldı (#64); 24 Ara: başlarında kapalı test sürümünde reklam olmadığı yazıyor (Kemal onayladı). Koşullar da yayında; TASLAK, hukuki kontrol yok. Satın alma bölümü ve oyundaki gizlilik seçenekleri düğmesi eksik.",
+    "tarih": "2026-12-24"
    },
    "lisanslar": {
     "durum": "taslak",
@@ -57,9 +57,9 @@
     "tarih": "2026-12-15"
    },
    "magaza-metni": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/magaza-girisi.md",
-    "not": "24 Ara: ad kesin, Düzada Cards Club. TR ve EN kısa ve uzun açıklama reklamsız pakete uygun taslak; reklamlı sürümün cümlesi de yazılı. Kemal onaylayacak.",
+    "not": "TR ve EN ad, kısa ve uzun açıklama onaylı (Kemal, 24 Ara); reklamsız pakete uygun. Reklamlı sürümde reklam cümlesi değişir. Play'e girilmedi.",
     "tarih": "2026-12-24"
    },
    "ikon": {
@@ -75,15 +75,15 @@
     "tarih": "2026-12-24"
    },
    "one-cikan-gorsel": {
-    "durum": "taslak",
-    "kanit": "docs/magaza/gorseller/one-cikan",
-    "not": "24 Ara: 1024 × 500 iki taslak (A lacivert, B krem), oyunun logosu ve kartlarından. Kemal seçecek.",
+    "durum": "yapildi",
+    "kanit": "docs/magaza/gorseller/play-one-cikan-1024x500.png",
+    "not": "1024 × 500, lacivert; Kemal seçti (24 Ara). Play'e yüklenmedi.",
     "tarih": "2026-12-24"
    },
    "kategori-iletisim": {
     "durum": "taslak",
     "kanit": "docs/magaza/magaza-ayarlari.md",
-    "not": "Kategori önerisi Kart, karar Kemal'in; e-posta contact@kems.company, site kems.company. Play'e girilmedi.",
+    "not": "Kategori Kart, onaylı (Kemal, 24 Ara); e-posta contact@kems.company, site kems.company. Dış pazarlama ayarına Kol bakacak. Play'e girilmedi.",
     "tarih": "2026-12-24"
    },
    "ad-aramasi": {
@@ -116,7 +116,7 @@
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
-    "not": "DK Lite'tan ayrı anahtar (Kemal, 24 Ara). İş akışı hazır; Kemal anahtarı üretip dört sırrı girecek. Sır yokken paket imzasız çıkar.",
+    "not": "DK Lite'tan ayrı anahtar (Kemal, 24 Ara). Yeri: KKM → Oyunlar → Düzada Cards Club → Yayın → Anahtarı oluştur. Dört sır girilmedi; sır yokken paket imzasız çıkar.",
     "kanit": "docs/magaza/kapali-test.md",
     "tarih": "2026-12-24"
    },
@@ -360,13 +360,13 @@
      "id": "magazaGorselleri",
      "ad": "Mağaza görselleri",
      "durum": "yarim",
-     "not": "Play: 1080x1920, TR ve EN 7'şer ekran, 24 Aralık'ta bugünkü oyundan (docs/magaza/magaza-girisi.md); öne çıkan görsel iki taslak, Kemal seçecek. App Store görüntüleri 8 Aralık'tan, eski"
+     "not": "Play: 1080x1920, TR ve EN 7'şer ekran, 24 Aralık'ta bugünkü oyundan (docs/magaza/magaza-girisi.md); öne çıkan görsel lacivert, Kemal seçti (24 Aralık). App Store görüntüleri 8 Aralık'tan, eski"
     },
     {
      "id": "aciklama",
      "ad": "Mağaza açıklaması",
      "durum": "yarim",
-     "not": "Google Play metni docs/magaza/magaza-girisi.md, App Store metni docs/magaza/aciklama-taslak.md; ikisi de taslak, TR+EN, nesnel, slogan yok. Kemal onaylar"
+     "not": "Google Play metni docs/magaza/magaza-girisi.md, onaylı (Kemal, 24 Aralık); App Store metni docs/magaza/aciklama-taslak.md, taslak. TR+EN, nesnel, slogan yok"
     },
     {
      "id": "ikon",

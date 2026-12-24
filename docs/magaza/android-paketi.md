@@ -20,7 +20,7 @@ Yöntem ve kararlar DK Lite'taki gibi (Capacitor: oyun paketin içinde durur, in
 | Reklam | **Yok** (Kemal, 6 Aralık: kapalı testte reklam yok). AdMob ve reklam kimliği izni pakette yok | |
 
 **Simgenin altındaki ad:** "Düzada Cards Club" sığmaz. Android'in yazı tipiyle ölçüldü: 12–14 boyunda 102–118 birim yer ister; 360 birimlik ekranda
-dört sütunda bir simgeye en çok 90 birim düşer, telefon adı "Düzada Car…" diye keser. "Cards Club" 58–68 birim, sığar. **Öneri: böyle kalsın.**
+dört sütunda bir simgeye en çok 90 birim düşer, telefon adı "Düzada Car…" diye keser. "Cards Club" 58–68 birim, sığar. **Böyle kalır (Kemal, 24 Aralık 2026).**
 Gerçek telefonda bakılmadı.
 
 **Reklamın yeri:** geri al hakkı bitince kutuda "Dokununca bir hak gelir." ve "Bir hak al" çıkar, hak hemen gelir; ipucu serbest. Web'deki
@@ -36,7 +36,7 @@ Sırlar yoksa paket **imzasız** çıkar, özet bunu söyler; imzasız paket Pla
 ## Yükleme anahtarı (bir kez; Kemal yapar)
 
 Anahtar ve parola depoya, belgeye, sohbete yazılmaz; ajansa ve Kol'a verilmez. **DK Lite'tan ayrı anahtar** (Kemal, 24 Aralık 2026).
-KKM'deki yükleme anahtarı sayfası bugün yalnız DK Lite'ı anlatıyor; bu oyununki KKM'ye ayrı öneriyle geliyor, o beklenir. Anahtar orada üretilir,
+Yeri: KKM → Oyunlar → **Düzada Cards Club** → Yayın → **Anahtarı oluştur**. Anahtar orada üretilir,
 yedeği güvenli yere konur, **bu deponun**
 Settings → Secrets and variables → Actions sayfasına dört sır girilir: `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`,
 `UPLOAD_KEY_ALIAS` (sayfada yazan ad), `UPLOAD_KEY_PASSWORD`. DK Lite'ın sırları bu depoya kendiliğinden geçmez.
@@ -45,8 +45,8 @@ Settings → Secrets and variables → Actions sayfasına dört sır girilir: `U
 
 - Bütün sıra tek yerde: `kapali-test.md`.
 - Beyanlar reklamsız pakete göre girilir (`play-console-beyanlari.md` → "Şimdi gir"); reklamlı sürümden önce değişir.
-- Oyundaki gizlilik ve KVKK metni mağaza sürümünün ödüllü reklamını ve onay formunu anlatır; kapalı testin paketinde ikisi de yok. Başına bir cümle
-  eklensin mi: `kapali-test.md` → Kemal'in kararları.
+- Oyundaki gizlilik ve KVKK metni mağaza sürümünün ödüllü reklamını ve onay formunu anlatır; kapalı testin paketinde ikisi de yok. İki metnin
+  başındaki cümle bunu söyler (Kemal, 24 Aralık 2026); reklamlı sürümle birlikte kalkar.
 
 ## Ne denendi (24 Aralık 2026, bilgisayarda)
 
