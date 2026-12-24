@@ -189,6 +189,17 @@ test('kalan süre gün, saat, dakika', () => {
   assert.deepEqual(kalanSure(T0 - 1, T0), { gun: 0, saat: 0, dakika: 0 });
 });
 
+test('telefonun saati geri alınınca kalan süre bir etkinliğin süresini aşmaz (24 Aralık 2026)', () => {
+  // 2. etkinlik, birincinin bittiği an başladı; sonra saat 30 gün geri alındı
+  let k = basla();
+  for (const i of hepsi) k = kareAc(k, 1, i, T0 + 5 * GUN_MS, GUN).kayit;
+  for (const geri of [T0 + 4 * GUN_MS, T0 - 30 * GUN_MS]) {
+    const e = takvim(k, geri, GUN).etkin!;
+    assert.equal(e.no, 2);
+    assert.deepEqual(kalanSure(e.bitis, geri, GUN), { gun: GUN, saat: 0, dakika: 0 });
+  }
+});
+
 test('etkinlik yarım eli ayrı saklanır, normal yarım elle karışmaz', () => {
   const d = bellek();
   const masa = spiderDagit(1);

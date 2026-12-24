@@ -30,7 +30,7 @@ test('public/ altındaki herkese açık sayfalar güncel (değiştiyse: npm run 
 });
 
 test('kapalı test notu gizlilik ve KVKK metninin başında, iki dilde (Kemal, 24 Aralık 2026)', () => {
-  assert.equal(tr['hukuk.kapaliTest'], 'Kapalı test sürümünde (1.0.0) reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur.');
+  assert.equal(tr['hukuk.kapaliTest'], 'Kapalı test sürümünde reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur.');
   for (const s of HUKUKI_SAYFALAR) {
     const html = hukukiSayfaHtml(s);
     for (const d of [tr, en]) {

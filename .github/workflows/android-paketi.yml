@@ -3,7 +3,7 @@
 # Ayrıntı: docs/magaza/android-paketi.md
 #
 # Kapı (Kemal, 24 Aralık 2026: hiçbir oyun paketi emülatör denemesinden geçmeden imzalanmaz): önce "Açılış denemesi" paketi
-# imzasız üretir, içini denetler, Android 13–16'da dener. Hepsi yeşilse son iş AYNI paketi, yeniden derlemeden imzalar. Biri
+# kural testlerini (npm test) koşar, imzasız üretir, içini denetler, Android 13–16'da dener. Hepsi yeşilse son iş AYNI paketi, yeniden derlemeden imzalar. Biri
 # kırmızı ya da iptalse imza işi hiç çalışmaz. Bunu atlatan bir ayar yoktur ve eklenmez.
 #
 # İmza: Play'e yüklenen paket "yükleme anahtarı" ile imzalanır (Play App Signing).
