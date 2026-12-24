@@ -620,7 +620,7 @@ export function OyunSonu(o: {
   puan: KazancSonucu | null;
   yeniEl: () => void;
   geri: () => void;
-  gunluk?: { tarih: string; ayTamam: boolean; ceyrekTamam?: boolean } | null;
+  gunluk?: { tarih: string; yildizli: boolean; ayTamam: boolean; ceyrekTamam?: boolean } | null;
   etkinlik?: { no: number; acildi: boolean; yarimDoldu: boolean; tamamlandi: boolean } | null; // kulüp etkinliği eli (9. paket)
   arkaKullan?: (no: number) => void;
 }) {
@@ -658,7 +658,7 @@ export function OyunSonu(o: {
             {o.puan.yeniEnIyi && <p className="yeni-en-iyi">{m('sonu.yeniEnIyi')}</p>}
           </>
         )}
-        {o.gunluk && (
+        {o.gunluk?.yildizli && (
           <p className="gunun-yildizi">
             <YildizSimgesi />
             <span>{m('sonu.gununYildizi')}</span>

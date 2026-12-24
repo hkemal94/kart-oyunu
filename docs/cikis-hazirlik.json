@@ -131,9 +131,8 @@
    },
    "acilis-denemesi": {
     "durum": "yapildi",
-    "sira": "Ajans",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "Android 13–16: iki açılış, uçak modu, Spider ve klasik birer el, kapat-aç, aynı el sürüyor. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
+    "not": "Android 13–16: iki açılış, uçak modu, Spider ve klasik birer el, kapat-aç, ipucu ve geri al. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
     "tarih": "2026-12-24"
    },
    "yukleme-anahtari": {

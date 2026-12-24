@@ -37,7 +37,9 @@ yerinde mi; reklam kodu ve reklam kimliği izni yok mu) ve Android 13, 14, 15, 1
 
 - ilk açılış, ikinci açılış, uçak modunda açılış;
 - Spider'dan ve klasikten birer el: desteden kart, bir kart parmakla sürüklenir, uygulama kapatılıp açılır, "Oyuna devam et" aynı eli açar;
-- aynısı uçak modunda; ekran görüntüleri dört sürümde aynı mı.
+- aynısı uçak modunda;
+- klasikte ipucu yanarken gösterdiği hamle yapılır, geri alınır (24 Aralık'taki boş ekran hatası, #85);
+- ekran görüntüleri dört sürümde aynı mı.
 
 Biri kırmızıysa imza işi hiç çalışmaz; bunu atlatan ayar yoktur. Dört sır girilmemişse deneme yine çalışır, imza işi "sırlar eksik" diye durur.
 İmza sırlarını yalnız imza işi görür. Sonraki her sürümde `versionCode` bir artar. Dosyalar: `araclar/android/`, `acilis-denemesi.yml`,

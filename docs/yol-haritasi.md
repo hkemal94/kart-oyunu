@@ -18,9 +18,17 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 ## Neredeyiz
 
 - 24 Aralık 2026 (öneri, `ajans/acilis-denemesi`): **paket ilk kez Android'de açıldı; imza açılış denemesine bağlandı.** Android 13, 14, 15 ve 16
-  simülatöründe iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca aynı el. Oyunda hata çıkmadı. Pakette reklam kodu ve reklam
+  simülatöründe iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca aynı el, ipucu yanarken hamle ve geri al. Pakette reklam kodu ve reklam
   kimliği izni yok. İlk turda Android 15–16 görüntüleri bozuktu; neden simülatörün ekran kartı ayarı, artık görüntüler de karşılaştırılıyor.
   Oyunda değişen yok. Gerçek telefonda denenmedi (`docs/magaza/android-paketi.md`).
+- 24 Aralık 2026 (öneri, `ajans/ipucu-cokmesi`; hata avı): **ipucundan sonra gelen boş ekran düzeldi.** Klasik solitaire'de ipucu yanarken masa
+  değişince (ipucunun dediği hamle, Geri al, Yeni el, Otomatik çöz, elin son kartı) oyun boş lacivert ekrana düşüyordu. İpucu artık yalnız ait
+  olduğu masada yanar. Emniyet: masada beklenmeyen bir hata olursa "Bir sorun oldu" kutusu gelir, "Oyuna devam et" kayıtlı eli açar. Günlük
+  mücadelede yarım el varken başka oyun ya da zorluk seçilebilir ("Oyna" deyince eli bırakma sorusu çıkar). İki parmakla dokununca yanlış kart
+  oynamaz. Telefonun saati geri alınmışsa yazılmayan yıldız için "Günün yıldızı" denmez. Gizlilik ve KVKK'daki "henüz belirlenmedi" cümleleri
+  yaygın standart metinle doldu (TASLAK durur; hukukçuya sorulacaklar `docs/hukuki-kontrol.md`). Hepsi önce eski sürümde tekrarlandı:
+  `araclar/ipucu-denetimi.cjs`, `testler/ipucu.test.ts`. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/ipucu-cokmesi.jpg`); gerçek
+  telefonda ve simülatörde denenmedi.
 - 24 Aralık 2026 (öneri, `ajans/yayin-listesi-24-aralik`): **yayın listesi güncellendi, imzalı paket kilitlendi.** Üç reklam maddesi "gerekmiyor" (kapalı test reklamsız), dört madde "yapıldı"; kalan işlerde sıranın kimde olduğu yazıyor. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri, `ajans/kapali-test-gizlilik`; Kemal onayladı): **gizlilik ve KVKK metninin başında yeni cümle:** kapalı test sürümünde
   reklam yok (oyunda ve web sayfalarında, iki dilde). Mağaza metni, lacivert öne çıkan görsel, Kart kategorisi onaylı yazıldı; krem görsel silindi.

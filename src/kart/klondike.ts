@@ -166,6 +166,13 @@ export function geriAl(masa: KlondikeMasasi, gecmis: KlondikeMasasi[]): GeriAlSo
 // İpucu: ya bir taşıma ya da "desteden çek".
 export type KlondikeIpucu = { tur: 'tasi'; yer: Yer; hedef: Hedef } | { tur: 'cek' };
 
+// İpucunun kartı temele gidiyorsa hangi yığına; temele gitmiyorsa ya da kart o yerde yoksa null (ekran bunun için çökmez)
+export function ipucuTemeli(masa: KlondikeMasasi, ipucu: KlondikeIpucu | null | undefined): number | null {
+  if (ipucu?.tur !== 'tasi' || ipucu.hedef.tur !== 'temel') return null;
+  const [kart] = yerdekiKartlar(masa, ipucu.yer);
+  return kart ? temelNo(kart.takim) : null;
+}
+
 // Masadaki işe yarar hamleler, öncelik sırasıyla (öneri; belgede Klondike için ayrı sıra yok):
 // önce temele giden, sonra kapalı kartı açan, sonra öbürleri. Hiç taşıma yoksa ve desteden
 // çekilebiliyorsa (ya da deste dönebiliyorsa) yalnız "çek". Boş liste: yapılacak bir şey yok.

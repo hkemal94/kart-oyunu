@@ -50,3 +50,14 @@ test('veri sorumlusu ve destek e-postası yalnız Kemal\'in verdiği (8 ve 14 Ar
   assert.deepEqual([...adresler(tr)], [tr['hakkinda.destekAdres']]);
   assert.deepEqual([...adresler(en)], [tr['hakkinda.destekAdres']]);
 });
+
+test('hukuki metinlerde yarım bırakılmış cümle yok; hukukçuya sorulacaklar docs/hukuki-kontrol.md\'de (24 Aralık 2026)', () => {
+  for (const [dil, d] of [['tr', tr], ['en', en]] as const)
+    for (const [k, y] of Object.entries(d))
+      if (k.startsWith('hukuk.')) assert.doesNotMatch(y, /belirlenmedi|yazılacak|eklenecek|not been determined|will be added/i, `${dil}: ${k}`);
+  // Reklamsız test sürümünde olmayan bir veri işleme anlatılmaz
+  for (const k of ['hukuk.gizlilik.9.m', 'hukuk.kvkk.4.m', 'hukuk.kvkk.5.m']) {
+    assert.match(sozluk(tr)[k], /Kapalı test sürümünde reklam yoktur/, k);
+    assert.match(sozluk(en)[k], /closed test version has no ads/, k);
+  }
+});

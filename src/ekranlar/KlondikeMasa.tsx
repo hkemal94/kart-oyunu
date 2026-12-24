@@ -15,6 +15,7 @@ import { tarihYazisi, useGunlukYildiz } from './Gunluk';
 import { ekranaGoreAralik, kartOlcusu, sutunKonumlari } from '../kart/duzen';
 import { TAKIM_SIMGESI, type Kart } from '../kart/kart';
 import { DAGITIM_ADIMI, HAREKET } from '../kart/hareket';
+import { masayaAit } from '../kart/ortak';
 import {
   bitirmeAdimlari,
   temeleGidenAdimlar,
@@ -22,13 +23,13 @@ import {
   cekmeDurumu,
   ciftDokunusHedefi,
   geriAl,
+  ipucuTemeli,
   kazandiMi,
   klondikeDagit,
   KLONDIKE_SUTUN_SAYISI,
   koyulasacakKartlar,
   tasi,
   tasinabilirMi,
-  temelNo,
   TEMEL_TAKIMLARI,
   type CekmeSayisi,
   type Hedef,
@@ -105,6 +106,8 @@ interface Surukleme {
   tutX: number; // parmağın kartın sol üst köşesine uzaklığı
   tutY: number;
   basladi: boolean;
+  isaretci: number; // sürükleyen parmak; ikinci bir parmak bu kartı oynatamaz, bırakamaz (24 Aralık 2026)
+  masa: KlondikeMasasi; // hangi masada tutuldu
 }
 
 // Çizilen her kart: nerede, hangi yerden alınabilir (alınamayan kartta yer yok)
@@ -156,12 +159,14 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
   const [masa, setMasa] = useState<KlondikeMasasi>(() => (devam?.masa as KlondikeMasasi | undefined) ?? baslangic ?? dagitim());
   const [el, setEl] = useState(0); // yeni elde kartlar yeniden dağıtılarak gelsin diye
   const [secim, setSecim] = useState<Yer | null>(null);
-  const [surukleme, setSurukleme] = useState<Surukleme | null>(null);
+  const [tutulan, setSurukleme] = useState<Surukleme | null>(null);
+  const surukleme = masayaAit(tutulan, masa); // masa değiştiyse sürükleme düşer
   const [red, setRed] = useState<Yer | null>(null);
   const [uyari, setUyari] = useState<MetinAnahtari | null>(null);
   const [gecmis, setGecmis] = useState<KlondikeMasasi[]>([]); // geri al için önceki masalar
   const geriAlHak = useGeriAlHakki(devam?.hak);
-  const [ipucu, setIpucu] = useState<{ ipucu: KlondikeIpucu; sayi: number } | null>(null);
+  const [yananIpucu, setIpucu] = useState<{ masa: KlondikeMasasi; ipucu: KlondikeIpucu; sayi: number } | null>(null);
+  const ipucu = masayaAit(yananIpucu, masa); // ipucu yalnız ait olduğu masada yanar
   const ipucuSirasi = useRef(0); // arka arkaya basınca sıradaki ipucu
   const ipucuYolu = useRef<Yol | null>(null); // ara adımlı ipucunun kalan adımları
   // Hamle kalmadı uyarısı: son taşımadan beri art arda kaç kez desteye dokunuldu, bu turda bakıldı mı
@@ -204,10 +209,10 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
     return () => clearTimeout(z);
   }, [uyari]);
   useEffect(() => {
-    if (!ipucu) return;
+    if (!yananIpucu) return;
     const z = setTimeout(() => setIpucu(null), IPUCU_SURESI);
     return () => clearTimeout(z);
-  }, [ipucu]);
+  }, [yananIpucu]);
   useEffect(() => {
     ipucuSirasi.current = 0; // masa değişince ipucu baştan sayılır
     setIpucu(null);
@@ -333,7 +338,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
     }
     const sira = ipucuSirasi.current % liste.length;
     ipucuSirasi.current = sira + 1;
-    setIpucu((o) => ({ ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
+    setIpucu((o) => ({ masa, ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
   };
 
   // "Otomatik çöz": önceki masa geçmişe bir kez girer (tek geri al adımı); kartlar birer birer temele gider
@@ -401,6 +406,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
 
   const kartBas = (e: TepkiOlayi<HTMLDivElement>, yer: Yer | null) => {
     e.stopPropagation();
+    if (surukleme && !e.isPrimary) return; // bir parmak kart tutarken öbürü ikinci kart alamaz
     if (!yer || !tasinabilirMi(masa, yer)) return;
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -413,11 +419,13 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
       tutX: e.clientX - r.left,
       tutY: e.clientY - r.top,
       basladi: false,
+      isaretci: e.pointerId,
+      masa,
     });
   };
 
   const kartKay = (e: TepkiOlayi<HTMLDivElement>) => {
-    if (!surukleme) return;
+    if (!surukleme || surukleme.isaretci !== e.pointerId) return;
     const basladi =
       surukleme.basladi ||
       Math.hypot(e.clientX - surukleme.baslaX, e.clientY - surukleme.baslaY) > SURUKLEME_ESIGI;
@@ -425,10 +433,15 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
     if (basladi && !surukleme.basladi) setSecim(null);
   };
 
+  // Sistem dokunuşu kesti (ya da kart parmaktan koptu): yalnız o parmağın sürüklemesi biter
+  const kartIptal = (e: TepkiOlayi<HTMLDivElement>) => setSurukleme((o) => (o?.isaretci === e.pointerId ? null : o));
+
   const kartBirak = (e: TepkiOlayi<HTMLDivElement>, c: Cizim) => {
     e.stopPropagation();
+    if (tutulan && tutulan.isaretci !== e.pointerId) return; // kartı tutan öbür parmak
     const s = surukleme;
     setSurukleme(null);
+    if (tutulan && !s) return; // kart tutulurken masa değişti: bırakış hamle sayılmaz
     if (s && s.basladi) {
       dene(s.yer, hedefBul(e.clientX, e.clientY));
       return;
@@ -475,11 +488,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
   // İpucu: taşınacak kart ya da dizi ve gideceği yerin üstteki kartı (boşsa yuvası) parlar
   const ip = ipucu?.ipucu.tur === 'tasi' ? ipucu.ipucu : null;
   const ipHedefSutun = ip?.hedef.tur === 'sutun' ? ip.hedef.no : null;
-  const ipKart = ip && (ip.yer.tur === 'sutun' ? masa.sutunlar[ip.yer.no][ip.yer.sira] : null);
-  const ipTemel =
-    ip?.hedef.tur === 'temel'
-      ? temelNo((ipKart ?? (ip.yer.tur === 'acilan' ? masa.acilan[masa.acilan.length - 1] : null))!.takim)
-      : null;
+  const ipTemel = ipucuTemeli(masa, ip);
   const ipucuMu = (c: Cizim) => {
     if (!ip || !c.yer) return false;
     if (icindeMi(ip.yer, c.yer)) return true;
@@ -579,7 +588,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
                   onPointerDown={(e) => kartBas(e, c.yer)}
                   onPointerMove={kartKay}
                   onPointerUp={(e) => kartBirak(e, c)}
-                  onPointerCancel={() => setSurukleme(null)}
+                  onPointerCancel={kartIptal}
+                  onLostPointerCapture={kartIptal}
                 >
                   {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir */}
                   <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={c.k} genislik={kartEn} cevir govdeUstu={c.ortu ?? 0} />
