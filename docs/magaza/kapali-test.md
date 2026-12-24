@@ -1,6 +1,19 @@
 # Düzada Cards Club · Kapalı test: baştan sona tek liste
 
-**Durum (24 Aralık 2026): hazırlık. Play'e hiçbir şey girilmedi, paket GitHub'da henüz üretilmedi.** Hazırlayan: Kems Ajans, Oyun
+## Teste gitmeden dört hazırlık (Kemal, 24 Aralık 2026; her oyunda aynı)
+
+Dördü de hazır olmadan paket testçiye gitmez. Bugün dördü de yapılmadı.
+
+1. **AdMob:** bu oyunun kaydı açılır, yüklenecek sürüm (1.0.0) test listesine eklenir. İlk paket reklamsız; kayıt yine önceden hazırlanır.
+2. **Testçi listesi:** Google grubu Play'deki kanala bağlanır (10. adım). Adres buraya yazılmaz.
+3. **Testers Community siparişi:** ücretli. Kol sayfayı açar, ödeme anında Kemal'e sorulur; ödemeyi yalnız Kemal yapar.
+4. **Kemal'in telefonu:** aynı imzalı paket, 11. adımdan önce Play'in dahili uygulama paylaşımıyla açılır.
+
+Test sürerken en az üç güncelleme çıkar; üretim başvurusu ondan sonra.
+
+## Durum
+
+**24 Aralık 2026: hazırlık. Play'e hiçbir şey girilmedi. Paket GitHub'da üretildi ve Android 13–16 simülatöründe denendi; imzalı paket yok.** Hazırlayan: Kems Ajans, Oyun
 Geliştiricisi. Yol, DK Lite'ın aynı günlerde geçtiği yoldur; aynı Play hesabı kullanılır.
 
 **Kesin (Kemal, 24 Aralık 2026):** uygulama kimliği `company.kems.cardsclub` · mağaza adı **Düzada Cards Club** · DK Lite'tan **ayrı**
@@ -21,14 +34,14 @@ Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve
 | 7 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza ayarları** | `magaza-ayarlari.md` → 2 ve 3 | |
 | 8 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza girişi** | `magaza-girisi.md`: ad, iki açıklama, simge, öne çıkan görsel, ekran görüntüleri; önce Türkçe, sonra "Çeviri ekle → İngilizce" | Metin ve görsellere (1. adımda verilmiş olur) |
 | 9 | Kol | Test ve sürüm → Test → **Kapalı test** → hazır gelen Alpha kanalı → Ülkeler | DK Lite'taki ülkelerin aynısı (öneri) | |
-| 10 | Kol, Kemal | Aynı kanal → **Test kullanıcıları** → Google Grupları | Grup adresi (depoya yazılmaz). Geri bildirim: contact@kems.company | Testçi yolu: **karar bekliyor** (aşağıda) |
+| 10 | Kol, Kemal | Aynı kanal → **Test kullanıcıları** → Google Grupları | Grup adresi (depoya yazılmaz). Geri bildirim: contact@kems.company | Testçi hizmetinin ödemesine (yukarıda, 3. hazırlık) |
 | 11 | Kol | Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.0`, kod `1`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
 | 12 | Kol, Kemal | İleri → hata yoksa Kaydet → Yayınlama genel bakışı → **İncelemeye gönder** | Uyarı çıkarsa metni not edilir; hata çıkarsa durulur, ajansa yazılır | Google'ın incelemesine |
 | 13 | Kol | Test kullanıcıları → **katılım bağlantısını kopyala** (inceleme geçince) | Gruba "Davet yazısı" ile gider | Davetin gönderilmesine |
 | 14 | Testçiler | Bağlantı → **Test kullanıcısı ol** → Play'den indir | En az **12 kişi** katılınca 14 gün başlar | |
 | 15 | Kol, Ajans | Play Console → kanal; Test geri bildirimi | 14 gün boyunca hatalar düzeltilir, yeni paket aynı kanala yüklenir | Her düzeltme PR'ına |
 | 16 | Kemal, Kol | Play Console → Kontrol paneli → **Üretim erişimi için başvur** | Üç bölüm: kapalı test, oyun, hazır olma. Cevap taslağını ajans test bitince gerçek geri bildirimle yazar | Başvuruya |
-| 17 | Ajans | | Reklamlı sürüm ayrı iştir: önce AdMob ve kod, sonra beyanlar değişir ("Reklam eklenince") | |
+| 17 | Ajans | | Reklamlı sürüm ayrı iştir: önce reklam birimleri ve kod, sonra beyanlar değişir ("Reklam eklenince") | |
 
 **4. ve 11. adımın koşulu (Kemal, 24 Aralık 2026):** paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz, Play'e
 yüklenmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü (DK Lite'ın 24 Aralık'taki açılış çökmesinden ders). Bunu "Android
@@ -54,10 +67,10 @@ Menü adları Google'ın İngilizce yardım sayfalarından (24 Aralık 2026) çe
 - Gizlilik politikası, uygulama veri toplamasa da hem Play'de hem oyunun içinde bulunur
   ([kaynak](https://support.google.com/googleplay/android-developer/answer/9859455)). Oyunda var: Ayarlar → Hakkında.
 
-## Testçiler: karar bekliyor
+## Testçiler
 
 Testçi hizmeti (Testers Community) ücretlidir; ödeme anı gelince Kemal'e sorulur, ajans ve Kol ödeme yapmaz. Ücret buraya yazılmadı
-(veri yok). Karar 10. adımdan önce gerekir; 1–9 beklemeden yürür.
+(veri yok). Sipariş 10. adımdan önce gerekir; 1–9 beklemeden yürür.
 
 ## Sürüm notu (taslak; en çok 500 harf)
 
