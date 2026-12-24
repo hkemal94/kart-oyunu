@@ -18,7 +18,7 @@
    "reklam-hesabi": {
     "durum": "gerekmiyor",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "Kapalı test sürümü reklamsız (Kemal, 6 Aralık). Reklamlı sürüm ayrı iş; ona geçince bu madde yeniden açılır.",
+    "not": "Kapalı test sürümü reklamsız (Kemal, 6 Aralık); reklam birimleri reklamlı sürümle açılır. AdMob kaydı ve test modu ayrı madde: şimdiden hazırlanır.",
     "tarih": "2026-12-24"
    },
    "reklam-odeme": {
@@ -149,11 +149,39 @@
     "not": "Play hesabı onaylı (DK Lite ile aynı); ekranda yazılacaklar hazır, uygulama henüz oluşturulmadı.",
     "tarih": "2026-12-24"
    },
+   "admob-test-modu": {
+    "durum": "yapilmadi",
+    "sira": "Kol",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "İlk paket reklamsız. AdMob'da bu oyunun kaydı ve test modu yine de paket testçiye gitmeden önce hazırlanır (Kemal, 24 Aralık); kayıt henüz açılmadı.",
+    "tarih": "2026-12-24"
+   },
+   "testci-listesi": {
+    "durum": "yapilmadi",
+    "sira": "sonra",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Google grubu, Play'de uygulama oluşturulunca kapalı test kanalına bağlanır.",
+    "tarih": "2026-12-24"
+   },
+   "testci-siparisi": {
+    "durum": "yapilmadi",
+    "sira": "sonra",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Ücretli; sipariş verilmedi. Kanal hazır olunca Kol sayfayı açar, ödeme anında Kemal'e sorulur.",
+    "tarih": "2026-12-24"
+   },
+   "kemal-telefonu": {
+    "durum": "yapilmadi",
+    "sira": "sonra",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "İmzalı paket yok; önce yükleme anahtarı. Paket çıkınca dahili uygulama paylaşımıyla Kemal'in telefonunda açılır.",
+    "tarih": "2026-12-24"
+   },
    "kapali-test": {
     "durum": "yapilmadi",
     "sira": "sonra",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "24 Ara: tek sıralı liste hazır, test başlamadı. Testçi yolu (ücretli hizmet) ödeme anında Kemal'e sorulacak.",
+    "not": "24 Ara: tek sıralı liste ve teste gitmeden dört hazırlık yazıldı, test başlamadı. Testçi hizmetinin ödemesi o an Kemal'e sorulacak.",
     "tarih": "2026-12-24"
    },
    "acik-yayin": {
