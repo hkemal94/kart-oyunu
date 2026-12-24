@@ -16,8 +16,10 @@
     "tarih": "2026-12-14"
    },
    "reklam-hesabi": {
-    "durum": "yapilmadi",
-    "not": "AdMob'da bu oyunun uygulaması ve reklam birimleri açılmadı."
+    "durum": "gerekmiyor",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Kapalı test sürümü reklamsız (Kemal, 6 Aralık). Reklamlı sürüm ayrı iş; ona geçince bu madde yeniden açılır.",
+    "tarih": "2026-12-24"
    },
    "reklam-odeme": {
     "durum": "yapildi",
@@ -27,28 +29,35 @@
    },
    "oyun-ici": {
     "durum": "taslak",
+    "sira": "sonra",
     "kanit": "docs/cikis-hazirlik.json",
     "not": "Menü, titreşim, yazı boyu, renk körlüğü, TR ve EN, yerel kayıt var; ses dosyası yok (oyun sessiz), ayrı duraklat ekranı ve bulut kayıt yok. Mağaza paketinde deneme girişi yok (#63).",
     "tarih": "2026-12-14"
    },
    "reklam-oyunda": {
-    "durum": "yapilmadi",
-    "not": "Oyunda reklam kodu yok."
+    "durum": "gerekmiyor",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Kapalı test sürümü reklamsız. İsteğe bağlı ödüllü reklam sonraki sürümün işi.",
+    "tarih": "2026-12-24"
    },
    "reklam-onay-formu": {
-    "durum": "yapilmadi",
-    "not": "Avrupa onay formu kodu yok; gizlilik metni anlatıyor (#64)."
+    "durum": "gerekmiyor",
+    "kanit": "docs/magaza/kapali-test.md",
+    "not": "Reklam olmayan sürümde onay formu da yok. Reklamlı sürümle yeniden açılır.",
+    "tarih": "2026-12-24"
    },
    "hukuki-sayfalar": {
     "durum": "taslak",
+    "sira": "sonra",
     "kanit": "https://hkemal94.github.io/kart-oyunu/gizlilik.html",
     "not": "Gizlilik ve KVKK ödüllü reklamla yazıldı (#64); 24 Ara: başlarında kapalı test sürümünde reklam olmadığı yazıyor (Kemal onayladı). Koşullar da yayında; TASLAK, hukuki kontrol yok. Satın alma bölümü ve oyundaki gizlilik seçenekleri düğmesi eksik.",
     "tarih": "2026-12-24"
    },
    "lisanslar": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/lisanslar.md",
-    "not": "Oyunda Hakkında'da lisanslar var; Yapım satırında yalnız Kems Company (DK Lite'taki karar; 24 Ara)."
+    "not": "Oyunda Hakkında'da lisanslar var; Yapım satırında yalnız Kems Company (24 Aralık).",
+    "tarih": "2026-12-24"
    },
    "app-ads": {
     "durum": "yapildi",
@@ -69,9 +78,9 @@
     "tarih": "2026-12-24"
    },
    "ekran-goruntuleri": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/magaza-girisi.md",
-    "not": "24 Ara: Play boyutunda TR ve EN 7'şer ekran bugünkü oyundan yeniden çekildi; mağazaya yüklenmedi. App Store görüntüleri eski (8 Aralık).",
+    "not": "Play boyutunda TR ve EN 7'şer ekran bugünkü oyundan hazır. Play'e uygulama açılınca Kol girer. App Store görüntüleri eski (8 Aralık).",
     "tarih": "2026-12-24"
    },
    "one-cikan-gorsel": {
@@ -81,62 +90,73 @@
     "tarih": "2026-12-24"
    },
    "kategori-iletisim": {
-    "durum": "taslak",
+    "durum": "yapildi",
     "kanit": "docs/magaza/magaza-ayarlari.md",
-    "not": "Kategori Kart, onaylı (Kemal, 24 Ara); e-posta contact@kems.company, site kems.company. Dış pazarlama ayarına Kol bakacak. Play'e girilmedi.",
+    "not": "Kategori Kart (Kemal, 24 Aralık); etiket adayları, contact@kems.company ve kems.company hazır. Harici pazarlama açık, DK Lite'taki gibi. Play'e uygulama açılınca Kol girer (22. madde).",
     "tarih": "2026-12-24"
    },
    "ad-aramasi": {
-    "durum": "yapilmadi",
-    "not": "Play'de aynı ad aranmadı. Yayından önce: Türk Patent'te \"Düzada\" araması (elle; sayfada robot denetimi var, bakılamadı). Web'de kısa yazılı aramada aynı ad çıkmadı (22 Aralık)."
+    "durum": "yapildi",
+    "kanit": "docs/magaza/magaza-ayarlari.md",
+    "not": "Play'de arandı: birebir aynı ad yok (Kol, 24 Aralık). Benzerler: Cards CLUB, Card Club: Euchre & Solitaire, Card.Club. Türk Patent araması ayrı; herkese açık yayından önce elle yapılacak.",
+    "tarih": "2026-12-24"
    },
    "veri-guvenligi": {
     "durum": "taslak",
+    "sira": "Kol",
     "kanit": "docs/magaza/play-console-beyanlari.md",
     "not": "24 Ara: iki sütun. Kapalı test (reklamsız): veri toplanmıyor. Reklamlı sürüm: AdMob, açık hücreler veri-guvenligi.md'de. Play'e girilmedi.",
     "tarih": "2026-12-24"
    },
    "yas-derecelendirmesi": {
     "durum": "taslak",
+    "sira": "Kol",
     "kanit": "docs/magaza/yas-derecelendirmesi.md",
     "not": "24 Ara: kapalı test için ayrı bölüm (reklam ve satın alma Hayır); hedef yaş 13 ve üstü. Reklamlı sürümde anket yenilenir. Play'e girilmedi.",
     "tarih": "2026-12-24"
    },
    "icerik-beyanlari": {
     "durum": "taslak",
+    "sira": "Kol",
     "kanit": "docs/magaza/play-console-beyanlari.md",
     "not": "24 Ara: \"Şimdi gir\" sütunu reklamsız pakete göre (reklam Hayır, reklam kimliği Hayır); reklamlı sürüm ayrı sütun. Play'e girilmedi.",
     "tarih": "2026-12-24"
    },
    "android-paketi": {
     "durum": "taslak",
+    "sira": "Ajans",
     "kanit": "docs/magaza/android-paketi.md",
     "not": "24 Ara: Android paketi (1.0.0) hazır, yerelde derlendi; reklamsız. Uygulama kimliği kesin: company.kems.cardsclub (Kemal). GitHub'da üretilmedi, telefonda açılmadı.",
     "tarih": "2026-12-24"
    },
    "yukleme-anahtari": {
     "durum": "yapilmadi",
-    "not": "DK Lite'tan ayrı anahtar (Kemal, 24 Ara). Yeri: KKM → Oyunlar → Düzada Cards Club → Yayın → Anahtarı oluştur. Dört sır girilmedi; sır yokken paket imzasız çıkar.",
+    "sira": "Kemal",
     "kanit": "docs/magaza/kapali-test.md",
+    "not": "DK Lite'tan ayrı anahtar (Kemal, 24 Ara). Yeri: KKM → Oyunlar → Düzada Cards Club → Yayın → Anahtarı oluştur. Dört sır girilmedi; sır yokken paket imzasız çıkar.",
     "tarih": "2026-12-24"
    },
    "play-uygulama": {
     "durum": "yapilmadi",
+    "sira": "Kemal",
+    "kanit": "docs/magaza/magaza-ayarlari.md",
     "not": "Play hesabı onaylı (DK Lite ile aynı); ekranda yazılacaklar hazır, uygulama henüz oluşturulmadı.",
-    "tarih": "2026-12-24",
-    "kanit": "docs/magaza/magaza-ayarlari.md"
+    "tarih": "2026-12-24"
    },
    "kapali-test": {
     "durum": "yapilmadi",
-    "not": "24 Ara: tek sıralı liste hazır, test başlamadı. Testçi yolu (ücretli hizmet) ödeme anında Kemal'e sorulacak.",
+    "sira": "sonra",
     "kanit": "docs/magaza/kapali-test.md",
+    "not": "24 Ara: tek sıralı liste hazır, test başlamadı. Testçi yolu (ücretli hizmet) ödeme anında Kemal'e sorulacak.",
     "tarih": "2026-12-24"
    },
    "acik-yayin": {
-    "durum": "yapilmadi"
+    "durum": "yapilmadi",
+    "sira": "sonra"
    },
    "magaza-baglantisi": {
     "durum": "yapilmadi",
+    "sira": "sonra",
     "not": "Mağaza sayfası yok; app-ads doğrulaması sonra."
    }
   }

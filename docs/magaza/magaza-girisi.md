@@ -145,4 +145,4 @@ kendi parçalarından kuruldu (`araclar/one-cikan-gorsel.cjs`); yapay zekâ çiz
 ## Bakılacak
 
 - İngilizce metinde yazım İngiliz İngilizcesi (colour), oyundaki gibi. Play'de dil "İngilizce (ABD)" seçilirse sorun değil.
-- Aynı ad Play'de aranmadı; Kol uygulamayı oluşturmadan önce Play'de arar. Türk Patent araması da elle yapılacak (`docs/cikis-hazirlik.json`).
+- Play'de birebir aynı ad yok (Kol, 24 Aralık 2026; `magaza-ayarlari.md` → 4). Türk Patent araması elle yapılacak.

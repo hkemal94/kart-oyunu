@@ -15,6 +15,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 24 Aralık 2026 (öneri, `ajans/yayin-listesi-24-aralik`; yalnız belge): **yayın listesi güncellendi.** Üç reklam maddesi "gerekmiyor" (kapalı test reklamsız), dört madde "yapıldı"; kalan işlerde sıranın kimde olduğu yazıyor. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri, `ajans/kapali-test-gizlilik`; Kemal onayladı): **gizlilik ve KVKK metninin başında yeni cümle:** kapalı test sürümünde
   reklam yok (oyunda ve web sayfalarında, iki dilde). Mağaza metni, lacivert öne çıkan görsel, Kart kategorisi onaylı yazıldı; krem görsel silindi.
 - 24 Aralık 2026 (birleşti #82): **kapalı test hazırlığı.** Uygulama kimliği `company.kems.cardsclub` ve mağaza adı "Düzada

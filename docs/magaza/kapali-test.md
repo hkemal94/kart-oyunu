@@ -22,13 +22,16 @@ Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve
 | 8 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza girişi** | `magaza-girisi.md`: ad, iki açıklama, simge, öne çıkan görsel, ekran görüntüleri; önce Türkçe, sonra "Çeviri ekle → İngilizce" | Metin ve görsellere (1. adımda verilmiş olur) |
 | 9 | Kol | Test ve sürüm → Test → **Kapalı test** → hazır gelen Alpha kanalı → Ülkeler | DK Lite'taki ülkelerin aynısı (öneri) | |
 | 10 | Kol, Kemal | Aynı kanal → **Test kullanıcıları** → Google Grupları | Grup adresi (depoya yazılmaz). Geri bildirim: contact@kems.company | Testçi yolu: **karar bekliyor** (aşağıda) |
-| 11 | Kol | Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.0`, kod `1`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
+| 11 | Kol | **Önce açılış denemesi (tablonun altında).** Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.0`, kod `1`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
 | 12 | Kol, Kemal | İleri → hata yoksa Kaydet → Yayınlama genel bakışı → **İncelemeye gönder** | Uyarı çıkarsa metni not edilir; hata çıkarsa durulur, ajansa yazılır | Google'ın incelemesine |
 | 13 | Kol | Test kullanıcıları → **katılım bağlantısını kopyala** (inceleme geçince) | Gruba "Davet yazısı" ile gider | Davetin gönderilmesine |
 | 14 | Testçiler | Bağlantı → **Test kullanıcısı ol** → Play'den indir | En az **12 kişi** katılınca 14 gün başlar | |
 | 15 | Kol, Ajans | Play Console → kanal; Test geri bildirimi | 14 gün boyunca hatalar düzeltilir, yeni paket aynı kanala yüklenir | Her düzeltme PR'ına |
 | 16 | Kemal, Kol | Play Console → Kontrol paneli → **Üretim erişimi için başvur** | Üç bölüm: kapalı test, oyun, hazır olma. Cevap taslağını ajans test bitince gerçek geri bildirimle yazar | Başvuruya |
 | 17 | Ajans | | Reklamlı sürüm ayrı iştir: önce AdMob ve kod, sonra beyanlar değişir ("Reklam eklenince") | |
+
+**11. adımın koşulu:** paket Play'e yüklenmeden önce Android simülatöründe açılış denemesinden geçmiş olmalı (DK Lite'ın 24 Aralık'taki
+açılış çökmesinden ders). Bu depoda deneme iş akışı henüz kurulmadı; kurulup geçmeden 11. adıma geçilmez.
 
 Menü adları Google'ın İngilizce yardım sayfalarından (24 Aralık 2026) çevrildi; Türkçe Play Console'da biraz farklı görünebilir.
 
