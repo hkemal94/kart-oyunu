@@ -14,6 +14,9 @@ export const HUKUKI_SAYFALAR: HukukiSayfa[] = ['gizlilik', 'kosullar', 'kvkk'];
 // Her sayfanın bölüm sayısı; bölüm n'in başlığı hukuk.<sayfa>.<n>.b, yazısı hukuk.<sayfa>.<n>.m
 const BOLUM_SAYISI: Record<HukukiSayfa, number> = { gizlilik: 13, kosullar: 5, kvkk: 9 };
 
+// Reklamı anlatan metinlerin en başındaki not (hukuk.kapaliTest; Kemal, 24 Aralık 2026). Reklamlı sürümle birlikte kalkar.
+export const kapaliTestNotuVar = (s: HukukiSayfa) => s !== 'kosullar';
+
 export const sayfaBasligi = (s: HukukiSayfa) => `hukuk.${s}.baslik` as MetinAnahtari;
 export const bolumler = (s: HukukiSayfa): { b: MetinAnahtari; m: MetinAnahtari }[] =>
   Array.from({ length: BOLUM_SAYISI[s] }, (_, i) => ({

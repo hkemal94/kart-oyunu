@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { m, type MetinAnahtari } from '../metinler';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDene } from '../oyun/deneme';
-import { bolumler, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
+import { bolumler, kapaliTestNotuVar, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
 import { MAGAZA, SURUM } from '../oyun/surum';
 import { useGeriTusu } from './geriTusu';
 import { YaziLogosu } from './YaziLogosu';
@@ -111,6 +111,11 @@ export function HakkindaIcerik() {
             {acik === s && (
               <div className="hukuk-metni">
                 <p className="taslak-isareti">{m('hukuk.taslak')}</p>
+                {kapaliTestNotuVar(s) && (
+                  <p>
+                    <b>{m('hukuk.kapaliTest')}</b>
+                  </p>
+                )}
                 {bolumler(s).map(({ b, m: y }) => (
                   <p key={b}>
                     <b>{m(b)}</b>
