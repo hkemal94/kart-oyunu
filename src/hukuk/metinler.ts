@@ -5,6 +5,7 @@ import type { MetinAnahtari } from '../metinler/index.ts';
 // gerçekten yaptığından (docs/cikis-hazirlik.json → veriler); veri sorumlusu H. Kemal Gündoğdu (Kems Company) · contact@kems.company (Kemal, 14 Aralık 2026); destek e-postası Kems Company'nin kurumsal adresi (10 Aralık 2026).
 // 14 Aralık 2026: gizlilik ve KVKK metinlerine mağaza sürümünün ödüllü reklamı (AdMob, AB'de onay formu, 13 yaş ve üstü)
 // eklendi (DK Lite #109'daki metin; para modeli belge 5. bölüm); web sürümünde reklam yok.
+// 25 Aralık 2026: oyun hiçbir ülkede kişiselleştirilmiş reklam istemez (Kemal'in 24 Aralık DK Lite kararı; cümleler DK Lite'tan).
 // Hepsi "TASLAK · hukuki kontrol bekliyor". Oyun içinde Hakkında sayfası, web'de public/ altındaki düz sayfalar
 // (src/hukuk/sayfa.ts; npm run hukuk → araclar/hukuk-uret.ts) aynı yazıları gösterir.
 

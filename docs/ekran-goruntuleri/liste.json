@@ -1449,6 +1449,12 @@
       "baslik": "Kapalı test öncesi küçük düzeltmeler: telefonun saati 100 gün geriyken etkinliğin kalan günü (önce 113, sonra 14), gizlilik metninin başındaki cümle, tarayıcısı eski Android 10 simülatöründe çıkan uyarı",
       "tarih": "2026-12-25",
       "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "hukuk-kisisellestirme.jpg",
+      "baslik": "Gizlilik ve KVKK web sayfaları, Türkçe ve İngilizce: üst sıra önce, alt sıra sonra; oyun hiçbir ülkede kişiselleştirilmiş reklam istemez",
+      "tarih": "2026-12-25",
+      "cihaz": "telefon (dikey, 390x844)"
     }
   ]
 }
