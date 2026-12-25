@@ -17,6 +17,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 25 Aralık 2026 (öneri, `ajans/portekizce`; **1.0.0 kapalı test paketinden sonra birleşir**): **oyun Brezilya Portekizcesi de konuşuyor.** Ayarlar →
+  Dil'de üçüncü seçenek Português; telefonu Portekizce olan ilk açılışta Portekizce görür. Tarih ("10 de março de 2027"), sayı ("1.240") ve tekil / çoğul
+  ("1 carta", "3 cartas") Brezilya'daki gibi. Ortak sözcükler DK Lite'takiyle aynı; oyun ve yer adları çevrilmedi. Eksik çeviri derlemeyi durdurur.
+  360'tan dar telefonda Mücadeleler'deki etkinlik kartının adı iki satıra iner. Çeviri ekibin taslağı; ana dili Portekizce olan biri ve hukukçu bakmadı. Web'deki hukuk sayfaları
+  Türkçe ve İngilizce kaldı. Portekizce gizlilik ve KVKK da aynısını söyler: hiçbir ülkede kişiselleştirilmiş
+  reklam istenmez (hukukçu bakmadı). Bilgisayarda 320 × 568 ve 412 × 915'te denendi (`docs/ekran-goruntuleri/portekizce-*.jpg`); gerçek telefonda denenmedi.
 - 25 Aralık 2026 (öneri, `ajans/hukuk-kisisellestirme`): **gizlilik ve KVKK: oyun hiçbir ülkede kişiselleştirilmiş reklam istemez** (oyunda ve web sayfalarında,
   Türkçe ve İngilizce; Kemal'in 24 Aralık DK Lite kararı). Cümleler DK Lite'ın yayındaki metninden; hukukçu bakmadı (`docs/hukuki-kontrol.md`). Test paketinde
   reklam yok. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/hukuk-kisisellestirme.jpg`); gerçek telefonda denenmedi.

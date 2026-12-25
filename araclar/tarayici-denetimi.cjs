@@ -127,7 +127,7 @@ const SPIDER_SONU = {
     await p.context().close();
   }
   // 7. Dar ekran, büyük yazı: Hakkında baştan açılır, Mücadeleler'de kart taşmaz
-  for (const boy of [[360, 640], [390, 844], [412, 915]]) for (const dil of ['tr', 'en']) for (const yaziBoyu of ['normal', 'buyuk']) {
+  for (const boy of [[360, 640], [390, 844], [412, 915]]) for (const dil of ['tr', 'en', 'pt']) for (const yaziBoyu of ['normal', 'buyuk']) {
     const ad = `${boy.join('x')} ${dil} ${yaziBoyu}`;
     const p = await ac({ boy, saat: null, kayit: { ayarlar: { dil, yaziBoyu }, etkinlik: { ilk: Date.now() - 20 * 3600e3, acilan: { 1: Array.from({ length: 12 }, (_, i) => i) } } } });
     await basla(p); await sekme(p, 1);
