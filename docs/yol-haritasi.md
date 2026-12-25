@@ -26,6 +26,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   hatalarını da görür. Eski Android (8, 10, 11) simülatörde denendi, eklenemedi: içindeki tarayıcı oyuna göre eski
   (`docs/magaza/android-paketi.md`). Bilgisayarda telefon boyunda ve Android 13–16 simülatöründe denendi
   (`docs/ekran-goruntuleri/test-oncesi-duzeltme.jpg`); gerçek telefonda denenmedi.
+- 25 Aralık 2026 (öneri, `ajans/deneme-dokunus`; yalnız deneme aracı): **açılış denemesi boşa giden dokunuşu ayırt eder.** Simülatör takılıp dokunuş "uzun
+  basma" sayılırsa yeniden dokunur; oyun kısa dokunuşa cevap vermezse kırmızı kalır. Eski ölçü uzun basmayı hiç tanımıyordu. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri, `ajans/test-oncesi-dort-hazirlik`; yalnız belge): **teste gitmeden dört hazırlık** (Kemal; her oyunda aynı) yayın
   listesine ve `docs/magaza/kapali-test.md`'nin başına girdi: AdMob kaydı ve test modu, testçi listesi, Testers Community siparişi, paketin
   Kemal'in telefonunda açılması. Bu oyunda dördü de yapılmadı. Oyunda değişen yok.
