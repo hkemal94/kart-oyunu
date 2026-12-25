@@ -71,8 +71,11 @@ async function sesler(d) {
   await d.ac('9-ses', 8);
   const s = await d.sayfa();
   await bas(s, '.acilis .dugme.ana', '.ana-ekran');
-  if (!(await s.olana(`performance.getEntriesByType('resource').filter((r) => r.name.includes('/sesler/') && r.decodedBodySize > 0).length === ${SES_SAYISI}`, 10)))
-    throw new Error(`ses dosyaları inmedi (${await s.oku(`JSON.stringify(performance.getEntriesByType('resource').filter((r) => r.name.includes('/sesler/')).map((r) => [r.name, r.decodedBodySize]))`)})`);
+  // Telefonun tarayıcısı paketten gelen dosyanın boyunu yazmaz (hep 0): oyunun istediği dosyalar sayılır, sonra her biri okunup çözülür.
+  const ISTENEN = `[...new Set(performance.getEntriesByType('resource').map((r) => r.name).filter((a) => a.includes('/sesler/')))]`;
+  if (!(await s.olana(`${ISTENEN}.length === ${SES_SAYISI}`, 10))) throw new Error(`oyun ses dosyalarını istemedi (${await s.oku(`${ISTENEN}.length`)})`);
+  const bozuk = await s.oku(`Promise.all(${ISTENEN}.map(async (a) => { try { const v = await (await fetch(a)).arrayBuffer(); return (await new OfflineAudioContext(1, 1, 44100).decodeAudioData(v)).duration > 0.03 ? '' : a; } catch (e) { return a + ' ' + e; } })).then((l) => l.filter(Boolean).join(', '))`);
+  if (bozuk) throw new Error(`ses dosyası okunamadı: ${bozuk}`);
   const acik = await olunca(caliyor);
   d.yaz('9-ses-acik.txt', kayit());
   if (!acik) throw new Error('telefon sesliyken oyunun sesi çalmıyor');
