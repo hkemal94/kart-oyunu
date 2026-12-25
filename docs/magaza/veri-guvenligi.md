@@ -101,7 +101,7 @@ barındırıcısı (GitHub Pages) sayfa açılırken IP adresini kendi kaydına 
 
 1. İlk mağaza sürümünde kozmetik paket satışı olacak mı.
 2. Silme isteği sorusunun cevabı ve gizlilik metninin hukuki kontrolü.
-3. Gizlilik sayfası kems.company'ye taşınsın mı (DK Lite gibi).
+3. ~~Gizlilik sayfası kems.company'ye taşınsın mı~~ Taşındı: `https://kems.company/cards-club/gizlilik/` (Kemal, 25 Aralık 2026).
 4. AdMob'da bu oyunun uygulaması ve ödüllü reklam birimleri (DK Lite'la aynı hesap).
 
 Denenmeyen: Play Console, App Store Connect ve AdMob'a girilmedi; reklam kodu olmadığı için bu cevaplar paketle

@@ -31,6 +31,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - 24 Aralık 2026 (öneri, `ajans/test-oncesi-dort-hazirlik`; yalnız belge): **teste gitmeden dört hazırlık** (Kemal; her oyunda aynı) yayın
   listesine ve `docs/magaza/kapali-test.md`'nin başına girdi: AdMob kaydı ve test modu, testçi listesi, Testers Community siparişi, paketin
   Kemal'in telefonunda açılması. Bu oyunda dördü de yapılmadı. Oyunda değişen yok.
+- 25 Aralık 2026 (öneri, `ajans/gizlilik-adresi`; yalnız belge): **Play'e girilecek gizlilik adresi kems.company** (Kemal). Sayfa Türkçe ve İngilizce yayında. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri, `ajans/acilis-denemesi`): **paket ilk kez Android'de denendi; iki oyun hatası bulundu ve düzeldi. İmza artık bu denemeye bağlı.**
   (1) Yavaş telefonda kısa sürükleme boşa gidiyordu: oyun dokunuş sanıyor, kart yalnız seçiliyordu. (2) Android 13'te bazı açılışlarda geri tuşu
   hiç çalışmıyordu. "Android paketi" önce Android 13–16 simülatöründe dener: iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca
