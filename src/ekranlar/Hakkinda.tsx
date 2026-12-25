@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { m, type MetinAnahtari } from '../metinler';
+import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDene } from '../oyun/deneme';
 import { bolumler, kapaliTestNotuVar, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
 import { MAGAZA, SURUM } from '../oyun/surum';
@@ -124,7 +124,7 @@ export function HakkindaIcerik() {
                 ))}
                 <p className="hukuk-alt">
                   {m('hukuk.sonGuncelleme')} ·{' '}
-                  <a href={webAdresi(s)} target="_blank" rel="noopener">
+                  <a href={webAdresi(s, seciliDil())} target="_blank" rel="noopener">
                     {m('hakkinda.webdeAc')}
                   </a>
                 </p>
