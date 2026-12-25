@@ -17,6 +17,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 25 Aralık 2026 (öneri, `ajans/hukuk-kisisellestirme`): **gizlilik ve KVKK: oyun hiçbir ülkede kişiselleştirilmiş reklam istemez** (oyunda ve web sayfalarında,
+  Türkçe ve İngilizce; Kemal'in 24 Aralık DK Lite kararı). Cümleler DK Lite'ın yayındaki metninden; hukukçu bakmadı (`docs/hukuki-kontrol.md`). Test paketinde
+  reklam yok. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/hukuk-kisisellestirme.jpg`); gerçek telefonda denenmedi.
 - 25 Aralık 2026 (öneri, `ajans/test-oncesi-duzeltme`): **kapalı test öncesi küçük düzeltmeler.** Telefonun saati geri alınınca kulüp etkinliği artık
   "113 gün" gibi şişmiş süre yazmaz, en çok 14 gün der. Gizlilik ve KVKK'nın başındaki cümleden sürüm numarası çıktı; "Gizlilik seçenekleri"
   yolunun reklamlı sürümde olduğu yazıyor. İmza kapısı sıkılaştı: kural testleri kırmızıysa paket üretilmez; açılış denemesi sayfadaki betik
