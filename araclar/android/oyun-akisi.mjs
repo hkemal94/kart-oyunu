@@ -5,9 +5,9 @@
 import { bekle, kabuk } from './ortak.mjs';
 import * as spider from '../../src/kart/spider.ts';
 import * as klondike from '../../src/kart/klondike.ts';
-import { SES_DOSYALARI } from '../../src/ses/efekt.ts';
+import { readdirSync } from 'node:fs';
 
-const SES_SAYISI = Object.values(SES_DOSYALARI).flat().length;
+const SES_SAYISI = readdirSync(new URL('../../public/sesler/', import.meta.url)).length; // listeyle aynı olduğunu testler/ses.test.ts denetler
 
 // Eller her çalıştırmada aynı dağıtılır ki kırmızı olunca aynı el kurulabilsin: oyunun rastgele sayısı deneme boyunca sabit tohumdan
 // gelir (başka el için TOHUM=…). Masanın kendisi de çıktıya yazılır (<adım>-el.json).
@@ -56,7 +56,7 @@ async function sesler(d) {
     kabuk(`cmd audio set-ringer-mode ${mod}`);
     await bekle(1);
     const simdi = /mode \(external\) = (\w+)|- mode \(external\)[: =]+(\w+)/.exec(kayit());
-    if (!(simdi?.[1] ?? simdi?.[2] ?? '').includes(mod)) throw new Error(`simülatörün zil ayarı ${mod} olmadı (${simdi?.[0]}); sesler denenemedi`);
+    if (!(simdi?.[1] ?? simdi?.[2] ?? '').includes(mod)) throw new Error(`simülatörün zil ayarı ${mod} olmadı (${simdi?.[0] ?? kayit().split('\n').filter((l) => /ringer|mode \(/i.test(l)).slice(0, 8).join(' / ')}); sesler denenemedi`);
   };
   const uid = /uid:(\d+)/.exec(kabuk(`cmd package list packages -U ${UYGULAMA}`))?.[1];
   const caliyor = () => kayit().split('\n').filter((l) => l.includes(`u/pid:${uid}/`) && /AudioPlaybackConfiguration/.test(l) && /state:started/.test(l)).length > 0;
