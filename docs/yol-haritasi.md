@@ -21,14 +21,19 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Dil'de üçüncü seçenek Português; telefonu Portekizce olan ilk açılışta Portekizce görür. Tarih ("10 de março de 2027"), sayı ("1.240") ve tekil / çoğul
   ("1 carta", "3 cartas") Brezilya'daki gibi. Ortak sözcükler DK Lite'takiyle aynı; oyun ve yer adları çevrilmedi. Eksik çeviri derlemeyi durdurur.
   360'tan dar telefonda Mücadeleler'deki etkinlik kartının adı iki satıra iner. Çeviri ekibin taslağı; ana dili Portekizce olan biri ve hukukçu bakmadı. Web'deki hukuk sayfaları
-  Türkçe ve İngilizce kaldı. **Gizlilik ve KVKK, üç dilde:** oyun hiçbir ülkede kişiselleştirilmiş reklam istemez (Kemal'in 24 Aralık DK Lite kararı; cümleler
-  DK Lite'ın yayındaki metninden, hukukçu bakmadı). Bilgisayarda 320 × 568 ve 412 × 915'te denendi (`docs/ekran-goruntuleri/portekizce-*.jpg`); gerçek telefonda denenmedi.
+  Türkçe ve İngilizce kaldı. Portekizce gizlilik ve KVKK da aynısını söyler: hiçbir ülkede kişiselleştirilmiş
+  reklam istenmez (hukukçu bakmadı). Bilgisayarda 320 × 568 ve 412 × 915'te denendi (`docs/ekran-goruntuleri/portekizce-*.jpg`); gerçek telefonda denenmedi.
+- 25 Aralık 2026 (öneri, `ajans/hukuk-kisisellestirme`): **gizlilik ve KVKK: oyun hiçbir ülkede kişiselleştirilmiş reklam istemez** (oyunda ve web sayfalarında,
+  Türkçe ve İngilizce; Kemal'in 24 Aralık DK Lite kararı). Cümleler DK Lite'ın yayındaki metninden; hukukçu bakmadı (`docs/hukuki-kontrol.md`). Test paketinde
+  reklam yok. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/hukuk-kisisellestirme.jpg`); gerçek telefonda denenmedi.
 - 25 Aralık 2026 (öneri, `ajans/test-oncesi-duzeltme`): **kapalı test öncesi küçük düzeltmeler.** Telefonun saati geri alınınca kulüp etkinliği artık
   "113 gün" gibi şişmiş süre yazmaz, en çok 14 gün der. Gizlilik ve KVKK'nın başındaki cümleden sürüm numarası çıktı; "Gizlilik seçenekleri"
   yolunun reklamlı sürümde olduğu yazıyor. İmza kapısı sıkılaştı: kural testleri kırmızıysa paket üretilmez; açılış denemesi sayfadaki betik
   hatalarını da görür. Eski Android (8, 10, 11) simülatörde denendi, eklenemedi: içindeki tarayıcı oyuna göre eski
   (`docs/magaza/android-paketi.md`). Bilgisayarda telefon boyunda ve Android 13–16 simülatöründe denendi
   (`docs/ekran-goruntuleri/test-oncesi-duzeltme.jpg`); gerçek telefonda denenmedi.
+- 25 Aralık 2026 (öneri, `ajans/deneme-dokunus`; yalnız deneme aracı): **açılış denemesi boşa giden dokunuşu ayırt eder.** Simülatör takılıp dokunuş "uzun
+  basma" sayılırsa yeniden dokunur; oyun kısa dokunuşa cevap vermezse kırmızı kalır. Eski ölçü uzun basmayı hiç tanımıyordu. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri, `ajans/test-oncesi-dort-hazirlik`; yalnız belge): **teste gitmeden dört hazırlık** (Kemal; her oyunda aynı) yayın
   listesine ve `docs/magaza/kapali-test.md`'nin başına girdi: AdMob kaydı ve test modu, testçi listesi, Testers Community siparişi, paketin
   Kemal'in telefonunda açılması. Bu oyunda dördü de yapılmadı. Oyunda değişen yok.
