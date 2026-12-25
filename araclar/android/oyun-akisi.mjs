@@ -5,6 +5,9 @@
 import { bekle, kabuk } from './ortak.mjs';
 import * as spider from '../../src/kart/spider.ts';
 import * as klondike from '../../src/kart/klondike.ts';
+import { readdirSync } from 'node:fs';
+
+const SES_SAYISI = readdirSync(new URL('../../public/sesler/', import.meta.url)).length; // listeyle aynı olduğunu testler/ses.test.ts denetler
 
 // Eller her çalıştırmada aynı dağıtılır ki kırmızı olunca aynı el kurulabilsin: oyunun rastgele sayısı deneme boyunca sabit tohumdan
 // gelir (başka el için TOHUM=…). Masanın kendisi de çıktıya yazılır (<adım>-el.json).
@@ -41,6 +44,65 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
   await adim('Uçak modu: klasik', () => birEl(d, 'klasik', '7-ucak-klasik'));
   await ucak(false);
   await adim('Klasik: ipucu yanarken hamle, geri al', () => ipucuHamlesi(d));
+  await adim('Sesler: çalar, başka uygulamanın sesini kesmez, telefon sessizken susar', () => sesler(d));
+}
+
+// Sesin kendisi duyulamaz; Android'in ses kaydına bakılır: uygulamanın çalan sesi var mı, ses odağını (başka uygulamanın müziğini
+// durduran istek) almış mı. Hangi anda hangi dosyanın çaldığı: araclar/ses-denetimi.cjs.
+async function sesler(d) {
+  const UYGULAMA = 'company.kems.cardsclub';
+  const kayit = () => kabuk('dumpsys audio');
+  // Zil ayarı: Android 15'ten önce simülatörde "set-ringer-mode" yok; zil sesi 0'a inince telefon titreşime, olmazsa rahatsız etmeyle
+  // sessize geçer. Hangisi tuttuysa Android'in kendi kaydından okunur; hiçbiri tutmazsa sınama yapılmış sayılmaz.
+  const zilModu = () => /mode \(external\) = (\w+)/.exec(kayit())?.[1];
+  const YOLLAR = {
+    sesli: ['cmd audio set-ringer-mode NORMAL', 'cmd media_session volume --stream 2 --set 5', 'cmd notification set_dnd off'],
+    sessiz: ['cmd audio set-ringer-mode SILENT', 'cmd media_session volume --stream 2 --set 0', 'cmd notification set_dnd none'],
+  };
+  const zil = async (istenen) => {
+    const tamam = () => (zilModu() === 'NORMAL') === (istenen === 'sesli');
+    for (const komut of istenen === 'sesli' ? [...YOLLAR.sesli].reverse() : YOLLAR.sessiz) {
+      if (tamam()) break;
+      kabuk(komut);
+      await bekle(1);
+    }
+    console.log(`zil: ${istenen} istendi, ${zilModu()}`);
+    if (!tamam()) throw new Error(`simülatörün zil ayarı ${istenen} olmadı (${zilModu()}); sesler denenemedi`);
+  };
+  const uid = /uid:(\d+)/.exec(kabuk(`cmd package list packages -U ${UYGULAMA}`))?.[1];
+  const caliyor = () => kayit().split('\n').filter((l) => l.includes(`u/pid:${uid}/`) && /AudioPlaybackConfiguration/.test(l) && /state:started/.test(l)).length > 0;
+  const olunca = async (kosul) => {
+    for (let i = 0; i < 16; i++) {
+      if (kosul()) return true;
+      await bekle(0.5);
+    }
+    return false;
+  };
+  await zil('sesli');
+  await d.ac('9-ses', 8);
+  const s = await d.sayfa();
+  await bas(s, '.acilis .dugme.ana', '.ana-ekran');
+  // Telefonun tarayıcısı paketten gelen dosyanın boyunu yazmaz (hep 0): oyunun istediği dosyalar sayılır, sonra her biri okunup çözülür.
+  const ISTENEN = `[...new Set(performance.getEntriesByType('resource').map((r) => r.name).filter((a) => a.includes('/sesler/')))]`;
+  if (!(await s.olana(`${ISTENEN}.length === ${SES_SAYISI}`, 10))) throw new Error(`oyun ses dosyalarını istemedi (${await s.oku(`${ISTENEN}.length`)})`);
+  const bozuk = await s.oku(`Promise.all(${ISTENEN}.map(async (a) => { try { const v = await (await fetch(a)).arrayBuffer(); return (await new OfflineAudioContext(1, 1, 44100).decodeAudioData(v)).duration > 0.03 ? '' : a; } catch (e) { return a + ' ' + e; } })).then((l) => l.filter(Boolean).join(', '))`);
+  if (bozuk) throw new Error(`ses dosyası okunamadı: ${bozuk}`);
+  const acik = await olunca(caliyor);
+  d.yaz('9-ses-acik.txt', kayit());
+  if (!acik) throw new Error('telefon sesliyken oyunun sesi çalmıyor');
+  const odak = kayit().split('\n').filter((l) => l.includes(UYGULAMA) && /AudioFocus|focus/i.test(l) && /requestAudioFocus|source:|-- pack/.test(l));
+  if (odak.length) throw new Error(`oyun ses odağını aldı, başka uygulamanın müziği kesilir: ${odak[0].trim()}`);
+  await zil('sessiz');
+  await bas(s, '.sekme-cubugu button:nth-of-type(2)', '.mucadeleler');
+  const sustu = await olunca(() => !caliyor());
+  d.yaz('9-ses-sessiz.txt', kayit());
+  if (!sustu) throw new Error('telefon sessizken oyunun sesi sürüyor');
+  await zil('sesli');
+  await bekle(1);
+  await bas(s, '.sekme-cubugu button:nth-of-type(1)', '.ana-ekran');
+  if (!(await olunca(caliyor))) throw new Error('telefon yeniden sesli olunca oyunun sesi dönmedi');
+  console.log(`sesler: ${SES_SAYISI} dosya; sesliyken çalıyor, ses odağı alınmadı, sessizken susuyor`);
+  s.kapat();
 }
 
 // İpucu yanarken gösterdiği hamle yapılınca oyun bütün ekranı kaybediyordu (24 Aralık 2026, #85): açılan tek kart temele gidince.
