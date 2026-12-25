@@ -52,11 +52,22 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
 async function sesler(d) {
   const UYGULAMA = 'company.kems.cardsclub';
   const kayit = () => kabuk('dumpsys audio');
-  const zil = async (mod) => {
-    kabuk(`cmd audio set-ringer-mode ${mod}`);
-    await bekle(1);
-    const simdi = /mode \(external\) = (\w+)|- mode \(external\)[: =]+(\w+)/.exec(kayit());
-    if (!(simdi?.[1] ?? simdi?.[2] ?? '').includes(mod)) throw new Error(`simülatörün zil ayarı ${mod} olmadı (${simdi?.[0] ?? kayit().split('\n').filter((l) => /ringer|mode \(/i.test(l)).slice(0, 8).join(' / ')}); sesler denenemedi`);
+  // Zil ayarı: Android 15'ten önce simülatörde "set-ringer-mode" yok; zil sesi 0'a inince telefon titreşime, olmazsa rahatsız etmeyle
+  // sessize geçer. Hangisi tuttuysa Android'in kendi kaydından okunur; hiçbiri tutmazsa sınama yapılmış sayılmaz.
+  const zilModu = () => /mode \(external\) = (\w+)/.exec(kayit())?.[1];
+  const YOLLAR = {
+    sesli: ['cmd audio set-ringer-mode NORMAL', 'cmd media_session volume --stream 2 --set 5', 'cmd notification set_dnd off'],
+    sessiz: ['cmd audio set-ringer-mode SILENT', 'cmd media_session volume --stream 2 --set 0', 'cmd notification set_dnd none'],
+  };
+  const zil = async (istenen) => {
+    const tamam = () => (zilModu() === 'NORMAL') === (istenen === 'sesli');
+    for (const komut of istenen === 'sesli' ? [...YOLLAR.sesli].reverse() : YOLLAR.sessiz) {
+      if (tamam()) break;
+      kabuk(komut);
+      await bekle(1);
+    }
+    console.log(`zil: ${istenen} istendi, ${zilModu()}`);
+    if (!tamam()) throw new Error(`simülatörün zil ayarı ${istenen} olmadı (${zilModu()}); sesler denenemedi`);
   };
   const uid = /uid:(\d+)/.exec(kabuk(`cmd package list packages -U ${UYGULAMA}`))?.[1];
   const caliyor = () => kayit().split('\n').filter((l) => l.includes(`u/pid:${uid}/`) && /AudioPlaybackConfiguration/.test(l) && /state:started/.test(l)).length > 0;
@@ -67,7 +78,7 @@ async function sesler(d) {
     }
     return false;
   };
-  await zil('NORMAL');
+  await zil('sesli');
   await d.ac('9-ses', 8);
   const s = await d.sayfa();
   await bas(s, '.acilis .dugme.ana', '.ana-ekran');
@@ -81,12 +92,12 @@ async function sesler(d) {
   if (!acik) throw new Error('telefon sesliyken oyunun sesi çalmıyor');
   const odak = kayit().split('\n').filter((l) => l.includes(UYGULAMA) && /AudioFocus|focus/i.test(l) && /requestAudioFocus|source:|-- pack/.test(l));
   if (odak.length) throw new Error(`oyun ses odağını aldı, başka uygulamanın müziği kesilir: ${odak[0].trim()}`);
-  await zil('SILENT');
+  await zil('sessiz');
   await bas(s, '.sekme-cubugu button:nth-of-type(2)', '.mucadeleler');
   const sustu = await olunca(() => !caliyor());
   d.yaz('9-ses-sessiz.txt', kayit());
   if (!sustu) throw new Error('telefon sessizken oyunun sesi sürüyor');
-  await zil('NORMAL');
+  await zil('sesli');
   await bekle(1);
   await bas(s, '.sekme-cubugu button:nth-of-type(1)', '.ana-ekran');
   if (!(await olunca(caliyor))) throw new Error('telefon yeniden sesli olunca oyunun sesi dönmedi');
