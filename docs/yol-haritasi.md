@@ -28,6 +28,10 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   (`docs/ekran-goruntuleri/test-oncesi-duzeltme.jpg`); gerçek telefonda denenmedi.
 - 25 Aralık 2026 (öneri, `ajans/deneme-dokunus`; yalnız deneme aracı): **açılış denemesi boşa giden dokunuşu ayırt eder.** Simülatör takılıp dokunuş "uzun
   basma" sayılırsa yeniden dokunur; oyun kısa dokunuşa cevap vermezse kırmızı kalır. Eski ölçü uzun basmayı hiç tanımıyordu. Oyunda değişen yok.
+- 25 Aralık 2026 (öneri, `ajans/kart-sesleri`; **1.0.0 kapalı test paketinden sonra birleşir, ilk test güncellemesi**): **kart sesleri** (Kemal seçti: A yönü,
+  gerçek kart kaydı). Sekiz an: kartı kaldırma, bırakma, geçersiz hamle, desteden kart, dağıtma, Spider'da dizi, kazanma, düğme. Ayarlar → Ses → Efektler ve Ses
+  seviyesi artık duyulur. Telefon sessizde ya da titreşimdeyse oyun susar; oyuncunun dinlediği müziği kesmez; ses dosyası inmezse oyun sessiz sürer.
+  Müzik yok ("Müzik yakında"). Titreşim aynı. Denetim `araclar/ses-denetimi.cjs` ve açılış denemesinin "Sesler" adımı; **kulakla dinlenmedi**, gerçek telefonda denenmedi.
 - 24 Aralık 2026 (öneri, `ajans/test-oncesi-dort-hazirlik`; yalnız belge): **teste gitmeden dört hazırlık** (Kemal; her oyunda aynı) yayın
   listesine ve `docs/magaza/kapali-test.md`'nin başına girdi: AdMob kaydı ve test modu, testçi listesi, Testers Community siparişi, paketin
   Kemal'in telefonunda açılması. Bu oyunda dördü de yapılmadı. Oyunda değişen yok.
@@ -848,6 +852,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - 8 Aralık 2026 (`ajans/cikis-hazirligi`): altyapı hazır. Tek modül `src/ses/ses.ts` (müzik ve efekt kanalı, ortak
   seviye, titreşim); olaylar bağlı (kart taşıma, eşleşme, kazanma). Ses dosyası listeleri boş (DENEME); gerçek sesler
   gelince yalnız liste dolar, `docs/lisanslar.md`'ye ve Hakkında → Lisanslar'a girer.
+- 25 Aralık 2026 (`ajans/kart-sesleri`): kart sesleri geldi (`src/ses/efekt.ts`, `public/sesler/`). Müzik ve ortam sesi açık.
 - 8 Aralık 2026 (`ajans/titresim-dagitma`): dağıtma tıkı ve kazanma kutlaması Kemal onaylı (belge 2, Ayarlar).
 
 ### 13. Paketler ekranı (yer tutucu)

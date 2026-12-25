@@ -45,5 +45,22 @@ yuvalarda ve menülerde görünen takım karakterleri (♠ ♥ ♦ ♣) Poppins'
 dosya olarak girmez.
 
 Oyunun içinde Ayarlar → Hakkında → Lisanslar ve emeği geçenler bu dosyanın özetini gösterir (8 Aralık 2026;
-`src/hukuk/metinler.ts` → LISANSLAR). Yeni kaynak eklenince oraya da satır girer. Ses dosyası henüz yok
-(`src/ses/ses.ts`'teki listeler boş); sesler eklenince buraya ve oyun içi listeye yazılır.
+`src/hukuk/metinler.ts` → LISANSLAR). Yeni kaynak eklenince oraya da satır girer. Kart sesleri aşağıda; müzik
+dosyası henüz yok, gelince buraya ve oyun içi listeye yazılır.
+
+## Sesler (Kemal seçti, 25 Aralık 2026: A yönü, gerçek kart kaydı)
+
+`public/sesler/` altındaki 16 dosyanın hepsi: Kenney, "Casino Audio" 1.1, **CC0 1.0** (atıf gerekmez).
+Sayfa: https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips · lisans: https://creativecommons.org/publicdomain/zero/1.0/
+(paketin License.txt'si okundu). Kems Company düzenledi: kırpıldı, süzgeçten geçirildi, düzeyi eşitlendi, bazıları üst üste ya da art arda kondu.
+
+| Dosya | An | Kaynaktaki dosya |
+|---|---|---|
+| `kaldirma-a1`, `a2`, `a3` | kart seçildi ya da sürüklenmeye başladı | card-slide-1, 3, 4 |
+| `birakma-a1`, `a2`, `a3` | kart yerine geçti | card-place-1, 2, 4 |
+| `gecersiz-a1` | kart gidemedi | card-place-2 (iki kez) |
+| `deste-a1`, `a2`, `a3` | klasikte desteden kart açıldı | card-slide-6, 5, 8 |
+| `dagitma-a1`, `a2`, `a3` | kartlar dağıtılıyor | card-slide-2, 4, 7 |
+| `seri-a1` | Spider'da dizi tamamlandı | card-fan-1 |
+| `kazanma-a1` | el kazanıldı | card-shuffle, card-fan-1 |
+| `dugme-a1` | düğmeye dokunuldu | card-place-1 |

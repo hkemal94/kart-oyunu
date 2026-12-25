@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(TelefonSesiPlugin.class); // super.onCreate'ten önce: köprü orada kurulur
         super.onCreate(savedInstanceState);
         // Telefonun kendi "yazı boyutu" ayarı oyunun yazılarını büyütmesin: tarayıcı bu ayarı bütün yazılara uygular, düzen taşar.
         // Büyük yazı isteyen için Ayarlar → Görünüm → Yazı boyu var.

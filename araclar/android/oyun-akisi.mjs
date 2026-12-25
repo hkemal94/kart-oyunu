@@ -5,6 +5,9 @@
 import { bekle, kabuk } from './ortak.mjs';
 import * as spider from '../../src/kart/spider.ts';
 import * as klondike from '../../src/kart/klondike.ts';
+import { SES_DOSYALARI } from '../../src/ses/efekt.ts';
+
+const SES_SAYISI = Object.values(SES_DOSYALARI).flat().length;
 
 // Eller her çalıştırmada aynı dağıtılır ki kırmızı olunca aynı el kurulabilsin: oyunun rastgele sayısı deneme boyunca sabit tohumdan
 // gelir (başka el için TOHUM=…). Masanın kendisi de çıktıya yazılır (<adım>-el.json).
@@ -41,6 +44,51 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
   await adim('Uçak modu: klasik', () => birEl(d, 'klasik', '7-ucak-klasik'));
   await ucak(false);
   await adim('Klasik: ipucu yanarken hamle, geri al', () => ipucuHamlesi(d));
+  await adim('Sesler: çalar, başka uygulamanın sesini kesmez, telefon sessizken susar', () => sesler(d));
+}
+
+// Sesin kendisi duyulamaz; Android'in ses kaydına bakılır: uygulamanın çalan sesi var mı, ses odağını (başka uygulamanın müziğini
+// durduran istek) almış mı. Hangi anda hangi dosyanın çaldığı: araclar/ses-denetimi.cjs.
+async function sesler(d) {
+  const UYGULAMA = 'company.kems.cardsclub';
+  const kayit = () => kabuk('dumpsys audio');
+  const zil = async (mod) => {
+    kabuk(`cmd audio set-ringer-mode ${mod}`);
+    await bekle(1);
+    const simdi = /mode \(external\) = (\w+)|- mode \(external\)[: =]+(\w+)/.exec(kayit());
+    if (!(simdi?.[1] ?? simdi?.[2] ?? '').includes(mod)) throw new Error(`simülatörün zil ayarı ${mod} olmadı (${simdi?.[0]}); sesler denenemedi`);
+  };
+  const uid = /uid:(\d+)/.exec(kabuk(`cmd package list packages -U ${UYGULAMA}`))?.[1];
+  const caliyor = () => kayit().split('\n').filter((l) => l.includes(`u/pid:${uid}/`) && /AudioPlaybackConfiguration/.test(l) && /state:started/.test(l)).length > 0;
+  const olunca = async (kosul) => {
+    for (let i = 0; i < 16; i++) {
+      if (kosul()) return true;
+      await bekle(0.5);
+    }
+    return false;
+  };
+  await zil('NORMAL');
+  await d.ac('9-ses', 8);
+  const s = await d.sayfa();
+  await bas(s, '.acilis .dugme.ana', '.ana-ekran');
+  if (!(await s.olana(`performance.getEntriesByType('resource').filter((r) => r.name.includes('/sesler/') && r.decodedBodySize > 0).length === ${SES_SAYISI}`, 10)))
+    throw new Error(`ses dosyaları inmedi (${await s.oku(`JSON.stringify(performance.getEntriesByType('resource').filter((r) => r.name.includes('/sesler/')).map((r) => [r.name, r.decodedBodySize]))`)})`);
+  const acik = await olunca(caliyor);
+  d.yaz('9-ses-acik.txt', kayit());
+  if (!acik) throw new Error('telefon sesliyken oyunun sesi çalmıyor');
+  const odak = kayit().split('\n').filter((l) => l.includes(UYGULAMA) && /AudioFocus|focus/i.test(l) && /requestAudioFocus|source:|-- pack/.test(l));
+  if (odak.length) throw new Error(`oyun ses odağını aldı, başka uygulamanın müziği kesilir: ${odak[0].trim()}`);
+  await zil('SILENT');
+  await bas(s, '.sekme-cubugu button:nth-of-type(2)', '.mucadeleler');
+  const sustu = await olunca(() => !caliyor());
+  d.yaz('9-ses-sessiz.txt', kayit());
+  if (!sustu) throw new Error('telefon sessizken oyunun sesi sürüyor');
+  await zil('NORMAL');
+  await bekle(1);
+  await bas(s, '.sekme-cubugu button:nth-of-type(1)', '.ana-ekran');
+  if (!(await olunca(caliyor))) throw new Error('telefon yeniden sesli olunca oyunun sesi dönmedi');
+  console.log(`sesler: ${SES_SAYISI} dosya; sesliyken çalıyor, ses odağı alınmadı, sessizken susuyor`);
+  s.kapat();
 }
 
 // İpucu yanarken gösterdiği hamle yapılınca oyun bütün ekranı kaybediyordu (24 Aralık 2026, #85): açılan tek kart temele gidince.

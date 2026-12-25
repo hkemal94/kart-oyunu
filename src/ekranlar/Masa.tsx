@@ -1,6 +1,6 @@
 import { useSesOlaylari } from '../ses/useSesOlaylari';
 import { masayaAit, surukleniyor } from '../kart/ortak';
-import { dagitmaTitresimi } from '../ses/ses';
+import { dagitma } from '../ses/ses';
 import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useGeriTusuEtkisiz } from './geriTusu';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as TepkiOlayi } from 'react';
@@ -171,8 +171,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
   const kazandi = kazandiMi(masa);
   // El kazanılınca geri tuşu etkisiz: kazanma hareketi ve oyun sonu kutusu (ödül akışı) bölünmez (8 Aralık 2026)
   useGeriTusuEtkisiz(kazandi);
-  // Ses ve titreşim (src/ses/ses.ts): hamle, eşleşme ve kazanma; ses dosyası yokken sessiz
-  useSesOlaylari(masa.hamle, masa.tamamlanan.length, kazandi);
+  // Ses ve titreşim (src/ses/)
+  useSesOlaylari('spider', { hamle: masa.hamle, eslesme: masa.tamamlanan.length, deste: masa.deste.length, kazandi }, surukleme?.basladi || secim, red);
   // Süre: el başında başlar, kazanınca durur
   const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
@@ -281,8 +281,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
   // Hareketi başlatır: önce desteden gelenler, sonra akan kartlar (kart önce yerine kayar)
   useLayoutEffect(() => {
     if (!istek) return;
-    // Dağıtma titreşimi: her kart masaya düştüğü an bir tık (Kemal, 8 Aralık; hareketi değiştirmez)
-    if (istek.dagitilan.length) dagitmaTitresimi(istek.dagitilan.length, DAGITIM_ADIMI, HAREKET.ucus);
+    // Dağıtma sesi ve titreşimi: her kart masaya düştüğü an bir tık (Kemal, 8 Aralık; hareketi değiştirmez)
+    if (istek.dagitilan.length) dagitma(istek.dagitilan.length, DAGITIM_ADIMI, HAREKET.ucus);
     const alanR = alanRef.current?.getBoundingClientRect();
     if (!alanR) return;
     const desteR = desteRef.current?.getBoundingClientRect();
