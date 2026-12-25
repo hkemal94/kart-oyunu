@@ -1449,6 +1449,18 @@
       "baslik": "Kapalı test öncesi küçük düzeltmeler: telefonun saati 100 gün geriyken etkinliğin kalan günü (önce 113, sonra 14), gizlilik metninin başındaki cümle, tarayıcısı eski Android 10 simülatöründe çıkan uyarı",
       "tarih": "2026-12-25",
       "cihaz": "telefon (dikey, 390x844)"
+    },
+    {
+      "dosya": "portekizce-412x915.jpg",
+      "baslik": "Brezilya Portekizcesi (öneri dalı ajans/portekizce): açılış, ana ekran, oyun seçimi, masa, oyun sonu, kulüp etkinliği, günlük mücadele, ayarlar, nasıl oynanır, özelleştirme",
+      "tarih": "2026-12-25",
+      "cihaz": "telefon (dikey, 412x915)"
+    },
+    {
+      "dosya": "portekizce-320x568.jpg",
+      "baslik": "Brezilya Portekizcesi en küçük ekranda (öneri dalı ajans/portekizce): on iki ekran, kesilen yazı ya da düğme yok",
+      "tarih": "2026-12-25",
+      "cihaz": "telefon (dikey, 320x568)"
     }
   ]
 }

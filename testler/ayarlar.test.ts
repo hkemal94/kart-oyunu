@@ -13,6 +13,7 @@ import {
 import { dilSec, m, sayi, seciliDil } from '../src/metinler/index.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
+import pt from '../src/metinler/pt.json' with { type: 'json' };
 import kkmAyarlari from '../src/oyun/ayarlar.json' with { type: 'json' };
 import { GERI_AL_HAK_VARSAYILANI } from '../src/kart/geriAlHakki.ts';
 import { PUAN_SAYILARI } from '../src/kart/puan.ts';
@@ -114,6 +115,9 @@ test('açılış dili: adres, sonra seçilen dil, sonra telefonun dili', () => {
   assert.equal(ilkDil('', null, 'tr-TR'), 'tr');
   assert.equal(ilkDil('', null, 'de-DE'), 'en');
   assert.equal(ilkDil('?dil=fr', null, 'tr'), 'tr');
+  for (const t of ['pt-BR', 'pt-PT', 'pt', 'PT-br']) assert.equal(ilkDil('', null, t), 'pt', t);
+  assert.equal(ilkDil('?dil=pt', 'tr', 'tr-TR'), 'pt');
+  assert.equal(ilkDil('', 'tr', 'pt-BR'), 'tr');
 });
 
 test('dil değişince bütün yazılar ve sayı biçimi anında değişir', () => {
@@ -128,16 +132,30 @@ test('dil değişince bütün yazılar ve sayı biçimi anında değişir', () =
   assert.equal(m('masa.baslik', 2), 'Spider · 2-suit');
   assert.equal(m('ayar.baslik'), 'Settings');
   assert.equal(sayi(1240), '1,240');
+  dilSec('pt');
+  assert.equal(m('masa.geriAl'), 'Desfazer');
+  assert.equal(sayi(1240), '1.240');
+  // Tekil ve çoğul
+  assert.equal(m('secim.cekme', 1), '1 carta');
+  assert.equal(m('secim.cekme', 3), '3 cartas');
+  assert.equal(m('etkinlik.kisaGun', 1), 'Falta 1 dia');
+  assert.equal(m('etkinlik.kisaGun', 13), 'Faltam 13 dias');
   dilSec('tr');
 });
 
-test('iki dil dosyasında aynı anahtarlar var, hiçbiri boş değil', () => {
-  assert.deepEqual(Object.keys(en).sort(), Object.keys(tr).sort());
-  for (const [k, v] of Object.entries(en)) assert.ok(v.trim(), k);
+test('üç dil dosyasında aynı anahtarlar ve aynı değer yerleri var, hiçbiri boş değil', () => {
+  const yerler = (y: string) => [...new Set([...y.matchAll(/\{(\d)[}|]/g)].map((x) => x[1]))].sort();
+  for (const d of [en, pt] as Record<string, string>[]) {
+    assert.deepEqual(Object.keys(d).sort(), Object.keys(tr).sort());
+    for (const [k, v] of Object.entries(d)) {
+      assert.ok(v.trim(), k);
+      assert.deepEqual(yerler(v), yerler((tr as Record<string, string>)[k]), k);
+    }
+  }
 });
 
-test('kart köşe harfleri iki dilde de A, J, Q, K (belge 7: karar Kemal\'in)', () => {
-  for (const s of [tr, en]) {
+test('kart köşe harfleri üç dilde de A, J, Q, K (belge 7: karar Kemal\'in)', () => {
+  for (const s of [tr, en, pt]) {
     assert.deepEqual([s['kart.deger.1'], s['kart.deger.11'], s['kart.deger.12'], s['kart.deger.13']], ['A', 'J', 'Q', 'K']);
   }
 });

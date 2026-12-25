@@ -27,8 +27,8 @@ değişti, telefonda nasıl denenir, Kemal'in yapacağı bir şey var mı. Denen
   Yazım Kemsköy (ö), Düzada (ü).
 - Başka oyunun görseli, adı, kartı kopyalanmaz; yalnız oyunların standart kuralları alınır.
 - Renkler marka kitinden: lacivert `#0E1C4F`, krem `#F3EFE8`, kiremit `#F26B6F` (az). Yazı tipi Poppins.
-- Ekrandaki her yazı `src/metinler/tr.json`'dan gelir, İngilizcesi `src/metinler/en.json`'da;
-  koda gömülmez. Yeni yazı iki dosyaya birden eklenir (eksikse derleme hata verir).
+- Ekrandaki her yazı `src/metinler/tr.json`'dan gelir, İngilizcesi `src/metinler/en.json`'da, Portekizcesi (Brezilya)
+  `src/metinler/pt.json`'da; koda gömülmez. Yeni yazı üç dosyaya birden eklenir (eksikse derleme hata verir).
 - Ekran dikey. Ekranlar dolu ve kompakt: boş delik kalmaz, ekrana yayılmaz.
 - Web sürümü yalnız deneme: reklam ve satın alma yok (Kemal, 15 Kasım).
 - Her yeni ses, simge, yazı tipi, görsel `docs/lisanslar.md`'ye yazılır; kaynağı Kemal'e sorulmadan eklenmez.
@@ -44,4 +44,4 @@ Vite + React + TypeScript, 2B. `npm install`, sonra `npm run dev` (deneme), `npm
 
 - `src/kart/`: kartların verisi ve kod ile çizilen kart. Kurallar ekrandan ayrı tutulur.
 - `src/ekranlar/`: açılış, oyun seçimi, masa.
-- `src/metinler/`: Türkçe ve İngilizce yazılar.
+- `src/metinler/`: Türkçe, İngilizce ve Portekizce yazılar.

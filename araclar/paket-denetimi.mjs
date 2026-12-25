@@ -29,7 +29,7 @@ for (const d of ['ayarlar', 'kozmetikler'])
   });
 if (aranan.length < 10) sorunlar.push('ayar dosyalarında not bulunamadı; bu denetim boşa çalışıyor');
 if (process.argv.includes('magaza')) {
-  for (const dil of ['tr', 'en'])
+  for (const dil of ['tr', 'en', 'pt'])
     for (const [k, y] of Object.entries(JSON.parse(oku(`src/metinler/${dil}.json`))))
       if (/^deneme\.kod|^masa\.reklam\.yerTutucu$|^ben\.hakkinda\.yerTutucu$|^ayar\.titresim\.not$/.test(k)) aranan.push(y);
   aranan.push('ca-app-pub-', 'googlesyndication', 'plugins.AdMob');

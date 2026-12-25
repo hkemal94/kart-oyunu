@@ -414,7 +414,8 @@ Sabitler (Kemal'in 14-11-2026 ve 15-11-2026 kararları):
 - **Kenar payı** (Kemal, 15 Kasım): her ekranda yalnız ince pay; menü ekranlarında içerik ortada;
   masa çerçevesiz, ekranın tamamını kaplar (2. bölüm, kararların geçmişi).
 - **Ekran yönü:** **dikey** (Kemal, 14-11-2026). Öbür oyunlardan farklı olarak telefon dik tutulur.
-- **Dil:** ilk sürüm **Türkçe ve İngilizce** (Kemal, 14 Kasım). Oyun açılırken telefonun diline
+- **Dil:** **Türkçe, İngilizce ve Portekizce (Brezilya)**. İlk sürüm Türkçe ve İngilizce (Kemal, 14 Kasım); Portekizce herkese
+  açık yayından önce hazır olur (Kemal, 15 Aralık; öneri 25 Aralık, kapalı test paketinden sonra girer). Oyun açılırken telefonun diline
   göre başlar, ayarlardan değiştirilir (öneri; 5. paketle yapıldı: seçim anında bütün ekranı
   değiştirir ve saklanır).
 - **Yardımcılar:** geri al, ipucu, kendiliğinden bitirme, kaldığı yerden devam, süre ve hamle

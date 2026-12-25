@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tr from './src/metinler/tr.json' with { type: 'json' };
 import en from './src/metinler/en.json' with { type: 'json' };
+import pt from './src/metinler/pt.json' with { type: 'json' };
 import { yerTutucuAnahtarlari } from './src/metinler/yerTutucu.ts';
 import { katalogDenetle } from './src/oyun/kozmetikDenetimi.ts';
 
@@ -11,7 +12,7 @@ function yerTutucuDenetimi(): Plugin {
   return {
     name: 'yer-tutucu-denetimi',
     buildStart() {
-      for (const [dil, sozluk] of [['tr', tr], ['en', en]] as const) {
+      for (const [dil, sozluk] of [['tr', tr], ['en', en], ['pt', pt]] as const) {
         const anahtarlar = yerTutucuAnahtarlari(sozluk);
         if (anahtarlar.length) {
           this.warn(`UYARI: ${dil}.json'da ekrana çıkacak ${anahtarlar.length} yer tutucu var: ${anahtarlar.join(', ')}`);
@@ -40,7 +41,7 @@ function hukukiNotDenetimi(): Plugin {
     name: 'hukuki-not-denetimi',
     buildStart() {
       const notlu: string[] = [];
-      for (const [dil, sozluk] of [['tr', tr], ['en', en]] as const)
+      for (const [dil, sozluk] of [['tr', tr], ['en', en], ['pt', pt]] as const)
         for (const [k, y] of Object.entries(sozluk)) if (k.startsWith('hukuk.') && y.includes('[')) notlu.push(`${dil}.json ${k}`);
       for (const s of ['gizlilik', 'kosullar', 'kvkk']) if (/<p>[^<]*\[/.test(readFileSync(new URL(`./public/${s}.html`, import.meta.url), 'utf8'))) notlu.push(`public/${s}.html (npm run hukuk)`);
       if (notlu.length) this.error(`hukuki metinde köşeli not var:\n- ${notlu.join('\n- ')}`);
@@ -64,7 +65,7 @@ function pakettenCikar(magaza: boolean): Plugin {
     enforce: 'pre',
     transform(kod, id) {
       if (/\/src\/oyun\/(ayarlar|kozmetikler)\.json$/.test(id)) return ayikla(kod, (ad) => NOT_ALANLARI.includes(ad));
-      if (magaza && /\/src\/metinler\/(tr|en)\.json$/.test(id)) return ayikla(kod, (ad) => WEB_YAZISI.test(ad));
+      if (magaza && /\/src\/metinler\/(tr|en|pt)\.json$/.test(id)) return ayikla(kod, (ad) => WEB_YAZISI.test(ad));
     },
     transformIndexHtml: (html) => html.replace(/[ \t]*<!--[\s\S]*?-->\n?/g, ''),
   };
