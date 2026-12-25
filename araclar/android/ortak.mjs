@@ -125,12 +125,13 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
       kabuk(`input tap ${a}; input swipe ${b} 250`);
     };
     // Parmak: düğmenin ortası. Üstünde başka şey varsa dokunmaz, hata verir.
-    const dokun = async (secici) => {
+    const dokun = async (secici, uzun) => {
       const y = await oku(`(() => { const d = document.querySelector(${JSON.stringify(secici)}); if (!d) return null; const r = d.getBoundingClientRect();
         const x = r.x + r.width / 2, y = r.y + r.height / 2; const u = document.elementFromPoint(x, y); return { x, y, acik: !!u && (d.contains(u) || u.contains(d)) }; })()`);
       if (!y) throw new Error(`düğme yok: ${secici}`);
       if (!y.acik) throw new Error(`düğmenin üstü kapalı: ${secici}`);
-      kabuk(`input tap ${await noktalar([y.x, y.y])}`);
+      const n = await noktalar([y.x, y.y]);
+      kabuk(uzun ? `input swipe ${n} ${n} 1200` : `input tap ${n}`);
     };
     // Dokunur, `kosul` gerçekleşene kadar bekler. Simülatör çok yavaşsa parmağın basması ile kalkması arasına yarım saniye
     // girer; tarayıcı bunu "uzun basma" sayar, düğmeye tıklanmamış olur (24 Aralık 2026). Yalnız uzun basma
@@ -143,7 +144,8 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
           addEventListener('pointerdown', () => (b.an = performance.now()), true);
           addEventListener('contextmenu', () => (b.uzun = true), true);
           for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => (b.sure = Math.round(performance.now() - b.an)), true); })()`);
-        await dokun(secici);
+        if (globalThis.SINA) globalThis.SINA.sayi++;
+        await dokun(secici, globalThis.SINA?.uzun && i === 0);
         if (await olana(kosul, sn)) return true;
         const { sure, uzun } = await oku('({ sure: denemeBasma.sure, uzun: denemeBasma.uzun })');
         console.log(`${secici}: sonuç gelmedi; ${sure < 0 ? 'dokunuş sayfaya ulaşmadı' : `basma ${sure} ms, ${uzun ? 'uzun basma sayıldı' : 'kısa dokunuş'}`}`);

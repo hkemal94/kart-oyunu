@@ -34,6 +34,24 @@ export default async function oyunAkisi(d, { ucak, ozet }) {
     d.gunlukBak();
     ozet.push([ad, d.hatalar.length === once ? 'temiz' : 'HATA']);
   };
+  await d.ac('9-sina', 8);
+  {
+    const s = await d.sayfa();
+    for (let i = 1; i <= 4; i++) {
+      globalThis.SINA = { sayi: 0, uzun: true };
+      const a = await s.dokunOlana('.acilis .dugme.ana', `!!document.querySelector('.ana-ekran')`, 3);
+      console.log(`SINA uzun ${i}: sonuç ${a}, dokunuş ${globalThis.SINA.sayi}`);
+      if (!a || globalThis.SINA.sayi !== 2) d.sorun('SINA: uzun basma tanınmadı');
+      await geriTusu(s, '.acilis');
+      globalThis.SINA = { sayi: 0 };
+      await s.oku(`addEventListener('click', (e) => { e.stopImmediatePropagation(); e.preventDefault(); }, { capture: true, once: true })`);
+      const k = await s.dokunOlana('.acilis .dugme.ana', `!!document.querySelector('.ana-ekran')`, 3);
+      console.log(`SINA yutulan kısa ${i}: sonuç ${k}, dokunuş ${globalThis.SINA.sayi}`);
+      if (k || globalThis.SINA.sayi !== 1) d.sorun('SINA: yutulan kısa dokunuşta yeniden dokundu');
+    }
+    globalThis.SINA = undefined;
+    s.kapat();
+  }
   await adim('Spider: el, kart taşıma, kapat-aç, devam', () => birEl(d, 'spider', '4-spider'));
   await adim('Klasik: el, kart taşıma, kapat-aç, devam', () => birEl(d, 'klasik', '5-klasik'));
   await ucak(true);
