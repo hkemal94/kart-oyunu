@@ -17,6 +17,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 25 Aralık 2026 (öneri, `ajans/gizlilik-baglantisi`): **Hakkında'daki "Web adresinde aç" gizlilik ve KVKK için kems.company'yi açar** (Kemal: gizlilik adresi
+  kems.company). Türkçede Türkçe, öbür dilde İngilizce sayfa; KVKK aynı sayfanın kendi bölümüne iner. Kullanım koşullarının sitede sayfası yok, bağlantısı
+  eskisi gibi. Metinler değişmedi. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/gizlilik-baglantisi.jpg`); gerçek telefonda denenmedi.
 - 25 Aralık 2026 (öneri, `ajans/hukuk-kisisellestirme`): **gizlilik ve KVKK: oyun hiçbir ülkede kişiselleştirilmiş reklam istemez** (oyunda ve web sayfalarında,
   Türkçe ve İngilizce; Kemal'in 24 Aralık DK Lite kararı). Cümleler DK Lite'ın yayındaki metninden; hukukçu bakmadı (`docs/hukuki-kontrol.md`). Test paketinde
   reklam yok. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/hukuk-kisisellestirme.jpg`); gerçek telefonda denenmedi.

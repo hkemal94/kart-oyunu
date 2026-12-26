@@ -1520,7 +1520,8 @@ ve "Gizlilik" tek **Hakkında** sayfasında (Ayarlar'dan ve Ben'den): ad, Kems C
 politikası, Kullanım koşulları, KVKK aydınlatma metni, Lisanslar ve emeği geçenler (sayfa içinde açılır kapanır).
 Hukuki metinler taslak ("TASLAK · hukuki kontrol bekliyor"), içerik yalnız oyunun gerçekten yaptığı
 (`docs/cikis-hazirlik.json` → veriler); herkese açık hâlleri `public/gizlilik.html`, `kosullar.html`, `kvkk.html`
-(aynı yazılardan üretilir: `npm run hukuk`). Açılıştaki kulüp izi
+(aynı yazılardan üretilir: `npm run hukuk`). **25 Aralık 2026:** "Web adresinde aç" gizlilik ve KVKK için
+kems.company sayfasını açar (Kemal); kullanım koşulları `kosullar.html`'de kalır. Açılıştaki kulüp izi
 **cevaplandı (Kemal, 1 Aralık): konmasın**; açılışın alt satırında yalnız Kems Company ve sürüm (22 Aralık 2026, Kemal: üstlerinde "Düzada Games" imzası da var). Derleme, dil dosyalarında
 `[YER TUTUCU` ya da `[PLACEHOLDER` kalırsa uyarı yazar.
 "Nasıl oynanır" (7. paket; Kems'in işi, 15 Kasım): Spider ve klasik solitaire'in standart

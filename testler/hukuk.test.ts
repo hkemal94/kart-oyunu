@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
-import { bolumler, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi } from '../src/hukuk/metinler.ts';
+import { bolumler, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi } from '../src/hukuk/metinler.ts';
 import { hukukiSayfaHtml } from '../src/hukuk/sayfa.ts';
+import type { Dil } from '../src/metinler/index.ts';
 
 const sozluk = (d: Record<string, string>) => d;
 
@@ -59,5 +60,18 @@ test('hukuki metinlerde yarım bırakılmış cümle yok; hukukçuya sorulacakla
   for (const k of ['hukuk.gizlilik.9.m', 'hukuk.kvkk.4.m', 'hukuk.kvkk.5.m']) {
     assert.match(sozluk(tr)[k], /Kapalı test sürümünde reklam yoktur/, k);
     assert.match(sozluk(en)[k], /closed test version has no ads/, k);
+  }
+});
+
+test('"Web adresinde aç" https ve beklenen sayfa; gizlilik ve KVKK kems.company\'de (Kemal, 25 Aralık 2026)', () => {
+  const tur = 'https://kems.company/cards-club/gizlilik/';
+  const ing = 'https://kems.company/en/cards-club/privacy/';
+  // Portekizce henüz yok; gelince (ve sitede kendi sayfası olmayan her dilde) İngilizce sayfa açılır
+  for (const [dil, sayfa] of [['tr', tur], ['en', ing], ['pt', ing]] as [string, string][]) {
+    const d = dil as Dil;
+    assert.equal(webAdresi('gizlilik', d), sayfa);
+    assert.equal(webAdresi('kvkk', d), `${sayfa}#kvkk`);
+    assert.equal(webAdresi('kosullar', d), 'https://hkemal94.github.io/kart-oyunu/kosullar.html');
+    for (const s of HUKUKI_SAYFALAR) assert.equal(new URL(webAdresi(s, d)).protocol, 'https:');
   }
 });
