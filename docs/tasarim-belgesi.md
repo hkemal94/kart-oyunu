@@ -24,6 +24,9 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **25 Aralık (kart sesleri; Kemal seçti: A yönü, gerçek kart kaydı; öneri `ajans/kart-sesleri`):** sekiz an ses çıkarır: kaldırma, bırakma (klasikte
+  temele giden kart da), geçersiz hamle, desteden kart, dağıtma (üç kartta bir), Spider'da tamamlanan dizi, kazanma, düğme. Telefon sessizde ya da
+  titreşimdeyse oyun susar; başka uygulamanın müziğini kesmez. Titreşim ve müzik değişmedi (müzik yok). İlk test güncellemesiyle gelir.
 - **24 Aralık (açılış denemesi; Kemal'in kalıcı kuralı):** hiçbir oyun paketi Android simülatöründe (13–16) denenmeden imzalanmaz. Bu oyunda
   deneme: iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca aynı el (`docs/magaza/android-paketi.md`).
 - **24 Aralık (kapalı test; Kemal):** yayına ikinci girecek oyun bu. Uygulama kimliği `company.kems.cardsclub` **kesin**. Mağaza ve yayın adı **Düzada
@@ -414,7 +417,8 @@ Sabitler (Kemal'in 14-11-2026 ve 15-11-2026 kararları):
 - **Kenar payı** (Kemal, 15 Kasım): her ekranda yalnız ince pay; menü ekranlarında içerik ortada;
   masa çerçevesiz, ekranın tamamını kaplar (2. bölüm, kararların geçmişi).
 - **Ekran yönü:** **dikey** (Kemal, 14-11-2026). Öbür oyunlardan farklı olarak telefon dik tutulur.
-- **Dil:** ilk sürüm **Türkçe ve İngilizce** (Kemal, 14 Kasım). Oyun açılırken telefonun diline
+- **Dil:** **Türkçe, İngilizce ve Portekizce (Brezilya)**. İlk sürüm Türkçe ve İngilizce (Kemal, 14 Kasım); Portekizce herkese
+  açık yayından önce hazır olur (Kemal, 15 Aralık; öneri 25 Aralık, kapalı test paketinden sonra girer). Oyun açılırken telefonun diline
   göre başlar, ayarlardan değiştirilir (öneri; 5. paketle yapıldı: seçim anında bütün ekranı
   değiştirir ve saklanır).
 - **Yardımcılar:** geri al, ipucu, kendiliğinden bitirme, kaldığı yerden devam, süre ve hamle

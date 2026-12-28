@@ -8,6 +8,7 @@ import { ETKINLIK_SAYISI } from '../src/oyun/etkinlik.ts';
 import { DESTELER } from '../src/oyun/oyuncuAyarlari.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
+import pt from '../src/metinler/pt.json' with { type: 'json' };
 
 test('kartın arkası: desteler hep açık, ardından kulüp etkinliklerinin arkaları kilitli', () => {
   assert.deepEqual(OZEL_SECENEKLER.arka.slice(0, DESTELER.length).map((s) => s.id), DESTELER);
@@ -35,11 +36,12 @@ test('seçili seçenek: arka yüz destedir; kilitli ya da olmayan seçilmez', ()
   assert.equal(secilirMi('arka', 'yok'), false);
 });
 
-test('her seçeneğin adı iki dil dosyasında var', () => {
+test('her seçeneğin adı üç dil dosyasında var', () => {
   for (const t of OZEL_TURLER)
     for (const s of secenekler(t)) {
       assert.ok(s.ad in tr, `tr: ${s.ad}`);
       assert.ok(s.ad in en, `en: ${s.ad}`);
+      assert.ok(s.ad in pt, `pt: ${s.ad}`);
     }
 });
 
