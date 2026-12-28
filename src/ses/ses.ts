@@ -36,6 +36,17 @@ export interface SesAyari {
 
 let ayar: SesAyari = { muzik: true, efekt: true, seviye: 100, titresim: true };
 let muzikCalar: HTMLAudioElement | null = null;
+
+// Reklam ekrandayken ses, müzik ve titreşim susar (28 Aralık 2026; src/reklam/reklam.ts). Reklam ekranı oyunu arka plana
+// atmış sayılmadığı için ayrıca söylenir.
+const bekletenler = new Set<string>();
+export function sesBeklet(neden: string, beklet: boolean): void {
+  if (beklet) {
+    bekletenler.add(neden);
+    dagitmaTitresiminiDurdur();
+  } else bekletenler.delete(neden);
+  muzikGuncelle();
+}
 const sira: Record<SesOlayi, number> = { kart: 0, eslesme: 0, kazanma: 0 };
 
 // Kanalın gerçek ses düzeyi (0-1); kapalıysa 0
@@ -73,6 +84,7 @@ export const titresimVarMi = () => typeof navigator !== 'undefined' && typeof na
 
 // Oyun olayı: efekt kanalı ve titreşim
 export function olay(o: SesOlayi): void {
+  if (bekletenler.size) return;
   const dosya = calinacakDosya(ayar, o, SES_DOSYALARI, sira[o]++);
   if (dosya && typeof Audio === 'function') {
     try {
@@ -129,7 +141,7 @@ if (typeof document !== 'undefined')
 // Müzik kanalı: dosya varsa döngüde çalar; kapalıysa durur. Tarayıcı ilk dokunuştan önce çalmaya izin vermeyebilir.
 function muzikGuncelle(): void {
   const duzey = kanalDuzeyi(ayar, 'muzik');
-  if (duzey === 0 || MUZIK_DOSYALARI.length === 0 || typeof Audio !== 'function') {
+  if (bekletenler.size || duzey === 0 || MUZIK_DOSYALARI.length === 0 || typeof Audio !== 'function') {
     muzikCalar?.pause();
     return;
   }

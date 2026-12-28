@@ -26,7 +26,6 @@ function birHamle(masa: SpiderMasasi): SpiderMasasi {
   return sonuc;
 }
 
-const hak = { elBasi: 3, kalan: 2 };
 
 test('yarım el yoksa okunan boş', () => {
   assert.equal(yarimElOku(bellek()), null);
@@ -35,7 +34,7 @@ test('yarım el yoksa okunan boş', () => {
 test('Spider yarım eli saklanır ve aynen geri gelir', () => {
   const depo = bellek();
   const masa = birHamle(spiderDagit(2, sabit(7)));
-  const el: YarimEl = { oyun: 'spider', zorluk: 2, masa, saniye: 95, hak };
+  const el: YarimEl = { oyun: 'spider', zorluk: 2, masa, saniye: 95 };
   yarimElYaz(depo, el);
   assert.deepEqual(yarimElOku(depo), el);
 });
@@ -44,14 +43,14 @@ test('klasik solitaire yarım eli saklanır ve aynen geri gelir', () => {
   const depo = bellek();
   const masa = cek(klondikeDagit(3, sabit(11)));
   assert.ok(masa);
-  const el: YarimEl = { oyun: 'klasik', zorluk: 3, masa, saniye: 12, hak: { elBasi: 3, kalan: 3 } };
+  const el: YarimEl = { oyun: 'klasik', zorluk: 3, masa, saniye: 12 };
   yarimElYaz(depo, el);
   assert.deepEqual(yarimElOku(depo), el);
 });
 
 test('silinen yarım el geri gelmez', () => {
   const depo = bellek();
-  yarimElYaz(depo, { oyun: 'spider', zorluk: 1, masa: birHamle(spiderDagit(1, sabit(3))), saniye: 1, hak });
+  yarimElYaz(depo, { oyun: 'spider', zorluk: 1, masa: birHamle(spiderDagit(1, sabit(3))), saniye: 1 });
   yarimElSil(depo);
   assert.equal(yarimElOku(depo), null);
 });
@@ -61,7 +60,7 @@ test('hiç hamle yapılmamış el yarım sayılmaz', () => {
   assert.equal(yarimMi(5, false), true);
   assert.equal(yarimMi(5, true), false);
   const depo = bellek();
-  yarimElYaz(depo, { oyun: 'spider', zorluk: 1, masa: spiderDagit(1, sabit(3)), saniye: 0, hak });
+  yarimElYaz(depo, { oyun: 'spider', zorluk: 1, masa: spiderDagit(1, sabit(3)), saniye: 0 });
   assert.equal(yarimElOku(depo), null);
 });
 
@@ -74,11 +73,11 @@ test('bozuk ya da eksik kayıt yok sayılır', () => {
   // Kartı eksik masa
   const masa = birHamle(spiderDagit(1, sabit(5)));
   const eksik = { ...masa, deste: masa.deste.slice(1) };
-  depo.setItem(YARIM_EL_ANAHTARI, JSON.stringify({ surum: 1, oyun: 'spider', zorluk: 1, masa: eksik, saniye: 3, hak }));
+  depo.setItem(YARIM_EL_ANAHTARI, JSON.stringify({ surum: 1, oyun: 'spider', zorluk: 1, masa: eksik, saniye: 3 }));
   assert.equal(yarimElOku(depo), null);
   // Zorluğu masayla uyuşmayan klasik el
   const k = cek(klondikeDagit(1, sabit(5)))!;
-  depo.setItem(YARIM_EL_ANAHTARI, JSON.stringify({ surum: 1, oyun: 'klasik', zorluk: 3, masa: k, saniye: 3, hak }));
+  depo.setItem(YARIM_EL_ANAHTARI, JSON.stringify({ surum: 1, oyun: 'klasik', zorluk: 3, masa: k, saniye: 3 }));
   assert.equal(yarimElOku(depo), null);
 });
 
@@ -94,7 +93,7 @@ test('saklama kapalıysa oyun bozulmaz', () => {
       throw new Error('kapalı');
     },
   };
-  yarimElYaz(kapali, { oyun: 'spider', zorluk: 1, masa: birHamle(spiderDagit(1, sabit(3))), saniye: 1, hak });
+  yarimElYaz(kapali, { oyun: 'spider', zorluk: 1, masa: birHamle(spiderDagit(1, sabit(3))), saniye: 1 });
   yarimElSil(kapali);
   assert.equal(yarimElOku(kapali), null);
 });
@@ -104,4 +103,13 @@ test('son seçilen oyun ve zorluk saklanır', () => {
   assert.deepEqual(sonSecimOku(depo), ILK_SECIM);
   sonSecimYaz(depo, { oyun: 'klasik', renk: 4, cekme: 3 });
   assert.deepEqual(sonSecimOku(depo), { oyun: 'klasik', renk: 4, cekme: 3 });
+});
+
+test('28 Aralık 2026 öncesinin kaydı (içinde "hak" alanı) bozulmadan açılır; alan okunmaz', () => {
+  const depo = bellek();
+  const masa = birHamle(spiderDagit(2, sabit(7)));
+  for (const hak of [{ elBasi: 3, kalan: 0 }, 'bozuk', undefined]) {
+    depo.setItem(YARIM_EL_ANAHTARI, JSON.stringify({ surum: 1, oyun: 'spider', zorluk: 2, masa, saniye: 9, hak }));
+    assert.deepEqual(yarimElOku(depo), { oyun: 'spider', zorluk: 2, masa, saniye: 9 });
+  }
 });

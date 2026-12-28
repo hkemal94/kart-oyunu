@@ -143,7 +143,7 @@ export function kazandiMi(masa: SpiderMasasi): boolean {
 // Geri al: her hamleden önceki masa saklanır. Taşıma ya da dağıtma, kendiliğinden açılan kart ve
 // kalkan dizi aynı adımın içindedir; geri alınca hepsi birlikte geri gelir. Geri almak da bir hamle
 // sayılır (Kemal, 15 Kasım soru turu). Ortak kural src/kart/ortak.ts'te; hak sınırı
-// src/kart/geriAlHakki.ts'te.
+// src/oyun/haklar.ts'te.
 export type GeriAlSonucu = OrtakGeriAlSonucu<SpiderMasasi>;
 
 export function geriAl(masa: SpiderMasasi, gecmis: SpiderMasasi[]): GeriAlSonucu | null {

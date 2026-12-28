@@ -3,12 +3,13 @@
 // DK Lite 1.0.1 ve 1.0.2 böyle çıktı (WorkDatabase_Impl). Biri eksikse hata verir, paket yüklenmez.
 //   node araclar/android/aab-denetimi.mjs [paket.aab] [--ayrinti]
 // Bakılanlar: manifestteki bütün ekran, hizmet, alıcı, sağlayıcı ve androidx.startup sınıfları; Capacitor eklentileri;
-// Room veritabanları (…_Impl) ve WorkManager'ın adıyla kurduğu sınıflar. Pakette olmaması gerekenler (deneme-ayari.mjs → yasak:
-// reklam kodu, reklam kimliği izni) manifestte, eklenti listesinde, sınıf adlarında ve dex'in yazılarında aranır.
+// Room veritabanları (…_Impl) ve WorkManager'ın adıyla kurduğu sınıflar. AdMob kimlikleri: manifestteki uygulama kimliği ve oyunun
+// içindeki iki reklam birimi araclar/admob-kimlikleri.mjs'in verdiğiyle aynı olmalı (ADMOB_ZORUNLU=1: gerçek kimlik şart).
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { admobKimlikleri } from '../admob-kimlikleri.mjs';
 import AYAR from './deneme-ayari.mjs';
 
 const KOK = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -64,8 +65,7 @@ function dexSiniflari(d) {
   }
   return sonuc;
 }
-const dexler = icerik.filter((y) => /^base\/dex\/.*\.dex$/.test(y)).map(oku);
-const siniflar = new Map(dexler.flatMap((d) => [...dexSiniflari(d)]));
+const siniflar = new Map(icerik.filter((y) => /^base\/dex\/.*\.dex$/.test(y)).flatMap((y) => [...dexSiniflari(oku(y))]));
 
 const gereken = new Map(); // sınıf → neden
 const manifest = oku('base/manifest/AndroidManifest.xml').toString('latin1');
@@ -84,17 +84,21 @@ for (const ad of siniflar.keys()) if (/Database_Impl$/.test(ad)) gereken.set(ad,
 const sorunlar = [...gereken]
   .filter(([ad]) => !siniflar.get(ad))
   .map(([ad, neden]) => `${ad} (${neden}): ${siniflar.has(ad) ? 'parametresiz kurucusu silinmiş' : 'pakette yok'}`);
-const eklentiler = oku('base/assets/capacitor.plugins.json').toString();
-for (const [ad, desen] of Object.entries(AYAR.yasak))
-  for (const [yer, yazi] of [['manifest', manifest], ['eklenti listesi', eklentiler], ...dexler.map((d, i) => [`dex ${i + 1}`, d.toString('latin1')])]) {
-    const m = desen.exec(yazi);
-    if (m) sorunlar.push(`${ad} pakette olmamalı (${yer}): ${m[0]}`);
-  }
+// Kimliklerin kendisi yazılmaz, yalnız sonucu.
+const kimlik = admobKimlikleri();
+sorunlar.push(...kimlik.sorunlar);
+const ayni = (yazi, beklenen) => {
+  const bulunan = new Set(yazi.match(/ca-app-pub-\d{16}[/~]\d{10}/g));
+  return bulunan.size === beklenen.size && [...beklenen].every((b) => bulunan.has(b));
+};
+const oyunKodu = icerik.filter((y) => /^base\/assets\/public\/.*\.(js|html)$/.test(y)).map((y) => oku(y).toString('latin1')).join('\n');
+if (!ayni(manifest, new Set([kimlik.uygulama]))) sorunlar.push('manifestteki AdMob uygulama kimliği beklenen değil');
+if (!ayni(oyunKodu, new Set([kimlik.geriAl, kimlik.ipucu]))) sorunlar.push('oyunun içindeki reklam birimleri beklenen değil');
 if (gereken.size < AYAR.enAzSinif) sorunlar.push(`yalnız ${gereken.size} sınıf bulundu; denetim boşa çalışıyor`);
 if (sorunlar.length) {
   console.error(`aab-denetimi: paketi YÜKLEME (eksik sınıf varsa uygulama çöker):\n  ${sorunlar.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`Pakette adıyla kurulan ${gereken.size} sınıfın hepsi ve kurucuları yerinde; olmaması gereken yok: ${Object.keys(AYAR.yasak).join(', ')}`);
+console.log(`Pakette adıyla kurulan ${gereken.size} sınıfın hepsi ve kurucuları yerinde; AdMob kimlikleri ${kimlik.gercek ? 'gerçek ve verilenlerle aynı' : "Google'ın test kimlikleri (bu paket imzalanmaz)"}`);
 console.log(`Manifestte geçen izin adları: ${[...new Set(manifest.match(/(?:android|com|company)\.[\w.]*permission\.\w+|company\.[\w.]+_PERMISSION/g))].join(', ')}`);
 if (process.argv.includes('--ayrinti')) console.log([...gereken.keys()].join('\n'));

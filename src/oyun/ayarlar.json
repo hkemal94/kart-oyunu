@@ -1,16 +1,43 @@
 {
-  "_aciklama": "Kart oyunu ayar dosyası. Oyundaki ayarlanabilir sayılar burada; oyun bu dosyayı okur. Yalnız 'deger' alanları değiştirilir; 'ad', 'birim' ve 'not' KKM'deki Ayarlar sekmesinde görünür. Sayılar Kemal onaylı (7 Aralık 2026, 1.0); değişirse yalnız 'deger' değişir. Deneme için adres sonuna ?geriAlHak=5 yazılınca bu dosyadaki geri al hakkı o açılışta geçersiz kalır.",
+  "_aciklama": "Kart oyunu ayar dosyası. Oyundaki ayarlanabilir sayılar burada; oyun bu dosyayı okur. Yalnız 'deger' alanları değiştirilir; 'ad', 'birim' ve 'not' KKM'deki Ayarlar sekmesinde görünür. Sayılar Kemal onaylı (7 Aralık 2026, 1.0); değişirse yalnız 'deger' değişir.",
   "bolumler": {
     "yardimcilar": {
       "ad": "Yardımcılar",
-      "aciklama": "Geri al hakkı (belge 1.3)",
+      "aciklama": "Geri al ve ipucu hakkı (belge 1.3)",
       "ayarlar": {
         "geriAlHak": {
-          "ad": "Bir elde ücretsiz geri al hakkı",
+          "ad": "Baştaki toplam ücretsiz geri al",
           "deger": 3,
           "birim": "hak",
-          "not": "Kemal onaylı (7 Aralık 2026). Haklar bitince telefon uygulamasında reklamla bir hak daha gelir; web'de 'reklam yerine' kutusu verir."
+          "not": "Kemal, 28 Aralık 2026: 'Geri al da toplam 3 olsun.' Yeni elde yenilenmez; oyuncuya bir kez verilir."
+        },
+        "ipucuHak": {
+          "ad": "Baştaki toplam ücretsiz ipucu",
+          "deger": 3,
+          "birim": "hak",
+          "not": "Kemal, 28 Aralık 2026: 'Her elde değil totalde 3 ücretsiz, sonra reklamla'. Yeni elde yenilenmez; oyuncuya bir kez verilir."
         }
+      }
+    },
+    "reklam": {
+      "ad": "Ödüllü reklam",
+      "aciklama": "Yalnız isteğe bağlı ödüllü reklam (Kemal, 28 Aralık 2026; belge 5). Reklam oyuncu düğmeye basınca açılır; web'de reklam yok, ödül reklamsız verilir, sınırlar aynı. Sayılar Kemal onaylı (28 Aralık 2026).",
+      "ayarlar": {
+        "geriAlHak": { "ad": "Bir reklam kaç geri al verir", "deger": 1, "birim": "hak", "not": "Kemal onaylı (28 Aralık 2026)" },
+        "geriAlGunde": { "ad": "Geri al reklamı günde en çok", "deger": 5, "birim": "kez", "not": "Kemal onaylı (28 Aralık 2026). Gece yarısı yenilenir" },
+        "geriAlArada": { "ad": "İki geri al reklamı arası", "deger": 0, "birim": "dakika", "not": "Kemal onaylı (28 Aralık 2026). 0: bekleme yok" },
+        "ipucuHak": { "ad": "Bir reklam kaç ipucu verir", "deger": 1, "birim": "hak", "not": "Kemal onaylı (28 Aralık 2026)" },
+        "ipucuGunde": { "ad": "İpucu reklamı günde en çok", "deger": 5, "birim": "kez", "not": "Kemal onaylı (28 Aralık 2026). Gece yarısı yenilenir" },
+        "ipucuArada": { "ad": "İki ipucu reklamı arası", "deger": 5, "birim": "dakika", "not": "Kemal onaylı (28 Aralık 2026)" }
+      }
+    },
+    "odul": {
+      "ad": "Mücadele ödülleri",
+      "aciklama": "Kemal onaylı (28 Aralık 2026): sayı kadar ipucu VE sayı kadar geri al hakkı eklenir. Her ödül bir kez verilir.",
+      "ayarlar": {
+        "gun": { "ad": "Günün mücadelesi kazanılınca", "deger": 1, "birim": "ipucu + geri al", "not": "Kemal onaylı (28 Aralık 2026). O günün ilk yıldızında" },
+        "ay": { "ad": "Bir ayın pulu tamamlanınca", "deger": 3, "birim": "ipucu + geri al", "not": "Kemal onaylı (28 Aralık 2026). Son günün ödülüne eklenir" },
+        "etkinlik": { "ad": "Kulüp etkinliği (20 kare) bitince", "deger": 3, "birim": "ipucu + geri al", "not": "Kemal onaylı (28 Aralık 2026)" }
       }
     },
     "puan": {

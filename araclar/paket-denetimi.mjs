@@ -2,7 +2,8 @@
 //   1. İç not yok: ayar dosyalarındaki "_aciklama", "aciklama", "not" yazıları, "DENEME", "YER TUTUCU", "[Kemal]"
 //      (vite.config.ts → pakettenCikar). Veri sorumlusunun adı hukuki metinlerde geçer, sayılmaz.
 //   2. Eski tarayıcı uyarısı yerinde: index.html oyundan önce bakar, uyarı sayfası eski yazımla kalmış.
-//   3. `magaza` yazılırsa (telefon uygulaması): web sürümünü anlatan yazı ve deneme girişinin yazıları yok, reklam kodu yok.
+//   3. `magaza` yazılırsa (telefon uygulaması): web sürümünü anlatan yazı ve deneme girişinin yazıları yok. Reklam kimliklerine
+//      araclar/reklam-denetimi.mjs bakar.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,8 +32,7 @@ if (aranan.length < 10) sorunlar.push('ayar dosyalarında not bulunamadı; bu de
 if (process.argv.includes('magaza')) {
   for (const dil of ['tr', 'en'])
     for (const [k, y] of Object.entries(JSON.parse(oku(`src/metinler/${dil}.json`))))
-      if (/^deneme\.kod|^masa\.reklam\.yerTutucu$|^ben\.hakkinda\.yerTutucu$|^ayar\.titresim\.not$/.test(k)) aranan.push(y);
-  aranan.push('ca-app-pub-', 'googlesyndication', 'plugins.AdMob');
+      if (/^deneme\.kod|^masa\.reklam\.web\.|^ben\.hakkinda\.yerTutucu$|^ayar\.titresim\.not$/.test(k)) aranan.push(y);
 }
 const kacis = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const ARANAN = new RegExp(`${aranan.map(kacis).join('|')}|(?<!VITE_)DENEME|YER TUTUCU|PLACEHOLDER|Kemal(?! Gündoğdu)`, 'g');

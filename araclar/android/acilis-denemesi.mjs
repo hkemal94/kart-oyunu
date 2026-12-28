@@ -1,9 +1,9 @@
 // Mağaza paketini (küçültülmüş, R8) çalışan emülatörde dener (24 Aralık 2026; DK Lite'taki yöntem; Kemal: hiçbir paket
 // bu denemeden geçmeden imzalanmaz). Emülatörü ve paketi .github/workflows/acilis-denemesi.yml hazırlar.
 //   node araclar/android/acilis-denemesi.mjs <çıktı klasörü>
-// Sırayla: ilk açılış, ikinci açılış, uçak modunda açılış; oyunun kendi akışı (deneme-ayari.mjs → akis).
+// Sırayla: ilk açılış, ikinci açılış, uçak modunda açılış; oyunun kendi akışı (deneme-ayari.mjs → akis); ödüllü reklam (→ reklam).
 // Her adımda sayfadaki yakalanmamış betik hataları da toplanır; biri bile varsa kırmızı.
-// Biri tutmazsa çıkış kodu 1.
+// Biri tutmazsa çıkış kodu 1. Çıkış kodu 3: oyunda hata yok ama Google reklam vermedi; bu da geçmiş sayılmaz.
 import { appendFileSync } from 'node:fs';
 import AYAR from './deneme-ayari.mjs';
 import { adb, bekle, denemeKur, emulatorDursun, kabuk } from './ortak.mjs';
@@ -75,8 +75,25 @@ if (!d.hatalar.length) {
   }
 } else ozet.push(['oyun akışı', 'denenmedi (açılış geçmedi)']);
 
+let reklamYok = false;
+if (!d.hatalar.length) {
+  const { default: akis } = await import(AYAR.reklam);
+  try {
+    reklamYok = (await akis(d, { ucak })) === 'reklam-yok';
+  } catch (e) {
+    d.goruntu('reklam-hata');
+    d.gunlukBak();
+    d.sorun(`reklam akışı bozuk: ${e.message}`);
+  }
+  ozet.push(['ödüllü reklam: ipucu, geri al, reklamsız kutu', d.hatalar.length ? 'HATA' : reklamYok ? 'Google reklam vermedi; ödül akışı DENENMEDİ' : 'temiz']);
+} else ozet.push(['ödüllü reklam', 'denenmedi (önceki adımlar geçmedi)']);
+
 const tablo = ozet.map(([a, s]) => `| ${a} | ${s} |`).join('\n');
 console.log(tablo);
 if (process.env.GITHUB_STEP_SUMMARY)
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${process.env.DENEME_ADI ?? 'Emülatör'}\n\n| Adım | Sonuç |\n|---|---|\n${tablo}\n\n${d.hatalar.map((h) => `- ${h}`).join('\n')}\n`);
 if (d.hatalar.length) process.exit(1);
+if (reklamYok) {
+  console.log('::error::Google reklam vermedi: ödül akışı denenemedi, sonuç geçmiş sayılmaz. Bir süre sonra yeniden çalıştır.');
+  process.exit(3);
+}

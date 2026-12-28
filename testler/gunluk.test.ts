@@ -143,7 +143,7 @@ test('günlük yarım el normal yarım elle karışmaz', () => {
   const depo = bellek();
   const masa = spiderDagit(1, gunlukRastgele({ tarih: '2026-11-14', oyun: 'spider', zorluk: 1 }));
   const oynanmis = tasi(masa, 0, masa.sutunlar[0].length - 1, 1) ?? { ...masa, hamle: 1 };
-  const el = { oyun: 'spider', zorluk: 1, masa: { ...oynanmis, hamle: Math.max(1, oynanmis.hamle) }, saniye: 30, hak: { elBasi: 3, kalan: 3 } } as YarimEl;
+  const el = { oyun: 'spider', zorluk: 1, masa: { ...oynanmis, hamle: Math.max(1, oynanmis.hamle) }, saniye: 30 } as YarimEl;
   gunlukYarimElYaz(depo, '2026-11-14', el);
   assert.equal(yarimElOku(depo), null); // normal "Oyuna devam et" bunu görmez
   const okunan = gunlukYarimElOku(depo);

@@ -12,7 +12,7 @@ export function karistir<T>(dizi: T[], rastgele: () => number = Math.random): T[
 }
 
 // Geri al: her hamleden önceki masa saklanır; geri alınca bir öncekine dönülür. Geri almak da bir
-// hamle sayılır (Kemal, 15 Kasım soru turu). Hak sınırı burada değil, src/kart/geriAlHakki.ts'te.
+// hamle sayılır (Kemal, 15 Kasım soru turu). Hak sınırı burada değil, src/oyun/haklar.ts'te.
 export interface GeriAlSonucu<T> {
   masa: T;
   gecmis: T[];

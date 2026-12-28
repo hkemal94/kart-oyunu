@@ -5,6 +5,7 @@ import '@fontsource/poppins/600.css';
 import './stil.css';
 import { Uygulama } from './Uygulama';
 import { depoyuHazirla } from './oyun/depo';
+import { reklamBaslat } from './reklam/reklam';
 
 depoyuHazirla(window);
 
@@ -13,3 +14,5 @@ createRoot(document.getElementById('kok')!).render(
     <Uygulama />
   </StrictMode>,
 );
+
+void reklamBaslat(); // yalnız telefon uygulamasında: Google'ın onayı, sonra ödüllü reklam önceden yüklenir

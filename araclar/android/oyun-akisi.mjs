@@ -8,15 +8,15 @@ import * as klondike from '../../src/kart/klondike.ts';
 
 // Eller her çalıştırmada aynı dağıtılır ki kırmızı olunca aynı el kurulabilsin: oyunun rastgele sayısı deneme boyunca sabit tohumdan
 // gelir (başka el için TOHUM=…). Masanın kendisi de çıktıya yazılır (<adım>-el.json).
-const TOHUM = Number(process.env.TOHUM ?? 20261224);
-const rastgele = (tohum) => () => {
+export const TOHUM = Number(process.env.TOHUM ?? 20261224);
+export const rastgele = (tohum) => () => {
   tohum = (tohum + 0x6d2b79f5) | 0;
   let t = Math.imul(tohum ^ (tohum >>> 15), 1 | tohum);
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
-const EL = `JSON.parse(localStorage.getItem('kartOyunu.yarimEl') ?? 'null')`;
-const HAMLE = `Number(/\\d+/.exec([...document.querySelectorAll('.masa-sayaclar span')].map((e) => e.textContent).find((y) => /^Moves/.test(y)) ?? '')?.[0] ?? NaN)`;
+export const EL = `JSON.parse(localStorage.getItem('kartOyunu.yarimEl') ?? 'null')`;
+export const HAMLE = `Number(/\\d+/.exec([...document.querySelectorAll('.masa-sayaclar span')].map((e) => e.textContent).find((y) => /^Moves/.test(y)) ?? '')?.[0] ?? NaN)`;
 // Ekrandaki masa: hangi kart nerede (yarım el aynı mı buradan anlaşılır).
 const MASA = `(() => { const a = document.querySelector('.oyun-alani')?.getBoundingClientRect(); return a && [...document.querySelectorAll('[data-kart]')].map((e) => { const r = e.getBoundingClientRect(); return e.dataset.kart + '@' + Math.round(r.x - a.x) + ',' + Math.round(r.y - a.y); }).sort().join(' '); })()`;
 const yeri = (oge) => `(() => { const r = ${oge}.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })()`;
@@ -172,7 +172,7 @@ async function birEl(d, oyun, ad, onceDevam = false) {
 }
 
 // Düğmeye basar, beklenen ekran gelene kadar bekler.
-async function bas(s, dugme, gelen) {
+export async function bas(s, dugme, gelen) {
   if (!(await s.olana(`!!document.querySelector(${JSON.stringify(dugme)})`, 10))) throw new Error(`düğme gelmedi: ${dugme}`);
   await bekle(0.5);
   if (!(await s.dokunOlana(dugme, `!!document.querySelector(${JSON.stringify(gelen)})`, 8))) throw new Error(`"${dugme}" düğmesinden sonra ekran gelmedi: ${gelen}`);
@@ -185,7 +185,7 @@ async function geriTusu(s, gelen) {
   if (!(await s.olana(`!!document.querySelector(${JSON.stringify(gelen)})`, 8))) throw new Error(`geri tuşu çalışmadı, gelmeyen ekran: ${gelen}`);
 }
 
-async function hamleBekle(s, sayi, hata) {
+export async function hamleBekle(s, sayi, hata) {
   if (!(await s.olana(`${HAMLE} === ${sayi}`, 6))) throw new Error(`${hata} (hamle ${await s.oku(HAMLE)}, beklenen ${sayi})`);
 }
 

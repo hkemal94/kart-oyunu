@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { DENEME_GIRISI, denemeAcikMi, denemeAyarla, denemeKoduDene } from '../oyun/deneme';
-import { bolumler, kapaliTestNotuVar, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
+import { bolumler, HUKUKI_SAYFALAR, LISANSLAR, sayfaBasligi, webAdresi, type HukukiSayfa } from '../hukuk/metinler';
 import { MAGAZA, SURUM } from '../oyun/surum';
+import { gizlilikSecenegiGerekli, gizlilikSecenekleriAc, reklamDinle } from '../reklam/reklam';
 import { useGeriTusu } from './geriTusu';
 import { YaziLogosu } from './YaziLogosu';
 
@@ -24,6 +25,8 @@ const Ok = ({ acik }: { acik: boolean }) => (
 export function HakkindaIcerik() {
   const [acik, setAcik] = useState<Acik>(null);
   const [deneme, setDeneme] = useState(() => denemeAcikMi(localStorage));
+  // Google'ın onay formu gerektiren yerde (Avrupa) seçim buradan değiştirilir; öbür yerlerde ve web'de satır yok
+  const gizlilikSecenegi = useSyncExternalStore(reklamDinle, gizlilikSecenegiGerekli);
   const ac = (a: Exclude<Acik, null>) => setAcik((o) => (o === a ? null : a));
   // Telefonun geri tuşu açık metni kapatır, Hakkında listesine döner (8 Aralık 2026)
   useGeriTusu(() => setAcik(null), acik !== null);
@@ -111,11 +114,6 @@ export function HakkindaIcerik() {
             {acik === s && (
               <div className="hukuk-metni">
                 <p className="taslak-isareti">{m('hukuk.taslak')}</p>
-                {kapaliTestNotuVar(s) && (
-                  <p>
-                    <b>{m('hukuk.kapaliTest')}</b>
-                  </p>
-                )}
                 {bolumler(s).map(({ b, m: y }) => (
                   <p key={b}>
                     <b>{m(b)}</b>
@@ -132,6 +130,12 @@ export function HakkindaIcerik() {
             )}
           </div>
         ))}
+        {gizlilikSecenegi && (
+          <button className="ben-satir hakkinda-satir" data-reklam="gizlilik-secenekleri" onClick={() => void gizlilikSecenekleriAc()}>
+            <span>{m('hakkinda.gizlilikSecenekleri')}</span>
+            <Ok acik={false} />
+          </button>
+        )}
         <div className="hakkinda-oge">
           {satir('lisanslar', 'hukuk.lisanslar.baslik')}
           {acik === 'lisanslar' && (

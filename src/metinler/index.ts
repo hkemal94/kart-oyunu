@@ -26,7 +26,7 @@ export const seciliDil = (): Dil => dil;
 export function m(anahtar: MetinAnahtari, ...degerler: (string | number)[]): string {
   let s = SOZLUKLER[dil][anahtar];
   degerler.forEach((d, i) => {
-    s = s.replace(`{${i}}`, String(d));
+    s = s.split(`{${i}}`).join(String(d));
   });
   return s;
 }

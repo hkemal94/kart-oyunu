@@ -6,7 +6,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { m, type MetinAnahtari } from '../metinler';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import { yarimMi, type YarimEl } from '../oyun/yarimEl';
-import { ipucuHakkiAl } from '../reklam/ipucuHakki';
 import { KartYuzu } from '../kart/KartYuzu';
 import { gunlukRastgele, type GunlukEl } from '../oyun/gunluk';
 import type { EtkinlikEli } from '../oyun/etkinlik';
@@ -51,7 +50,7 @@ import {
   useElBirakma,
   useElKaydi,
   ayriKayit,
-  useGeriAlHakki,
+  useHaklar,
   useHareket,
   useKayanlar,
   masaPayi,
@@ -163,7 +162,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
   const [red, setRed] = useState<Yer | null>(null);
   const [uyari, setUyari] = useState<MetinAnahtari | null>(null);
   const [gecmis, setGecmis] = useState<KlondikeMasasi[]>([]); // geri al için önceki masalar
-  const geriAlHak = useGeriAlHakki(devam?.hak);
+  const haklar = useHaklar();
   const [yananIpucu, setIpucu] = useState<{ masa: KlondikeMasasi; ipucu: KlondikeIpucu; sayi: number } | null>(null);
   const ipucu = masayaAit(yananIpucu, masa); // ipucu yalnız ait olduğu masada yanar
   const ipucuSirasi = useRef(0); // arka arkaya basınca sıradaki ipucu
@@ -193,7 +192,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('klasik', masa.cekme, klondikeOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)
-  const kayit = useElKaydi({ oyun: 'klasik', zorluk: masa.cekme, masa } as Parameters<typeof useElKaydi>[0], saniye, geriAlHak.hak, kazandi, !!devam, ayriKayit(gunluk, etkinlik));
+  const kayit = useElKaydi({ oyun: 'klasik', zorluk: masa.cekme, masa } as Parameters<typeof useElKaydi>[0], saniye, kazandi, !!devam, ayriKayit(gunluk, etkinlik));
   const gunlukSonuc = useGunlukYildiz(gunluk, kazandi);
   const etkinlikSonuc = useEtkinlikKaresi(etkinlik, kazandi);
   const birakma = useElBirakma(yarimMi(masa.hamle, kazandi), () => {
@@ -319,25 +318,25 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
   const geriAlBas = () => {
     setSecim(null);
     const sonuc = geriAl(masa, gecmis);
-    if (!sonuc || !geriAlHak.kullan()) return;
+    if (!sonuc || !haklar.geriAlKullan()) return;
     tur.current = { cekis: 0, bakildi: false };
     setMasa(sonuc.masa);
     setGecmis(sonuc.gecmis);
   };
 
-  const ipucuBas = async () => {
+  const ipucuBas = () => {
     setSecim(null);
-    // Telefon uygulamasında burada reklam izlenir; web'de hep serbest (src/reklam/ipucuHakki.ts)
-    if (!(await ipucuHakkiAl())) return;
     const { liste, yol, bilinmiyor } = klondikeIpucu(masa, ipucuYolu.current, tur.current.cekis >= turUzunlugu(masa));
     ipucuYolu.current = yol;
     if (liste.length === 0) {
       setUyari(bilinmiyor ? 'masa.uyari.ipucuYok' : 'masa.uyari.hamleYok');
       return;
     }
-    const sira = ipucuSirasi.current % liste.length;
-    ipucuSirasi.current = sira + 1;
-    setIpucu((o) => ({ masa, ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
+    haklar.ipucuIste(masa, () => {
+      const sira = ipucuSirasi.current % liste.length;
+      ipucuSirasi.current = sira + 1;
+      setIpucu((o) => ({ masa, ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
+    });
   };
 
   // "Otomatik çöz": önceki masa geçmişe bir kez girer (tek geri al adımı); kartlar birer birer temele gider
@@ -378,7 +377,6 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
     setMasa(dagitim());
     setEl((e) => e + 1);
     setGecmis([]);
-    geriAlHak.yeniEl(); // haklar her elde baştan
     puan.yeniEl();
     kayit.yeniEl();
     setSurukleme(null);
@@ -629,8 +627,9 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
         solEl={ayarlar.solEl}
         geriAl={geriAlBas}
         geriAlKapali={gecmis.length === 0}
-        kalanHak={geriAlHak.hak.kalan}
+        kalanHak={haklar.geriAl}
         ipucu={ipucuBas}
+        kalanIpucu={haklar.ipucu}
         yeniEl={() => birakma.sor(yeniEl)}
         anaEkran={anaEkran}
       />
@@ -657,7 +656,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
         />
       )}
 
-      {geriAlHak.kutu && <ReklamKutusu kapat={geriAlHak.kutuyuKapat} hakAl={geriAlHak.reklamlaAl} />}
+      {haklar.kutu && <ReklamKutusu tur={haklar.kutu} kapat={haklar.kutuyuKapat} al={haklar.reklamlaAl} />}
 
       {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
       {elBitti && !kutlama.goster && (

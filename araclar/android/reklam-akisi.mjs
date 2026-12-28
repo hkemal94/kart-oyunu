@@ -1,0 +1,176 @@
+// Ödüllü reklam, oyuncu gibi (28 Aralık 2026; yöntem DK Lite'tan): ipucu hakkı bitmişken İpucu → kutu → reklam → ipucu yanar; geri al hakkı
+// bitmişken Geri al → kutu → reklam → bir hak; uçak modunda kutuda "reklam yok" yazar, oyun sürer. Dokunuşlar ekrana; oyunun sayfası
+// yalnız okunur. Başta tek seferlik kayıt kurulur (klasik el, haklar 0), yoksa altı hak tüketmek gerekirdi.
+//
+// Gerçek reklam riski: Google, emülatörü kendiliğinden test cihazı sayar
+// (https://developers.google.com/admob/android/next-gen/test-ads). Yine de günlükte "configured as a test device" görülmeden reklam
+// düğmesine basılmaz. Reklamın kendisine hiç dokunulmaz; kapatmak için telefonun geri tuşu, ona cevap vermeyen iki parçalı reklamda
+// yalnız kumanda satırındaki düğme kullanılır, o da ekranda "Test Ad" yazısı okunduysa (reklam-kapatma.mjs).
+import { bekle, kabuk } from './ortak.mjs';
+import { bas, HAMLE, hamleBekle, rastgele, TOHUM } from './oyun-akisi.mjs';
+import { reklamEkraniOku } from './reklam-kapatma.mjs';
+import * as klondike from '../../src/kart/klondike.ts';
+
+const [GERI_AL, IPUCU] = [1, 2].map((n) => `.masa-dugmeler .dugme:nth-of-type(${n})`);
+const KUTU = '.oyun-sonu-kutu[data-reklam]';
+const HAK = (dugme) => `Number(document.querySelector('${dugme} .hak').textContent)`;
+const SAYAC = (tur) => `(JSON.parse(localStorage.getItem('kartOyunu.reklam') ?? '{}').sayi ?? {}).${tur} ?? 0`;
+const SURE = `(() => { const y = /(\\d+):(\\d\\d)$/.exec([...document.querySelectorAll('.masa-sayaclar span')].map((e) => e.textContent.trim()).find((t) => /\\d:\\d\\d$/.test(t)) ?? ''); return y ? y[1] * 60 + +y[2] : NaN; })()`;
+
+// Reklam isteği başarısız olursa oyun bir dakika sonra yeniden ister, bir istek en çok bir dakika sürer (src/reklam/reklam.ts):
+// iki yeni denemeye yetecek bekleme.
+const REKLAM_BEKLEME_SN = 150;
+// Ödüllü reklam en çok 60 saniye sayılır; iki parçalı reklam ve yavaş simülatör için pay.
+const KAPANMA_SINIRI_SN = 300;
+
+export default async function reklamAkisi(d, { ucak }) {
+  // Reklam gelmedi: ekran ve bütün günlük saklanır, neden yazılır. Dönen değer sonucu kırmızı yapar.
+  const reklamYok = (ad) => {
+    d.goruntu(`${ad}-yok`);
+    const g = d.gunlukBak();
+    d.yaz(`${ad}-yok.log`, g);
+    const satirlar = (g.match(/.*(No fill|no ad config|ERROR_CODE\w+|Failed to load ad|onAdFailedToLoad|LoadAdError|Unable to resolve host|ERR_\w+|misconfiguration).*/gi) ?? []).map((x) => x.replace(/ca-app-pub-[\d/~]+/g, '[kimlik]').slice(0, 400));
+    const yazi = satirlar.join();
+    const neden = /No fill|NO_FILL|no ad config/i.test(yazi) ? 'Google bu istekte reklam vermedi (no fill)'
+      : /Unable to resolve host|ERR_|NETWORK/i.test(yazi) ? 'internet hatası'
+      : satirlar.length ? 'başka yükleme hatası' : 'günlükte hata yazmıyor (istek cevap vermemiş olabilir)';
+    console.log(`::warning::${ad}: reklam gelmedi. Neden: ${neden}\n${satirlar.slice(-5).join('\n')}`);
+    return 'reklam-yok';
+  };
+  const usttekiEkran = () => kabuk('dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity|ResumedActivity:"');
+  const reklamEkrani = () => /AdActivity/.test(usttekiEkran());
+
+  // Reklam açıldıktan sonra kapanana kadar. Dönen: reklamın ekranda kaldığı süre (sn, en az).
+  const reklamiBitir = async (ad) => {
+    const basla = Date.now();
+    await bekle(6);
+    d.goruntu(`${ad}-reklam`);
+    let test = false;
+    let son = basla;
+    let geri = 0;
+    for (let i = 0; reklamEkrani(); i++) {
+      son = Date.now();
+      const sn = Math.round((son - basla) / 1000);
+      if (sn > KAPANMA_SINIRI_SN) throw new Error(`${ad}: reklam ${KAPANMA_SINIRI_SN} saniyede kapanmadı`);
+      const agac = d.ekranAgaci();
+      const r = reklamEkraniOku(agac);
+      test ||= r.test;
+      console.log(`${ad}: ${sn}. sn: ${agac ? [r.test ? '"Test Ad"' : '"Test Ad" yazısı yok', r.parca, r.odul && 'ödül verildi', r.sonraki && 'sıradaki reklam düğmesi var'].filter(Boolean).join(', ') : 'ekran okunamadı'}`);
+      if (agac) d.yaz(`${ad}-reklam-${i}.xml`, agac);
+      if (r.sonraki && r.dugme) kabuk(`input tap ${r.dugme.join(' ')}`);
+      else if (r.odul || sn > 35) { // ağaç hiç okunamasa da ödül süresi dolmuş olabilir
+        d.goruntu(`${ad}-reklam-sonu`);
+        // Önce geri tuşu; iki kez cevap vermediyse kapatma düğmesi.
+        if (geri++ < 2 || !r.dugme) kabuk('input keyevent 4');
+        else kabuk(`input tap ${r.dugme.join(' ')}`);
+      }
+      await bekle(3);
+    }
+    if (!usttekiEkran().includes('company.kems.cardsclub')) throw new Error(`${ad}: reklamdan sonra oyun önde değil: ${usttekiEkran()}`);
+    console.log(`${ad}: reklam kapandı${test ? '' : '; "Test Ad" yazısı hiç okunamadı, reklam ekranında düğmeye basılmadı'}`);
+    await bekle(5); // yoldaki haber için oyunun kendi beklemesi 3 sn
+    return (son - basla) / 1000;
+  };
+
+  // Kutu açık: reklam hazır olunca izler; ödülün geldiğini ve elin süresinin durduğunu sınar.
+  const izle = async (s, ad, tur) => {
+    if (reklamEkrani()) throw new Error(`${ad}: kutuda düğmeye basılmadan reklam açıldı`);
+    if (!(await s.olana(`document.querySelector('${KUTU}')?.dataset.reklam === 'hazir'`, REKLAM_BEKLEME_SN))) return false;
+    await s.cizildi();
+    d.goruntu(`${ad}-kutu`);
+    const yazi = await s.oku(`document.querySelector('${KUTU}').innerText`);
+    if (!yazi.includes('Watch an ad') || !yazi.includes('No, thanks') || !yazi.includes('+1')) throw new Error(`${ad}: kutuda ne kazanılacağı ya da düğmeler yazmıyor: ${yazi}`);
+    if (!/configured as a test device/.test(d.gunlukBak())) throw new Error('emülatörün test cihazı olduğu günlükte yok; gerçek reklam riski, reklam açılmadı');
+    const [sure, an] = [await s.oku(SURE), Date.now()];
+    await s.dokun(`${KUTU} .dugme.ana`);
+    let acildi = false;
+    for (let i = 0; i < 40 && !(acildi = reklamEkrani()); i++) await bekle(0.5);
+    if (!acildi) throw new Error(`${ad}: reklam ekranı açılmadı`);
+    const reklam = await reklamiBitir(ad);
+    if (!(await s.olana(`!document.querySelector('${KUTU}')`, 10))) throw new Error(`${ad}: reklam izlendi, kutu kapanmadı (ödül gelmedi)`);
+    const [artan, gecen] = [(await s.oku(SURE)) - sure, (Date.now() - an) / 1000];
+    console.log(`${ad}: elin süresi ${artan} sn arttı; geçen ${Math.round(gecen)} sn, reklam en az ${Math.round(reklam)} sn`);
+    if (!(artan <= gecen - reklam + 3)) throw new Error(`${ad}: reklam açıkken elin süresi durmadı`);
+    if ((await s.oku(SAYAC(tur))) !== 1) throw new Error(`${ad}: günün ödül sayısı 1 olmadı`);
+    d.goruntu(`${ad}-sonra`);
+    return true;
+  };
+
+  // Kayıt: ilk ipucusu "taşı" olan klasik el; iki cep de boş.
+  const r = rastgele(TOHUM + 9);
+  let masa;
+  do masa = klondike.cek(klondike.klondikeDagit(1, r));
+  while (klondike.ipuclari(masa)[0]?.tur !== 'tasi');
+  const el = { surum: 1, oyun: 'klasik', zorluk: 1, saniye: 5, masa };
+  const elAc = async (ad) => {
+    await d.ac(ad, 8);
+    const s = await d.sayfa();
+    await bas(s, '.acilis .dugme.ana', '.ana-ekran');
+    await bas(s, '.ana-dugmeler .dugme', '.masa');
+    await bekle(1);
+    return s;
+  };
+  await d.ac('9-reklam-hazirlik', 5);
+  let s = await d.sayfa();
+  await s.oku(`(() => { const L = localStorage; L.removeItem('kartOyunu.reklam'); for (const c of ['ipucu', 'geriAl']) L.setItem('kartOyunu.' + c, '{"kalan":0}'); L.setItem('kartOyunu.yarimEl', ${JSON.stringify(JSON.stringify(el))}); return 1; })()`);
+  s.kapat();
+  // Tarayıcı kaydı diske birkaç saniye sonra yazar; hemen kapatılırsa kayıt gider.
+  kabuk('input keyevent KEYCODE_HOME');
+  await bekle(12);
+
+  // İpucu: cep boş. Reklam gelmezse uygulama en çok üç kez yeniden açılır.
+  for (let tur = 1; ; tur++) {
+    s = await elAc(`10-ipucu-reklam-${tur}`);
+    await hamleBekle(s, masa.hamle, 'deneme eli açılmadı (deneme betiğinin sorunu)');
+    if ((await s.oku(HAK(IPUCU))) !== 0) throw new Error('ipucu düğmesinde kalan sayı 0 yazmıyor');
+    if (!(await s.dokunOlana(IPUCU, `!!document.querySelector('${KUTU}')`, 6))) throw new Error('ipucu hakkı bitmişken kutu açılmadı');
+    if (await izle(s, '10-ipucu', 'ipucu')) break;
+    reklamYok(`10-ipucu-reklam-${tur}`);
+    s.kapat();
+    if (tur === 3) return 'reklam-yok';
+  }
+  if ((await s.oku(HAK(IPUCU))) !== 0) throw new Error('reklamla gelen ipucu kullanılmadı');
+  // Aynı masada yeniden bakmak hak istemez: ipucu yanar, kutu açılmaz.
+  await bekle(2);
+  if (!(await s.dokunOlana(IPUCU, `!!document.querySelector('.oyun-alani .ipucu')`, 6))) throw new Error('reklamdan sonra ipucu gösterilmedi');
+  if (await s.oku(`!!document.querySelector('${KUTU}')`)) throw new Error('aynı masada ikinci bakışta kutu açıldı');
+  d.gunlukBak();
+
+  // Geri al: cep boş.
+  let hamle = masa.hamle;
+  const desteden = async () => {
+    await s.dokunOlana('.deste.klasik', `${HAMLE} === ${hamle + 1}`, 6);
+    await hamleBekle(s, ++hamle, 'desteye dokununca kart gelmedi');
+    await bekle(1);
+  };
+  await desteden();
+  if (!(await s.dokunOlana(GERI_AL, `!!document.querySelector('${KUTU}')`, 6))) throw new Error('geri al hakkı bitmişken kutu açılmadı');
+  if (!(await izle(s, '11-geri-al', 'geriAl'))) return reklamYok('11-geri-al');
+  if ((await s.oku(HAK(GERI_AL))) !== 1) throw new Error('reklamdan sonra geri al hakkı 1 olmadı');
+  if (!(await s.dokunOlana(GERI_AL, `${HAMLE} === ${hamle + 1}`, 6))) throw new Error('reklamla gelen hak kullanılamadı');
+  hamle++;
+  if ((await s.oku(HAK(GERI_AL))) !== 0) throw new Error('kullanılan geri al hakkı düşmedi');
+  await desteden();
+  d.gunlukBak();
+  kabuk('input keyevent KEYCODE_HOME');
+  await bekle(12);
+  s.kapat();
+
+  // Uçak modunda: kutuda sakin yazı, reklam düğmesi yok; "No, thanks" kapatır, oyun sürer.
+  await ucak(true);
+  s = await elAc('12-reklamsiz');
+  await hamleBekle(s, hamle, 'yarım el açılmadı');
+  if ((await s.oku(HAK(GERI_AL))) !== 0) throw new Error('kapatıp açınca geri al hakkı yenilendi');
+  await desteden();
+  if (!(await s.dokunOlana(GERI_AL, `document.querySelector('${KUTU}')?.dataset.reklam === 'yok'`, 6))) throw new Error('internet yokken kutuda "reklam yok" yazmıyor');
+  const yazi = await s.oku(`document.querySelector('${KUTU}').innerText`);
+  if (yazi.includes('Watch an ad') || !yazi.includes('No ad is available')) throw new Error(`internet yokken kutu yanlış: ${yazi}`);
+  await s.cizildi();
+  d.goruntu('12-reklamsiz-kutu');
+  if (!(await s.dokunOlana(`${KUTU} .dugme.ikincil`, `!document.querySelector('${KUTU}')`, 6))) throw new Error('"No, thanks" kutuyu kapatmadı');
+  await desteden();
+  d.gunlukBak();
+  s.kapat();
+  await ucak(false);
+  return 'tamam';
+}

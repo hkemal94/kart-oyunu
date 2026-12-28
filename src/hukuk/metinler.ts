@@ -6,6 +6,7 @@ import type { Dil, MetinAnahtari } from '../metinler/index.ts';
 // 14 Aralık 2026: gizlilik ve KVKK metinlerine mağaza sürümünün ödüllü reklamı (AdMob, AB'de onay formu, 13 yaş ve üstü)
 // eklendi (DK Lite #109'daki metin; para modeli belge 5. bölüm); web sürümünde reklam yok.
 // 25 Aralık 2026: oyun hiçbir ülkede kişiselleştirilmiş reklam istemez (Kemal'in 24 Aralık DK Lite kararı; cümleler DK Lite'tan).
+// 28 Aralık 2026: ilk paket ödüllü reklamlı (Kemal); "kapalı test sürümünde reklam yoktur" notu kalktı.
 // Hepsi "TASLAK · hukuki kontrol bekliyor". Oyun içinde Hakkında sayfası, web'de public/ altındaki düz sayfalar
 // (src/hukuk/sayfa.ts; npm run hukuk → araclar/hukuk-uret.ts) aynı yazıları gösterir.
 
@@ -14,9 +15,6 @@ export const HUKUKI_SAYFALAR: HukukiSayfa[] = ['gizlilik', 'kosullar', 'kvkk'];
 
 // Her sayfanın bölüm sayısı; bölüm n'in başlığı hukuk.<sayfa>.<n>.b, yazısı hukuk.<sayfa>.<n>.m
 const BOLUM_SAYISI: Record<HukukiSayfa, number> = { gizlilik: 13, kosullar: 5, kvkk: 9 };
-
-// Reklamı anlatan metinlerin en başındaki not (hukuk.kapaliTest; Kemal, 24 Aralık 2026). Reklamlı sürümle birlikte kalkar.
-export const kapaliTestNotuVar = (s: HukukiSayfa) => s !== 'kosullar';
 
 export const sayfaBasligi = (s: HukukiSayfa) => `hukuk.${s}.baslik` as MetinAnahtari;
 export const bolumler = (s: HukukiSayfa): { b: MetinAnahtari; m: MetinAnahtari }[] =>
@@ -41,6 +39,7 @@ export const LISANSLAR: { b: MetinAnahtari; m: MetinAnahtari }[] = [
   { b: 'lisans.poppins', m: 'lisans.poppins.m' },
   { b: 'lisans.react', m: 'lisans.react.m' },
   { b: 'lisans.capacitor', m: 'lisans.capacitor.m' },
+  { b: 'lisans.admob', m: 'lisans.admob.m' },
   { b: 'lisans.yapimAraclari', m: 'lisans.yapimAraclari.m' },
   { b: 'lisans.kennard', m: 'lisans.kennard.m' },
   { b: 'lisans.kartlar', m: 'lisans.kartlar.m' },

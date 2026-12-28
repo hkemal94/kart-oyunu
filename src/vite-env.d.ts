@@ -11,3 +11,5 @@ interface ImportMeta {
 
 // vite.config.ts → define
 declare const __SURUM__: string;
+// Reklam birimleri: test ya da gerçek (araclar/admob-kimlikleri.mjs)
+declare const __ADMOB__: { gercek: boolean; geriAl: string; ipucu: string };

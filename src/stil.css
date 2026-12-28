@@ -161,11 +161,12 @@ button:disabled { cursor: default; }
 .oyun-sonu-kutu dd { margin: 2px 0 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .dugme.ikincil { background: transparent; color: var(--lacivert); border: 1px solid rgba(14, 28, 79, 0.3); padding: 11px 36px; font-size: 15px; }
 
-/* Geri al hakkı (4. paket; Kemal, 15 Kasım soru turu): düğmedeki kalan hak ve "reklam yerine" kutusu */
+/* Geri al hakkı (4. paket; Kemal, 15 Kasım soru turu): düğmedeki kalan hak ve reklam kutusu (28 Aralık) */
 .masa-dugmeler .hak { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: rgba(243, 239, 232, 0.18); font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; }
 .oyun-sonu.hizli { animation-delay: 0s; animation-duration: 0.2s; }
 .oyun-sonu-kutu h2.kucuk { font-size: 18px; }
 .reklam-yeri { margin: 0 0 4px; font-size: 13px; opacity: 0.75; }
+.reklam-durumu { margin: 0; padding: 11px 12px; border-radius: 12px; background: rgba(14, 28, 79, 0.06); font-size: 13px; }
 
 /* Klasik solitaire (3. paket): üstte temel yığınlar, açılan kartlar ve deste; altında yedi sütun */
 .yuva.temel { display: flex; align-items: center; justify-content: center; color: rgba(243, 239, 232, 0.28); line-height: 1; }
@@ -393,6 +394,7 @@ button:disabled { cursor: default; }
 .gunun-yildizi .yildiz { width: 20px; height: 20px; }
 .gunun-yildizi small { font-weight: 400; opacity: 0.6; font-size: 12px; }
 .ayin-odulu-sonu { margin: -4px 0 4px; font-size: 12px; opacity: 0.75; }
+.odul-satiri { font-size: 13px; opacity: 1; }
 
 /* Pul koleksiyonu (src/pul; Kemal 15 Kasım akşam): krem zemin, lacivert ince çizgi, tırtıklı kenar.
    Kazanılmamış pul soluk; gelecek ayın pulu çok soluk ve kilitli. Başka oyuna src/pul ile taşınır. */

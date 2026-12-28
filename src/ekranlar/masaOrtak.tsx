@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { useGeriTusu } from './geriTusu';
 import { HAREKET } from '../kart/hareket';
 import { m, sayi } from '../metinler';
-import { geriAlHakkiAl } from '../reklam/geriAlHakki';
+import { odulDurumu, odulIste, oyununUstuKapali, reklamDegisimi, reklamDinle, TELEFONDA } from '../reklam/reklam';
+import { SINIRLAR, type OdulTuru } from '../reklam/sinir';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
-import { MAGAZA } from '../oyun/surum';
 import { sureBaslat, sureDurdur, sureSaniye, sureSurdur } from '../oyun/sure';
 import { dagitmaTitresiminiDurdur } from '../ses/ses';
 import { yarimElSil, yarimElYaz, yarimMi, type YarimEl } from '../oyun/yarimEl';
@@ -12,7 +12,7 @@ import { GUNLUK_YARIM_ANAHTARI } from '../oyun/gunluk';
 import { EtkinlikSimgesi } from './etkinlikSimgesi';
 import { ETKINLIK_YARIM_ANAHTARI, etkinlikYarimElEki, type EtkinlikEli } from '../oyun/etkinlik';
 import { elBasladi, elKazanildi as istatistikKazanildi, istatistikGuncelle } from '../oyun/istatistik';
-import { hakBaslat, hakKullan, reklamHakkiEkle, yeniElHakki, type GeriAlHakki } from '../kart/geriAlHakki';
+import { geriAlHarca, hakDinle, hakEkle, ipucuHarca, kalanHak, type HakTuru } from '../oyun/haklar';
 import {
   elKazanildi,
   elPuani,
@@ -27,8 +27,8 @@ import {
   type Oyun,
 } from '../kart/puan';
 
-// İki masanın (Spider ve klasik solitaire) ortak parçaları: süre, geri al hakkı, alt şerit,
-// "reklam yerine" kutusu ve oyun sonu kutusu (belge 1.3 ve 2).
+// İki masanın (Spider ve klasik solitaire) ortak parçaları: süre, geri al ve ipucu hakkı, alt şerit,
+// reklam kutusu ve oyun sonu kutusu (belge 1.3 ve 2).
 
 export function sureYazisi(saniye: number): string {
   const s = saniye % 60;
@@ -201,7 +201,10 @@ export function masaPayi(kartBoy: number) {
 // saklanan süreden sürer (7. paket).
 // Oyun arka plandayken süre durur (23 Aralık 2026; src/oyun/sure.ts).
 // durdu: masanın üstünde Ayarlar, Hakkında ya da Özelleştirme açıkken de süre durur (Kemal, 23 Aralık 2026).
-export function useSure(bitti: boolean, baslangicSaniye = 0, durdu = false) {
+// Reklam (ya da Google'ın onay formu) oyunun üstündeyken de durur (28 Aralık 2026).
+export function useSure(bitti: boolean, baslangicSaniye = 0, ustAcik = false) {
+  const reklamda = useSyncExternalStore(reklamDinle, oyununUstuKapali);
+  const durdu = ustAcik || reklamda;
   const [sure, setSure] = useState(() => sureBaslat(Date.now(), baslangicSaniye));
   const [simdi, setSimdi] = useState(() => Date.now());
   const [bitis, setBitis] = useState<number | null>(null);
@@ -232,36 +235,36 @@ export function useSure(bitti: boolean, baslangicSaniye = 0, durdu = false) {
   return { saniye: sureSaniye(sure, bitis ?? simdi), sifirla };
 }
 
-// Geri al hakkı (Kemal, 15 Kasım soru turu): her elde sınırlı hak; bitince "reklam yerine" kutusu
-// bir hak daha verir (src/kart/geriAlHakki.ts). Deneme için adresten değişir (?geriAlHak=).
-// Kaldığı yerden açılan elde saklanan hak sürer (7. paket).
-export function useGeriAlHakki(baslangic?: GeriAlHakki) {
-  const [hak, setHak] = useState<GeriAlHakki>(() => baslangic ?? hakBaslat(location.search));
-  const [kutu, setKutu] = useState(false);
+// Geri al ve ipucu hakları (Kemal, 28 Aralık 2026): telefonda saklanan iki cep, başta toplam 3'er; elde yenilenmez
+// (src/oyun/haklar.ts). Bitince reklam kutusu açılır. Kutu: istenen iş; reklam izlenirse (web'de düğmeye dokununca) hak gelir ve
+// ipucu hemen gösterilir. Reklam yarıda kapanırsa ya da gelmezse kutu açık kalır.
+export function useHaklar() {
+  const geriAl = useSyncExternalStore(hakDinle, () => kalanHak(localStorage, 'geriAl'));
+  const ipucu = useSyncExternalStore(hakDinle, () => kalanHak(localStorage, 'ipucu'));
+  const [kutu, setKutu] = useState<{ tur: HakTuru; sonra?: () => void } | null>(null);
+  // Hak varsa (ya da bu masa için zaten harcandıysa) ipucunu gösterir. Yalnız gösterecek ipucu varken çağrılır.
+  const ipucuIste = (masa: object, goster: () => void) => {
+    if (!ipucuHarca(localStorage, masa)) return setKutu({ tur: 'ipucu', sonra: () => ipucuIste(masa, goster) });
+    goster();
+  };
   return {
-    hak,
-    kutu,
-    // Bir hak kullanır; hak yoksa kutuyu açar ve false döner
-    kullan: () => {
-      const yeni = hakKullan(hak);
-      if (!yeni) {
-        setKutu(true);
-        return false;
-      }
-      setHak(yeni);
-      return true;
+    geriAl,
+    ipucu,
+    kutu: kutu?.tur,
+    // Bir geri al hakkı kullanır; hak yoksa kutuyu açar ve false döner
+    geriAlKullan: () => {
+      const oldu = geriAlHarca(localStorage);
+      if (!oldu) setKutu({ tur: 'geriAl' });
+      return oldu;
     },
-    // Telefon uygulamasında burada reklam izlenir; web'de düğmeye dokununca hak gelir
-    // (src/reklam/geriAlHakki.ts)
+    ipucuIste,
     reklamlaAl: async () => {
-      if (await geriAlHakkiAl()) setHak((h) => reklamHakkiEkle(h));
-      setKutu(false);
+      if (!kutu || !(await odulIste(kutu.tur))) return;
+      hakEkle(localStorage, kutu.tur, SINIRLAR[kutu.tur].hak);
+      setKutu(null);
+      kutu.sonra?.();
     },
-    kutuyuKapat: () => setKutu(false),
-    yeniEl: () => {
-      setHak(yeniElHakki); // haklar her elde baştan
-      setKutu(false);
-    },
+    kutuyuKapat: () => setKutu(null),
   };
 }
 
@@ -310,7 +313,7 @@ export function usePuan(oyun: Oyun, zorluk: number, ozet: ElOzeti, kazandi: bool
 //   Kaldığı yerden açılan el yeniden sayılmaz.
 // - Günlük mücadele eli (8. paket) ve kulüp etkinliği eli (9. paket) ayrı yerde saklanır (ayri: anahtar
 //   ve yanında duran bilgi, ör. günün tarihi); normal yarım elle karışmaz (src/oyun/gunluk.ts, etkinlik.ts).
-type ElBilgisi = Omit<YarimEl, 'saniye' | 'hak'>;
+type ElBilgisi = Omit<YarimEl, 'saniye'>;
 export interface AyriKayit {
   anahtar: string;
   ek: Record<string, unknown>;
@@ -320,23 +323,23 @@ export function ayriKayit(gunluk?: { tarih: string }, etkinlik?: EtkinlikEli): A
   if (etkinlik) return { anahtar: ETKINLIK_YARIM_ANAHTARI, ek: etkinlikYarimElEki(etkinlik) };
   return undefined;
 }
-export function useElKaydi(el: ElBilgisi, saniye: number, hak: GeriAlHakki, kazandi: boolean, devam: boolean, ayri?: AyriKayit) {
+export function useElKaydi(el: ElBilgisi, saniye: number, kazandi: boolean, devam: boolean, ayri?: AyriKayit) {
   const anahtar = puanAnahtari(el.oyun, el.zorluk);
   const depoAnahtari = ayri?.anahtar;
   const ek = ayri?.ek ?? {};
   const sayildi = useRef(devam); // bu elin "oynanan"ı sayıldı mı
   const kazancSayildi = useRef(false);
   const birakildi = useRef(false); // el bırakıldıysa bir daha yazılmaz
-  const son = useRef({ el, saniye, hak, kazandi });
-  son.current = { el, saniye, hak, kazandi };
+  const son = useRef({ el, saniye, kazandi });
+  son.current = { el, saniye, kazandi };
 
   const yaz = () => {
     const s = son.current;
     if (birakildi.current || !yarimMi(s.el.masa.hamle, s.kazandi)) return;
-    yarimElYaz(localStorage, { ...s.el, saniye: s.saniye, hak: s.hak, ...ek } as YarimEl, depoAnahtari);
+    yarimElYaz(localStorage, { ...s.el, saniye: s.saniye, ...ek } as YarimEl, depoAnahtari);
   };
 
-  // Her hamlede ve hak değişince
+  // Her hamlede
   useEffect(() => {
     if (el.masa.hamle > 0 && !sayildi.current) {
       sayildi.current = true;
@@ -349,7 +352,7 @@ export function useElKaydi(el: ElBilgisi, saniye: number, hak: GeriAlHakki, kaza
       }
       yarimElSil(localStorage, depoAnahtari);
     } else yaz();
-  }, [el.masa, hak, kazandi]);
+  }, [el.masa, kazandi]);
 
   // Sayfa gizlenince (telefonda uygulamadan çıkınca) ve masadan çıkınca son süreyle
   useEffect(() => {
@@ -518,6 +521,7 @@ export function MasaDugmeleri(o: {
   geriAlKapali: boolean;
   kalanHak: number;
   ipucu: () => void;
+  kalanIpucu: number;
   yeniEl: () => void;
   anaEkran: () => void;
 }) {
@@ -537,6 +541,9 @@ export function MasaDugmeleri(o: {
           <path d="M6 12.5h4M6.5 14.5h3M8 1.5a4.5 4.5 0 0 0-2.5 8.2c.4.3.5.7.5 1.3v.5h4V11c0-.6.1-1 .5-1.3A4.5 4.5 0 0 0 8 1.5Z" />
         </svg>
         {m('masa.ipucu')}
+        <span className="hak" aria-label={m('masa.ipucuHak', o.kalanIpucu)}>
+          {o.kalanIpucu}
+        </span>
       </button>
       <button className="dugme ince" onClick={o.yeniEl}>
         <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
@@ -578,21 +585,34 @@ export function HamleKalmadi(o: { geriAl: () => void; geriAlKapali: boolean; yen
   );
 }
 
-// Geri al hakları bitince çıkan "reklam yerine" kutusu (web denemesi)
-export function ReklamKutusu({ kapat, hakAl }: { kapat: () => void; hakAl: () => void }) {
+// Geri al ya da ipucu hakkı bitince çıkan kutu (Kemal, 28 Aralık 2026): isteğe bağlı ödüllü reklam. Ne kazanılacağı ve "Hayır,
+// teşekkürler" her zaman görünür. Reklam hazır değilse, bekleme sürüyorsa ya da günün sınırı dolduysa düğmenin yerinde sakin bir
+// cümle yazar. Web sürümünde reklam yok: düğme hakkı hemen verir, sınırlar aynı.
+export function ReklamKutusu({ tur, kapat, al }: { tur: OdulTuru; kapat: () => void; al: () => void }) {
   useGeriTusu(kapat);
+  useSyncExternalStore(reklamDinle, reklamDegisimi); // reklam yüklenince düğme kendiliğinden gelir
+  const [, yenile] = useState(0);
+  useEffect(() => {
+    const z = setInterval(() => yenile((n) => n + 1), 5000); // bekleme bitince de
+    return () => clearInterval(z);
+  }, []);
+  const d = odulDurumu(tur);
   return (
     <div className="oyun-sonu hizli" onClick={kapat}>
-      <section
-        className="oyun-sonu-kutu"
-        role="dialog"
-        aria-label={m('masa.reklam.baslik')}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h2 className="kucuk">{m('masa.reklam.baslik')}</h2>
-        <p className="reklam-yeri">{m(MAGAZA ? 'masa.reklam.magaza' : 'masa.reklam.yerTutucu')}</p>
-        <button className="dugme ana genis" onClick={hakAl}>
-          {m('masa.reklam.hakAl')}
+      <section className="oyun-sonu-kutu" role="dialog" aria-label={m(`masa.reklam.${tur}.baslik`)} data-reklam={d.durum} onClick={(e) => e.stopPropagation()}>
+        <h2 className="kucuk">{m(`masa.reklam.${tur}.baslik`)}</h2>
+        <p className="reklam-yeri">{m(TELEFONDA ? `masa.reklam.${tur}.odul` : `masa.reklam.web.${tur}`, SINIRLAR[tur].hak)}</p>
+        {d.durum === 'hazir' ? (
+          <button className="dugme ana genis" onClick={al}>
+            {m(TELEFONDA ? 'masa.reklam.izle' : 'masa.reklam.web.al')}
+          </button>
+        ) : (
+          <p className="reklam-durumu" role="status">
+            {d.durum === 'bekle' ? m('masa.reklam.bekle', d.dk) : m(d.durum === 'doldu' ? 'masa.reklam.doldu' : 'masa.reklam.yok')}
+          </p>
+        )}
+        <button className="dugme ikincil genis" onClick={kapat}>
+          {m('masa.reklam.hayir')}
         </button>
       </section>
     </div>
@@ -620,10 +640,11 @@ export function OyunSonu(o: {
   puan: KazancSonucu | null;
   yeniEl: () => void;
   geri: () => void;
-  gunluk?: { tarih: string; yildizli: boolean; ayTamam: boolean; ceyrekTamam?: boolean } | null;
-  etkinlik?: { no: number; acildi: boolean; yarimDoldu: boolean; tamamlandi: boolean } | null; // kulüp etkinliği eli (9. paket)
+  gunluk?: { tarih: string; yildizli: boolean; ayTamam: boolean; ceyrekTamam?: boolean; odul: number } | null;
+  etkinlik?: { no: number; acildi: boolean; yarimDoldu: boolean; tamamlandi: boolean; odul: number } | null; // kulüp etkinliği eli (9. paket)
   arkaKullan?: (no: number) => void;
 }) {
+  const odul = o.gunluk?.odul ?? o.etkinlik?.odul ?? 0; // iki cebe de eklenen hak (src/oyun/odul.ts)
   return (
     <div className="oyun-sonu">
       <section className="oyun-sonu-kutu" role="dialog" aria-label={m('sonu.baslik')}>
@@ -674,6 +695,7 @@ export function OyunSonu(o: {
             <small>{m('etkinlik.ad', o.etkinlik.no)}</small>
           </p>
         )}
+        {odul > 0 && <p className="ayin-odulu-sonu odul-satiri">{m('sonu.odul', odul)}</p>}
         {o.etkinlik ? (
           <>
             {o.etkinlik.tamamlandi && o.arkaKullan && (
