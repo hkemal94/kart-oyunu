@@ -23,6 +23,9 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   360'tan dar telefonda Mücadeleler'deki etkinlik kartının adı iki satıra iner. Çeviri ekibin taslağı; ana dili Portekizce olan biri ve hukukçu bakmadı. Web'deki hukuk sayfaları
   Türkçe ve İngilizce kaldı. Portekizce gizlilik ve KVKK da aynısını söyler: hiçbir ülkede kişiselleştirilmiş
   reklam istenmez (hukukçu bakmadı). Bilgisayarda 320 × 568 ve 412 × 915'te denendi (`docs/ekran-goruntuleri/portekizce-*.jpg`); gerçek telefonda denenmedi.
+- 25 Aralık 2026 (öneri, `ajans/gizlilik-baglantisi`): **Hakkında'daki "Web adresinde aç" gizlilik ve KVKK için kems.company'yi açar** (Kemal: gizlilik adresi
+  kems.company). Türkçede Türkçe, öbür dilde İngilizce sayfa; KVKK aynı sayfanın kendi bölümüne iner. Kullanım koşullarının sitede sayfası yok, bağlantısı
+  eskisi gibi. Metinler değişmedi. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/gizlilik-baglantisi.jpg`); gerçek telefonda denenmedi.
 - 25 Aralık 2026 (öneri, `ajans/hukuk-kisisellestirme`): **gizlilik ve KVKK: oyun hiçbir ülkede kişiselleştirilmiş reklam istemez** (oyunda ve web sayfalarında,
   Türkçe ve İngilizce; Kemal'in 24 Aralık DK Lite kararı). Cümleler DK Lite'ın yayındaki metninden; hukukçu bakmadı (`docs/hukuki-kontrol.md`). Test paketinde
   reklam yok. Bilgisayarda telefon boyunda denendi (`docs/ekran-goruntuleri/hukuk-kisisellestirme.jpg`); gerçek telefonda denenmedi.
@@ -37,6 +40,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - 24 Aralık 2026 (öneri, `ajans/test-oncesi-dort-hazirlik`; yalnız belge): **teste gitmeden dört hazırlık** (Kemal; her oyunda aynı) yayın
   listesine ve `docs/magaza/kapali-test.md`'nin başına girdi: AdMob kaydı ve test modu, testçi listesi, Testers Community siparişi, paketin
   Kemal'in telefonunda açılması. Bu oyunda dördü de yapılmadı. Oyunda değişen yok.
+- 25 Aralık 2026 (öneri, `ajans/gizlilik-adresi`; yalnız belge): **Play'e girilecek gizlilik adresi kems.company** (Kemal). Sayfa Türkçe ve İngilizce yayında. Oyunda değişen yok.
 - 24 Aralık 2026 (öneri, `ajans/acilis-denemesi`): **paket ilk kez Android'de denendi; iki oyun hatası bulundu ve düzeldi. İmza artık bu denemeye bağlı.**
   (1) Yavaş telefonda kısa sürükleme boşa gidiyordu: oyun dokunuş sanıyor, kart yalnız seçiliyordu. (2) Android 13'te bazı açılışlarda geri tuşu
   hiç çalışmıyordu. "Android paketi" önce Android 13–16 simülatöründe dener: iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca

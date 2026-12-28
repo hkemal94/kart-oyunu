@@ -30,7 +30,7 @@ Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve
 | 3 | Kemal | GitHub → `kart-oyunu` → Settings → Secrets and variables → Actions → **New repository secret** (dört kez) | `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`; değerler sayfadan kopyalanır | Paketin bu anahtarla imzalanmasına |
 | 4 | Kol | GitHub → `kart-oyunu` → Actions → **Android paketi** → Run workflow → `main` | Açılış denemesinin bütün işleri yeşil, özette **"İmzalı"** yazmalı. Artifacts → **cards-club-play** indirilir, zip'ten `app-release.aab` çıkar (`deneme-paketi` yüklenmez) | |
 | 5 | Kol, Kemal | Play Console → Ana sayfa → **Uygulama oluştur** | `magaza-ayarlari.md` → 1. **Paket adı kalıcıdır:** `company.kems.cardsclub` harf harf bakılır | Üç kutu: Geliştirici Program Politikaları · ABD ihracat yasaları · Play App Signing Hizmet Şartları |
-| 6 | Kol | İzle ve iyileştir → Politika ve programlar → **Uygulama içeriği** | `play-console-beyanlari.md`, **"Şimdi gir"** sütunu, oradaki sırayla | Beyanların doğruluğuna: reklam yok, veri toplanmıyor, 13 yaş ve üstü |
+| 6 | Kol | İzle ve iyileştir → Politika ve programlar → **Uygulama içeriği** | `play-console-beyanlari.md`, **"Şimdi gir"** sütunu, oradaki sırayla. Gizlilik politikası adresi: `https://kems.company/cards-club/gizlilik/` | Beyanların doğruluğuna: reklam yok, veri toplanmıyor, 13 yaş ve üstü |
 | 7 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza ayarları** | `magaza-ayarlari.md` → 2 ve 3 | |
 | 8 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza girişi** | `magaza-girisi.md`: ad, iki açıklama, simge, öne çıkan görsel, ekran görüntüleri; önce Türkçe, sonra "Çeviri ekle → İngilizce" | Metin ve görsellere (1. adımda verilmiş olur) |
 | 9 | Kol | Test ve sürüm → Test → **Kapalı test** → hazır gelen Alpha kanalı → Ülkeler | DK Lite'taki ülkelerin aynısı (öneri) | |
@@ -117,10 +117,10 @@ toplamını anlatmasını ister. Mağaza metninde reklam cümlesi de değişir (
 | Mağaza metni (`magaza-girisi.md`) | **Onaylı** | 24 Aralık 2026 |
 | Kategori | **Kart** | 24 Aralık 2026 |
 | Simgenin altındaki ad | **Cards Club** | 24 Aralık 2026 |
+| Play'e girilecek gizlilik adresi | **kems.company:** `https://kems.company/cards-club/gizlilik/` (İngilizcesi `https://kems.company/en/cards-club/privacy/`); ikisi de yayında | 25 Aralık 2026 |
 
 Açık:
 
 | Konu | Seçenekler (ilk sıradaki öneri) | Ne zamana kadar |
 |---|---|---|
-| Gizlilik sayfasının adresi | **Şimdi bugünkü adres, herkese açık yayından önce kems.company** · Hemen kems.company (Kems Ajans'ta ayrı PR; test onu bekler) · Hep bugünkü adres | 6. adım |
 | Testçi yolu | Ödeme anında sorulacak | 10. adım |

@@ -1,4 +1,4 @@
-import type { MetinAnahtari } from '../metinler/index.ts';
+import type { Dil, MetinAnahtari } from '../metinler/index.ts';
 
 // Hukuki taslak sayfalar (çıkışa hazırlık, 8 Aralık 2026): gizlilik politikası, kullanım koşulları, KVKK aydınlatma
 // metni; lisanslar ve emeği geçenler. Yazılar src/metinler/tr.json ve en.json'da (hukuk.*, lisans.*). İçerik oyunun
@@ -25,9 +25,15 @@ export const bolumler = (s: HukukiSayfa): { b: MetinAnahtari; m: MetinAnahtari }
     m: `hukuk.${s}.${i + 1}.m` as MetinAnahtari,
   }));
 
-// Herkese açık adres (GitHub Pages; ana dala birleşince yayına çıkar)
+// "Web adresinde aç" (25 Aralık 2026, Kemal: gizlilik adresi kems.company). KVKK metni aynı sayfanın #kvkk bölümünde. Sitede Türkçe
+// dışındaki diller İngilizce sayfayı açar. Kullanım koşullarının sitede sayfası yok; o, oyunun kendi web sayfasında durur.
+const SITE = 'https://kems.company/';
 export const WEB_KOKU = 'https://hkemal94.github.io/kart-oyunu/';
-export const webAdresi = (s: HukukiSayfa) => `${WEB_KOKU}${s}.html`;
+export const webAdresi = (s: HukukiSayfa, dil: Dil): string => {
+  if (s === 'kosullar') return `${WEB_KOKU}kosullar.html`;
+  const gizlilik = SITE + (dil === 'tr' ? 'cards-club/gizlilik/' : 'en/cards-club/privacy/');
+  return s === 'kvkk' ? `${gizlilik}#kvkk` : gizlilik;
+};
 
 // Lisanslar ve emeği geçenler (docs/lisanslar.md'den; yeni kaynak eklenince buraya da satır girer)
 export const LISANSLAR: { b: MetinAnahtari; m: MetinAnahtari }[] = [

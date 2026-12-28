@@ -11,7 +11,7 @@ reklam ve giriş bilgilerini ister ([kaynak](https://support.google.com/googlepl
 
 | # | Beyan | **Şimdi gir: kapalı test (reklamsız)** | Reklamlı sürüm (sonra) |
 |---|---|---|---|
-| 1 | Gizlilik politikası | `https://hkemal94.github.io/kart-oyunu/gizlilik.html` (açılıyor; Türkçe ve İngilizce) | Aynı ya da kems.company'deki sayfa (Kemal'in kararı, `kapali-test.md`) |
+| 1 | Gizlilik politikası | `https://kems.company/cards-club/gizlilik/` (Kemal, 25 Aralık 2026; açılıyor, İngilizcesi `https://kems.company/en/cards-club/privacy/`) | Aynı |
 | 2 | Giriş bilgileri (uygulama erişimi) | **Bütün işlevler özel erişim olmadan kullanılabilir** | Aynı |
 | 3 | Reklamlar | **Hayır, uygulamam reklam içermiyor** | **Evet**; isteğe bağlı ödüllü reklam da reklamdır, sayfada "Reklam içerir" yazar |
 | 4 | Reklam kimliği | **Hayır** | **Evet** · Reklam veya pazarlama · Analiz · Dolandırıcılığı önleme, güvenlik ve uyumluluk |
