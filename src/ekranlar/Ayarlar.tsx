@@ -10,8 +10,8 @@ import { useGeriTusu } from './geriTusu';
 // masanın üstüne gelir, kapanınca el kaldığı yerden sürer. Değişiklik anında geçerli olur ve telefonun tarayıcısında
 // saklanır (src/oyun/oyuncuAyarlari.ts). Çıkışa hazırlık (8 Aralık 2026; Kemal: gruplu, kompakt, en fazla bir alt
 // seviye): Ses (müzik, efektler, ses seviyesi) · Titreşim · Görünüm (tema, yazı boyu, animasyonları azalt) · Masa ·
-// Dil · Hakkında (alt sayfa). Ses ve titreşim src/ses/ses.ts'e bağlı; ses dosyası yokken anahtarlar çalışır ama
-// oyun sessizdir ("Sesler yakında"). Sürüm ve gizli deneme anahtarı Hakkında'da.
+// Dil · Hakkında (alt sayfa). Ses ve titreşim src/ses/'e bağlı; kart sesleri var (25 Aralık 2026), müzik
+// dosyası yok ("Müzik yakında"). Sürüm ve gizli deneme anahtarı Hakkında'da.
 
 type Anahtar = 'ses' | 'mahalleSesi' | 'titresim' | 'solEl' | 'sayaclariGizle' | 'puaniGoster' | 'koyulastir';
 

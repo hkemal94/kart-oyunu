@@ -90,7 +90,7 @@ export const kazanmaMi = (d: unknown): d is KazanmaHareketi =>
 const DESTE_SURUMU = 2;
 
 export interface OyuncuAyarlari {
-  ses: boolean; // efektler: kart, eşleşme, kazanma sesleri (src/ses/ses.ts; ses dosyası gelince duyulur)
+  ses: boolean; // efektler: kart sesleri (src/ses/efekt.ts)
   mahalleSesi: boolean; // müzik kanalı (Ayarlar'da "Müzik"; 8 Aralık 2026'dan önce "Mahalle sesi"); dosya gelince duyulur
   sesSeviyesi: number; // 0-100, iki kanala ortak (8 Aralık 2026)
   titresim: boolean; // telefon titreşimi (navigator.vibrate varsa; 8 Aralık 2026)
