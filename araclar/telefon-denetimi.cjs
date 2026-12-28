@@ -155,7 +155,7 @@ function taklit(kayit) {
   const java = readFileSync(path.join(__dirname, '../android/app/src/main/java/company/kems/cardsclub/MainActivity.java'), 'utf8');
   bekle(/setTextZoom\(100\)/.test(java), 'telefonun yazı boyutu ayarı oyunu etkiliyor (MainActivity.java)');
   bekle(/OnBackPressedCallback\(true\)/.test(java) && java.includes("new Event('telefonGeri')"), 'geri tuşu oyuna haber verilmiyor (MainActivity.java)');
-  for (const boy of [[360, 640], [412, 915]]) for (const dil of ['tr', 'en']) for (const yaziBoyu of ['normal', 'buyuk']) {
+  for (const boy of [[360, 640], [412, 915]]) for (const dil of ['tr', 'en', 'pt']) for (const yaziBoyu of ['normal', 'buyuk']) {
     const p = await ac({ boy, dil, kayit: { yarimEl: YARIM(0), ayarlar: { yaziBoyu } }, pay: true, yaziZoom: process.env.YAZI_ZOOM });
     const bak = async (ad) => {
       const s = await p.evaluate(({ UST, ALT, en, boy }) => {
@@ -174,7 +174,7 @@ function taklit(kayit) {
           if (e.tagName === 'BUTTON' && e.scrollWidth > e.clientWidth + 2 && !e.querySelector('svg')) c.push(`${ad} yazısı sığmıyor`);
         }
         const yazi = [...document.querySelectorAll('.cerceve *')].filter((e) => !e.closest('.hukuk-metni')).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data)).join('\n');
-        for (const m of yazi.matchAll(/.*(web s|web'|web v|on the web|reklam|\bads?\b|yer tutucu|placeholder|\[|deneme).*/gi)) if (!/Web adresinde|Open on the web/.test(m[0])) c.push(`yazı: "${m[0].slice(0, 60)}"`);
+        for (const m of yazi.matchAll(/.*(web s|web'|web v|on the web|vers[ãa]o web|na web|navegador|reklam|\bads?\b|an[úu]ncio|yer tutucu|placeholder|\[|deneme).*/gi)) if (!/Web adresinde|Open on the web|Abrir na web/.test(m[0])) c.push(`yazı: "${m[0].slice(0, 60)}"`);
         return c;
       }, { UST, ALT, en: boy[0], boy: boy[1] });
       for (const x of new Set(s)) hatalar.push(`${boy.join('x')} ${dil} ${yaziBoyu} · ${ad}: ${x}`);

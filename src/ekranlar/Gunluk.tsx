@@ -3,7 +3,7 @@ import { Pul } from '../pul/Pul';
 import { useGeriTusu } from './geriTusu';
 import { ayAnahtari } from '../pul/seri';
 import { acilisKurulumu } from '../pul/acilis';
-import { m, type MetinAnahtari } from '../metinler';
+import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { YildizSimgesi } from './masaOrtak';
 import { EtkinlikKarti } from './Etkinlik';
 import {
@@ -46,9 +46,13 @@ import { KoleksiyonKarti, KoleksiyonSayfasi, type PulYazilari } from '../pul/Kol
 
 const ayAdi = (ay: number) => m(`ay.${ay}` as MetinAnahtari);
 
-// "15 Kasım 2026" / "November 15, 2026"
+// Portekizcede ay adı cümle içinde küçük, başlıkta büyük harfle başlar; Türkçe ve İngilizcede hep büyüktür.
+const buyukHarfle = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// "15 Kasım 2026" / "November 15, 2026" / "15 de novembro de 2026"; Portekizcede ayın ilk günü "1º"
 export function tarihYazisi(tarih: string, kisa = false): string {
-  const { yil, ay, gun } = tarihOku(tarih);
+  const { yil, ay, gun: sayi } = tarihOku(tarih);
+  const gun = sayi === 1 && seciliDil() === 'pt' ? '1º' : sayi;
   return kisa ? m('tarih.kisa', gun, ayAdi(ay)) : m('tarih.uzun', gun, ayAdi(ay), yil);
 }
 
@@ -182,7 +186,7 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim: s
         </header>
         <div className="takvim-baslik">
           <strong>
-            {m('takvim.ay', ayAdi(ay), yil)}
+            {m('takvim.ay', buyukHarfle(ayAdi(ay)), yil)}
             {yakinda && <small className="rozet-yakinda">{m('gunluk.yakinda')}</small>}
           </strong>
           <span>
@@ -331,7 +335,7 @@ export function GununKarti({ takvim }: { takvim: () => void }) {
       </span>
       <span className="gunluk-kart-tarih">
         {kazanildi && <YildizSimgesi />}
-        {yakinda ? m('takvim.ay', ayAdi(ilk.ay), ilk.yil) : tarihYazisi(bugun, true)}
+        {yakinda ? m('takvim.ay', buyukHarfle(ayAdi(ilk.ay)), ilk.yil) : tarihYazisi(bugun, true)}
       </span>
       <small>{m(yakinda ? 'gunluk.yakinda' : kazanildi ? 'ana.gunlukTakvim' : 'gunluk.oyna')}</small>
     </button>
@@ -350,10 +354,10 @@ const ceyrekYazisi = (yil: number, ilk: number, son: number) => m('pul.ceyrek', 
 function pulYazilari(): PulYazilari {
   return {
     yil: (yil) => m('pul.yil', yil),
-    ceyrek: ceyrekYazisi,
+    ceyrek: (yil, ilk, son) => buyukHarfle(ceyrekYazisi(yil, ilk, son)),
     ayEtiketi: (yil, ay, d) => m('pul.ayEtiketi', ayAdi(ay), yil, durumYazisi(d)),
     buyukEtiketi: (yil, c, d) => m('pul.buyukEtiketi', ceyrekYazisi(yil, c * 3 - 2, c * 3), durumYazisi(d)),
-    ayAdi,
+    ayAdi: (ay) => buyukHarfle(ayAdi(ay)),
     ilerleme: (a, b) => m('gunluk.yildizSayisi', a, b),
     sayac: (a, b) => m('pul.sayac', a, b),
     bos: m('pul.bos'),

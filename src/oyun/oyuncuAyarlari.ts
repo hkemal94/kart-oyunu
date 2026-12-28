@@ -6,8 +6,8 @@
 import { GECIS_IDLERI, type GecisId } from './kartArkalari.ts';
 import { butunOgeler, varsayilanId } from './kozmetikKatalogu.ts';
 
-export type Dil = 'tr' | 'en';
-export const DILLER: Dil[] = ['tr', 'en'];
+export type Dil = 'tr' | 'en' | 'pt';
+export const DILLER: Dil[] = ['tr', 'en', 'pt'];
 // Desteler, yani kartın arkası (belge 4). Aşağıdaki listeler kodun çizebildiği öğeler; hangisinin oyunda göründüğü,
 // hangisinin varsayılan olduğu ve nasıl açıldığı kozmetik kataloğunda (src/oyun/kozmetikler.json, 8 Aralık 2026): renk geçişli arkalar ve sade deste, hepsi ücretsiz ve açık. Sürek Kulübü
 // destesi oyundan kalktı (Kemal, 8 Aralık 2026: "çok karışık"); kayıtta "surek" kalmış telefon açılışta varsayılana
@@ -185,10 +185,11 @@ export function ayarlariYaz(depo: Depo, a: OyuncuAyarlari): void {
 }
 
 // Açılıştaki dil: adreste ?dil= varsa o (deneme için), yoksa seçilmiş dil, yoksa telefonun dili
-// (Türkçe ise Türkçe, değilse İngilizce; belge 0).
+// (Türkçe ise Türkçe, Portekizce ise Portekizce, öbürlerinde İngilizce; belge 0).
 export function ilkDil(adresSorgusu: string, secili: Dil | null, telefonDili: string): Dil {
   const adres = new URLSearchParams(adresSorgusu).get('dil');
-  if (adres === 'tr' || adres === 'en') return adres;
+  if (DILLER.includes(adres as Dil)) return adres as Dil;
   if (secili) return secili;
-  return (telefonDili || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+  const telefon = (telefonDili || 'tr').toLowerCase();
+  return telefon.startsWith('tr') ? 'tr' : telefon.startsWith('pt') ? 'pt' : 'en';
 }

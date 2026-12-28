@@ -361,6 +361,12 @@
      "ad": "İngilizce",
      "durum": "var",
      "not": "src/metinler/en.json; metinler/index.ts en: Record<MetinAnahtari,string> ile eksik anahtarda derleme hatası verir (yalnız eksik yönü; fazla anahtar denetimi yok). 8 Aralık: gözle tarandı; 'N suit' → 'N-suit', 'color' → 'colour' (yazım birliği), ayar açıklamasındaki 'Klondike' → 'classic solitaire'"
+    },
+    {
+     "id": "pt",
+     "ad": "Portekizce (Brezilya)",
+     "durum": "yarim",
+     "not": "25 Aralık 2026: src/metinler/pt.json, ekibin taslağı (öneri dalı ajans/portekizce; 1.0.0 kapalı test paketinden sonra birleşir). Eksik anahtar derlemeyi durdurur. Ana dili Portekizce olan biri ve hukukçu bakmadı. Web'deki hukuk sayfaları (public/*.html) yalnız TR+EN; Play'in Portekizce mağaza metni ve görüntüleri ayrı iş"
     }
    ]
   },

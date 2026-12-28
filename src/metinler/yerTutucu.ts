@@ -1,5 +1,5 @@
 // Yer tutucu denetimi (Kemal, 1 Aralık 2026: ekranda "[YER TUTUCU: …]" yazıları çıkıyordu).
-// Derleme sırasında tr.json ve en.json'daki görünür yazılarda yer tutucu kalmış mı diye bakar;
+// Derleme sırasında tr.json, en.json ve pt.json'daki görünür yazılarda yer tutucu kalmış mı diye bakar;
 // kalmışsa uyarı verir, derlemeyi durdurmaz. Oyunun kendisi bu dosyayı kullanmaz.
 
 const IZLER = ['[YER TUTUCU', '[PLACEHOLDER'];

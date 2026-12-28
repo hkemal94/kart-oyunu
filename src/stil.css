@@ -569,6 +569,11 @@ button:disabled { cursor: default; }
 .ozel-izgara.desteler .ozel-isaret { right: 3px; top: 3px; width: 15px; height: 15px; }
 .mucadeleler .etkinlik-kart .etkinlik-kart-bilgi span { white-space: nowrap; }
 .mucadeleler .etkinlik-kart .ana-kart-ad { white-space: nowrap; }
+/* 360'tan dar telefonda uzun ad (Portekizce) kalan sürenin üstüne binmesin: ad iki satıra iner */
+@media (max-width: 359px) {
+  .mucadeleler .etkinlik-kart .etkinlik-kart-bilgi { min-width: min-content; }
+  .mucadeleler .etkinlik-kart .ana-kart-ad { white-space: normal; }
+}
 
 /* Gizli deneme anahtarı (Kemal, 5 Aralık 2026; iki aşamalı giriş 13 Aralık 2026; src/oyun/deneme.ts):
    sürüm satırı, içindeki "Deneme kodu" düğmesi ve kod alanı, deneme satırı. */
@@ -655,7 +660,7 @@ div.surum-satiri { cursor: default; }
 
 /* Takvim "yakında" (8 Aralık 2026): oyun Ocak 2027 ile başlar */
 .takvim-baslik strong { display: flex; align-items: center; gap: 8px; }
-.rozet-yakinda { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--kiremit); color: var(--lacivert); }
+.rozet-yakinda { white-space: nowrap; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--kiremit); color: var(--lacivert); }
 
 /* Koyu tema (Kemal, 8 Aralık 2026; Ayarlar → Görünüm → Tema: Açık, Koyu, Sistem). Yalnız menü ekranları ve
    pencereler: zemin koyu lacivert, bloklar bir ton açık, yazı krem. Masa, kartlar ve oyun sonu kutusu aynı kalır. */
