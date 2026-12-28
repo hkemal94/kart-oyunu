@@ -6,6 +6,8 @@
 # kural testlerini (npm test) koşar, imzasız üretir, içini denetler, Android 13–16'da dener. Hepsi yeşilse son iş AYNI paketi, yeniden derlemeden imzalar. Biri
 # kırmızı ya da iptalse imza işi hiç çalışmaz. Bunu atlatan bir ayar yoktur ve eklenmez.
 #
+# Reklam: ADMOB_UYGULAMA, ADMOB_GERI_AL, ADMOB_IPUCU da GitHub Secrets'ta ve zorunlu; imzalı pakette test kimliği kalmaz.
+#
 # İmza: Play'e yüklenen paket "yükleme anahtarı" ile imzalanır (Play App Signing).
 # Anahtar ve parolalar depoda yok; GitHub Secrets'tan okunur ve yalnız son iş görür:
 #   UPLOAD_KEYSTORE_BASE64, UPLOAD_KEYSTORE_PASSWORD, UPLOAD_KEY_ALIAS, UPLOAD_KEY_PASSWORD
@@ -21,6 +23,12 @@ jobs:
   deneme:
     name: Deneme
     uses: ./.github/workflows/acilis-denemesi.yml
+    with:
+      imzali: true # gerçek AdMob kimlikleri eksiksiz değilse paket üretilmez
+    secrets: # yalnız bu üçü; yükleme anahtarı deneme işine gitmez
+      ADMOB_UYGULAMA: ${{ secrets.ADMOB_UYGULAMA }}
+      ADMOB_GERI_AL: ${{ secrets.ADMOB_GERI_AL }}
+      ADMOB_IPUCU: ${{ secrets.ADMOB_IPUCU }}
 
   imza:
     name: İmzala

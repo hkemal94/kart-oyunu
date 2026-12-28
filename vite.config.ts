@@ -6,6 +6,7 @@ import en from './src/metinler/en.json' with { type: 'json' };
 import pt from './src/metinler/pt.json' with { type: 'json' };
 import { yerTutucuAnahtarlari } from './src/metinler/yerTutucu.ts';
 import { katalogDenetle } from './src/oyun/kozmetikDenetimi.ts';
+import { admobKimlikleri } from './araclar/admob-kimlikleri.mjs';
 
 // Derlemede ekrana çıkacak yer tutucu yazıları için uyarı (derlemeyi durdurmaz; 1 Aralık 2026)
 function yerTutucuDenetimi(): Plugin {
@@ -57,7 +58,7 @@ if (!surum) throw new Error('android/app/build.gradle içinde versionName buluna
 // uygulamasında hiç görünmeyen yazılar (web sürümünü anlatanlar, gizli deneme girişi) da onun paketine girmez (24 Aralık 2026;
 // DK Lite'taki yöntem). Denetim: araclar/paket-denetimi.mjs.
 const NOT_ALANLARI = ['_aciklama', 'aciklama', 'not', 'ad', 'birim'];
-const WEB_YAZISI = /^(deneme\.|masa\.reklam\.yerTutucu$|ben\.hakkinda\.yerTutucu$|ayar\.titresim\.not$)/;
+const WEB_YAZISI = /^(deneme\.|masa\.reklam\.web\.|ben\.hakkinda\.yerTutucu$|ayar\.titresim\.not$)/;
 function pakettenCikar(magaza: boolean): Plugin {
   const ayikla = (kod: string, at: (ad: string) => boolean) => ({ code: JSON.stringify(JSON.parse(kod, (ad, x) => (at(ad) ? undefined : x))), map: null });
   return {
@@ -71,6 +72,14 @@ function pakettenCikar(magaza: boolean): Plugin {
   };
 }
 
+// Reklam birimleri (src/reklam/reklam.ts): gerçek kimlik yalnız mağaza derlemesinde ve yalnız ortamdan verilmişse; web'de ve
+// geliştirmede hep Google'ın test birimi. Eksik ya da yanlış kimlikte derleme durur.
+function reklamBirimleri(magaza: boolean) {
+  const { gercek, geriAl, ipucu, sorunlar } = admobKimlikleri(magaza ? process.env : {});
+  if (sorunlar.length) throw new Error(`AdMob kimlikleri: ${sorunlar.join(' · ')}`);
+  return { gercek, geriAl, ipucu };
+}
+
 // En eski tarayıcı: Chrome 80 (Android'in içindeki tarayıcı da odur). index.html'deki bakış bu sınırla aynı olmalı.
 const TARAYICILAR = ['es2020', 'chrome80', 'edge88', 'firefox78', 'safari14'];
 
@@ -79,5 +88,5 @@ export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [react(), pakettenCikar(mode === 'magaza'), yerTutucuDenetimi(), kozmetikDenetimi(), hukukiNotDenetimi()],
   build: { target: TARAYICILAR },
-  define: { __SURUM__: JSON.stringify(surum) },
+  define: { __SURUM__: JSON.stringify(surum), __ADMOB__: JSON.stringify(reklamBirimleri(mode === 'magaza')) },
 }));

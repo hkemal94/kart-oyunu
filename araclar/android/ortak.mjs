@@ -114,7 +114,7 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     // Sayfadaki noktayı (css birimi) ekrandaki noktaya çevirir.
     const noktalar = async (...n) => {
       const k = await oku('devicePixelRatio');
-      const ust = Number(/class="android\.webkit\.WebView"[^>]*bounds="\[\d+,(\d+)\]/.exec(ekranAgaci())?.[1] ?? 0);
+      const ust = await sayfaUstu();
       return n.map(([x, y]) => `${Math.round(x * k)} ${Math.round(y * k + ust)}`).join(' ');
     };
     const surukle = async (nereden, nereye, ms = 700) => kabuk(`input swipe ${await noktalar(nereden, nereye)} ${ms}`);
@@ -178,9 +178,22 @@ export function denemeKur({ uygulama, etkinlik }, cikti) {
     }
     s.kapat();
   };
+  // Ekranda sürekli bir şey oynuyorsa (ör. reklam videosu) uiautomator ağacı okuyamaz. Eski dosya önce silinir: yoksa bir önceki
+  // ekranın ağacı okunur, reklam ekranındayken oyunun ağacına bakılırdı (28 Aralık 2026). Okunamazsa boş döner.
   const ekranAgaci = () => {
-    kabuk('uiautomator dump /sdcard/ekran.xml');
-    return kabuk('cat /sdcard/ekran.xml');
+    kabuk('rm -f /sdcard/ekran.xml; uiautomator dump /sdcard/ekran.xml');
+    return kabuk('cat /sdcard/ekran.xml 2>/dev/null');
+  };
+  // Oyunun sayfası ekranın kaçıncı noktasından başlıyor. Uygulama boyunca değişmez; ağaç o an okunamazsa son okunan geçerlidir.
+  let sonUst = null;
+  const sayfaUstu = async () => {
+    for (let i = 0; i < 4; i++) {
+      const y = /class="android\.webkit\.WebView"[^>]*bounds="\[\d+,(\d+)\]/.exec(ekranAgaci())?.[1];
+      if (y !== undefined) return (sonUst = Number(y));
+      if (sonUst !== null) return sonUst;
+      await bekle(2);
+    }
+    throw new Error('oyunun ekrandaki yeri okunamadı (uiautomator)');
   };
   return { hatalar, sorun, goruntu, gunlukBak, ac, sayfa, betikDenetimi, ekranAgaci, surec, yaz, adimAdi: (a) => (adim = a) };
 }

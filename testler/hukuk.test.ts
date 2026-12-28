@@ -32,15 +32,28 @@ test('public/ altındaki herkese açık sayfalar güncel (değiştiyse: npm run 
   }
 });
 
-test('kapalı test notu gizlilik ve KVKK metninin başında, iki dilde (Kemal, 24 Aralık 2026)', () => {
-  assert.equal(tr['hukuk.kapaliTest'], 'Kapalı test sürümünde reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur.');
-  for (const s of HUKUKI_SAYFALAR) {
-    const html = hukukiSayfaHtml(s);
-    for (const d of [tr, en]) {
-      const yer = html.indexOf(d['hukuk.kapaliTest']);
-      if (s === 'kosullar') assert.equal(yer, -1);
-      else assert.ok(yer > 0 && yer < html.indexOf(sozluk(d)[`hukuk.${s}.1.b`], html.indexOf(d['hukuk.sonGuncelleme'])), s);
-    }
+test('ilk paket reklamlı (Kemal, 28 Aralık 2026): "kapalı test sürümünde reklam yok" cümlesi hiçbir yerde kalmaz', () => {
+  for (const d of [tr, en, pt]) assert.doesNotMatch(Object.values(d).join('\n'), /kapalı test|closed test|teste fechado|reklamlı sürüm|version with ads|versão com anúncios/i);
+  for (const s of HUKUKI_SAYFALAR) assert.doesNotMatch(hukukiSayfaHtml(s), /kapalı test|closed test/i);
+});
+
+test('gizlilik ve KVKK: ödüller oyundakiler, önceden yükleme, silme adresi, saklanan haklar (28 Aralık 2026)', () => {
+  const t = sozluk(tr), e = sozluk(en), p = sozluk(pt);
+  for (const k of ['hukuk.gizlilik.6.m', 'hukuk.kvkk.2.m']) {
+    assert.match(t[k], /ek ipucu ya da ek geri al hakkı\)/);
+    assert.match(e[k], /an extra hint or an extra undo\)/);
+    assert.match(p[k], /uma dica a mais ou um desfazer a mais\)/);
+  }
+  for (const k of ['hukuk.gizlilik.9.m', 'hukuk.kvkk.6.m']) {
+    assert.match(t[k], /önceden yükler/);
+    assert.match(e[k], /preloads/);
+    assert.match(p[k], /pré-carrega/);
+  }
+  for (const k of ['hukuk.gizlilik.12.m', 'hukuk.kvkk.8.m']) for (const d of [t, e, p]) assert.match(d[k], /contact@kems\.company/);
+  for (const k of ['hukuk.gizlilik.3.m', 'hukuk.kvkk.2.m']) {
+    assert.match(t[k], /geri al ve ipucu hakların.*reklam sayaçların/);
+    assert.match(e[k], /undos and hints.*ad counters/);
+    assert.match(p[k], /desfazer e as dicas.*contadores dos anúncios/);
   }
 });
 
@@ -60,12 +73,6 @@ test('hukuki metinlerde yarım bırakılmış cümle yok; hukukçuya sorulacakla
   for (const [dil, d] of [['tr', tr], ['en', en], ['pt', pt]] as const)
     for (const [k, y] of Object.entries(d))
       if (k.startsWith('hukuk.')) assert.doesNotMatch(y, /belirlenmedi|yazılacak|eklenecek|not been determined|will be added|a definir|será adicionad/i, `${dil}: ${k}`);
-  // Reklamsız test sürümünde olmayan bir veri işleme anlatılmaz
-  for (const k of ['hukuk.gizlilik.9.m', 'hukuk.kvkk.4.m', 'hukuk.kvkk.5.m']) {
-    assert.match(sozluk(tr)[k], /Kapalı test sürümünde reklam yoktur/, k);
-    assert.match(sozluk(en)[k], /closed test version has no ads/, k);
-    assert.match(sozluk(pt)[k], /versão de teste fechado não tem anúncios/, k);
-  }
 });
 
 test('"Web adresinde aç" https ve beklenen sayfa; gizlilik ve KVKK kems.company\'de (Kemal, 25 Aralık 2026)', () => {

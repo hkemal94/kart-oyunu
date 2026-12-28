@@ -48,6 +48,16 @@ Oyunun içinde Ayarlar → Hakkında → Lisanslar ve emeği geçenler bu dosyan
 `src/hukuk/metinler.ts` → LISANSLAR). Yeni kaynak eklenince oraya da satır girer. Kart sesleri aşağıda; müzik
 dosyası henüz yok, gelince buraya ve oyun içi listeye yazılır.
 
+## Ödüllü reklam (yalnız Android paketi; 28 Aralık 2026)
+
+DK Lite'takilerle aynı sürümler:
+
+- `@capacitor-community/admob` 9.0.1: ödüllü reklam ve Google'ın onay aracı. MIT, Capacitor Community. Oyundaki listede var.
+- Getirdiği Google kütüphaneleri: Google Mobile Ads SDK (`com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk`) ve User Messaging Platform. Açık
+  kaynak değil, Google'ın kendi koşullarıyla kullanılır; oyundaki listeye girip girmeyeceği hukuki kontrolde.
+- `io.github.webview-native-ui:engine` 1.2.1 (MIT): eklenti onsuz derlenmez, oyun kullanmaz. Sürüm `package-lock.json` ve `android/gradle.properties`'te
+  aynı tutulur.
+
 ## Sesler (Kemal seçti, 25 Aralık 2026: A yönü, gerçek kart kaydı)
 
 `public/sesler/` altındaki 16 dosyanın hepsi: Kenney, "Casino Audio" 1.1, **CC0 1.0** (atıf gerekmez).

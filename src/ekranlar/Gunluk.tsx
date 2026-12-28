@@ -34,6 +34,7 @@ import {
   yildizVarMi,
   type GunlukEl,
 } from '../oyun/gunluk';
+import { odulVer } from '../oyun/odul';
 import type { SonSecim } from '../oyun/sonSecim';
 import { denemeAcikMi } from '../oyun/deneme';
 import { ceyrekTamamMi, type PulDurumu } from '../pul/seri';
@@ -63,6 +64,7 @@ export interface GunlukSonucu {
   yildizli: boolean; // günün yıldızı gerçekten yazıldı (telefonun saati geri alındıysa yazılmaz; 24 Aralık 2026)
   ayTamam: boolean;
   ceyrekTamam: boolean;
+  odul: number; // iki cebe de eklenen hak; yalnız bu kazançla ilk kez olanlar için
 }
 
 export function useGunlukYildiz(gunluk: GunlukEl | undefined, kazandi: boolean) {
@@ -83,8 +85,9 @@ export function useGunlukYildiz(gunluk: GunlukEl | undefined, kazandi: boolean) 
     // 2026'nın ayları pul getirmez (pullar Ocak 2027 ile başlar; Kemal, 7 Aralık 2026)
     const pulAyi = s.ayTamam && pulAyiMi(gunluk.tarih.slice(0, 7));
     const ceyrekTamam = pulAyi && ceyrekTamamMi(pulAylari(s.kayit), gunluk.tarih.slice(0, 7));
+    const odul = odulVer(localStorage, [...(s.yeniYildiz ? ['gun' as const] : []), ...(pulAyi ? ['ay' as const] : [])]);
     const yildizli = yildizVarMi(gunlukOku(localStorage), gunluk.tarih);
-    setSonuc({ tarih: tarihYazisi(gunluk.tarih, true), yildizli, ayTamam: pulAyi, ceyrekTamam });
+    setSonuc({ tarih: tarihYazisi(gunluk.tarih, true), yildizli, ayTamam: pulAyi, ceyrekTamam, odul });
   }, [kazandi]);
   return sonuc;
 }

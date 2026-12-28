@@ -15,7 +15,7 @@ import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
 import pt from '../src/metinler/pt.json' with { type: 'json' };
 import kkmAyarlari from '../src/oyun/ayarlar.json' with { type: 'json' };
-import { GERI_AL_HAK_VARSAYILANI } from '../src/kart/geriAlHakki.ts';
+import { HAK_BASLANGICI } from '../src/oyun/haklar.ts';
 import { PUAN_SAYILARI } from '../src/kart/puan.ts';
 
 const bellek = (): Depo & { veri: Map<string, string> } => {
@@ -172,7 +172,7 @@ test('KKM ayar dosyasında yalnız sayı değerleri var', () => {
 });
 
 test('oyun geri al hakkını ve puan sayılarını KKM ayar dosyasından okur', () => {
-  assert.equal(GERI_AL_HAK_VARSAYILANI, deger('yardimcilar', 'geriAlHak'));
+  assert.deepEqual(HAK_BASLANGICI, { geriAl: deger('yardimcilar', 'geriAlHak'), ipucu: deger('yardimcilar', 'ipucuHak') });
   for (const k of Object.keys(PUAN_SAYILARI) as (keyof typeof PUAN_SAYILARI)[]) assert.equal(PUAN_SAYILARI[k], deger('puan', k));
   // Formül a seçildi (Kemal, 16 Kasım): aday seçimi ve b, c bölümleri dosyada yok
   assert.deepEqual(Object.keys(bolumler.puan.ayarlar).sort(), ['enAz', 'hamleBasi', 'saniyeBasi', 'taban']);

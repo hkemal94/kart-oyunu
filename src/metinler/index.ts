@@ -31,7 +31,7 @@ export function m(anahtar: MetinAnahtari, ...degerler: (string | number)[]): str
   let s = SOZLUKLER[dil][anahtar];
   degerler.forEach((d, i) => {
     s = s.replace(new RegExp(`\\{${i}\\|([^|{}]*)\\|([^|{}]*)\\}`, 'g'), (_, tekil: string, cogul: string) => (Number(d) === 1 ? tekil : cogul));
-    s = s.replace(`{${i}}`, String(d));
+    s = s.split(`{${i}}`).join(String(d));
   });
   return s;
 }

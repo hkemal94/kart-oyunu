@@ -11,8 +11,12 @@ android {
         applicationId "company.kems.cardsclub"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0.0" // Oyunda yazan sürüm de buradan okunur (vite.config.ts)
+        versionCode 2
+        versionName "1.0.1" // Oyunda yazan sürüm de buradan okunur (vite.config.ts)
+        // AdMob uygulama kimliği (AndroidManifest.xml). Gerçek kimlik depoda yazmaz: ADMOB_UYGULAMA ortam değişkeninden gelir ve
+        // yalnız mağaza paketine girer (aşağıda release); yoksa Google'ın test uygulama kimliği. İmzalanacak pakette değişkenin
+        // zorunlu olduğunu araclar/admob-kimlikleri.mjs ve araclar/android/aab-denetimi.mjs denetler.
+        manifestPlaceholders = [admobUygulamaKimligi: "ca-app-pub-3940256099942544~3347511713"]
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -23,6 +27,8 @@ android {
     // (docs/magaza/android-paketi.md).
     buildTypes {
         release {
+            def admobUygulama = System.getenv("ADMOB_UYGULAMA")?.trim()
+            if (admobUygulama) manifestPlaceholders = [admobUygulamaKimligi: admobUygulama]
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

@@ -203,7 +203,7 @@ test('telefonun saati geri alınınca kalan süre bir etkinliğin süresini aşm
 test('etkinlik yarım eli ayrı saklanır, normal yarım elle karışmaz', () => {
   const d = bellek();
   const masa = spiderDagit(1);
-  const el: YarimEl = { oyun: 'spider', zorluk: 1, masa: { ...masa, hamle: 3 }, saniye: 12, hak: { elBasi: 3, kalan: 3 } };
+  const el: YarimEl = { oyun: 'spider', zorluk: 1, masa: { ...masa, hamle: 3 }, saniye: 12 };
   etkinlikYarimElYaz(d, { no: 2, kare: 7 }, el);
   assert.equal(yarimElOku(d), null);
   const y = etkinlikYarimElOku(d);

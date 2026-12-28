@@ -3,18 +3,29 @@
 # (araclar/android/acilis-denemesi.mjs; oyunun kendi akışı oyun-akisi.mjs).
 # "Android paketi" iş akışı bunu çağırır ve ancak hepsi yeşilse AYNI paketi imzalar. Kural (Kemal, 24 Aralık 2026): hiçbir oyun
 # paketi bu denemeden geçmeden imzalanmaz.
-# Sır kullanmaz: denenen kopya burada üretilen, iş bitince yok olan bir anahtarla imzalanır; Play'e yüklenemez.
+# Reklam: dal ve PR denemeleri Google'ın herkese açık test kimlikleriyle çalışır. İmzalanacak pakette (imzali: true) üç gerçek AdMob
+# kimliğini "Android paketi" geçirir; biri eksik ya da yanlışsa iş baştan kırmızı (araclar/admob-kimlikleri.mjs).
+# Yükleme anahtarını görmez: denenen kopya burada üretilen, iş bitince yok olan bir anahtarla imzalanır; Play'e yüklenemez.
 name: Açılış denemesi
 
 on:
   workflow_call:
+    inputs:
+      imzali:
+        description: Bu paket yeşilse imzalanacak; gerçek AdMob kimlikleri zorunlu
+        type: boolean
+        default: false
+    secrets:
+      ADMOB_UYGULAMA: { required: false }
+      ADMOB_GERI_AL: { required: false }
+      ADMOB_IPUCU: { required: false }
     outputs:
       sha256:
         description: Denenen imzasız paketin (.aab) SHA-256 özeti
         value: ${{ jobs.paket.outputs.sha256 }}
   push:
     branches: ['ajans/**']
-    paths: &yollar ['android/**', 'package*.json', 'capacitor.config.json', 'vite.config.ts', 'index.html', 'src/**', 'public/**', 'testler/**', 'araclar/android/**', '.github/workflows/acilis-denemesi.yml', '.github/workflows/android-paketi.yml']
+    paths: &yollar ['android/**', 'package*.json', 'capacitor.config.json', 'vite.config.ts', 'index.html', 'src/**', 'public/**', 'testler/**', 'araclar/android/**', 'araclar/*reklam*', 'araclar/admob-kimlikleri.mjs', '.github/workflows/acilis-denemesi.yml', '.github/workflows/android-paketi.yml']
   pull_request:
     paths: *yollar
   workflow_dispatch:
@@ -43,6 +54,13 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: AdMob kimlikleri
+        env: &admob
+          ADMOB_ZORUNLU: ${{ inputs.imzali && '1' || '' }}
+          ADMOB_UYGULAMA: ${{ inputs.imzali && secrets.ADMOB_UYGULAMA || '' }}
+          ADMOB_GERI_AL: ${{ inputs.imzali && secrets.ADMOB_GERI_AL || '' }}
+          ADMOB_IPUCU: ${{ inputs.imzali && secrets.ADMOB_IPUCU || '' }}
+        run: node araclar/admob-kimlikleri.mjs
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -53,9 +71,11 @@ jobs:
       - run: npm ci
       - run: npm test # kural testleri kırmızıysa paket üretilmez, denenmez, imzalanmaz (25 Aralık 2026)
       - run: npm run build:magaza
+        env: *admob
       - run: npx cap sync android
       - name: Paketi üret (bundleRelease, küçültme açık)
         working-directory: android
+        env: *admob
         run: |
           chmod +x gradlew
           ./gradlew bundleRelease --no-daemon
@@ -94,6 +114,7 @@ jobs:
         with:
           name: deneme-paketi
       - run: node araclar/android/aab-denetimi.mjs deneme-imzasiz.aab --ayrinti
+        env: *admob
 
   ac:
     name: Android API ${{ matrix.api }}
@@ -148,7 +169,7 @@ jobs:
           [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
       - name: Paketi kur
         run: java -jar bundletool.jar install-apks --apks=deneme.apks
-      - name: Oyunu dene (açılışlar, uçak modu, Spider ve klasik birer el)
+      - name: Oyunu dene (açılışlar, uçak modu, Spider ve klasik birer el, ödüllü reklam)
         env:
           DENEME_ADI: Android API ${{ matrix.api }}
         run: node araclar/android/acilis-denemesi.mjs cikti

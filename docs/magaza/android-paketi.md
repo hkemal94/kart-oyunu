@@ -1,30 +1,46 @@
 # Düzada Cards Club · Android paketi (Google Play)
 
 **TASLAK · Kemal onaylayacak.** Hazırlayan: Kems Ajans, Oyun Geliştiricisi, 24 Aralık 2026 (`ajans/android-paketi`).
-Yöntem ve kararlar DK Lite'taki gibi (Capacitor: oyun paketin içinde durur, internetsiz açılır). Play'e hiçbir şey yüklenmedi.
+Yöntem ve kararlar DK Lite'taki gibi (Capacitor: oyun paketin içinde durur, internetsiz açılır). 28 Aralık 2026: ilk yüklenecek paket reklamlı **1.0.1** (Kemal); reklamsız
+1.0.0 imzalandı, Play'e yüklenmedi.
 
 ## Paketin özellikleri
 
 | Alan | Değer | Nerede |
 |---|---|---|
 | Uygulama kimliği | `company.kems.cardsclub` **(kesin; Kemal, 24 Aralık 2026). Play'de kalıcıdır, değişmez** | `capacitor.config.json`, `android/app/build.gradle` |
-| Sürüm | 1.0.0 (versionCode 1). Oyunda "1.0" yazar, buradan okunur | `android/app/build.gradle` |
+| Sürüm | 1.0.1 (versionCode 2). Oyunda "1.0.1" yazar, buradan okunur | `android/app/build.gradle` |
 | Telefondaki ad | **Cards Club** (mağaza adı "Düzada Cards Club"; aşağıda "Simgenin altındaki ad") | `android/app/src/main/res/values/strings.xml` |
 | Ekran | Dikey, tam ekran; çubuklar kenardan kaydırınca görünür | `AndroidManifest.xml`, `MainActivity.java` |
 | Simge | Kemal'in seçtiği simge; ön katman, lacivert zemin, tek renk katman (`simge/`'den) | `res/mipmap-*` |
 | Açılış | Lacivert zemin, ortada simgedeki kartlar | `res/values/styles.xml` |
 | En düşük / hedef Android | 8.0 (API 26) / API 37; DK Lite'la aynı | `android/variables.gradle` |
 | Tür | Oyun (`appCategory="game"`) | `AndroidManifest.xml` |
-| İzin | İnternet (Android'in içindeki tarayıcı için; oyun istek göndermez) ve titreşim. İkisi de sorulmadan verilir | `AndroidManifest.xml` |
+| İzin | İnternet (reklam için; oyunun kendisi istek göndermez) ve titreşim; reklam kütüphanesi reklam kimliği ve ağ durumu gibi izinleri ekler. Hiçbiri oyuncuya sorulmaz | `AndroidManifest.xml` |
 | Yedekleme | Açık, DK Lite'taki gibi: telefonda Google yedeklemesi açıksa kayıt oyuncunun kendi yedeğine girebilir | `AndroidManifest.xml` |
-| Reklam | **Yok** (Kemal, 6 Aralık: kapalı testte reklam yok). AdMob ve reklam kimliği izni pakette yok | |
+| Reklam | Yalnız isteğe bağlı ödüllü reklam (AdMob; `@capacitor-community/admob` 9.0.1): geri al ve ipucu. Kişiselleştirilmemiş, içerik sınıfı PG | `src/reklam/`, `AndroidManifest.xml` |
 
 **Simgenin altındaki ad:** "Düzada Cards Club" sığmaz. Android'in yazı tipiyle ölçüldü: 12–14 boyunda 102–118 birim yer ister; 360 birimlik ekranda
 dört sütunda bir simgeye en çok 90 birim düşer, telefon adı "Düzada Car…" diye keser. "Cards Club" 58–68 birim, sığar. **Böyle kalır (Kemal, 24 Aralık 2026).**
 Gerçek telefonda bakılmadı.
 
-**Reklamın yeri:** geri al hakkı bitince kutuda "Dokununca bir hak gelir." ve "Bir hak al" çıkar, hak hemen gelir; ipucu serbest. Web'deki
-davranışın aynısı, yalnız web'i anlatan cümle yok. Reklam gelince `src/reklam/` altındaki iki dosya değişir.
+**Reklamın yeri:** ipucu ya da geri al hakkı bitince açılan kutuda "Reklam izle"; yanında hep "Hayır, teşekkürler". Reklam hazır değilse kutuda "Şu an
+reklam yok" yazar. Reklam kütüphanesi R8 (küçültme) ile DK Lite'ta açılış çökmesi yapmıştı; ordaki üç önlem burada da var: `gradle.properties`
+(`strictFullModeForKeepRules=false`), `proguard-rules.pro`, paketin içini okuyan `aab-denetimi.mjs`.
+
+## AdMob kimlikleri (bir kez; Kemal yapar)
+
+Depo herkese açık: kimlikler koda, belgeye, PR'a yazılmaz. Yeri: GitHub → `kart-oyunu` → **Settings → Secrets and variables → Actions → Secrets →
+New repository secret**, üç kez:
+
+| Ad | Ne | Biçim |
+|---|---|---|
+| `ADMOB_UYGULAMA` | Uygulama kimliği (AdMob → Uygulamalar → Düzada Cards Club → Uygulama ayarları) | `ca-app-pub-…~…` (dalga işareti) |
+| `ADMOB_GERI_AL` | "Ödüllü - Geri al" reklam birimi | `ca-app-pub-…/…` (bölü işareti) |
+| `ADMOB_IPUCU` | "Ödüllü - İpucu" reklam birimi | `ca-app-pub-…/…` (bölü işareti) |
+
+"Android paketi" üçü de eksiksiz ve doğru biçimde değilse baştan kırmızı durur; imzalı pakette test kimliği kalmaz (paketin içi de okunur). Dal ve
+PR denemeleri Google'ın herkese açık test kimlikleriyle çalışır. Deneme işine yalnız bu üç sır geçer, yükleme anahtarı geçmez.
 
 ## Paketi üretmek
 
@@ -33,13 +49,15 @@ davranışın aynısı, yalnız web'i anlatan cümle yok. Reklam gelince `src/re
    **Artifacts → cards-club-play**: zip'in içinde `app-release.aab`. Yalnız bu yüklenir; `deneme-paketi` Play'e yüklenmez.
 
 **Açılış denemesinden geçmeyen paket imzalanmaz** (Kemal, 24 Aralık 2026). Paket bir kez üretilir; içi denetlenir (adıyla kurulan sınıflar
-yerinde mi; reklam kodu ve reklam kimliği izni yok mu) ve Android 13, 14, 15, 16 simülatöründe denenir:
+yerinde mi; AdMob kimlikleri doğru mu) ve Android 13, 14, 15, 16 simülatöründe denenir:
 
 - ilk açılış, ikinci açılış, uçak modunda açılış;
 - Spider'dan ve klasikten birer el: desteden kart, bir kart parmakla sürüklenir, uygulama kapatılıp açılır, "Oyuna devam et" aynı eli açar;
 - aynısı uçak modunda;
 - telefonun geri tuşu her açılışta;
 - klasikte ipucu yanarken gösterdiği hamle yapılır, geri alınır (24 Aralık'taki boş ekran hatası, #85);
+- kart sesleri (çalar, başka uygulamanın sesini kesmez, telefon sessizken susar);
+- ödüllü reklam: ipucu ve geri al hakkı bitmişken kutu, Google'ın test reklamı, ödül, süre reklamda durur; uçak modunda "reklam yok";
 - ekran görüntüleri dört sürümde aynı mı.
 
 Biri kırmızıysa imza işi hiç çalışmaz; bunu atlatan ayar yoktur. Dört sır girilmemişse deneme yine çalışır, imza işi "sırlar eksik" diye durur.
@@ -58,11 +76,10 @@ Sırlar girilince imza kendiliğinden çalışır.
 ## Play'e yüklemeden önce
 
 - Bütün sıra tek yerde: `kapali-test.md`.
-- Beyanlar reklamsız pakete göre girilir (`play-console-beyanlari.md` → "Şimdi gir"); reklamlı sürümden önce değişir.
-- Oyundaki gizlilik ve KVKK metni mağaza sürümünün ödüllü reklamını ve onay formunu anlatır; kapalı testin paketinde ikisi de yok. İki metnin
-  başındaki cümle bunu söyler (Kemal, 24 Aralık 2026); reklamlı sürümle birlikte kalkar.
+- Reklam, reklam kimliği ve veri güvenliği beyanları reklamlı sürüme çevrilir (`play-console-beyanlari.md`).
+- kems.company'deki gizlilik sayfası oyundaki metinle aynı olmalı (28 Aralık'ta değişti).
 
-## Ne denendi (24 Aralık 2026, bilgisayarda)
+## Ne denendi (24 Aralık 2026, reklamsız 1.0.0, bilgisayarda)
 
 | Bakılan | Sonuç |
 |---|---|
@@ -72,6 +89,10 @@ Sırlar girilince imza kendiliğinden çalışır.
 | Android taklidi (`araclar/telefon-denetimi.cjs`) | Geri tuşu, çıkış, arka plan, internetsiz açılış, kapatılan oyunda yarım el, büyük yazı, kamera deliği payı; 360 × 640 ve 412 × 915, iki dil |
 | Eski tarayıcı (gerçek eski Chromium'lar) | 79'da oyun açılmaz, "Tarayıcını güncelle" sayfası çıkar. 80, 84, 87, 88, 100, 107, 109'da açılır ve masa kurulur; 80–83'te düğme araları dar |
 | Açılış denemesi (GitHub, Android 13–16 simülatörü) | Dört sürümde de çökme ve "yanıt vermiyor" yok; yukarıdaki adımların hepsi geçti (`docs/ekran-goruntuleri/acilis-android-13-16.jpg`) |
+
+**1.0.1, 28 Aralık 2026 (GitHub, Android 13–16 simülatörü, Google'ın test reklamı):** dört sürümde de geçti: ipucu ve geri al kutusu, reklam, ödül, reklamda duran
+süre, uçak modunda "reklam yok". İlk turda Android 16'da reklam hiç gelmedi: Google reklamı verdi, videosunun sunucusu o makineye cevap vermedi. Böyle bir
+sonuç geçmiş sayılmaz, nedeni kayda yazılır, iş yeniden çalıştırılır. Gerçek AdMob birimleri ilk kez "Android paketi"nde denenir.
 
 **Denemenin bulduğu iki oyun hatası (düzeldi):**
 
@@ -93,4 +114,4 @@ simülatörün başka bir ekran kartı ayarında düzgün; tarayıcının ekran 
 değişen yok. Deneme düzgün çizen ayara geçti ve görüntüleri artık kendisi karşılaştırıyor.
 
 **Denenmedi:** paket hiçbir gerçek telefonda açılmadı (simge, kamera deliği, titreşim, telefonun yazı ayarı). İlk kurulumda Android 15 ve 16'lı
-bir telefonda giriş ekranına ve oyun seçimine bakılsın. İmza işi bu depoda çalışmadı; dört sır bekleniyor.
+bir telefonda giriş ekranına ve oyun seçimine bakılsın. İmza işi 28 Aralık 2026'da 1.0.0 ile çalıştı.

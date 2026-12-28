@@ -3,7 +3,7 @@
 // Müzik dosyası henüz yok: liste boş, müzik kanalı sessiz.
 // Titreşim telefonda navigator.vibrate varsa çalışır (iPhone'da Safari desteklemez).
 // Ekrandan ayrı; testleri testler/ses.test.ts.
-import { efektAyarla, sesCal } from './efekt.ts';
+import { efektAyarla, efektBeklet, sesCal } from './efekt.ts';
 
 // Titreşim olayları
 export type SesOlayi = 'kart' | 'eslesme' | 'kazanma';
@@ -31,6 +31,18 @@ export interface SesAyari {
 
 let ayar: SesAyari = { muzik: true, efekt: true, seviye: 100, titresim: true };
 let muzikCalar: HTMLAudioElement | null = null;
+
+// Reklam ekrandayken ses, müzik ve titreşim susar (28 Aralık 2026; src/reklam/reklam.ts). Reklam ekranı oyunu arka plana
+// atmış sayılmadığı için ayrıca söylenir.
+const bekletenler = new Set<string>();
+export function sesBeklet(neden: string, beklet: boolean): void {
+  if (beklet) {
+    bekletenler.add(neden);
+    dagitmaTitresiminiDurdur();
+  } else bekletenler.delete(neden);
+  efektBeklet(bekletenler.size > 0);
+  muzikGuncelle();
+}
 
 // Kanalın gerçek ses düzeyi (0-1); kapalıysa 0
 export function kanalDuzeyi(a: SesAyari, kanal: 'muzik' | 'efekt'): number {
@@ -61,6 +73,7 @@ export const titresimVarMi = () => typeof navigator !== 'undefined' && typeof na
 
 // Oyun olayının titreşimi (sesi useSesOlaylari.ts → efekt.ts)
 export function olay(o: SesOlayi): void {
+  if (bekletenler.size) return;
   const desen = titresimDeseni(ayar, o);
   if (desen !== null && titresimVarMi()) {
     try {
@@ -124,7 +137,7 @@ if (typeof document !== 'undefined')
 // Müzik kanalı: dosya varsa döngüde çalar; kapalıysa durur. Tarayıcı ilk dokunuştan önce çalmaya izin vermeyebilir.
 function muzikGuncelle(): void {
   const duzey = kanalDuzeyi(ayar, 'muzik');
-  if (duzey === 0 || MUZIK_DOSYALARI.length === 0 || typeof Audio !== 'function') {
+  if (bekletenler.size || duzey === 0 || MUZIK_DOSYALARI.length === 0 || typeof Audio !== 'function') {
     muzikCalar?.pause();
     return;
   }

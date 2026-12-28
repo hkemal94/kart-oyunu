@@ -11,7 +11,7 @@ Yer: Play Console → Kullanıcı artır → Mağaza varlığı → **Mağaza gi
 |---|---|---|---|
 | Uygulama adı, iki dilde | 30 | **Düzada Cards Club** (17) | Kesin (Kemal, 24 Aralık 2026) |
 | Kısa açıklama | 80 | Aşağıda (TR 57, EN 59) | **Onaylı** (Kemal, 24 Aralık 2026) |
-| Uzun açıklama | 4000 | Aşağıda (TR 1222, EN 1257) | **Onaylı** (Kemal, 24 Aralık 2026) |
+| Uzun açıklama | 4000 | Aşağıda (TR 1440, EN 1476) | **Onaylı** (Kemal, 24 Aralık; yardımcı, reklam ve dil satırları 28 Aralık 2026) |
 | Simge | 512 × 512, 32 bit PNG, en çok 1 MB | `simge/play-512.png` | Hazır (Kemal seçti, 22 Aralık) |
 | Öne çıkan görsel (zorunlu) | 1024 × 500, saydamsız | `gorseller/play-one-cikan-1024x500.png` | **Onaylı** (Kemal, 24 Aralık 2026) |
 | Telefon ekran görüntüleri, TR | 2–8, 9:16 | `gorseller/play-1080x1920-tr-1…7` | Hazır (24 Aralık) |
@@ -40,7 +40,8 @@ Oyunlar
 • Klasik solitaire: tek deste, yedi sütun; 1 ya da 3 kart çekme.
 
 Yardımcılar
-• Her elde sınırlı geri al, ipucu ve kendiliğinden bitirme.
+• Geri al ve ipucu 3'er ücretsiz hakla başlar; mücadele kazandıkça ya da istersen reklam izleyerek artar.
+• Sonu belli olan el kendiliğinden bitirilebilir.
 • Yarım kalan el kaybolmaz; ana ekrandan devam edilir.
 • Süre ve hamle sayacı; istenirse gizlenir.
 • Puan, seri ve aşama; en iyi puan ve istatistikler.
@@ -55,11 +56,11 @@ Görünüm
 • Dört renkli ve iri köşeli kart önü seçenekleri.
 
 Diğer
-• Türkçe ve İngilizce.
+• Türkçe, İngilizce ve Portekizce.
 • İnternetsiz oynanır.
 • Hesap gerekmez; ilerleme telefonda saklanır.
 
-Reklam ve satın alma yok.
+Reklam yalnız isteğe bağlıdır: istersen kısa bir reklam izleyip ek ipucu ya da geri al hakkı alırsın. Zorunlu reklam ve satın alma yok.
 
 Düzada, bir Kems Company markasıdır.
 ```
@@ -82,7 +83,8 @@ Games
 • Classic solitaire: one deck, seven columns; draw 1 or draw 3.
 
 Helpers
-• Limited undos per hand, hints and auto-solve.
+• You start with 3 free undos and 3 free hints; earn more by winning challenges or by watching optional ads.
+• A hand that is already decided can be finished automatically.
 • An unfinished hand is never lost; continue it from the home screen.
 • Time and move counters, which can be hidden.
 • Score, streak and stages; best score and statistics.
@@ -97,27 +99,19 @@ Appearance
 • Four-colour and large-index card fronts.
 
 Also
-• Turkish and English.
+• Turkish, English and Portuguese.
 • Plays offline.
 • No account needed; progress is kept on your phone.
 
-No ads and no purchases.
+Ads are optional: if you like, watch a short ad for an extra hint or undo. No forced ads and no purchases.
 
 Düzada is a Kems Company brand.
 ```
 
 ## Reklam cümlesi
 
-Yukarıdaki "Reklam ve satın alma yok." / "No ads and no purchases." satırı **yalnız reklamsız paket** içindir. Reklamlı sürüm yüklenmeden önce yerine
-şu girer; o sürümde gerçekten olan ödüllere göre son kez bakılır. İlk açık sürümde paket satışı olursa satın alma cümlesi ayrıca yazılır `[Kemal]`.
-
-```text
-Reklam yalnız isteğe bağlıdır: istersen kısa bir reklam izleyip ek ipucu ya da geri al hakkı alır, kilitli bir desteyi ya da masayı bir el denersin. Zorunlu reklam yok. Reklam izlediğinde reklam ağı bazı cihaz bilgilerini alır; ayrıntısı gizlilik politikasında.
-```
-
-```text
-Ads are optional: if you like, watch a short ad for an extra hint or undo, or to try a locked deck or table for one hand. There are no forced ads. When you watch an ad, the ad network receives some device information, as explained in the privacy policy.
-```
+Reklam ve yardımcı satırları 1.0.1 (reklamlı ilk paket) içindir; sözler kesin (Kemal, 28 Aralık 2026). Play'deki taslak girişte eski
+"Reklam ve satın alma yok." duruyorsa bu metinle değiştirilir. Paket satışı gelirse satın alma cümlesi ayrıca yazılır `[Kemal]`.
 
 ## Ekran görüntüleri
 

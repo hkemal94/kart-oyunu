@@ -6,6 +6,7 @@ import { EtkinlikArkasi } from '../kart/etkinlikArkalari';
 import { etkinlikArkasi, type Deste } from '../oyun/oyuncuAyarlari';
 import { oyundaMi } from '../oyun/kozmetikKatalogu';
 import { tarihtenBugun } from '../oyun/gunluk';
+import { odulVer } from '../oyun/odul';
 import {
   acilanArkalar,
   acilanKareler,
@@ -59,6 +60,7 @@ export interface EtkinlikSonucu {
   acildi: boolean;
   yarimDoldu: boolean;
   tamamlandi: boolean;
+  odul: number; // iki cebe de eklenen hak: yalnız etkinlik bu kareyle bitince
 }
 
 export function useEtkinlikKaresi(etkinlik: EtkinlikEli | undefined, kazandi: boolean) {
@@ -74,7 +76,8 @@ export function useEtkinlikKaresi(etkinlik: EtkinlikEli | undefined, kazandi: bo
     yazildi.current = true;
     const s = kareAc(etkinlikOku(localStorage), etkinlik.no, etkinlik.kare, Date.now());
     if (s.acildi || s.yarimDoldu) etkinlikYaz(localStorage, s.kayit);
-    setSonuc({ no: etkinlik.no, acildi: s.acildi, yarimDoldu: s.yarimDoldu, tamamlandi: s.tamamlandi });
+    const odul = odulVer(localStorage, s.tamamlandi ? ['etkinlik'] : []);
+    setSonuc({ no: etkinlik.no, acildi: s.acildi, yarimDoldu: s.yarimDoldu, tamamlandi: s.tamamlandi, odul });
   }, [kazandi]);
   return sonuc;
 }

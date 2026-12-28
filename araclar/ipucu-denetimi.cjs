@@ -50,7 +50,7 @@ function yardimci() {
       if (sessionStorage.getItem('kuruldu')) return;
       sessionStorage.setItem('kuruldu', '1');
       for (const [a, v] of Object.entries(o)) localStorage.setItem(`kartOyunu.${a}`, JSON.stringify(v));
-    }, kayit);
+    }, { ipucu: { kalan: 9999 }, geriAl: { kalan: 9999 }, ...kayit }); // haklar toplamdır (28 Aralık 2026); burada tükenmesin
     await c.addInitScript(yardimci);
     if (once) await c.addInitScript(once);
     const p = await c.newPage();

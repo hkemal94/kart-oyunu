@@ -16,10 +16,10 @@
     "tarih": "2026-12-14"
    },
    "reklam-hesabi": {
-    "durum": "gerekmiyor",
-    "kanit": "docs/magaza/kapali-test.md",
-    "not": "Kapalı test sürümü reklamsız (Kemal, 6 Aralık); reklam birimleri reklamlı sürümle açılır. AdMob kaydı ve test modu ayrı madde: şimdiden hazırlanır.",
-    "tarih": "2026-12-24"
+    "durum": "yapildi",
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "28 Ara: AdMob'da uygulama ve iki ödüllü birim (geri al, ipucu) açıldı (Kemal). Kimlikler GitHub'a sır olarak girilecek (docs/magaza/android-paketi.md).",
+    "tarih": "2026-12-28"
    },
    "reklam-odeme": {
     "durum": "yapildi",
@@ -35,23 +35,25 @@
     "tarih": "2026-12-14"
    },
    "reklam-oyunda": {
-    "durum": "gerekmiyor",
-    "kanit": "docs/magaza/kapali-test.md",
-    "not": "Kapalı test sürümü reklamsız. İsteğe bağlı ödüllü reklam sonraki sürümün işi.",
-    "tarih": "2026-12-24"
+    "durum": "taslak",
+    "sira": "Ajans",
+    "kanit": "docs/tasarim-belgesi.md",
+    "not": "28 Ara: isteğe bağlı ödüllü reklam 1.0.1'e girdi (ajans/odullu-reklam): ipucu ve geri al. Test reklamıyla denenir; gerçek telefonda denenmedi.",
+    "tarih": "2026-12-28"
    },
    "reklam-onay-formu": {
-    "durum": "gerekmiyor",
-    "kanit": "docs/magaza/kapali-test.md",
-    "not": "Reklam olmayan sürümde onay formu da yok. Reklamlı sürümle yeniden açılır.",
-    "tarih": "2026-12-24"
+    "durum": "taslak",
+    "sira": "Ajans",
+    "kanit": "docs/magaza/android-paketi.md",
+    "not": "28 Ara: Avrupa'da Google'ın onay formu ve Hakkında'da Gizlilik seçenekleri kodda; AdMob'daki onay mesajı yayında (Kol). Gerçek formla denenmedi.",
+    "tarih": "2026-12-28"
    },
    "hukuki-sayfalar": {
     "durum": "taslak",
     "sira": "sonra",
     "kanit": "https://kems.company/cards-club/gizlilik/",
-    "not": "25 Ara: Play'e girilecek gizlilik adresi kems.company (Kemal); sayfa Türkçe ve İngilizce yayında. Gizlilik ve KVKK ödüllü reklamla yazıldı (#64); 24 Ara: başlarında kapalı test sürümünde reklam olmadığı yazıyor (Kemal onayladı). Koşullar da yayında; TASLAK, hukuki kontrol yok. Satın alma bölümü ve oyundaki gizlilik seçenekleri düğmesi eksik.",
-    "tarih": "2026-12-25"
+    "not": "28 Ara: oyundaki gizlilik ve KVKK reklamlı ilk pakete göre yenilendi (TR, EN, PT); kems.company'deki sayfa aynı metne çevrilmeli. Koşullar yayında. TASLAK, hukuki kontrol yok.",
+    "tarih": "2026-12-28"
    },
    "lisanslar": {
     "durum": "yapildi",
@@ -68,7 +70,7 @@
    "magaza-metni": {
     "durum": "yapildi",
     "kanit": "docs/magaza/magaza-girisi.md",
-    "not": "TR ve EN ad, kısa ve uzun açıklama onaylı (Kemal, 24 Ara); reklamsız pakete uygun. Reklamlı sürümde reklam cümlesi değişir. Play'e girilmedi.",
+    "not": "TR ve EN ad, kısa ve uzun açıklama onaylı (Kemal, 24 Ara); yardımcı ve reklam satırları 28 Ara'da reklamlı 1.0.1'e göre yenilendi (Kemal). Play'deki taslağa yeni metin girilecek.",
     "tarih": "2026-12-24"
    },
    "ikon": {
@@ -105,56 +107,53 @@
     "durum": "taslak",
     "sira": "Kol",
     "kanit": "docs/magaza/play-console-beyanlari.md",
-    "not": "24 Ara: iki sütun. Kapalı test (reklamsız): veri toplanmıyor. Reklamlı sürüm: AdMob, açık hücreler veri-guvenligi.md'de. Play'e girilmedi.",
-    "tarih": "2026-12-24"
+    "not": "28 Ara: cevaplar reklamlı 1.0.1'e göre dolu (AdMob; veri-guvenligi.md). İmzalı paket hazır olunca, yüklemeden önce Play'e girilir.",
+    "tarih": "2026-12-28"
    },
    "yas-derecelendirmesi": {
-    "durum": "taslak",
-    "sira": "Kol",
+    "durum": "yapildi",
     "kanit": "docs/magaza/yas-derecelendirmesi.md",
-    "not": "24 Ara: kapalı test için ayrı bölüm (reklam ve satın alma Hayır); hedef yaş 13 ve üstü. Reklamlı sürümde anket yenilenir. Play'e girilmedi.",
-    "tarih": "2026-12-24"
+    "not": "28 Ara: anket gönderildi, en düşük sınıf çıktı (Kol); reklam sorusu yoktu, yenilemek gerekmiyor. Hedef yaş 13 ve üstü.",
+    "tarih": "2026-12-28"
    },
    "icerik-beyanlari": {
     "durum": "taslak",
     "sira": "Kol",
     "kanit": "docs/magaza/play-console-beyanlari.md",
-    "not": "24 Ara: \"Şimdi gir\" sütunu reklamsız pakete göre (reklam Hayır, reklam kimliği Hayır); reklamlı sürüm ayrı sütun. Play'e girilmedi.",
-    "tarih": "2026-12-24"
+    "not": "28 Ara: 11 beyan dolu (Kol). Reklam, reklam kimliği ve veri güvenliği 1.0.1 yüklenmeden önce reklamlı cevaplara çevrilecek.",
+    "tarih": "2026-12-28"
    },
    "android-paketi": {
     "durum": "taslak",
     "sira": "Ajans",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "24 Ara: Android paketi (1.0.0) hazır, yerelde derlendi; reklamsız. Uygulama kimliği kesin: company.kems.cardsclub (Kemal). GitHub'da üretildi, Android 13–16 simülatöründe açılıp oynandı. İmzalı paket için dört sır bekleniyor; gerçek telefonda açılmadı.",
-    "tarih": "2026-12-24"
+    "not": "28 Ara: ilk paket reklamlı 1.0.1 (versionCode 2). Reklamsız 1.0.0 imzalandı, yüklenmeyecek. İmzalı 1.0.1 için üç AdMob sırrı bekleniyor; gerçek telefonda açılmadı.",
+    "tarih": "2026-12-28"
    },
    "acilis-denemesi": {
     "durum": "yapildi",
     "kanit": "docs/magaza/android-paketi.md",
-    "not": "Android 13–16: iki açılış, uçak modu, Spider ve klasik birer el, kapat-aç, ipucu ve geri al. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
-    "tarih": "2026-12-24"
+    "not": "Android 13–16: iki açılış, uçak modu, Spider ve klasik birer el, kapat-aç, ipucu ve geri al, sesler, ödüllü reklam. Her pakette yeniden çalışır; yeşil olmadan imzalanmaz (Kemal, 24 Aralık).",
+    "tarih": "2026-12-28"
    },
    "yukleme-anahtari": {
-    "durum": "yapilmadi",
-    "sira": "Kemal",
+    "durum": "yapildi",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "DK Lite'tan ayrı anahtar (Kemal, 24 Ara). Yeri: KKM → Oyunlar → Düzada Cards Club → Yayın → Anahtarı oluştur. Dört sır girilmedi; sır yokken imza işi durur, imzalı paket çıkmaz.",
-    "tarih": "2026-12-24"
+    "not": "DK Lite'tan ayrı anahtar; dört sır girildi, imza işi 28 Aralık'ta çalıştı.",
+    "tarih": "2026-12-28"
    },
    "play-uygulama": {
-    "durum": "yapilmadi",
-    "sira": "Kemal",
+    "durum": "yapildi",
     "kanit": "docs/magaza/magaza-ayarlari.md",
-    "not": "Play hesabı onaylı (DK Lite ile aynı); ekranda yazılacaklar hazır, uygulama henüz oluşturulmadı.",
-    "tarih": "2026-12-24"
+    "not": "28 Ara: Play'de uygulama oluşturuldu (Kol). Paket yüklenmedi.",
+    "tarih": "2026-12-28"
    },
    "admob-test-modu": {
     "durum": "yapilmadi",
     "sira": "Kol",
     "kanit": "docs/magaza/kapali-test.md",
-    "not": "İlk paket reklamsız. AdMob'da bu oyunun kaydı ve test modu yine de paket testçiye gitmeden önce hazırlanır (Kemal, 24 Aralık); kayıt henüz açılmadı.",
-    "tarih": "2026-12-24"
+    "not": "28 Ara: AdMob kaydı açıldı. Kalan: yüklenecek sürüm (1.0.1) test listesine eklenir.",
+    "tarih": "2026-12-28"
    },
    "testci-listesi": {
     "durum": "yapilmadi",
@@ -408,7 +407,7 @@
      "id": "veriGuvenligiFormu",
      "ad": "Veri güvenliği formu / gizlilik etiketleri",
      "durum": "yarim",
-     "not": "docs/magaza/play-console-beyanlari.md (24 Aralık): kapalı test (reklamsız) ve reklamlı sürüm iki sütun; reklamlı ayrıntı ve App Store etiketi docs/magaza/veri-guvenligi.md. Play'e girilmedi"
+     "not": "docs/magaza/play-console-beyanlari.md (24 Aralık): reklamlı ilk pakete göre (28 Aralık); ayrıntı ve App Store etiketi docs/magaza/veri-guvenligi.md"
     },
     {
      "id": "yasDerecelendirme",
@@ -452,8 +451,8 @@
  "veriler": [
   "localStorage (tarayıcıda, cihazdan çıkmaz): kartOyunu.ayarlar (ayarlar, dil, tema, ses, ses seviyesi, titreşim, yazı boyu, animasyon, seçili deste/masa), kartOyunu.yarimEl, kartOyunu.puan.a (puan ve seri), kartOyunu.istatistik, kartOyunu.etkinlik ve etkinlikYarimEl, kartOyunu.gunluk, gunlukYarimEl ve gunlukSecim (günlük mücadele ve takvim), kartOyunu.secim (son oyun seçimi), kartOyunu.pulAcilislari, kartOyunu.denemeModu (gizli deneme anahtarı). Kanıt: src/oyun/*.ts, src/kart/puan.ts Android paketinde (24 Ara): telefonda Google yedeklemesi açıksa Android bu kaydı oyuncunun kendi yedeğine alabilir.",
   "Ağ isteği yok: kodda fetch/XMLHttpRequest ve dış adres yok; yazı tipi paketten gelir (@fontsource/poppins). Kanıt: git grep fetch(|https:// src index.html boş",
-  "Analitik, reklam SDK'sı, Firebase, hesap, kimlik: yok. Reklam yalnız yer tutucu kutu (masaOrtak.tsx ReklamKutusu: gerçek reklam çağrısı yok); satın alma yok",
-  "Cihazdan okunanlar: navigator.language (ilk dil seçimi), matchMedia (koyu tema ve hareketi azalt); URL parametresi ?geriAlHak deneme için okunur. 8 Aralık: navigator.vibrate yazılır (titreşim; veri değil)",
+  "Analitik, Firebase, hesap: yok. Android paketinde AdMob (isteğe bağlı ödüllü reklam; src/reklam/reklam.ts); web'de reklam yok; satın alma yok",
+  "Cihazdan okunanlar: navigator.language (ilk dil seçimi), matchMedia (koyu tema ve hareketi azalt); 8 Aralık: navigator.vibrate yazılır (titreşim; veri değil)",
   "Dolaylı: GitHub Pages barındırması ziyaretçinin IP ve tarayıcı bilgisini sunucu günlüğüne düşürür (oyun toplamaz); mağaza sürümünde barındırma değişecek",
   "Yaş/kişisel veri alanı (ad, e-posta, konum, mikrofon, kamera) yok"
  ]

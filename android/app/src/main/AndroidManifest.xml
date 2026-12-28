@@ -24,9 +24,14 @@
             </intent-filter>
 
         </activity>
+
+        <!-- AdMob uygulama kimliği (isteğe bağlı ödüllü reklam). Değer app/build.gradle'dan gelir. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobUygulamaKimligi}" />
     </application>
 
-    <!-- Oyun internete bir şey göndermez; izni Android'in içindeki tarayıcı (Capacitor) ister. -->
+    <!-- Ödüllü reklam (AdMob) için. Oyunun kendisi internete bir şey göndermez. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Kart dağıtma ve kazanma titreşimi (src/ses/ses.ts, navigator.vibrate). Bu izin olmadan titreşim sessizce atlanır.
          İki izinde de oyuncuya soru çıkmaz. -->

@@ -7,7 +7,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { m, type MetinAnahtari } from '../metinler';
 import type { OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import { yarimMi, type YarimEl } from '../oyun/yarimEl';
-import { ipucuHakkiAl } from '../reklam/ipucuHakki';
 import {
   BilgiSatiri,
   ElBirakmaSorusu,
@@ -20,7 +19,7 @@ import {
   useElBirakma,
   useElKaydi,
   ayriKayit,
-  useGeriAlHakki,
+  useHaklar,
   useHareket,
   useKayanlar,
   masaPayi,
@@ -61,8 +60,8 @@ import { cozumAranirMi, cozumuOyna, spiderCozumu, type CozumHamlesi } from '../k
 // Üstte ince bilgi satırı (süre, hamle), ortada kartlar, altta tamamlanan diziler ve deste,
 // en altta düğmeler. Karta dokun, sonra sütuna dokun; ya da sürükle. Kurala uymayan taşımada
 // kart yerine döner ve hafifçe sallanır. Altta "Geri al" ve "İpucu" (4. paket): geri al son
-// hamleyi geri getirir; her elde sınırlı hak var, bitince "reklam yerine" kutusu bir hak daha verir
-// (src/kart/geriAlHakki.ts). İpucu bir hamleyi kısa süre parlatır, arka arkaya basınca sıradaki gelir.
+// hamleyi geri getirir; haklar toplamdır, elde yenilenmez; bitince reklam kutusu çıkar
+// (src/oyun/haklar.ts). İpucu bir hamleyi kısa süre parlatır, arka arkaya basınca sıradaki gelir.
 // Otomatik çöz (Kemal, 5 Aralık; belge 1.3, soru 16): deste bitmiş ve bütün kartlar açıkken oyun o masada
 // kazanan bir hamle dizisi arar (src/kart/spiderCoz.ts, sınırlı arama); bulursa masanın altında "Otomatik
 // çöz" düğmesi çıkar, basınca o dizi iki hamle arası kısa beklemeyle oynanır (hareket → cozum). Tek geri
@@ -149,8 +148,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
   const [red, setRed] = useState<Secim | null>(null);
   const [uyari, setUyari] = useState<MetinAnahtari | null>(null);
   const [gecmis, setGecmis] = useState<SpiderMasasi[]>([]); // geri al için önceki masalar
-  // Bir eldeki ücretsiz geri al hakkı ve haklar bitince "reklam yerine" kutusu (masaOrtak.tsx)
-  const geriAlHak = useGeriAlHakki(devam?.hak);
+  // Geri al ve ipucu hakları, bitince reklam kutusu (masaOrtak.tsx)
+  const haklar = useHaklar();
   const [yananIpucu, setIpucu] = useState<{ masa: SpiderMasasi; ipucu: Ipucu; sayi: number } | null>(null);
   const ipucu = masayaAit(yananIpucu, masa); // ipucu yalnız ait olduğu masada yanar
   const ipucuSirasi = useRef(0); // arka arkaya basınca sıradaki ipucu
@@ -178,7 +177,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('spider', renk, spiderOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)
-  const kayit = useElKaydi({ oyun: 'spider', zorluk: renk, masa } as Parameters<typeof useElKaydi>[0], saniye, geriAlHak.hak, kazandi, !!devam, ayriKayit(gunluk, etkinlik));
+  const kayit = useElKaydi({ oyun: 'spider', zorluk: renk, masa } as Parameters<typeof useElKaydi>[0], saniye, kazandi, !!devam, ayriKayit(gunluk, etkinlik));
   const gunlukSonuc = useGunlukYildiz(gunluk, kazandi);
   const etkinlikSonuc = useEtkinlikKaresi(etkinlik, kazandi);
   const birakma = useElBirakma(yarimMi(masa.hamle, kazandi), () => {
@@ -355,23 +354,23 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
     setSecim(null);
     const sonuc = geriAl(masa, gecmis);
     if (!sonuc) return;
-    if (!geriAlHak.kullan()) return;
+    if (!haklar.geriAlKullan()) return;
     setMasa(sonuc.masa);
     setGecmis(sonuc.gecmis);
   };
 
-  const ipucuBas = async () => {
+  const ipucuBas = () => {
     setSecim(null);
-    // Telefon uygulamasında burada reklam izlenir; web'de hep serbest (src/reklam/ipucuHakki.ts)
-    if (!(await ipucuHakkiAl())) return;
     const liste = ipuclari(masa);
     if (liste.length === 0) {
       setUyari('masa.uyari.hamleYok');
       return;
     }
-    const sira = ipucuSirasi.current % liste.length;
-    ipucuSirasi.current = sira + 1;
-    setIpucu((o) => ({ masa, ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
+    haklar.ipucuIste(masa, () => {
+      const sira = ipucuSirasi.current % liste.length;
+      ipucuSirasi.current = sira + 1;
+      setIpucu((o) => ({ masa, ipucu: liste[sira], sayi: (o?.sayi ?? 0) + 1 }));
+    });
   };
 
   const yeniEl = () => {
@@ -381,7 +380,6 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
     setMasa(dagitim());
     setEl((e) => e + 1);
     setGecmis([]);
-    geriAlHak.yeniEl(); // haklar her elde baştan
     puan.yeniEl();
     kayit.yeniEl();
     setSurukleme(null);
@@ -663,8 +661,9 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
         solEl={ayarlar.solEl}
         geriAl={geriAlBas}
         geriAlKapali={gecmis.length === 0}
-        kalanHak={geriAlHak.hak.kalan}
+        kalanHak={haklar.geriAl}
         ipucu={ipucuBas}
+        kalanIpucu={haklar.ipucu}
         yeniEl={() => birakma.sor(yeniEl)}
         anaEkran={anaEkran}
       />
@@ -676,7 +675,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
 
       {birakma.soruAcik && <ElBirakmaSorusu evet={birakma.evet} hayir={birakma.hayir} />}
 
-      {geriAlHak.kutu && <ReklamKutusu kapat={geriAlHak.kutuyuKapat} hakAl={geriAlHak.reklamlaAl} />}
+      {haklar.kutu && <ReklamKutusu tur={haklar.kutu} kapat={haklar.kutuyuKapat} al={haklar.reklamlaAl} />}
 
       {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
       {elBitti && !kutlama.goster && (

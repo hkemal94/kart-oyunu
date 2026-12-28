@@ -54,11 +54,21 @@ const SORMA_ARALIGI_MS = 1000;
 const sesler = new Map<string, AudioBuffer>();
 const sira = {} as Record<SesAni, number>;
 
-const calabilir = () => efektDuzeyi(ayar) > 0 && !sessiz && document.visibilityState !== 'hidden';
+let bekliyor = false; // reklam ekranda (ses.ts → sesBeklet)
+const calabilir = () => efektDuzeyi(ayar) > 0 && !sessiz && !bekliyor && document.visibilityState !== 'hidden';
 
 export function efektAyarla(yeni: SesAyari): void {
   ayar = yeni;
   if (typeof document !== 'undefined') uyandir();
+}
+
+// Reklam açılınca susar; kapanınca döner (telefon bu arada sessize alındıysa susmaya devam eder)
+export function efektBeklet(beklet: boolean): void {
+  if (beklet === bekliyor) return;
+  bekliyor = beklet;
+  if (typeof document === 'undefined') return;
+  if (beklet) uyandir();
+  else void sor();
 }
 
 async function yukle(b: AudioContext, yol: string): Promise<void> {

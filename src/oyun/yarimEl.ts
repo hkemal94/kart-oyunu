@@ -2,10 +2,11 @@
 // saklanır; ana ekrandaki "Oyuna devam et" onu açar. Spider ve klasik solitaire ikisi de.
 // Ekrandan ayrı; testleri testler/devam.test.ts. Bu dosya yalnız tür alır.
 //
-// Saklananlar: oyun ve zorluk, masanın son hâli, geçen süre ve bu elde kalan geri al hakkı.
+// Saklananlar: oyun ve zorluk, masanın son hâli, geçen süre.
 // Geri al geçmişi saklanmaz (öneri, standart çözüm): Spider'da her hamle bütün masanın bir
 // kopyası olduğu için geçmiş uzun elde tarayıcının saklama yerini doldurabilir. El açılınca
-// "Geri al" ilk yeni hamleye kadar soluk durur; kalan hak sayısı korunur.
+// "Geri al" ilk yeni hamleye kadar soluk durur; haklar elle değil telefonla
+// gider (src/oyun/haklar.ts). Eski kayıttaki "hak" alanı okunmaz (28 Aralık 2026).
 //
 // Tek yarım el olur: yeni bir ele ilk hamle yapılınca eskisinin yerine o yazılır. El kazanılınca
 // ya da bırakılınca (eli bırakma sorusunda "Evet") silinir.
@@ -13,7 +14,6 @@
 import type { SpiderMasasi } from '../kart/spider';
 import type { KlondikeMasasi, CekmeSayisi } from '../kart/klondike';
 import type { Kart, RenkSayisi } from '../kart/kart';
-import type { GeriAlHakki } from '../kart/geriAlHakki';
 
 export interface Depo {
   getItem(anahtar: string): string | null;
@@ -26,7 +26,6 @@ const SURUM = 1; // saklama biçimi değişirse eski kayıt okunmaz
 
 interface Ortak {
   saniye: number; // elin o ana kadar süren süresi
-  hak: GeriAlHakki; // bu elin geri al hakkı (el başı ve kalan)
 }
 export type YarimEl =
   | (Ortak & { oyun: 'spider'; zorluk: RenkSayisi; masa: SpiderMasasi })
@@ -97,18 +96,13 @@ function klondikeMasasiMi(v: unknown): v is KlondikeMasasi {
   return toplam === 52;
 }
 
-const hakMi = (v: unknown): v is GeriAlHakki => {
-  const h = v as GeriAlHakki;
-  return !!h && sayiMi(h.elBasi) && sayiMi(h.kalan);
-};
-
 export function yarimElOku(depo: Pick<Depo, 'getItem'>, anahtar = YARIM_EL_ANAHTARI): YarimEl | null {
   try {
     const ham = depo.getItem(anahtar);
     if (!ham) return null;
     const v = JSON.parse(ham);
-    if (!v || v.surum !== SURUM || !sayiMi(v.saniye) || !hakMi(v.hak)) return null;
-    const ortak = { saniye: Math.floor(v.saniye), hak: { elBasi: v.hak.elBasi, kalan: v.hak.kalan } };
+    if (!v || v.surum !== SURUM || !sayiMi(v.saniye)) return null;
+    const ortak = { saniye: Math.floor(v.saniye) };
     if (v.oyun === 'spider' && [1, 2, 4].includes(v.zorluk) && spiderMasasiMi(v.masa)) {
       if (!yarimMi(v.masa.hamle, v.masa.tamamlanan.length === 8)) return null;
       return { oyun: 'spider', zorluk: v.zorluk, masa: v.masa, ...ortak };
