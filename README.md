@@ -14,4 +14,4 @@ Kems Company'nin tek kişilik kart oyunu (Spider, sonra klasik solitaire). Oyunu
 `?deneme=kazan` (bir hamlede oyun sonu), `?deneme=takvim` (günlük mücadele takvimine hazır yıldızlar),
 `?deneme=gunluk-kazan` (bugünün günlük eli, bir hamlede oyun sonu), `?deneme=cift` (çift dokunuş ve koyu
 kartlar); yayındaki oyunda çalışmaz.
-Geri al hakkı sayısını denemek için (yayındaki oyunda da çalışır): `?geriAlHak=5`.
+Geri al ve ipucu hakları telefonda saklanır (`src/oyun/haklar.ts`); tarayıcının site verisi silinince baştaki 3'er hakka döner.

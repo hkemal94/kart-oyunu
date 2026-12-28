@@ -1,24 +1,18 @@
-# Veri güvenliği formu ve uygulama beyanları · ödüllü reklamlı sürüm (AdMob) · cevap taslağı
+# Veri güvenliği formu ve uygulama beyanları · ödüllü reklamlı sürüm (AdMob)
 
-> **TASLAK · Kemal onaylar ve gönderir.** Play Console'a ve App Store Connect'e hiçbir şey girilmedi. 22 Aralık 2026'da
-> Kemal'in 9 Aralık kararına göre yeniden yazıldı: ücretsiz, yalnız isteğe bağlı **ödüllü reklam** (AdMob), hedef yaş **13 ve
-> üstü**, mağaza hesabı DK Lite ile aynı Google Play hesabı. 8 Aralık'taki reklamsız hâli git geçmişinde.
-> Hukuki kontrol yapılmadı. Hazırlayan: Kems Ajans, Oyun Geliştiricisi.
->
-> `[Kol/Kemal]` yazan hücre bilinmiyor ya da karar bekliyor; tahminle doldurulmadı.
+> **1.0.1 (kod 2) için cevaplar. Kemal onaylar, Kol girer.** Yalnız isteğe bağlı **ödüllü reklam** (AdMob), hedef yaş **13 ve üstü**, Play hesabı DK
+> Lite ile aynı. 28 Aralık 2026'da reklam kodu yazılınca kodla karşılaştırılıp dolduruldu; DK Lite'ta girilen cevaplarla aynı. Hukuki kontrol yapılmadı.
+> Hazırlayan: Kems Ajans, Oyun Geliştiricisi.
 
 ## Önce bilinmesi gereken
 
-- **Şimdi bu belgeden form doldurulmaz.** Kapalı testin paketi (1.0.0) reklamsız: Play'e `play-console-beyanlari.md` → "Şimdi gir" sütunu
-  girilir (veri toplanmıyor). Aşağıdaki cevaplar reklam kodu girmiş **sonraki sürüm** içindir.
-- **Reklam kodu henüz yok** (Android paketi 24 Aralık'tan beri var, reklamsız). Reklamlı paket hazır olunca içindeki izinlere ve kütüphanelere
-  bakılır, form son kez karşılaştırılır.
-- Oyunun kendisi mağaza sürümünde de bize veri göndermez: ilerleme ve ayarlar telefonda durur. Beyan edilen her şey AdMob'un
+- **Ne zaman girilir:** 1.0.1'in imzalı paketi hazır olunca, yüklemeden hemen önce.
+- Oyunun kendisi bize veri göndermez: ilerleme, ayarlar, geri al ve ipucu hakları, reklam sayacı telefonda durur. Beyan edilen her şey AdMob'un
   aldığıdır; Google bunu beyan etmekten uygulama sahibini sorumlu tutar.
-- **Kaynak** (22 Aralık 2026'da açılıp okundu): Google'ın AdMob kütüphanesi için Play veri açıklaması,
-  https://developers.google.com/admob/android/privacy/play-data-disclosure (kütüphane 25.6.0 için yazılmış) ve App Store açıklaması,
-  https://developers.google.com/admob/ios/privacy/data-disclosure (13.12.0). Kütüphanenin sürümü değişince sayfa da değişir; formu
-  doldururken yeniden bakılır, fark varsa **sayfa geçerlidir**.
+- **Zorunlu, çünkü:** reklam kütüphanesi oyun açılırken başlar ve reklamı önceden yükler (`src/reklam/reklam.ts`); oyuncu hiç reklam izlemese de
+  veri gidebilir.
+- Paketteki kütüphane Google'ın yenisi (GMA Next-Gen SDK, `ads-mobile-sdk` 1.2.1; DK Lite'takiyle aynı). Sayfası formu doldururken açık tutulur, fark
+  varsa **sayfa geçerlidir**: https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure
 
 ## Google Play · Veri güvenliği · genel sorular
 
@@ -26,7 +20,7 @@
 |---|---|---|
 | Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? | **Evet** | AdMob toplar ve paylaşır (Google'ın sayfası). |
 | Toplanan bütün veriler aktarım sırasında şifreleniyor mu? | **Evet** | Google'ın sayfası: aktarım TLS ile şifreli. |
-| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sunuyor musunuz? | `[Kol/Kemal]` | Oyunun kendisi veri toplamaz. Oyuncu reklam kimliğini telefonun ayarından sıfırlar ya da siler; destek contact@kems.company. Bunun "Evet" sayılıp sayılmadığı hukuki kontrolde. |
+| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sunuyor musunuz? | **Evet**; bağlantı: gizlilik sayfası | Sayfada silme isteğinin contact@kems.company adresine yazılacağı söylenir (DK Lite'ta da böyle girildi). Hukuki kontrolde. |
 | Hesap oluşturma | **Hesap yok** | |
 | Bağımsız güvenlik incelemesi | **Hayır** | |
 
@@ -34,43 +28,41 @@
 
 | Veri türü | Toplanıyor | Paylaşılıyor | Amaç | Zorunlu mu, isteğe bağlı mı |
 |---|---|---|---|---|
-| **Konum → Yaklaşık konum** (IP adresinden tahmin) | Evet | Evet | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme, güvenlik ve uyumluluk | `[Kol/Kemal]` (aşağıdaki not) |
-| **Uygulama etkinliği → Uygulama etkileşimleri** (açılış, dokunma, reklam videosu izleme) | Evet | Evet | Aynı üçü | `[Kol/Kemal]` |
-| **Uygulama bilgisi ve performansı → Kilitlenme günlükleri** | Evet | Evet | Aynı üçü | `[Kol/Kemal]` |
-| **Uygulama bilgisi ve performansı → Tanılama** (açılış süresi, takılma, pil) | Evet | Evet | Aynı üçü | `[Kol/Kemal]` |
-| **Cihaz veya diğer kimlikler** (reklam kimliği, uygulama grubu kimliği) | Evet | Evet | Aynı üçü | `[Kol/Kemal]`; Google'ın sayfasına göre reklam kimliğinin toplanması isteğe bağlıdır, oyuncu kimliği sıfırlar ya da siler |
-| Finansal bilgi → **Satın alma geçmişi** | `[Kol/Kemal]` | `[Kol/Kemal]` | | Yalnız kozmetik deste ve masa paketleri ilk mağaza sürümünde satılırsa sorulur (aşağıda) |
+| **Konum → Yaklaşık konum** (IP adresinden tahmin) | Evet | Evet | Reklam veya pazarlama; Analiz; Dolandırıcılığı önleme, güvenlik ve uyumluluk | **Zorunlu** |
+| **Uygulama etkinliği → Uygulama etkileşimleri** (açılış, dokunma, reklam videosu izleme) | Evet | Evet | Aynı üçü | **Zorunlu** |
+| **Uygulama bilgisi ve performansı → Kilitlenme günlükleri** | Evet | Evet | Aynı üçü | **Zorunlu** |
+| **Uygulama bilgisi ve performansı → Tanılama** (açılış süresi, takılma, pil) | Evet | Evet | Aynı üçü | **Zorunlu** |
+| **Cihaz veya diğer kimlikler** (reklam kimliği, uygulama grubu kimliği) | Evet | Evet | Aynı üçü | **Zorunlu**; Google'ın sayfasına göre reklam kimliğinin toplanması isteğe bağlıdır, oyuncu kimliği sıfırlar ya da siler |
+| Finansal bilgi → **Satın alma geçmişi** | **Hayır** | Hayır | | Oyunda satış yok |
 | Ad, e-posta, telefon, kesin konum, kişiler, fotoğraf ve video, ses, dosyalar, takvim, sağlık, mesajlar, web'de gezinme | **Hayır** | Hayır | | Oyun istemez |
 
-**"İsteğe bağlı" hücresi neden boş:** Google, isteğe bağlı demek için oyuncunun o veriyi vermeden oynayabilmesini ister. Reklam
-kütüphanesi oyun açılırken mi, yoksa yalnız ödül düğmesine dokununca mı başlayacak, reklam kodu yazılınca belli olur; hücre o zaman
-dolar. "Uygulama işlevi" amacı işaretlenmez: reklam olmasa da oyun çalışır.
+"Uygulama işlevi" amacı işaretlenmez: reklam olmasa da oyun çalışır. Konum, kamera, mikrofon, rehber, dosya, bildirim izni istenmez.
 
 ## Bu cevapları değiştirecek şeyler
 
-- **Kozmetik paket satışı** (Kemal, 9 Aralık: "kozmetik paketler satılabilir"): hangi paketin satılacağı ve fiyatı açık. İlk mağaza
-  sürümünde satış olursa satın alma geçmişi satırı ve "Dijital satın alma" cevabı dolar. İlk sürümde satış var mı: `[Kol/Kemal]`.
+- **Kozmetik paket satışı** gelirse (Kemal, 9 Aralık: "satılabilir"; 1.0.1'de yok) satın alma geçmişi satırı değişir.
 - AdMob'a başka reklam ağı bağlanırsa (aracılık) her ağ ayrıca beyan edilir. Öneri: yalnız AdMob.
 - Oyuna analitik, hesap ya da bulut kaydı eklenirse.
 - Paketleme aracı kendi kütüphanesini eklerse.
 
 ## Google Play · "Uygulama içeriği"ndeki öbür beyanlar
 
-`play-console-beyanlari.md`: reklamsız ve reklamlı sürüm iki sütun, hangisinin şimdi girileceği yazılı (24 Aralık 2026).
+`play-console-beyanlari.md`: tek tablo, 1.0.1'in cevapları (28 Aralık 2026).
 
 Hesap düzeyindekiler (geliştirici hesabı, tacir beyanı, reklam ödeme profili, app-ads.txt) DK Lite ile ortak ve yapıldı
-(`docs/cikis-hazirlik.json`). Bu oyunun AdMob uygulaması ve ödüllü reklam birimleri açılmadı; kimlikler depoya yazılmaz.
+(`docs/cikis-hazirlik.json`). Bu oyunun AdMob uygulaması ve iki ödüllü birimi (geri al, ipucu) açıldı (Kemal, 28 Aralık 2026);
+kimlikler depoya yazılmaz.
 
 ## Ödüllü reklam: Google'ın kuralına uygunluk
 
 Kaynak: AdMob "Ödül sunan reklam birimleri politikası", https://support.google.com/admob/answer/7313578 (22 Aralık 2026'da okundu).
-Ödül üç şey (Kemal, 9 Aralık): ek ipucu, ek geri al hakkı, kilitli desteyi ya da masayı bir el deneme.
+Ödül iki şey: ek ipucu ve ek geri al hakkı (Kemal, 28 Aralık).
 
 | Kural | Bizde |
 |---|---|
-| Ödül para ya da para yerine geçen bir şey olamaz; yalnız oyunun içinde kullanılır, başkasına devredilmez | Uygun: üçü de oyun içi ve devredilmez |
-| Reklamdan önce ne yapılacağı ve ne kazanılacağı açıkça yazar | Tasarımda var (belge 5); reklam koduyla denetlenir |
-| Reklam yalnız oyuncu açıkça isteyince açılır, geçilebilir; istemeyen oyuna aynen devam eder | Tasarımda var; reklam koduyla denetlenir |
+| Ödül para ya da para yerine geçen bir şey olamaz; yalnız oyunun içinde kullanılır, başkasına devredilmez | Uygun: ikisi de oyun içi ve devredilmez |
+| Reklamdan önce ne yapılacağı ve ne kazanılacağı açıkça yazar | Var: kutuda yazar (denetim: `araclar/reklam-ekran-denetimi.cjs`) |
+| Reklam yalnız oyuncu açıkça isteyince açılır, geçilebilir; istemeyen oyuna aynen devam eder | Var: yalnız düğmeyle; "Hayır, teşekkürler" hep görünür (`araclar/reklam-kurali-denetimi.mjs`) |
 | "Bizi desteklemek için izle" gibi yönlendiren yazı yok | Oyunda yok |
 | Rastgele ödül varsa şansı önceden söylenir | Rastgele ödül yok |
 | Puan ya da yorum karşılığı ödül | Oyunda yok: puan ya da yorum isteyen hiçbir ekran yok |
@@ -93,16 +85,14 @@ App Store'a çıkış kararı ve sırası `[Kol/Kemal]`; tablo Google'ın iOS sa
 | Ayarlar (dil, tema, ses, ses seviyesi, titreşim, yazı boyu, animasyon, seçili deste ve masa) | `kartOyunu.ayarlar` |
 | Yarım kalan el, puan ve seri, istatistik | `kartOyunu.yarimEl`, `kartOyunu.puan.a`, `kartOyunu.istatistik` |
 | Günlük mücadele, kulüp etkinliği, pul açılışları, son oyun seçimi | `kartOyunu.gunluk*`, `kartOyunu.etkinlik*`, `kartOyunu.pulAcilislari`, `kartOyunu.secim` |
+| Kalan geri al ve ipucu hakkı, ödüllü reklam sayacı (günlük sayı, son ödül zamanı) | `kartOyunu.geriAl`, `kartOyunu.ipucu`, `kartOyunu.reklam` |
 
-Kodda ağ isteği yok; yazı tipi paketten gelir. Yalnız telefonda kalan bilgi Google'ın tanımında "toplama" sayılmaz. Web sürümünün
+AdMob dışında ağ isteği yok; yazı tipi ve sesler paketten gelir. Yalnız telefonda kalan bilgi Google'ın tanımında "toplama" sayılmaz. Web sürümünün
 barındırıcısı (GitHub Pages) sayfa açılırken IP adresini kendi kaydına yazabilir; bu mağaza formuna girmez.
 
-## Kol ve Kemal'den beklenen
+## Beklenen
 
-1. İlk mağaza sürümünde kozmetik paket satışı olacak mı.
-2. Silme isteği sorusunun cevabı ve gizlilik metninin hukuki kontrolü.
-3. ~~Gizlilik sayfası kems.company'ye taşınsın mı~~ Taşındı: `https://kems.company/cards-club/gizlilik/` (Kemal, 25 Aralık 2026).
-4. AdMob'da bu oyunun uygulaması ve ödüllü reklam birimleri (DK Lite'la aynı hesap).
+1. Kol: cevaplar 1.0.1 yüklenmeden önce Play'e girilir.
+2. Hukukçu: gizlilik metni ve silme sorusu (`docs/hukuki-kontrol.md`).
 
-Denenmeyen: Play Console, App Store Connect ve AdMob'a girilmedi; reklam kodu olmadığı için bu cevaplar paketle
-karşılaştırılmadı.
+Denenmeyen: Play Console, App Store Connect ve AdMob'a ajans girmedi.

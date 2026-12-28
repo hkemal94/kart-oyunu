@@ -7,7 +7,7 @@
 | Dosya | Ne |
 |---|---|
 | **`kapali-test.md`** | **Buradan başla:** anahtardan üretim başvurusuna tek sıralı liste; kim, nereye basar, ne yazar (24 Aralık 2026) |
-| `play-console-beyanlari.md` | Uygulama içeriği beyanları ve veri güvenliği: "Şimdi gir" (reklamsız) ve "Reklamlı sürüm" sütunları |
+| `play-console-beyanlari.md` | Uygulama içeriği beyanları ve veri güvenliği: reklamlı ilk paket (1.0.1) |
 | `magaza-ayarlari.md` | Uygulama oluşturma ekranı, kategori, etiket, iletişim |
 | `magaza-girisi.md` | Google Play adı, açıklamaları, görselleri (TR ve EN) |
 | `android-paketi.md` | Android paketi: özellikleri, üretme, yükleme anahtarı, ne denendi (24 Aralık 2026) |

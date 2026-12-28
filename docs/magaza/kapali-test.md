@@ -2,9 +2,10 @@
 
 ## Teste gitmeden dört hazırlık (Kemal, 24 Aralık 2026; her oyunda aynı)
 
-Dördü de hazır olmadan paket testçiye gitmez. Bugün dördü de yapılmadı.
+Dördü de hazır olmadan paket testçiye gitmez.
 
-1. **AdMob:** bu oyunun kaydı açılır, yüklenecek sürüm (1.0.0) test listesine eklenir. İlk paket reklamsız; kayıt yine önceden hazırlanır.
+1. **AdMob:** uygulama ve iki ödüllü birim açıldı (Kemal, 28 Aralık 2026). Kalan: üç kimlik GitHub'a sır olarak girilir (`android-paketi.md` → "AdMob
+   kimlikleri"), yüklenecek sürüm (1.0.1) test listesine eklenir.
 2. **Testçi listesi:** Google grubu Play'deki kanala bağlanır (10. adım). Adres buraya yazılmaz.
 3. **Testers Community siparişi:** ücretli. Kol sayfayı açar, ödeme anında Kemal'e sorulur; ödemeyi yalnız Kemal yapar.
 4. **Kemal'in telefonu:** aynı imzalı paket, 11. adımdan önce Play'in dahili uygulama paylaşımıyla açılır.
@@ -13,11 +14,12 @@ Test sürerken en az üç güncelleme çıkar; üretim başvurusu ondan sonra.
 
 ## Durum
 
-**24 Aralık 2026: hazırlık. Play'e hiçbir şey girilmedi. Paket GitHub'da üretildi ve Android 13–16 simülatöründe denendi; imzalı paket yok.** Hazırlayan: Kems Ajans, Oyun
+**28 Aralık 2026: ilk paket reklamlı 1.0.1 (Kemal). Play'de uygulama oluşturuldu, mağaza girişi taslak, 11 beyan dolu, yaş anketi gönderildi (Kol). Hiçbir
+paket yüklenmedi; reklamsız 1.0.0 yüklenmeyecek.** Hazırlayan: Kems Ajans, Oyun
 Geliştiricisi. Yol, DK Lite'ın aynı günlerde geçtiği yoldur; aynı Play hesabı kullanılır.
 
 **Kesin (Kemal, 24 Aralık 2026):** uygulama kimliği `company.kems.cardsclub` · mağaza adı **Düzada Cards Club** · DK Lite'tan **ayrı**
-yükleme anahtarı · kapalı test paketi **reklamsız** (6 Aralık).
+yükleme anahtarı · kapalı test paketi **reklamlı** (28 Aralık; 6 Aralık'taki "reklamsız" kalktı).
 
 Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve doldurur · **Ajans** = belge, paket düzeltmesi, öneri PR'ı.
 
@@ -27,21 +29,20 @@ Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve
 |---|---|---|---|---|
 | 1 | Kemal | Yapıldı (24 Aralık 2026) | "Kemal'in kararları" (aşağıda) | Mağaza metni, öne çıkan görsel, gizlilik cümlesi, kategori: onaylı |
 | 2 | Kemal | KKM → Oyunlar → **Düzada Cards Club** → Yayın → **Anahtarı oluştur** | Yeni parola (en az 12 karakter, Türkçe harf ve boşluk yok). DK Lite'ın dosyası ve parolası kullanılmaz. Yedek dosya indirilir, parola yöneticisine konur | Hiçbir yere onay yok; anahtar yalnız Kemal'de durur |
-| 3 | Kemal | GitHub → `kart-oyunu` → Settings → Secrets and variables → Actions → **New repository secret** (dört kez) | `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`; değerler sayfadan kopyalanır | Paketin bu anahtarla imzalanmasına |
+| 3 | Kemal | GitHub → `kart-oyunu` → Settings → Secrets and variables → Actions → **New repository secret** (dört kez) | Yükleme anahtarının dördü girildi. **Kalan üç:** `ADMOB_UYGULAMA`, `ADMOB_GERI_AL`, `ADMOB_IPUCU` (`android-paketi.md` → "AdMob kimlikleri") | Paketin bu anahtarla imzalanmasına |
 | 4 | Kol | GitHub → `kart-oyunu` → Actions → **Android paketi** → Run workflow → `main` | Açılış denemesinin bütün işleri yeşil, özette **"İmzalı"** yazmalı. Artifacts → **cards-club-play** indirilir, zip'ten `app-release.aab` çıkar (`deneme-paketi` yüklenmez) | |
 | 5 | Kol, Kemal | Play Console → Ana sayfa → **Uygulama oluştur** | `magaza-ayarlari.md` → 1. **Paket adı kalıcıdır:** `company.kems.cardsclub` harf harf bakılır | Üç kutu: Geliştirici Program Politikaları · ABD ihracat yasaları · Play App Signing Hizmet Şartları |
-| 6 | Kol | İzle ve iyileştir → Politika ve programlar → **Uygulama içeriği** | `play-console-beyanlari.md`, **"Şimdi gir"** sütunu, oradaki sırayla. Gizlilik politikası adresi: `https://kems.company/cards-club/gizlilik/` | Beyanların doğruluğuna: reklam yok, veri toplanmıyor, 13 yaş ve üstü |
+| 6 | Kol | İzle ve iyileştir → Politika ve programlar → **Uygulama içeriği** | `play-console-beyanlari.md`. Reklam, reklam kimliği ve veri güvenliği 11. adımdan hemen önce reklamlı cevaplara çevrilir. Gizlilik politikası adresi: `https://kems.company/cards-club/gizlilik/` | Beyanların doğruluğuna: isteğe bağlı reklam var, AdMob veri alır, 13 yaş ve üstü |
 | 7 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza ayarları** | `magaza-ayarlari.md` → 2 ve 3 | |
 | 8 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza girişi** | `magaza-girisi.md`: ad, iki açıklama, simge, öne çıkan görsel, ekran görüntüleri; önce Türkçe, sonra "Çeviri ekle → İngilizce" | Metin ve görsellere (1. adımda verilmiş olur) |
 | 9 | Kol | Test ve sürüm → Test → **Kapalı test** → hazır gelen Alpha kanalı → Ülkeler | DK Lite'taki ülkelerin aynısı (öneri) | |
 | 10 | Kol, Kemal | Aynı kanal → **Test kullanıcıları** → Google Grupları | Grup adresi (depoya yazılmaz). Geri bildirim: contact@kems.company | Testçi hizmetinin ödemesine (yukarıda, 3. hazırlık) |
-| 11 | Kol | Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.0`, kod `1`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
+| 11 | Kol | Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.1`, kod `2`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
 | 12 | Kol, Kemal | İleri → hata yoksa Kaydet → Yayınlama genel bakışı → **İncelemeye gönder** | Uyarı çıkarsa metni not edilir; hata çıkarsa durulur, ajansa yazılır | Google'ın incelemesine |
 | 13 | Kol | Test kullanıcıları → **katılım bağlantısını kopyala** (inceleme geçince) | Gruba "Davet yazısı" ile gider | Davetin gönderilmesine |
 | 14 | Testçiler | Bağlantı → **Test kullanıcısı ol** → Play'den indir | En az **12 kişi** katılınca 14 gün başlar | |
 | 15 | Kol, Ajans | Play Console → kanal; Test geri bildirimi | 14 gün boyunca hatalar düzeltilir, yeni paket aynı kanala yüklenir | Her düzeltme PR'ına |
 | 16 | Kemal, Kol | Play Console → Kontrol paneli → **Üretim erişimi için başvur** | Üç bölüm: kapalı test, oyun, hazır olma. Cevap taslağını ajans test bitince gerçek geri bildirimle yazar | Başvuruya |
-| 17 | Ajans | | Reklamlı sürüm ayrı iştir: önce reklam birimleri ve kod, sonra beyanlar değişir ("Reklam eklenince") | |
 
 **4. ve 11. adımın koşulu (Kemal, 24 Aralık 2026):** paket Android simülatöründe (13–16) açılış denemesinden geçmeden imzalanmaz, Play'e
 yüklenmez: iki açılış, internetsiz açılış, varsa reklam/ödül akışı, ekran görüntüsü (DK Lite'ın 24 Aralık'taki açılış çökmesinden ders). Bunu "Android
@@ -83,7 +84,7 @@ Düzada Cards Club, first closed test build. Please send bugs and suggestions to
 </en-US>
 ```
 
-Sürüm adı kutusu: `1.0.0 (1)` (yalnız Play Console'da görünür).
+Sürüm adı kutusu: `1.0.1 (2)` (yalnız Play Console'da görünür).
 
 ## Davet yazısı (taslak; Kemal düzenler)
 
@@ -98,21 +99,17 @@ Sürüm adı kutusu: `1.0.0 (1)` (yalnız Play Console'da görünür).
 1. Simge ve altındaki ad; lacivert açılış; tam ekran, dikey.
 2. Uçak modunda açılır, oynanır.
 3. Kart taşıma, çift dokunuş, titreşim; dört renk Spider'da kartlar okunur.
-4. Geri al hakkı bitince "Bir hak al": reklam çıkmaz, hak hemen gelir.
+4. Geri al ya da ipucu hakkı bitince kutu çıkar; "Reklam izle" test reklamını açar, sonunda bir hak gelir. **Reklama dokunma.** "Hayır, teşekkürler" kapatır.
 5. Geri tuşu: masadan ana ekrana döner, el saklanır; açılışta çıkış sorusu gelir.
 6. Oyunu kapatıp aç: "Oyuna devam et" aynı eli açar.
 7. Kamera deliği olan telefonda üst yazılar deliğin altında kalmaz.
-
-## Reklam eklenince (kapalı testten sonra, ayrı iş)
-
-Reklamlı paket **yüklenmeden önce** beyanlar "Reklamlı sürüm" sütununa çevrilir: Google, veri güvenliği formunun o an dağıtılan bütün sürümlerin
-toplamını anlatmasını ister. Mağaza metninde reklam cümlesi de değişir (`magaza-girisi.md` → "Reklam cümlesi").
 
 ## Kemal'in kararları
 
 | Konu | Karar | Tarih |
 |---|---|---|
-| Gizlilik ve KVKK metninin başına cümle | **Onaylı:** "Kapalı test sürümünde reklam yoktur; reklam bölümleri reklamlı sürümle geçerli olur." Reklamlı sürümle birlikte kalkar | 24 Aralık 2026 |
+| İlk paket | **Reklamlı 1.0.1.** Yalnız isteğe bağlı ödüllü reklam; "kapalı test sürümünde reklam yoktur" cümlesi kalktı | 28 Aralık 2026 |
+| Geri al ve ipucu | Başta toplam 3'er; sonra mücadele ödülü ve reklam. Reklam 1 hak, günde 5 | 28 Aralık 2026 |
 | Öne çıkan görsel | **Lacivert** (`gorseller/play-one-cikan-1024x500.png`) | 24 Aralık 2026 |
 | Mağaza metni (`magaza-girisi.md`) | **Onaylı** | 24 Aralık 2026 |
 | Kategori | **Kart** | 24 Aralık 2026 |

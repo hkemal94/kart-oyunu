@@ -1,7 +1,7 @@
 # Kart oyunu · Yol haritası
 
-**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android paketi simülatörde (13–16) açılıp oynandı, gerçek telefonda henüz açılmadı.  
-**Sırada:** Kemal yükleme anahtarını üretip girecek; sonra imzalı paket, Play'de uygulama ve 14 günlük kapalı test.
+**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android'in ilk paketi reklamlı 1.0.1 olacak; gerçek telefonda henüz açılmadı.  
+**Sırada:** Kemal üç AdMob kimliğini GitHub'a sır olarak girecek; sonra imzalı 1.0.1, reklam beyanları ve 14 günlük kapalı test.
 
 > **TASLAK · Kemal onaylamadı.** Paketler Kems Ajans'taki yapım planı taslağından
 > (`oneriler/kart-oyunu-yapim-plani-16-11-2026.md`); sıra Kemal'in 15 Kasım kararıyla değişti:
@@ -17,6 +17,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 28 Aralık 2026 (öneri, `ajans/odullu-reklam`; Kemal): **isteğe bağlı ödüllü reklam, toplam haklar ve mücadele ödülleri; sürüm 1.0.1.** Geri al ve ipucu
+  başta toplam 3'er; elde yenilenmez, düğmede kalan sayı yazar. Bitince kutu çıkar: "Reklam izle" (bir hak) ya da "Hayır, teşekkürler"; reklam yoksa kutu
+  bunu söyler. Günün mücadelesi 1 + 1, ayın pulu 3 + 3, kulüp etkinliği 3 + 3 hak getirir, oyun sonunda tek satırla yazar. Web'de reklam yok, hak reklamsız
+  gelir. Reklam açıkken süre ve sesler durur. Gizlilik ve KVKK üç dilde buna göre; mağaza metni ve Play cevapları reklamlı sürüme döndü. Kart sesleri ve
+  Portekizce de bu pakette. Bilgisayarda AdMob taklidiyle ve Android simülatöründe Google'ın test reklamıyla denenir (`docs/ekran-goruntuleri/odullu-reklam.jpg`);
+  gerçek telefonda ve gerçek reklamla denenmedi. Denetimler: `araclar/reklam-*.mjs`, `araclar/reklam-ekran-denetimi.cjs`.
 - 25 Aralık 2026 (öneri, `ajans/portekizce`; **1.0.0 kapalı test paketinden sonra birleşir**): **oyun Brezilya Portekizcesi de konuşuyor.** Ayarlar →
   Dil'de üçüncü seçenek Português; telefonu Portekizce olan ilk açılışta Portekizce görür. Tarih ("10 de março de 2027"), sayı ("1.240") ve tekil / çoğul
   ("1 carta", "3 cartas") Brezilya'daki gibi. Ortak sözcükler DK Lite'takiyle aynı; oyun ve yer adları çevrilmedi. Eksik çeviri derlemeyi durdurur.

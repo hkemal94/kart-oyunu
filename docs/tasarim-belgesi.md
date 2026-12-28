@@ -24,6 +24,10 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **28 Aralık (ilk paket reklamlı; geri al ve ipucu toplam 3; mücadele ödülleri; Kemal; öneri `ajans/odullu-reklam`):** Play'e çıkacak ilk paket 1.0.1,
+  yalnız isteğe bağlı ödüllü reklamlı (6 Aralık'taki "kapalı test reklamsız" kalktı). İpucu: "Her elde değil totalde 3 ücretsiz, sonra reklamla";
+  "Geri al da toplam 3 olsun": 7 Aralık'taki "elde 3" kalktı. Bir reklam 1 hak, tür başına günde 5, ipucu arası 5 dakika, geri al beklemesiz. Ödüller (iki
+  cebe de): günün mücadelesi 1, ayın pulu 3, kulüp etkinliği 3; her biri bir kez, geriye dönük yok. Ayrıntı 1.3 ve 5. Ses (#93) ve Portekizce (#89) de 1.0.1'de.
 - **25 Aralık (kart sesleri; Kemal seçti: A yönü, gerçek kart kaydı; öneri `ajans/kart-sesleri`):** sekiz an ses çıkarır: kaldırma, bırakma (klasikte
   temele giden kart da), geçersiz hamle, desteden kart, dağıtma (üç kartta bir), Spider'da tamamlanan dizi, kazanma, düğme. Telefon sessizde ya da
   titreşimdeyse oyun susar; başka uygulamanın müziğini kesmez. Titreşim ve müzik değişmedi (müzik yok). İlk test güncellemesiyle gelir.
@@ -423,9 +427,8 @@ Sabitler (Kemal'in 14-11-2026 ve 15-11-2026 kararları):
   değiştirir ve saklanır).
 - **Yardımcılar:** geri al, ipucu, kendiliğinden bitirme, kaldığı yerden devam, süre ve hamle
   sayacı (ayarlardan kapatılabilir), basit istatistik; hepsi ilk sürümde (Kemal, 14 Kasım; 1.3).
-  **İpucu telefon uygulamasında reklam izleyerek alınır** (Kemal, 15 Kasım: "örnekteki gibi");
-  web deneme sürümünde reklamsız. **Geri al sınırlı:** her elde birkaç ücretsiz hak, fazlası
-  telefon uygulamasında reklamla (Kemal, 15 Kasım soru turu; 1.3).
+  İkisi de **toplam 3 ücretsiz hakla** başlar, sonra
+  mücadele ödülü ve reklamla artar (Kemal, 28 Aralık; 1.3).
 - **Örnek oyun:** Kemal'in gösterdiği örnek Spider oyunu (15 Kasım). Yalnız oynanış şekli alınır
   (günlük mücadele, süreli resim etkinliği, puan, sekmeli ana ekran, para modeli); adı, görseli,
   kupa çizimleri ve metinleri belgeye ve depoya girmez (8. bölüm).
@@ -502,16 +505,13 @@ numaraları eski sırada kaldı.
 ipucu telefon uygulamasında reklam izleyerek alınır hâle geldi; 15 Kasım soru turunda geri al
 sınırlı oldu. Öbür dördü (kendiliğinden bitirme, kaldığı yerden devam, sayaç, istatistik) ücretsiz
 kalır.
-- **Geri al (Kemal, 15 Kasım soru turu):** sınırlı. Her elde birkaç ücretsiz hak var; yeni elde
-  haklar baştan başlar. Haklar bitince telefon uygulamasında reklam izleyerek bir hak daha alınır
-  (5. bölüm). Web denemesinde reklam yok: geri al'a basınca kısa bir kutu çıkar
-  ("[YER TUTUCU: burada reklam olacak]" ve bir düğme); düğmeye dokununca bir hak gelir. Bu,
-  telefon uygulamasındaki akışın denemesidir. Geri almak bir hamle sayılır (Kemal). Bir eldeki
-  hak sayısı 3 (Kemal onaylı, 7 Aralık; 1.0). Sayı kodda tek yerde tanımlı (ayar dosyası) ve deneme için
-  adres sonuna `?geriAlHak=` yazılarak o açılışta değişir (7. bölüm). Web 1.0'da kutunun yazısı: "Web
-  sürümünde reklam yok. Dokununca bir hak gelir."
-- **İpucu:** bir sonraki olası hamleyi gösterir. Telefon uygulamasında **reklam izleyerek alınır**
-  (Kemal, 15 Kasım; 5. bölüm). Web deneme sürümünde reklamsız çalışır. **Sıra (Kemal, 15 Kasım
+- **Haklar (Kemal, 28 Aralık 2026):** geri al ve ipucu başta **toplam 3'er** ücretsiz; telefonda iki ayrı cepte durur, yeni elde yenilenmez. Sonrası
+  mücadele ödülüyle ya da isteğe bağlı reklamla gelir (5. bölüm). Düğmede kalan sayı yazar. (Eskisi: geri al elde 3, ipucu serbest.)
+- **Mücadele ödülleri (Kemal onaylı, 28 Aralık 2026):** iki cebe de aynı sayı eklenir: günün mücadelesi kazanılınca 1, bir ayın pulu tamamlanınca 3, kulüp
+  etkinliği (20 kare) bitince 3. Her ödül bir kez verilir; eski kazanımlara geriye dönük ödül yok. Oyun sonu kutusunda tek satırla söylenir.
+- **Geri al:** son hamleyi geri getirir; geri almak bir hamle sayılır (Kemal).
+- **İpucu:** bir sonraki olası hamleyi gösterir. Hak yalnız ipucu gösterilince düşer; gösterecek ipucu yoksa düşmez; masa değişmeden yeniden bakmak
+  yeni hak harcamaz. **Sıra (Kemal, 15 Kasım
   soru turu):** önce diziyi tamamlayan hamle (papazdan asa aynı takım diziyi kuran), sonra aynı
   takıma konan, sonra kapalı kartı açan, sonra öbürleri. Bu sıra Spider içindir. **Klasik
   solitaire'de (öneri; Kemal'in onayı yok):** önce temele giden, sonra kapalı kartı açan, sonra
@@ -1064,7 +1064,10 @@ yerine geçer; eski maddeler üstü çizili, "(geçersiz, 9 Aralık)" diye durur
   geleceği yayın sürümünden önce konuşulur (aşağıda "Paketler"). Satın alma yalnız telefon uygulamasında; web'de yok.
 - **Reklam ağı:** AdMob (Google). **Hedef yaş:** 13 ve üstü (mağazadaki "Hedef kitle").
 - **Web sürümü:** reklam yok; ödül reklamsız verilir (bugünkü "reklam yerine" kutusu ve reklamsız ipucu aynen kalır).
-- **Sayılar:** günlük ödüllü reklam sınırı, bir izlemede kaç ipucu: `DENEME` / [Kemal]. Gelir tahmini: veri yok.
+- **Sayılar (Kemal onaylı, 28 Aralık 2026):** bir reklam 1 hak; tür başına günde en çok 5; iki ipucu reklamı arası 5 dakika, geri al beklemesiz
+  (`src/oyun/ayarlar.json` → `reklam`). Web'de aynı sınırlar. Gelir tahmini: veri yok.
+- **Yapılan (28 Aralık, `ajans/odullu-reklam`):** ek ipucu ve ek geri al. Kilitli paketi bir el deneme yok (kilitli paket yok). Reklam açıkken elin süresi, kart
+  sesleri ve titreşim durur. Her istek kişiselleştirilmemiş, içerik sınıfı PG; Avrupa'da Google'ın onay formu ve Hakkında'da "Gizlilik seçenekleri".
 - Mağaza sürümünün gizlilik, veri güvenliği ve yaş formları reklamlı hâle göre yeniden yazılacak (veri sorumlusu
   14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası). `docs/magaza/` altındaki veri güvenliği ve yaş formları 22 Aralık'ta ödüllü reklama göre yazıldı. Oyundaki gizlilik ve KVKK metinleri 14 Aralık'ta
   ödüllü reklamı da anlatır (taslak; Kararların geçmişi).
@@ -1139,7 +1142,7 @@ Sıra (öneri):
    hepsi açık, kilit yok (Kemal, 15 Kasım akşam). Paketler ekranı ve ödüllü reklam düğmesi yalnız yer tutucu; **web'de reklam ve satın
    alma yok**. Kemal ve yakın çevresi telefonun tarayıcısından bağlantıyla dener (öbür oyunlar
    gibi); herkese açık değil.
-2. **Telefon uygulaması** (Android paketi 24 Aralık 2026'da hazırlandı, reklamsız; `docs/magaza/android-paketi.md`): web oyunu paketlenir; dikey ekran kilidi, gerçek ödüllü reklam (AdMob; ipucu, geri al,
+2. **Telefon uygulaması** (Android paketi 24 Aralık 2026'da hazırlandı, ödüllü reklam 28 Aralık'ta girdi; `docs/magaza/android-paketi.md`): web oyunu paketlenir; dikey ekran kilidi, gerçek ödüllü reklam (AdMob; ipucu, geri al,
    deneme; 9 Aralık), mağaza sayfaları bu adımda eklenir. ~~Gerçek reklam (el sonu, ipucu, deneme), reklamı kaldıran
    satın alma ve paketler~~ (geçersiz, 9 Aralık).
 
@@ -1233,7 +1236,7 @@ Açık kalanlar:
   sınırsız (standart; öneri). Adaylar: sınırsız (önerilen) · 3 kart çekmede üç kez, 1 kart çekmede
   bir kez (bazı oyunlardaki gibi) · ayarlardan seçilsin. **Kapandı (7 Aralık): sınırsız.**
 - **Klasik solitaire'de ipucu sırası:** öneri temele giden, kapalı kartı açan, öbürleri (1.3). **Kapandı (7 Aralık): öneri kalır.**
-- **Geri al hak sayısı:** **kapandı (7 Aralık): bir elde 3 ücretsiz hak** (1.3); adres sonuna `?geriAlHak=`
+- **Geri al hak sayısı:** **28 Aralık'ta değişti: toplam 3, elde yenilenmez** (1.3); eskisi: elde 3 (7 Aralık); adres sonuna `?geriAlHak=`
   yazılarak o açılışta denenir.
 - **Paket desteler:** içerik kapandı (Kemal, 15 Kasım akşam: 5 mahalle × 2 + 2 renk destesi; 4.2).
   Açık kalan: deste ve seri adları [Kemal]; yayın sürümünde hangilerinin kilitli ve satılık olacağı,
@@ -1288,7 +1291,7 @@ Açık kalanlar:
   soru turu): Sürek Kulübü destesi çizilince karar verilecek; o zamana kadar kiremidin koyusu
   (#B8383D) kalır. **Kapandı (7 Aralık) 1.0 için: #B8383D.**
 - **Reklam sayıları ve fiyat:** ~~reklam sıklığı~~ (9 Aralık: zorunlu reklam yok, soru düştü), bir izlemede kaç
-  ipucu, günlük ödüllü reklam sınırı (`DENEME`), fiyatlar: [Kemal], deneme sonrası.
+  ipucu ve günlük sınır: **kapandı (Kemal, 28 Aralık; 5. bölüm).** Fiyatlar: [Kemal].
 - **Ödüllü reklamın bu oyundaki karşılığı (9 Aralık'tan açık):** **Kapandı (Kemal, 9 Aralık): "Ek ipucu, ek geri al
   ve kilitli paketi bir el deneme";** günlük ödülü ikiye katlama ve ikinci şans bu oyunda yok (5. bölüm). Soru: üç oyunun ortak listesindeki "günlük ödülü ikiye
   katla" ve "bölümde ikinci şans" Cards Club'da neye karşılık gelsin? Adaylar: ipucu, geri al ve kilitli paket

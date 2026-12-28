@@ -11,8 +11,8 @@ const CIKTI = process.env.CIKTI;
 const UST = 34, ALT = 24; // kamera deliği ve alt çubuk payı
 
 const kart = (takim, deger) => ({ id: `7-${takim}-${deger}`, takim, deger, acik: true });
-const YARIM = (kalan = 3) => ({
-  surum: 1, oyun: 'spider', zorluk: 1, saniye: 65, hak: { elBasi: 3, kalan },
+const YARIM = () => ({
+  surum: 1, oyun: 'spider', zorluk: 1, saniye: 65,
   masa: { sutunlar: [Array.from({ length: 12 }, (_, i) => kart('maca', 13 - i)), [kart('maca', 1)], ...Array.from({ length: 8 }, () => [])], deste: [], tamamlanan: Array(7).fill('maca'), hamle: 9 },
 });
 
@@ -67,7 +67,7 @@ function taklit(kayit) {
 
   // 1. Geri tuşu: pencere kapanır, masadan ana ekrana (yarım el durur), ana ekrandan açılışa, açılışta soru; yalnız "Evet" kapatır
   {
-    const p = await ac({ kayit: { yarimEl: YARIM(0) } });
+    const p = await ac({ kayit: { yarimEl: YARIM(), geriAl: { kalan: 0 } } });
     await basla(p); await devamEt(p);
     await p.locator('.ayar-dugmesi').nth(1).click(); await p.waitForTimeout(200);
     bekle((await say(p, '.ayarlar')) === 1, 'ayarlar açılmadı');
@@ -156,7 +156,7 @@ function taklit(kayit) {
   bekle(/setTextZoom\(100\)/.test(java), 'telefonun yazı boyutu ayarı oyunu etkiliyor (MainActivity.java)');
   bekle(/OnBackPressedCallback\(true\)/.test(java) && java.includes("new Event('telefonGeri')"), 'geri tuşu oyuna haber verilmiyor (MainActivity.java)');
   for (const boy of [[360, 640], [412, 915]]) for (const dil of ['tr', 'en', 'pt']) for (const yaziBoyu of ['normal', 'buyuk']) {
-    const p = await ac({ boy, dil, kayit: { yarimEl: YARIM(0), ayarlar: { yaziBoyu } }, pay: true, yaziZoom: process.env.YAZI_ZOOM });
+    const p = await ac({ boy, dil, kayit: { yarimEl: YARIM(), geriAl: { kalan: 0 }, ayarlar: { yaziBoyu } }, pay: true, yaziZoom: process.env.YAZI_ZOOM });
     const bak = async (ad) => {
       const s = await p.evaluate(({ UST, ALT, en, boy }) => {
         const c = [];
@@ -173,7 +173,7 @@ function taklit(kayit) {
           if (r.bottom > boy - ALT + 1 && !kaydi) c.push(`${ad} alt çubuğun altında (${Math.round(boy - r.bottom)})`);
           if (e.tagName === 'BUTTON' && e.scrollWidth > e.clientWidth + 2 && !e.querySelector('svg')) c.push(`${ad} yazısı sığmıyor`);
         }
-        const yazi = [...document.querySelectorAll('.cerceve *')].filter((e) => !e.closest('.hukuk-metni')).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data)).join('\n');
+        const yazi = [...document.querySelectorAll('.cerceve *')].filter((e) => !e.closest('.hukuk-metni, [data-reklam]')).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data)).join('\n');
         for (const m of yazi.matchAll(/.*(web s|web'|web v|on the web|vers[ãa]o web|na web|navegador|reklam|\bads?\b|an[úu]ncio|yer tutucu|placeholder|\[|deneme).*/gi)) if (!/Web adresinde|Open on the web|Abrir na web/.test(m[0])) c.push(`yazı: "${m[0].slice(0, 60)}"`);
         return c;
       }, { UST, ALT, en: boy[0], boy: boy[1] });
