@@ -246,19 +246,19 @@
      "id": "dokunmaSesi",
      "ad": "Dokunma / kart sesi",
      "durum": "yarim",
-     "not": "Olay bağlı (src/ses/useSesOlaylari.ts: hamle sayısı artınca 'kart'); ses dosyası yok (SES_DOSYALARI.kart boş, DENEME); oyun sessiz"
+     "not": "25 Aralık 2026: Kemal seçti (A yönü, gerçek kart kaydı; Kenney, CC0). Kaldırma, bırakma, geçersiz hamle, deste, dağıtma, dizi, düğme (src/ses/efekt.ts); 1.0.0 test paketinden sonraki güncellemeyle gelir. Telefonda dinlenmedi"
     },
     {
      "id": "kazanmaSesi",
      "ad": "Kazanma / ödül sesi",
      "durum": "yarim",
-     "not": "Olay bağlı (el kazanılınca bir kez 'kazanma'; eşleşmede 'eslesme'); ses dosyası yok (DENEME); oyun sessiz"
+     "not": "25 Aralık 2026: el kazanılınca bir kez çalar (sesler/kazanma-a1.mp3); telefonda dinlenmedi"
     },
     {
      "id": "ayarMuzikEfektAyri",
      "ad": "Müzik ve efekt ayrı aç-kapa",
      "durum": "var",
-     "not": "Ayarlar → Ses: Müzik ve Efektler ayrı anahtar, görünür ve modüle bağlı; kapalı kanal hiçbir şey çalmaz (testler/ses.test.ts). 'Mahalle sesi' kaydı Müzik oldu. Ses dosyası gelene kadar altında 'Sesler yakında'"
+     "not": "Ayarlar → Ses: Müzik ve Efektler ayrı anahtar, görünür ve modüle bağlı; kapalı kanal hiçbir şey çalmaz (testler/ses.test.ts). 'Mahalle sesi' kaydı Müzik oldu. Müzik dosyası gelene kadar altında 'Müzik yakında'"
     },
     {
      "id": "sesSeviyesi",

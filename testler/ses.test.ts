@@ -1,9 +1,10 @@
 // Ses ve titreşim modülünün ve yeni ayarların testleri (çıkışa hazırlık, 8 Aralık 2026). Çalıştırma: npm test
 import { mock, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import {
-  calinacakDosya,
   DAGITMA_TIKI,
+  dagitmaSesZamanlari,
   dagitmaTikSuresi,
   dagitmaTitresimi,
   dagitmaTitresiminiDurdur,
@@ -12,11 +13,11 @@ import {
   KAZANMA_DESENI,
   MUZIK_DOSYALARI,
   olay,
-  SES_DOSYALARI,
   sesAyarla,
   titresimDeseni,
   type SesAyari,
 } from '../src/ses/ses.ts';
+import { calinacakDosya, efektDuzeyi, masaSesi, SES_DOSYALARI, sesCal, type MasaDurumu } from '../src/ses/efekt.ts';
 import { DAGITIM_ADIMI, HAREKET, SPIDER_ILK_DAGITIM, toplamSure } from '../src/kart/hareket.ts';
 import { AYAR_ANAHTARI, ayarlariOku, ayarlariYaz, hareketAzaltilir, VARSAYILAN_AYARLAR, type Depo } from '../src/oyun/oyuncuAyarlari.ts';
 
@@ -26,18 +27,44 @@ const bellek = (): Depo => {
   return { getItem: (k) => v.get(k) ?? null, setItem: (k, d) => void v.set(k, d) };
 };
 
-test('ses dosyası yokken oyun sessiz (DENEME listeleri boş)', () => {
-  assert.deepEqual(SES_DOSYALARI, { kart: [], eslesme: [], kazanma: [] });
+test('sekiz anın sesi var, dosyaları yerinde; fazladan dosya yok; müzik henüz yok', () => {
+  assert.deepEqual(Object.keys(SES_DOSYALARI), ['kaldirma', 'birakma', 'gecersiz', 'deste', 'dagitma', 'seri', 'kazanma', 'dugme']);
+  const klasor = readdirSync(new URL('../public/sesler/', import.meta.url)).map((d) => `sesler/${d}`);
+  assert.deepEqual(Object.values(SES_DOSYALARI).flat().sort(), klasor.sort());
   assert.equal(MUZIK_DOSYALARI.length, 0);
-  assert.equal(calinacakDosya(acik, 'kart'), null);
+});
+
+test('masada hangi ses çalar', () => {
+  const d = (hamle: number, eslesme = 0, deste = 24, kazandi = false): MasaDurumu => ({ hamle, eslesme, deste, kazandi });
+  assert.equal(masaSesi('klasik', d(1), d(2)), 'birakma');
+  assert.equal(masaSesi('klasik', d(1), d(2, 1)), 'birakma'); // temele giden kart "seri" sesi çalmaz
+  assert.equal(masaSesi('klasik', d(1, 0, 24), d(2, 0, 23)), 'deste');
+  assert.equal(masaSesi('klasik', d(1, 0, 0), d(2, 0, 20)), 'deste'); // açılanlar desteye döndü
+  assert.equal(masaSesi('klasik', d(9, 51), d(10, 52, 0, true)), 'kazanma');
+  assert.equal(masaSesi('klasik', d(10, 52, 0, true), d(10, 52, 0, true)), null);
+  assert.equal(masaSesi('spider', d(1, 0, 50), d(2, 0, 50)), 'birakma');
+  assert.equal(masaSesi('spider', d(1, 0, 50), d(2, 1, 50)), 'seri');
+  assert.equal(masaSesi('spider', d(1, 0, 50), d(2, 0, 40)), null); // dağıtmanın kendi sesi var
+  assert.equal(masaSesi('spider', d(9, 3, 10), d(0, 0, 50)), null); // yeni el
+});
+
+test('dağıtma sesi her kartta değil, seyrek; ilk kartla başlar', () => {
+  const z = dagitmaSesZamanlari(SPIDER_ILK_DAGITIM, DAGITIM_ADIMI, HAREKET.ucus);
+  assert.equal(z[0], HAREKET.ucus);
+  assert.equal(z.length, SPIDER_ILK_DAGITIM / 3);
+  for (let i = 1; i < z.length; i++) assert.ok(z[i] - z[i - 1] >= 80, `${i}`);
+  assert.equal(dagitmaSesZamanlari(10, 0, 240).length, 1);
+});
+
+test('ses çalınamayan yerde (tarayıcı yok) sesCal hata vermez', () => {
+  assert.doesNotThrow(() => sesCal('kazanma'));
 });
 
 test('kanal kapalıysa ya da seviye 0 ise hiçbir şey çalmaz', () => {
-  const liste = { kart: ['a.mp3', 'b.mp3'], eslesme: ['e.mp3'], kazanma: [] };
-  assert.equal(calinacakDosya(acik, 'kart', liste, 0), 'a.mp3');
-  assert.equal(calinacakDosya(acik, 'kart', liste, 1), 'b.mp3');
-  assert.equal(calinacakDosya({ ...acik, efekt: false }, 'kart', liste), null);
-  assert.equal(calinacakDosya({ ...acik, seviye: 0 }, 'eslesme', liste), null);
+  assert.deepEqual([0, 1, 2, 3].map((n) => calinacakDosya(acik, 'birakma', n)), [1, 2, 3, 1].map((n) => `sesler/birakma-a${n}.mp3`)); // sırayla
+  assert.equal(calinacakDosya({ ...acik, efekt: false }, 'birakma'), null);
+  assert.equal(calinacakDosya({ ...acik, seviye: 0 }, 'kazanma'), null);
+  assert.equal(efektDuzeyi({ ...acik, seviye: 35 }), 0.35);
   assert.equal(kanalDuzeyi({ ...acik, muzik: false }, 'muzik'), 0);
   assert.equal(kanalDuzeyi({ ...acik, seviye: 50 }, 'efekt'), 0.5);
   assert.equal(kanalDuzeyi({ ...acik, seviye: 140 }, 'efekt'), 1);

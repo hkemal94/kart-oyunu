@@ -1,5 +1,5 @@
 import { useSesOlaylari } from '../ses/useSesOlaylari';
-import { dagitmaTitresimi } from '../ses/ses';
+import { dagitma } from '../ses/ses';
 import { KazanmaKatmani, useKazanmaHareketi } from './KazanmaHareketi';
 import { useGeriTusuEtkisiz } from './geriTusu';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as TepkiOlayi } from 'react';
@@ -187,8 +187,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
   const kazandi = kazandiMi(masa);
   // El kazanılınca geri tuşu etkisiz: kazanma hareketi ve oyun sonu kutusu (ödül akışı) bölünmez (8 Aralık 2026)
   useGeriTusuEtkisiz(kazandi);
-  // Ses ve titreşim (src/ses/ses.ts): hamle, eşleşme ve kazanma; ses dosyası yokken sessiz
-  useSesOlaylari(masa.hamle, masa.temeller.reduce((t, y) => t + y.length, 0), kazandi);
+  // Ses ve titreşim (src/ses/)
+  useSesOlaylari('klasik', { hamle: masa.hamle, eslesme: masa.temeller.reduce((t, y) => t + y.length, 0), deste: masa.deste.length, kazandi }, surukleme?.basladi || secim, red);
   const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('klasik', masa.cekme, klondikeOzeti(masa, saniye), kazandi);
@@ -300,8 +300,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
       .sort((a, b) => a.n - b.n)
       .map((a) => a.id);
     const kimden = { x: sutunX(ustSira.deste), y: 0 };
-    // Dağıtma titreşimi: her kart masaya düştüğü an bir tık (Kemal, 8 Aralık; hareketi değiştirmez)
-    dagitmaTitresimi(sira.length, DAGITIM_ADIMI, HAREKET.ucus);
+    // Dağıtma sesi ve titreşimi: her kart masaya düştüğü an bir tık (Kemal, 8 Aralık; hareketi değiştirmez)
+    dagitma(sira.length, DAGITIM_ADIMI, HAREKET.ucus);
     hareket.baslat(sira.map((id, j) => ({ id, kimden, gecikme: j * DAGITIM_ADIMI, sure: HAREKET.ucus })));
   }, [el, alan.olculdu]);
 
