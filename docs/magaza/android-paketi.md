@@ -90,6 +90,10 @@ Sırlar girilince imza kendiliğinden çalışır.
 | Eski tarayıcı (gerçek eski Chromium'lar) | 79'da oyun açılmaz, "Tarayıcını güncelle" sayfası çıkar. 80, 84, 87, 88, 100, 107, 109'da açılır ve masa kurulur; 80–83'te düğme araları dar |
 | Açılış denemesi (GitHub, Android 13–16 simülatörü) | Dört sürümde de çökme ve "yanıt vermiyor" yok; yukarıdaki adımların hepsi geçti (`docs/ekran-goruntuleri/acilis-android-13-16.jpg`) |
 
+**1.0.1, 28 Aralık 2026 (GitHub, Android 13–16 simülatörü, Google'ın test reklamı):** dört sürümde de geçti: ipucu ve geri al kutusu, reklam, ödül, reklamda duran
+süre, uçak modunda "reklam yok". İlk turda Android 16'da reklam hiç gelmedi: Google reklamı verdi, videosunun sunucusu o makineye cevap vermedi. Böyle bir
+sonuç geçmiş sayılmaz, nedeni kayda yazılır, iş yeniden çalıştırılır. Gerçek AdMob birimleri ilk kez "Android paketi"nde denenir.
+
 **Denemenin bulduğu iki oyun hatası (düzeldi):**
 
 - **Kısa sürükleme boşa gidiyordu.** Telefon yavaşken parmak, ekran yeni konumu çizmeden kalkarsa oyun bunu dokunuş sanıyor, kart taşınmıyor,

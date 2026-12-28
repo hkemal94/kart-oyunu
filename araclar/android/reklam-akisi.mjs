@@ -31,7 +31,12 @@ export default async function reklamAkisi(d, { ucak }) {
     d.yaz(`${ad}-yok.log`, g);
     const satirlar = (g.match(/.*(No fill|no ad config|ERROR_CODE\w+|Failed to load ad|onAdFailedToLoad|LoadAdError|Unable to resolve host|ERR_\w+|misconfiguration).*/gi) ?? []).map((x) => x.replace(/ca-app-pub-[\d/~]+/g, '[kimlik]').slice(0, 400));
     const yazi = satirlar.join();
-    const neden = /No fill|NO_FILL|no ad config/i.test(yazi) ? 'Google bu istekte reklam vermedi (no fill)'
+    // Google reklamı verdi ama videosu inmedi: video sunucusuna giden istek cevapsız (28 Aralık 2026, Android 16; oyunla ilgisi yok).
+    const olay = (ad) => [...g.matchAll(new RegExp(`"event":"${ad}","components":\\["(network_request_[\\w-]+)"\\](.*)`, 'g'))];
+    const cevaplanan = new Set(olay('onNetworkResponse').map((m) => m[1]));
+    const videoGelmedi = olay('onNetworkRequest').some((m) => /googlevideo\.com/.test(m[2]) && !cevaplanan.has(m[1]));
+    const neden = videoGelmedi ? 'Google reklamı verdi, videosu inmedi (video sunucusu bu makineye cevap vermedi)'
+      : /No fill|NO_FILL|no ad config/i.test(yazi) ? 'Google bu istekte reklam vermedi (no fill)'
       : /Unable to resolve host|ERR_|NETWORK/i.test(yazi) ? 'internet hatası'
       : satirlar.length ? 'başka yükleme hatası' : 'günlükte hata yazmıyor (istek cevap vermemiş olabilir)';
     console.log(`::warning::${ad}: reklam gelmedi. Neden: ${neden}\n${satirlar.slice(-5).join('\n')}`);
