@@ -6,6 +6,9 @@
 // (https://developers.google.com/admob/android/next-gen/test-ads). Yine de günlükte "configured as a test device" görülmeden reklam
 // düğmesine basılmaz. Reklamın kendisine hiç dokunulmaz; kapatmak için telefonun geri tuşu, ona cevap vermeyen iki parçalı reklamda
 // yalnız kumanda satırındaki düğme kullanılır, o da ekranda "Test Ad" yazısı okunduysa (reklam-kapatma.mjs).
+// 30 Aralık 2026: yarıda kapanan reklam da denenir (reklam açıkken oyunun simgesine basılır; Android reklam ekranını kapatır). Hak
+// gelmemeli, günün sayacı artmamalı, kutu açık kalmalı. Reklamın içine dokunulmaz.
+import AYAR from './deneme-ayari.mjs';
 import { bekle, kabuk } from './ortak.mjs';
 import { bas, HAMLE, hamleBekle, rastgele, TOHUM } from './oyun-akisi.mjs';
 import { reklamEkraniOku } from './reklam-kapatma.mjs';
@@ -77,6 +80,34 @@ export default async function reklamAkisi(d, { ucak }) {
     return (son - basla) / 1000;
   };
 
+  // Kutu açık: reklamı açar, yarıda kapatır. Dönen: 'kapandi' (ödül yok, sınandı), 'izlendi' (reklam bu yolla kapanmadı, sonuna kadar
+  // izlendi; yarıda kapatma emülatörde yapılamadı), 'reklam-yok'.
+  const yaridaKapat = async (s, ad, tur, dugme) => {
+    if (!(await s.olana(`document.querySelector('${KUTU}')?.dataset.reklam === 'hazir'`, REKLAM_BEKLEME_SN))) return 'reklam-yok';
+    if (!/configured as a test device/.test(d.gunlukBak())) throw new Error('emülatörün test cihazı olduğu günlükte yok; gerçek reklam riski, reklam açılmadı');
+    const [hak, sayac] = [await s.oku(HAK(dugme)), await s.oku(SAYAC(tur))];
+    await s.dokun(`${KUTU} .dugme.ana`);
+    let acildi = false;
+    for (let i = 0; i < 40 && !(acildi = reklamEkrani()); i++) await bekle(0.5);
+    if (!acildi) throw new Error(`${ad}: reklam ekranı açılmadı`);
+    await bekle(4);
+    d.goruntu(`${ad}-reklam`);
+    kabuk(`am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${AYAR.uygulama}/${AYAR.etkinlik}`);
+    let kapandi = false;
+    for (let i = 0; i < 24 && !(kapandi = !reklamEkrani()); i++) await bekle(0.5);
+    if (!kapandi) {
+      console.log(`::warning::${ad}: oyunun simgesine basınca reklam kapanmadı; yarıda kapatma emülatörde YAPILAMADI (sahte eklentiyle denenir)`);
+      await reklamiBitir(ad);
+      return 'izlendi';
+    }
+    await bekle(6); // yoldaki haber için oyunun kendi beklemesi 3 sn
+    d.goruntu(`${ad}-sonra`);
+    const son = { kutu: await s.oku(`!!document.querySelector('${KUTU}')`), hak: await s.oku(HAK(dugme)), sayac: await s.oku(SAYAC(tur)) };
+    console.log(`${ad}: yarıda kapanan reklam: hak ${hak} → ${son.hak}, günün sayacı ${sayac} → ${son.sayac}, kutu ${son.kutu ? 'açık' : 'kapandı'}`);
+    if (!son.kutu || son.hak !== hak || son.sayac !== sayac) throw new Error(`${ad}: yarıda kapanan reklam ödül verdi ya da kutuyu kapattı: ${JSON.stringify(son)}`);
+    return 'kapandi';
+  };
+
   // Kutu açık: reklam hazır olunca izler; ödülün geldiğini ve elin süresinin durduğunu sınar.
   const izle = async (s, ad, tur) => {
     if (reklamEkrani()) throw new Error(`${ad}: kutuda düğmeye basılmadan reklam açıldı`);
@@ -129,7 +160,12 @@ export default async function reklamAkisi(d, { ucak }) {
     await hamleBekle(s, masa.hamle, 'deneme eli açılmadı (deneme betiğinin sorunu)');
     if ((await s.oku(HAK(IPUCU))) !== 0) throw new Error('ipucu düğmesinde kalan sayı 0 yazmıyor');
     if (!(await s.dokunOlana(IPUCU, `!!document.querySelector('${KUTU}')`, 6))) throw new Error('ipucu hakkı bitmişken kutu açılmadı');
-    if (await izle(s, '10-ipucu', 'ipucu')) break;
+    const yarida = await yaridaKapat(s, '10a-yarida', 'ipucu', IPUCU);
+    if (yarida === 'izlendi') {
+      if (!(await s.olana(`!document.querySelector('${KUTU}')`, 10)) || (await s.oku(SAYAC('ipucu'))) !== 1) throw new Error('10a-yarida: sonuna kadar izlenen reklam ödül vermedi');
+      break;
+    }
+    if (yarida === 'kapandi' && (await izle(s, '10-ipucu', 'ipucu'))) break;
     reklamYok(`10-ipucu-reklam-${tur}`);
     s.kapat();
     if (tur === 3) return 'reklam-yok';

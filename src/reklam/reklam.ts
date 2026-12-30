@@ -27,6 +27,8 @@ let yuklemeSurumu = 0;
 const hazir = new Set<string>();
 const yukleniyor = new Set<string>();
 let gosteriliyor = false;
+// Ekrandaki reklam kapanınca çözülür: reklam açıkken yeni reklam yüklenmez (aşağıda "Yüklemek").
+let gosterimSonu: Promise<void> = Promise.resolve();
 let formAcik = false; // Google'ın onay formu ya da gizlilik seçenekleri ekranda
 
 // ---------- Ekrana haber (src/ekranlar/masaOrtak.tsx, Hakkinda.tsx) ----------
@@ -102,6 +104,8 @@ async function oneDonusuDinle(m: AdMobModulu): Promise<OneDonus> {
 
 // Ödülü ister: web'de hemen verir; telefonda reklamı gösterir. Oyuncu reklamı sonuna kadar izlerse true; yarıda kapatırsa ya
 // da reklam gelmezse false (ödül yok). Ödül kazanıldığında reklam hâlâ ekrandadır: cevap ancak reklam kapanınca döner.
+// Aynı anda tek reklam: reklam açılırken gelen ikinci istek (çift dokunuş) false döner, ödül bir kez verilir.
+// Eklenti göstermeyi reddederse (reklamı bulamadı, Google göstermedi) kutuda "şu an reklam yok" yazar, yerine hemen yenisi istenir.
 export async function odulIste(tur: OdulTuru): Promise<boolean> {
   if (odulDurumu(tur).durum !== 'hazir') return false;
   if (!TELEFONDA) {
@@ -112,6 +116,8 @@ export async function odulIste(tur: OdulTuru): Promise<boolean> {
   if (!admob) return false;
   gosteriliyor = true;
   hazir.delete(birim(tur));
+  let gosterimBitti = () => {};
+  gosterimSonu = new Promise<void>((coz) => (gosterimBitti = coz));
   sesBeklet('reklam', true); // reklam boyunca oyunun sesi, müziği ve titreşimi susar
   haberVer();
   let odullendi = false;
@@ -139,7 +145,8 @@ export async function odulIste(tur: OdulTuru): Promise<boolean> {
     void dinleyici?.remove();
     sesBeklet('reklam', false);
     gosteriliyor = false;
-    void yukle(birim(tur));
+    gosterimBitti();
+    void yukle(birim(tur)); // gösterilen ya da gösterilemeyen reklamın yerine hemen yenisi istenir
     haberVer();
   }
   return odullendi;
@@ -152,13 +159,29 @@ export async function odulIste(tur: OdulTuru): Promise<boolean> {
 const YENIDEN_DENEME_MS = 60 * 1000;
 const YUKLEME_SINIRI_MS = 60 * 1000;
 
-async function yukle(adId: string): Promise<void> {
-  if (!admob || !reklamIstenebilir || hazir.has(adId) || yukleniyor.has(adId)) return;
+// Reklamlar TEKER TEKER yüklenir, reklam ekrandayken yüklenmez (30 Aralık 2026). Önlem: eklenti (@capacitor-community/admob
+// 9.0.1) yüklenen reklamları iş parçacığı güvenli olmayan bir tabloda saklıyor, Google'ın kitaplığı "yüklendi" haberini arka plan
+// iş parçacıklarında veriyor. İki birim aynı anda yüklenirken iki haber aynı ana gelirse biri tablodan düşebilir: oyun reklamı
+// hazır sanar, eklenti "No Reward Video Ad can be shown" diye reddeder. DK Lite'ın denemesinde bir kez görülen açılmayan reklamın
+// en güçlü adayı budur; kanıtlanmadı. Mağaza paketinde iki ayrı birim vardır (deneme paketinde ikisi aynı test birimi).
+let yuklemeSirasi: Promise<void> = Promise.resolve();
+
+function yukle(adId: string): Promise<void> {
+  if (!admob || !reklamIstenebilir || hazir.has(adId) || yukleniyor.has(adId)) return Promise.resolve();
   yukleniyor.add(adId);
+  const is = yuklemeSirasi.then(() => gosterimSonu).then(() => birYukle(adId));
+  yuklemeSirasi = is;
+  return is;
+}
+
+// Hata fırlatmaz (sıra kopmasın).
+async function birYukle(adId: string): Promise<void> {
+  const m = admob;
   const surum = yuklemeSurumu;
   let sayac = 0;
   try {
-    const istek = admob.AdMob.prepareRewardVideoAd({ adId, isTesting: !GERCEK, npa: true }).then(() => {
+    if (!m || !reklamIstenebilir) return;
+    const istek = m.AdMob.prepareRewardVideoAd({ adId, isTesting: !GERCEK, npa: true }).then(() => {
       if (surum !== yuklemeSurumu) return; // bu arada izin değişti: eski izinle gelen reklam sayılmaz
       hazir.add(adId); // süre sınırından sonra gelen reklam da kullanılır
       haberVer();
