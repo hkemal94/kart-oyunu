@@ -88,7 +88,7 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     bekle((await yaniyor(p)) && (await hak(p, 1)) === 2, 'aynı masada iki bakış bir hak saymadı');
     await cek(p, `${TUR}-masa-haklar`);
     for (const kalan of [1, 0]) { await desteden(p); await dugme(p, 1).click(); bekle((await hak(p, 1)) === kalan, `ipucu hakkı ${kalan} olmadı`); }
-    await dugme(p, 2).click(); await p.locator('.birak-dugmeler .ana').click(); await p.waitForTimeout(2600);
+    await p.locator('.mola-dugmesi').click(); await p.locator('.mola-yeni-el').click(); await p.locator('.yeni-el-basla').click(); await p.waitForTimeout(2600); // yeni el artık Mola'da
     bekle((await hak(p, 1)) === 0, 'yeni elde ipucu yenilendi');
     await dugme(p, 1).click(); await p.waitForTimeout(150);
     bekle((await durum(p)) === 'hazir', `ipucu bitince kutu: ${await durum(p)}`);
@@ -172,7 +172,7 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     const gunler = Array.from({ length: 30 }, (_, i) => `2027-01-${String(i + 1).padStart(2, '0')}`);
     const gunluk = async (ad, yildizlar, beklenen, satir) => {
       const p = await ac({ saat: `${GUN}T10:00:00+03:00`, kayit: { gunluk: { yildizlar }, gunlukYarimEl: el('spider', kazan.renk, kazan.masa, { tarih: GUN }) } });
-      await p.locator('.sekme-cubugu button').nth(1).click(); await p.locator('.gunluk-secim .dugme.ana').click(); await p.clock.runFor(400);
+      await p.locator('.ana-gunluk').click(); await p.locator('.gunluk-secim .dugme.ana').click(); await p.clock.runFor(400);
       await cift(p);
       const y = await sonu(p);
       bekle((await cepler(p)) === beklenen, `${ad}: cepler ${await cepler(p)}, beklenen ${beklenen}`);
@@ -189,7 +189,7 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     const an = new Date('2027-01-10T10:00:00+03:00').getTime();
     for (const [ad, acilan, beklenen, satir] of [['etkinlik', [...Array(20).keys()].filter((i) => i !== kare), '6,6', 'Ödül: 3 ipucu ve 3 geri al hakkı'], ['etkinlik-karesi', [], '3,3', null]]) {
       const p = await ac({ saat: an, kayit: { etkinlik: { ilk: an - 86400e3, acilan: { 1: acilan } }, etkinlikYarimEl: el('spider', kazan.renk, kazan.masa, { etkinlik: 1, kare }) } });
-      await p.locator('.etkinlik-kart').first().click(); await p.clock.runFor(300);
+      await p.locator('.ana-hap').click(); await p.clock.runFor(300);
       await p.locator('.etkinlik-slayt').first().locator('.etkinlik-izgara > *').nth(kare).click(); await p.locator('.etkinlik-alt .dugme.ana').click(); await p.clock.runFor(400);
       await cift(p);
       const y = await sonu(p);
@@ -216,7 +216,7 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
         }
     for (const avrupa of [true, false]) {
       const p = await ac({ avrupa });
-      await p.locator('.sekme-cubugu button').nth(2).click(); await p.locator('.ben-satir').nth(2).click(); await p.locator('.ayar-kisayol').last().click(); await p.waitForTimeout(200);
+      await p.locator('.ana-ayar').click(); await p.locator('.ayar-kisayol[data-sayfa="hakkinda"]').click(); await p.waitForTimeout(400);
       const satir = p.locator('[data-reklam="gizlilik-secenekleri"]');
       bekle((await satir.count()) === (avrupa ? 1 : 0), `Gizlilik seçenekleri (${avrupa ? 'Avrupa' : 'öbür'}): ${await satir.count()}`);
       if (avrupa) { await satir.scrollIntoViewIfNeeded(); await cek(p, 'telefon-gizlilik-secenekleri'); await satir.click(); await p.waitForTimeout(200); bekle((await p.evaluate(() => window.TAKLIT.form)) === 2, 'gizlilik formu açılmadı'); }

@@ -42,7 +42,16 @@ const SPIDER_SONU = {
     return p;
   };
   const basla = (p) => p.locator('.acilis .dugme.ana').click({ timeout: 3000 });
-  const sekme = (p, i) => p.locator('.sekme-cubugu button').nth(i).click();
+  // Yeni ekran düzeni (30 Aralık 2026): alt sekme çubuğu yok. 1 Günlük, 2 Albüm ana ekrandaki düğmelerden açılır;
+  // başka bir sayfadaysa önce sol üstteki geri düğmesiyle ana ekrana dönülür.
+  const sekme = async (p, i) => {
+    if (await p.locator('.eski-geri button').count()) await p.locator('.eski-geri button').click();
+    if (i) await p.locator(i === 1 ? '.ana-gunluk' : '.ana-album').click();
+  };
+  // Yeni oyun sayfasından el açar (sıra: Spider 1, 2, 4 renk; klasik 1, 3 kart)
+  const yeniOyun = async (p, sira = 0) => { await p.locator('.ana-yeni-oyun').click(); await p.locator('.oyun-secenegi').nth(sira).click(); await p.locator('.yeni-oyun .sayfa-alt .dugme').click(); };
+  // Puan artık Mola kâğıdında: kâğıt açılır, okunur, kapanır
+  const molaYazisi = async (p) => { await p.locator('.mola-dugmesi').click(); const y = await p.locator('.mola-bilgi .mola-satir').first().innerText(); await p.locator('.mola-devam').click(); return y; };
   const devamEt = (p) => p.locator('.ana-dugmeler .dugme').first().click();
   const cek = async (p, ad) => { if (CIKTI) { await p.waitForTimeout(600); await p.screenshot({ path: `${CIKTI}/${ad}.png` }); } }; // önce belirme biter
   const bitir = async (p) => { await p.locator('[data-kart="7-maca-1"]').click(); await p.locator('[data-kart="7-maca-2"]').click(); };
@@ -71,7 +80,7 @@ const SPIDER_SONU = {
   {
     const p = await ac({ kayit: { yarimEl: SPIDER_SONU } });
     await basla(p); await devamEt(p); await p.clock.runFor(1000);
-    const puan = async () => Number((await p.locator('.masa-puan').innerText()).replace(/\D/g, ''));
+    const puan = async () => Number((await molaYazisi(p)).match(/[\d.]+/)[0].replace(/\D/g, ''));
     const once = await puan();
     await p.evaluate(() => window.arkaPlan(true));
     await p.clock.fastForward(3600e3);
@@ -92,7 +101,9 @@ const SPIDER_SONU = {
     await p.evaluate(() => window.arkaPlan(false));
     await p.clock.runFor(300);
     await cek(p, takvimde ? 'sabah-takvim' : 'sabah-ana');
-    const yazi = await p.locator(takvimde ? '.gunluk-secim-ust' : '.gunluk-kart').innerText();
+    // Ana ekranda artık tarih yazmıyor: ana ekranda sabahlayan oyunda Günlük'e basınca yeni gün açılmalı
+    if (!takvimde) { await sekme(p, 1); await p.clock.runFor(300); }
+    const yazi = await p.locator('.gunluk-secim-ust').innerText();
     bekle(yazi.includes('11 Şubat'), `sabah ${takvimde ? 'takvim' : 'ana ekran'} dünü gösteriyor: ${yazi.replace(/\n/g, ' ')}`);
     await p.context().close();
   }
@@ -102,7 +113,7 @@ const SPIDER_SONU = {
     const acildi = await basla(p).then(() => true, () => false);
     bekle(acildi, 'saklama yasakken beyaz ekran');
     if (acildi) {
-      await devamEt(p); await p.locator('.oyun-karti .dugme').first().click(); await p.clock.runFor(3000);
+      await yeniOyun(p); await p.clock.runFor(3000);
       bekle((await p.locator('.kart-yeri').count()) === 54, 'saklama yasakken masa açılmadı');
     }
     await p.context().close();
@@ -110,14 +121,15 @@ const SPIDER_SONU = {
   // 5. Bozuk puan kaydı
   {
     const p = await ac({ kayit: { 'puan.a': { seriler: { 'spider-1': {} }, enIyi: { 'spider-1': 'x' } } } });
-    await basla(p); await devamEt(p); await p.locator('.oyun-karti .dugme').first().click(); await p.clock.runFor(3000);
-    bekle(!(await p.locator('.masa-puan').innerText()).includes('NaN'), 'bozuk puan kaydı masada NaN');
+    await basla(p); await yeniOyun(p); await p.clock.runFor(3000);
+    await p.locator('.mola-dugmesi').click();
+    bekle(!(await p.locator('.mola-bilgi').innerText()).includes('NaN'), 'bozuk puan kaydı masada NaN');
     await p.context().close();
   }
   // 6. Dağıtıma dokunup geçince titreşim de biter
   {
     const p = await ac();
-    await basla(p); await devamEt(p); await p.locator('.oyun-karti .dugme').first().click();
+    await basla(p); await yeniOyun(p);
     await p.clock.runFor(500);
     await p.locator('.hareket-kalkani').dispatchEvent('pointerdown');
     const once = await p.evaluate(() => window.titresim);
@@ -138,12 +150,12 @@ const SPIDER_SONU = {
     await p.locator('.gunluk-etkinlik').scrollIntoViewIfNeeded();
     await cek(p, `mucadeleler-${ad.replace(/ /g, '-')}`);
     bekle(tasma <= 0, `${ad}: Mücadeleler'de etkinlik kartı taşıyor`);
-    await sekme(p, 2); await p.locator('.ben-satir').nth(2).click(); await p.waitForTimeout(300);
-    await p.locator('.ayarlar').evaluate((e) => e.scrollTo(0, 99999));
-    await p.locator('.ayar-kisayol').last().click();
+    await sekme(p, 0); await p.locator('.ana-ayar').click(); await p.waitForTimeout(400);
+    await p.locator('.kagit-govde').evaluate((e) => e.scrollTo(0, 99999));
+    await p.locator('.ayar-kisayol[data-sayfa="hakkinda"]').click();
     await p.waitForTimeout(100);
     await cek(p, `hakkinda-${ad.replace(/ /g, '-')}`);
-    bekle((await p.locator('.ayarlar').evaluate((e) => e.scrollTop)) === 0, `${ad}: Hakkında kaydırılmış açıldı`);
+    bekle((await p.locator('.kagit-govde').evaluate((e) => e.scrollTop)) === 0, `${ad}: Hakkında kaydırılmış açıldı`);
     await p.context().close();
   }
   // 8. Günlük el: yarıda sayfa yenilenir, kaldığı yerden sürer; kazanınca günün yıldızı gelir
@@ -175,7 +187,7 @@ const SPIDER_SONU = {
       const p = await ac({ boy: [360, 640], kayit: { yarimEl: { surum: 1, oyun: 'klasik', zorluk: cekme, saniye: 65, hak: { elBasi: 3, kalan: 3 }, masa: { sutunlar, temeller: [[], [], [], []], deste, acilan: [], cekme, hamle: 9 } } } });
       await basla(p); await devamEt(p); await p.clock.runFor(500);
       const tur = Math.ceil(deste.length / cekme) + 1;
-      const kutu = p.locator('.oyun-sonu [role], .oyun-sonu-kutu');
+      const kutu = p.locator('.kalmadi-kagidi');
       for (let i = 1; i <= tur; i++) {
         bekle((await kutu.count()) === 0, `${cekme} kart: uyarı erken çıktı (${i})`);
         await p.locator('.deste.klasik').click(); await p.clock.runFor(400);
@@ -193,12 +205,15 @@ const SPIDER_SONU = {
       await p.context().close();
     }
   }
-  // 10. Ayarlar ve Özelleştirme masanın üstündeyken süre durur; arka planla birlikte de
+  // 10. Mola, Ayarlar ve Özelleştirme masanın üstündeyken süre durur; arka planla birlikte de
   for (const no of [0, 1]) {
     const p = await ac({ kayit: { yarimEl: SPIDER_SONU } });
     await basla(p); await devamEt(p); await p.clock.runFor(1000);
     const sure = async () => { const [, dk, s] = (await p.locator('.masa-sayaclar').innerText()).match(/(\d+):(\d+)/); return dk * 60 + +s; };
-    await p.locator('.ayar-dugmesi').nth(no).click(); await p.clock.runFor(100);
+    // Masadan: Mola → Ayarlar (1); Mola → Ayarlar → Masa düzeni → Deste (0, Özelleştirme)
+    await p.locator('.mola-dugmesi').click(); await p.locator('.mola-ayarlar').click();
+    if (no === 0) { await p.locator('.ayar-kisayol[data-sayfa="masa"]').click(); await p.locator('.deste-kisayolu').click(); }
+    await p.clock.runFor(100);
     const once = await sure();
     await p.clock.runFor(30e3);
     await p.evaluate(() => window.arkaPlan(true)); await p.clock.fastForward(60e3); await p.evaluate(() => window.arkaPlan(false));
@@ -210,7 +225,11 @@ const SPIDER_SONU = {
       bekle(satir.length % satir.filter((t) => t === satir[0]).length === 0, `destelerde boş yer var: ${satir}`);
       await cek(p, 'kart-arkasi');
     }
-    await p.locator('.ayarlar-ust .dugme.ana').click(); await p.clock.runFor(5000);
+    // Hepsi kapanır, Mola'dan "Devam et" ile masaya dönülür
+    if (no === 0) await p.locator('.ayarlar-ust .dugme.ana').click();
+    while (await p.locator('.kagit-geri').count()) await p.locator('.kagit-geri').click();
+    bekle((await sure()) === once, `Mola'ya dönünce süre işledi (${once} → ${await sure()})`);
+    await p.locator('.mola-devam').click(); await p.clock.runFor(5000);
     bekle(Math.abs((await sure()) - once - 5) <= 1, `kapanınca süre kaldığı yerden sürmedi (${once} → ${await sure()})`);
     await p.context().close();
   }
