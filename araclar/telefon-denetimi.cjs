@@ -63,7 +63,7 @@ function taklit(kayit) {
   // Yeni ekran düzeni (30 Aralık 2026): alt sekme çubuğu yok. 1 Günlük, 2 Albüm ana ekrandaki düğmelerden açılır;
   // başka bir sayfadaysa önce sol üstteki geri düğmesiyle ana ekrana dönülür.
   const sekme = async (p, i) => {
-    if (await p.locator('.eski-geri button').count()) { await p.locator('.eski-geri button').click(); await p.waitForTimeout(150); }
+    if (await p.locator('.sayfa-ust .yuvarlak-dugme').count()) { await p.locator('.sayfa-ust .yuvarlak-dugme').click(); await p.waitForTimeout(150); }
     if (i) { await p.locator(i === 1 ? '.ana-gunluk' : '.ana-album').click(); await p.waitForTimeout(150); }
   };
   const devamEt = async (p) => { await p.locator('.ana-dugmeler .dugme').first().click(); await p.waitForTimeout(400); };
@@ -101,12 +101,12 @@ function taklit(kayit) {
     await geri(p); await geri(p);
     bekle((await say(p, '.acilis')) === 1, 'geri: ana ekrandan açılışa dönmedi');
     await geri(p);
-    bekle((await say(p, '.birak-soru')) === 1, 'geri: açılışta çıkış sorusu yok');
+    bekle((await say(p, '.cikis-kagidi')) === 1, 'geri: açılışta çıkış sorusu yok');
     await cek(p, 'geri-cikis-sorusu');
     await geri(p);
-    bekle((await say(p, '.birak-soru')) === 0, 'geri: çıkış sorusu kapanmadı');
+    bekle((await say(p, '.cikis-kagidi')) === 0, 'geri: çıkış sorusu kapanmadı');
     await geri(p);
-    await p.locator('.birak-dugmeler .dugme.ana').click(); await p.waitForTimeout(300);
+    await p.locator('.cikis-evet').click(); await p.waitForTimeout(300);
     bekle((await p.evaluate(() => window.TAKLIT?.cikis).catch(() => 0)) === 1, '"Evet" uygulamayı kapatmadı');
     await p.context().close();
   }
@@ -177,7 +177,7 @@ function taklit(kayit) {
       const s = await p.evaluate(({ UST, ALT, en, boy }) => {
         const c = [];
         const gorunur = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' ? r : null; };
-        for (const e of document.querySelectorAll('button, h1, h2, a, input, .masa-bilgi, .hap, .oyun-sonu-kutu, .uyari, .mola-bilgi, .kagit-metin')) {
+        for (const e of document.querySelectorAll('button, h1, h2, a, input, .masa-bilgi, .hap, .oyun-sonu-kutu, .kazandin-govde, .sayfa-sag, .uyari, .mola-bilgi, .kagit-metin')) {
           const r = gorunur(e); if (!r || e.closest('.hareket-kalkani')) continue;
           const ustte = document.elementFromPoint(r.x + r.width / 2, Math.min(boy - 1, Math.max(0, r.y + r.height / 2)));
           if (!ustte || !(e.contains(ustte) || ustte.contains(e))) continue; // üstünde pencere var

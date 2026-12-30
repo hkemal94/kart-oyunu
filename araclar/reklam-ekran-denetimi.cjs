@@ -167,12 +167,12 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     const kazan = denemeMasasi('kazan');
     const cift = async (p) => { const y = await p.locator(`[data-kart="${kazan.masa.sutunlar[1][0].id}"]`).boundingBox(); await p.mouse.dblclick(y.x + 8, y.y + 8); };
     const cepler = (p) => p.evaluate(() => ['ipucu', 'geriAl'].map((a) => JSON.parse(localStorage.getItem(`kartOyunu.${a}`) ?? '{"kalan":3}').kalan).join());
-    const sonu = async (p) => { for (const s = Date.now() + 30e3; Date.now() < s && !(await p.locator('.oyun-sonu-kutu').count()); ) { await p.clock.runFor(500); await p.waitForTimeout(80); } return p.locator('.oyun-sonu-kutu').innerText(); };
+    const sonu = async (p) => { for (const s = Date.now() + 30e3; Date.now() < s && !(await p.locator('.kazandin').count()); ) { await p.clock.runFor(500); await p.waitForTimeout(80); } return p.locator('.kazandin').innerText(); };
     const GUN = '2027-01-31';
     const gunler = Array.from({ length: 30 }, (_, i) => `2027-01-${String(i + 1).padStart(2, '0')}`);
     const gunluk = async (ad, yildizlar, beklenen, satir) => {
       const p = await ac({ saat: `${GUN}T10:00:00+03:00`, kayit: { gunluk: { yildizlar }, gunlukYarimEl: el('spider', kazan.renk, kazan.masa, { tarih: GUN }) } });
-      await p.locator('.ana-gunluk').click(); await p.locator('.gunluk-secim .dugme.ana').click(); await p.clock.runFor(400);
+      await p.locator('.ana-gunluk').click(); await p.locator('.gunluk-oyna').click(); await p.clock.runFor(400);
       await cift(p);
       const y = await sonu(p);
       bekle((await cepler(p)) === beklenen, `${ad}: cepler ${await cepler(p)}, beklenen ${beklenen}`);

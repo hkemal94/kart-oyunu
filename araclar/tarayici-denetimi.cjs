@@ -45,7 +45,7 @@ const SPIDER_SONU = {
   // Yeni ekran düzeni (30 Aralık 2026): alt sekme çubuğu yok. 1 Günlük, 2 Albüm ana ekrandaki düğmelerden açılır;
   // başka bir sayfadaysa önce sol üstteki geri düğmesiyle ana ekrana dönülür.
   const sekme = async (p, i) => {
-    if (await p.locator('.eski-geri button').count()) await p.locator('.eski-geri button').click();
+    if (await p.locator('.sayfa-ust .yuvarlak-dugme').count()) await p.locator('.sayfa-ust .yuvarlak-dugme').click();
     if (i) await p.locator(i === 1 ? '.ana-gunluk' : '.ana-album').click();
   };
   // Yeni oyun sayfasından el açar (sıra: Spider 1, 2, 4 renk; klasik 1, 3 kart)
@@ -64,7 +64,7 @@ const SPIDER_SONU = {
       let gelis = 0, vardi = false;
       const t = performance.now();
       const bak = () => {
-        const var_ = !!document.querySelector('.oyun-sonu');
+        const var_ = !!document.querySelector('.kazandin');
         if (var_ && !vardi) gelis++;
         vardi = var_;
         performance.now() - t < 5000 ? requestAnimationFrame(bak) : r(gelis);
@@ -161,13 +161,13 @@ const SPIDER_SONU = {
   // 8. Günlük el: yarıda sayfa yenilenir, kaldığı yerden sürer; kazanınca günün yıldızı gelir
   {
     const p = await ac({ kayit: { gunlukYarimEl: { ...SPIDER_SONU, tarih: '2027-02-10' } } });
-    await basla(p); await sekme(p, 1); await p.locator('.gunluk-secim .dugme.ana').click(); await p.clock.runFor(500);
+    await basla(p); await sekme(p, 1); await p.locator('.gunluk-oyna').click(); await p.clock.runFor(500);
     await p.reload();
-    await basla(p); await sekme(p, 1); await p.locator('.gunluk-secim .dugme.ana').click(); await p.clock.runFor(500);
+    await basla(p); await sekme(p, 1); await p.locator('.gunluk-oyna').click(); await p.clock.runFor(500);
     bekle((await p.locator('.kart-yeri').count()) === 13, 'günlük el yenilenince kaldığı yerden açılmadı');
     await bitir(p);
     for (let i = 0; i < 10; i++) await p.clock.runFor(500);
-    await p.locator('.oyun-sonu-kutu .dugme').click();
+    await p.locator('.kazandin-don').click();
     bekle((await p.locator('.takvim-gun.bugun.yildizli').count()) === 1, 'günün yıldızı gelmedi');
     await p.context().close();
   }
@@ -220,13 +220,13 @@ const SPIDER_SONU = {
     await p.clock.runFor(30e3);
     bekle((await sure()) === once, `üstte ekran açıkken süre işledi (${once} → ${await sure()})`);
     if (no === 0) {
-      await p.locator('.ozel-sekmeler button').nth(2).click(); await p.clock.runFor(300);
+      await p.locator('.ozel-sekmeler [data-sekme="arka"]').click(); await p.clock.runFor(300);
       const satir = await p.evaluate(() => [...document.querySelectorAll('.desteler .ozel-secenek')].map((e) => Math.round(e.getBoundingClientRect().top)));
       bekle(satir.length % satir.filter((t) => t === satir[0]).length === 0, `destelerde boş yer var: ${satir}`);
       await cek(p, 'kart-arkasi');
     }
     // Hepsi kapanır, Mola'dan "Devam et" ile masaya dönülür
-    if (no === 0) await p.locator('.ayarlar-ust .dugme.ana').click();
+    if (no === 0) await p.locator('.ozellestirme .sayfa-ust .yuvarlak-dugme').click();
     while (await p.locator('.kagit-geri').count()) await p.locator('.kagit-geri').click();
     bekle((await sure()) === once, `Mola'ya dönünce süre işledi (${once} → ${await sure()})`);
     await p.locator('.mola-devam').click(); await p.clock.runFor(5000);
@@ -272,7 +272,7 @@ const SPIDER_SONU = {
     for (let i = 0; i < (await sekmeler.count()) && !(await d.locator('.ozel-secenek image').count()); i++) { await sekmeler.nth(i).click(); await d.waitForTimeout(200); }
     await d.locator('.ozel-secenek').filter({ has: d.locator('image') }).first().click(); await d.waitForTimeout(200);
     bekle((await d.evaluate(() => JSON.parse(localStorage.getItem('kartOyunu.ayarlar')).on)) === 'klasik', 'Deste\'de klasik resimli seçilemedi');
-    await d.locator('.ayarlar-ust .dugme.ana, .sayfa-ust .yuvarlak-dugme').first().click(); await d.waitForTimeout(300);
+    await d.locator('.ozellestirme .sayfa-ust .yuvarlak-dugme').click(); await d.waitForTimeout(300);
     bekle((await d.locator('.ana-ekran .kart.yuz image').count()) === 3, 'Deste\'de ön yüz değişti ama ana ekrandaki kartlar değişmedi');
     await bak(d, '.ana-ekran', 'ana ekran (Deste seçiminden sonra)');
     // "Dört renkli" açıkken: masa dört renkli (karo mavi, sinek yeşil), tanıtım yerleri (ana ekran, açılış) yine iki renkli

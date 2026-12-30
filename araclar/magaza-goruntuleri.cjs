@@ -61,7 +61,7 @@ const GUN = '2027-01-04T10:30:00+03:00';
     await sahne('3-spider', dugme, spider());
     await sahne('4-klasik', dugme, klasik());
     await sahne('5-kulup-etkinligi', async (p) => { await sekme(p, 1); await p.locator('.gunluk-etkinlik').click(); });
-    await sahne('6-ozellestirme', async (p) => { await sekme(p, 2); await p.locator('.ben-satir').filter({ hasText: /Özelleştir|Custom/ }).first().click(); await p.locator('.ozellestirme [role=tab]').first().click(); });
+    await sahne('6-ozellestirme', async (p) => { await p.locator('.ana-deste').click(); await p.locator('.ozellestirme [role=tab]').first().click(); });
     await sahne('7-gunluk-mucadele', (p) => sekme(p, 1));
   }
   await b.close();

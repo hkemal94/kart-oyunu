@@ -100,7 +100,7 @@ async function sesler(d) {
   if (!sustu) throw new Error('telefon sessizken oyunun sesi sürüyor');
   await zil('sesli');
   await bekle(1);
-  await bas(s, '.eski-geri button', '.ana-ekran');
+  await bas(s, '.mucadeleler .sayfa-ust .yuvarlak-dugme', '.ana-ekran');
   if (!(await olunca(caliyor))) throw new Error('telefon yeniden sesli olunca oyunun sesi dönmedi');
   console.log(`sesler: ${SES_SAYISI} dosya; sesliyken çalıyor, ses odağı alınmadı, sessizken susuyor`);
   s.kapat();
