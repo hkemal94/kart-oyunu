@@ -97,7 +97,7 @@ let reklamYok = false;
 if (!d.hatalar.length) {
   const { default: akis } = await import(AYAR.reklam);
   try {
-    reklamYok = (await akis(d, { ucak })) === 'reklam-yok';
+    reklamYok = (await akis(d, { ucak, satir: (ad, sonuc) => ozet.push([ad, sonuc]) })) === 'reklam-yok';
   } catch (e) {
     d.goruntu('reklam-hata');
     d.gunlukBak();

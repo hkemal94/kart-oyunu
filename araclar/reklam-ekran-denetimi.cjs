@@ -34,8 +34,23 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
       initialize: async (o) => { g.sinif = o.maxAdContentRating; },
       requestConsentInfo: async () => { if (g.internetYok) throw new Error('internet yok'); return g.onay; },
       showConsentForm: formla, showPrivacyOptionsForm: formla,
-      prepareRewardVideoAd: async (o) => { g.istek.push(o); return { adUnitId: o.adId }; },
-      showRewardVideoAd: () => new Promise((tamam, red) => { g.acik = { tamam, red }; }),
+      // Sırayla yükleme (30 Aralık 2026): aynı anda kaç istek yolda ve reklam ekrandayken istek geldi mi, sayılır.
+      prepareRewardVideoAd: async (o) => {
+        g.istek.push(o);
+        if (g.acik) g.gosterimdeIstek = (g.gosterimdeIstek ?? 0) + 1;
+        g.yolda = (g.yolda ?? 0) + 1;
+        g.enCokYolda = Math.max(g.enCokYolda ?? 0, g.yolda);
+        await new Promise((r) => setTimeout(r, g.gecikme ?? 30));
+        g.yolda--;
+        return { adUnitId: o.adId };
+      },
+      // red: eklenti reklamı tablosunda bulamaz (yüklenirken kaybolmuş); reklam ekranı hiç açılmaz.
+      showRewardVideoAd: () => new Promise((tamam, red) => {
+        g.gosterim = (g.gosterim ?? 0) + 1;
+        if (g.red) return red(new Error('No Reward Video Ad can be shown. It was not prepared or maybe it failed to be prepared.'));
+        haber('onRewardedVideoAdShowed');
+        g.acik = { tamam, red };
+      }),
     },
   };
   // Reklam: ödül kazanılır, sonra kapanır; ya da yarıda kapanır
@@ -220,6 +235,47 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
       const satir = p.locator('[data-reklam="gizlilik-secenekleri"]');
       bekle((await satir.count()) === (avrupa ? 1 : 0), `Gizlilik seçenekleri (${avrupa ? 'Avrupa' : 'öbür'}): ${await satir.count()}`);
       if (avrupa) { await satir.scrollIntoViewIfNeeded(); await cek(p, 'telefon-gizlilik-secenekleri'); await satir.click(); await p.waitForTimeout(200); bekle((await p.evaluate(() => window.TAKLIT.form)) === 2, 'gizlilik formu açılmadı'); }
+      await p.context().close();
+    }
+  }
+  // 6. İKİ reklam yerinin her biri (30 Aralık 2026): ödül tam bir kez (düğmeye art arda iki kez basılsa da), yarıda kapanınca ve
+  // eklenti göstermeyi reddedince hak da günün sayacı da artmaz; reddedilince kutuda "şu an reklam yok" yazar, yerine hemen yenisi
+  // istenir ve düğme geri gelir. Reklamlar teker teker yüklenir, reklam ekrandayken yüklenmez.
+  if (TUR === 'telefon') {
+    for (const [tur, i] of [['ipucu', 1], ['geriAl', 0]]) {
+      const p = await ac({ kayit: { yarimEl: el('klasik', 1, klasik), [tur]: { kalan: 0 } } });
+      await devam(p);
+      if (tur === 'geriAl') { await desteden(p); await desteden(p); }
+      const t = () => p.evaluate((tur) => ({ ...window.TAKLIT, acik: !!window.TAKLIT.acik, istek: window.TAKLIT.istek.length, birim: new Set(window.TAKLIT.istek.map((o) => o.adId)).size, sayi: JSON.parse(localStorage.getItem('kartOyunu.reklam') ?? '{}').sayi?.[tur] ?? 0 }), tur);
+      const ikiKez = () => p.evaluate(() => { const d = document.querySelector('.oyun-sonu-kutu[data-reklam] .dugme.ana'); d.click(); d.click(); });
+      await dugme(p, i).click(); await p.waitForTimeout(300);
+      bekle((await durum(p)) === 'hazir', `${tur}: kutu ${await durum(p)}`);
+      const bas = await t();
+      bekle(bas.enCokYolda === 1, `${tur}: reklamlar teker teker yüklenmedi (aynı anda ${bas.enCokYolda})`);
+      // a) Eklenti reddeder.
+      await p.evaluate(() => { window.TAKLIT.red = true; window.TAKLIT.gecikme = 500; });
+      await ikiKez(); await p.waitForTimeout(150);
+      const red = await t();
+      bekle(red.gosterim === 1 && !red.acik, `${tur}: reddedilen reklam ${red.gosterim} kez istendi`);
+      bekle(red.istek === bas.istek + 1, `${tur}: reddedilen reklamın yerine hemen yenisi istenmedi (${bas.istek} → ${red.istek})`);
+      bekle((await durum(p)) === 'yok', `${tur}: reddedilince kutu "${await durum(p)}" (beklenen: yok)`);
+      await p.waitForTimeout(700);
+      bekle((await durum(p)) === 'hazir' && (await hak(p, i)) === 0 && (await t()).sayi === 0, `${tur}: reddedilince düğme geri gelmedi ya da ödül verildi`);
+      // b) Yarıda kapanır.
+      await p.evaluate(() => { window.TAKLIT.red = false; window.TAKLIT.gecikme = 30; });
+      await ikiKez(); await p.waitForTimeout(250);
+      bekle((await t()).gosterim === 2 && (await t()).acik, `${tur}: reklam açılmadı ya da iki kez istendi`);
+      await p.evaluate(() => window.TAKLIT.bitir(false)); await p.waitForTimeout(400);
+      bekle((await durum(p)) === 'hazir' && (await hak(p, i)) === 0 && (await t()).sayi === 0, `${tur}: yarıda kapanınca ödül verildi ya da sayaç arttı`);
+      // c) Sonuna kadar izlenir: hak ve sayaç tam bir artar.
+      await ikiKez(); await p.waitForTimeout(250);
+      await p.evaluate(() => window.TAKLIT.bitir(true)); await p.waitForTimeout(400);
+      const son = await t();
+      const kalan = tur === 'ipucu' ? 0 : 1; // ipucu hemen kullanılır
+      bekle(son.gosterim === 3 && son.sayi === 1 && (await durum(p)) === null && (await hak(p, i)) === kalan, `${tur}: ödül bir kez gelmedi (gösterim ${son.gosterim}, sayaç ${son.sayi}, hak ${await hak(p, i)})`);
+      if (tur === 'ipucu') bekle(await yaniyor(p), 'ipucu: reklamdan sonra ipucu yanmadı');
+      bekle(son.gosterimdeIstek === undefined && son.enCokYolda === 1 && son.istek === bas.istek + 3, `${tur}: yükleme sırası bozuk (reklam açıkken ${son.gosterimdeIstek ?? 0}, aynı anda ${son.enCokYolda}, istek ${bas.istek} → ${son.istek})`);
+      console.log(`  ${tur}: ${son.birim} ayrı reklam birimi, ${son.istek} istek, aynı anda en çok ${son.enCokYolda}`);
       await p.context().close();
     }
   }

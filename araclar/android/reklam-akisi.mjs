@@ -6,6 +6,9 @@
 // (https://developers.google.com/admob/android/next-gen/test-ads). Yine de günlükte "configured as a test device" görülmeden reklam
 // düğmesine basılmaz. Reklamın kendisine hiç dokunulmaz; kapatmak için telefonun geri tuşu, ona cevap vermeyen iki parçalı reklamda
 // yalnız kumanda satırındaki düğme kullanılır, o da ekranda "Test Ad" yazısı okunduysa (reklam-kapatma.mjs).
+// 30 Aralık 2026: yarıda kapanan reklam da denenir (reklam açıkken oyunun simgesine basılır; Android reklam ekranını kapatır). Hak
+// gelmemeli, günün sayacı artmamalı, kutu açık kalmalı. Reklamın içine dokunulmaz.
+import AYAR from './deneme-ayari.mjs';
 import { bekle, kabuk } from './ortak.mjs';
 import { bas, HAMLE, hamleBekle, rastgele, TOHUM } from './oyun-akisi.mjs';
 import { reklamEkraniOku } from './reklam-kapatma.mjs';
@@ -23,7 +26,7 @@ const REKLAM_BEKLEME_SN = 150;
 // Ödüllü reklam en çok 60 saniye sayılır; iki parçalı reklam ve yavaş simülatör için pay.
 const KAPANMA_SINIRI_SN = 300;
 
-export default async function reklamAkisi(d, { ucak }) {
+export default async function reklamAkisi(d, { ucak, satir = () => {} }) {
   // Reklam gelmedi: ekran ve bütün günlük saklanır, neden yazılır. Dönen değer sonucu kırmızı yapar.
   const reklamYok = (ad) => {
     d.goruntu(`${ad}-yok`);
@@ -77,6 +80,40 @@ export default async function reklamAkisi(d, { ucak }) {
     return (son - basla) / 1000;
   };
 
+  // Kutu açık: reklamı açar, ekranı görünür görünmez kapatır (kısa test reklamı 5 sn'de ödülü verir; beklenirse ödül hak edilir).
+  // Dönen: 'kapandi' (gerçek yarıda kapatma: ödül yok, sınandı), 'odullu' (Google kapanıştan önce ödülü verdi, günlükte
+  // "admob_reward_granted"; yarıda sayılmaz, ödül tam bir kez gelmiş olmalı: sınandı), 'izlendi' (reklam bu yolla kapanmadı, sonuna
+  // kadar izlendi), 'reklam-yok'.
+  const odulSayisi = () => (d.gunlukBak().match(/admob_reward_granted/g) ?? []).length;
+  const yaridaKapat = async (s, ad, tur, dugme) => {
+    if (!(await s.olana(`document.querySelector('${KUTU}')?.dataset.reklam === 'hazir'`, REKLAM_BEKLEME_SN))) return 'reklam-yok';
+    if (!/configured as a test device/.test(d.gunlukBak())) throw new Error('emülatörün test cihazı olduğu günlükte yok; gerçek reklam riski, reklam açılmadı');
+    const [hak, sayac, verilen] = [await s.oku(HAK(dugme)), await s.oku(SAYAC(tur)), odulSayisi()];
+    await s.dokun(`${KUTU} .dugme.ana`);
+    let acildi = false;
+    for (let i = 0; i < 80 && !(acildi = reklamEkrani()); i++) await bekle(0.25);
+    if (!acildi) throw new Error(`${ad}: reklam ekranı açılmadı`);
+    kabuk(`am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${AYAR.uygulama}/${AYAR.etkinlik}`);
+    let kapandi = false;
+    for (let i = 0; i < 24 && !(kapandi = !reklamEkrani()); i++) await bekle(0.5);
+    if (!kapandi) {
+      console.log(`::warning::${ad}: oyunun simgesine basınca reklam kapanmadı; yarıda kapatma emülatörde YAPILAMADI (sahte eklentiyle denenir)`);
+      await reklamiBitir(ad);
+      return 'izlendi';
+    }
+    const hakEdildi = odulSayisi() - verilen;
+    await bekle(6); // yoldaki haber için oyunun kendi beklemesi 3 sn
+    d.goruntu(`${ad}-sonra`);
+    const son = { kutu: await s.oku(`!!document.querySelector('${KUTU}')`), hak: await s.oku(HAK(dugme)), sayac: await s.oku(SAYAC(tur)) };
+    console.log(`${ad}: kapanmadan önce Google'ın verdiği ödül ${hakEdildi}; hak ${hak} → ${son.hak}, günün sayacı ${sayac} → ${son.sayac}, kutu ${son.kutu ? 'açık' : 'kapandı'}`);
+    if (hakEdildi > 0) {
+      if (son.kutu || son.sayac !== sayac + 1) throw new Error(`${ad}: kapanmadan ödülü hak edilen reklam ödülü bir kez vermedi: ${JSON.stringify(son)}`);
+      return 'odullu';
+    }
+    if (!son.kutu || son.hak !== hak || son.sayac !== sayac) throw new Error(`${ad}: yarıda kapanan reklam ödül verdi ya da kutuyu kapattı: ${JSON.stringify(son)}`);
+    return 'kapandi';
+  };
+
   // Kutu açık: reklam hazır olunca izler; ödülün geldiğini ve elin süresinin durduğunu sınar.
   const izle = async (s, ad, tur) => {
     if (reklamEkrani()) throw new Error(`${ad}: kutuda düğmeye basılmadan reklam açıldı`);
@@ -123,13 +160,21 @@ export default async function reklamAkisi(d, { ucak }) {
   kabuk('input keyevent KEYCODE_HOME');
   await bekle(12);
 
+  // Gerçek yarıda kapatma hangi reklam yerinde oldu (hiç olmadıysa özet "yapılamadı" yazar).
+  let yaridaOldu = '';
   // İpucu: cep boş. Reklam gelmezse uygulama en çok üç kez yeniden açılır.
   for (let tur = 1; ; tur++) {
     s = await elAc(`10-ipucu-reklam-${tur}`);
     await hamleBekle(s, masa.hamle, 'deneme eli açılmadı (deneme betiğinin sorunu)');
     if ((await s.oku(HAK(IPUCU))) !== 0) throw new Error('ipucu düğmesinde kalan sayı 0 yazmıyor');
     if (!(await s.dokunOlana(IPUCU, `!!document.querySelector('${KUTU}')`, 6))) throw new Error('ipucu hakkı bitmişken kutu açılmadı');
-    if (await izle(s, '10-ipucu', 'ipucu')) break;
+    const yarida = await yaridaKapat(s, '10a-yarida', 'ipucu', IPUCU);
+    if (yarida === 'izlendi' || yarida === 'odullu') {
+      if (!(await s.olana(`!document.querySelector('${KUTU}')`, 10)) || (await s.oku(SAYAC('ipucu'))) !== 1) throw new Error('10a-yarida: ödülü hak edilen reklam ödülü bir kez vermedi');
+      break;
+    }
+    if (yarida === 'kapandi') yaridaOldu = 'ipucu';
+    if (yarida === 'kapandi' && (await izle(s, '10-ipucu', 'ipucu'))) break;
     reklamYok(`10-ipucu-reklam-${tur}`);
     s.kapat();
     if (tur === 3) return 'reklam-yok';
@@ -150,7 +195,20 @@ export default async function reklamAkisi(d, { ucak }) {
   };
   await desteden();
   if (!(await s.dokunOlana(GERI_AL, `!!document.querySelector('${KUTU}')`, 6))) throw new Error('geri al hakkı bitmişken kutu açılmadı');
-  if (!(await izle(s, '11-geri-al', 'geriAl'))) return reklamYok('11-geri-al');
+  // İpucunda gerçek yarıda kapatma olmadıysa burada bir kez daha denenir.
+  let geriAlIzlendi = false;
+  if (!yaridaOldu) {
+    const yarida = await yaridaKapat(s, '11a-yarida', 'geriAl', GERI_AL);
+    if (yarida === 'reklam-yok') return reklamYok('11-geri-al');
+    if (yarida === 'kapandi') yaridaOldu = 'geri al';
+    else {
+      if (!(await s.olana(`!document.querySelector('${KUTU}')`, 10)) || (await s.oku(SAYAC('geriAl'))) !== 1) throw new Error('11a-yarida: ödülü hak edilen reklam ödülü bir kez vermedi');
+      geriAlIzlendi = true;
+    }
+  }
+  if (!yaridaOldu) console.log('::warning::yarıda kapatma: iki reklam yerinde de gerçek yarıda kapatma olmadı; YAPILAMADI');
+  satir('reklam yarıda kapandı', yaridaOldu ? `${yaridaOldu}: ödül yok, sayaç artmadı, kutu açık kaldı` : 'yapılamadı');
+  if (!geriAlIzlendi && !(await izle(s, '11-geri-al', 'geriAl'))) return reklamYok('11-geri-al');
   if ((await s.oku(HAK(GERI_AL))) !== 1) throw new Error('reklamdan sonra geri al hakkı 1 olmadı');
   if (!(await s.dokunOlana(GERI_AL, `${HAMLE} === ${hamle + 1}`, 6))) throw new Error('reklamla gelen hak kullanılamadı');
   hamle++;

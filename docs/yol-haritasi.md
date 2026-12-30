@@ -17,6 +17,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 30 Aralık 2026 (öneri, `ajans/1-0-2-paket`): **sürüm 1.0.3 (4): reklamlar teker teker yüklenir.** Önlem: DK Lite'ın denemesinde hazır görünen reklam bir kez açılmadı; nedeni kanıtlanmadı, en güçlü aday iki reklam aynı anda yüklenirken reklam eklentisinin birini kaybetmesi. Bu oyunda da iki reklam aynı anda yükleniyordu; artık sırayla yüklenir. Kutunun davranışı aynı: reklam açılamazsa "Şu an reklam yok" yazar, düğme yeni reklam gelince döner. Deneme araçları iki reklam yerinin ikisinde de ödülün bir kez geldiğini, yarıda kapanınca ve reddedilince gelmediğini sınar. 1.0.2 (3) imzalanmıştı; yerine bu sürüm geçer. Gerçek telefonda denenmedi.
 - 30 Aralık 2026 (öneri, `ajans/yeni-ekranlar-1`; Kemal): **yeni ekran düzeni, 2. bölüm: beş ekran; on iki ekran tamam.** Günlük (koyu sayfa: takvim,
   seçili günün oyunu, kulüp etkinliği kutusu, altta hep görünen büyük düğme; 1 Ocak 2027'den önce soluk "Yakında"), Deste (eski Özelleştirme; sekmeler
   Arka, Ön, Masa, Kutlama; geri, gelinen yere döner), Albüm (eski Ben; sekmeler Pullar, Kart arkaları, İstatistik; sağ üstte sayı), Kazandın (sahne:

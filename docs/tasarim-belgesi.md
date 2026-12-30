@@ -24,6 +24,16 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **30 Aralık (reklamlar teker teker yüklenir; sürüm 1.0.3, kod 4):** önlem. DK Lite'ın Android 15 denemesinde hazır görünen reklam bir kez
+  açılmadı. Neden kanıtlanmadı. En güçlü aday: reklam eklentisi (`@capacitor-community/admob` 9.0.1) yüklenen reklamları iş parçacığı güvenli
+  olmayan bir tabloda, reklam birimine göre saklıyor; Google'ın kitaplığı "yüklendi" haberini arka plan iş parçacıklarında veriyor. Ayrı birimler
+  aynı anda yüklenirken iki haber aynı ana gelirse biri tablodan düşebilir; oyun reklamı hazır sanar, eklenti göstermeyi reddeder (DK Lite'ta
+  emülatörde 388 açılışta üretilemedi). Bu oyunun mağaza paketinde iki ayrı birim (geri al, ipucu) açılışta aynı anda yükleniyordu. Artık
+  reklamlar teker teker yüklenir, reklam ekrandayken yüklenmez (`src/reklam/reklam.ts`). Eklenti reddederse hak verilmez, günün sayacı artmaz,
+  kutuda "Şu an reklam yok" yazar, yerine hemen yenisi istenir ve düğme geri gelir (değişmedi; artık denetimde). Oyuncu için fark: iki ödülün
+  reklamı açılışta birkaç saniye arayla hazır olur. Denetim: `araclar/reklam-ekran-denetimi.cjs` 6 (iki reklam yeri: ödül bir kez, yarıda
+  kapanınca ve reddedilince ödül yok, çift dokunuş, sırayla yükleme); emülatörde yarıda kapanan reklam (`araclar/android/reklam-akisi.mjs`).
+  1.0.2 (3) imzalanmıştı; aynı kod ikinci kez kullanılmaz, sürüm 1.0.3 (4).
 - **30 Aralık (kenar payı; Kemal, bütün oyunlar için kural):** içerik ekranın kenarına yapışmaz. Sayfa, kâğıt ve pencerelerde yanlarda en az 16,
   oyun masasında (Spider ve klasik, kartlar dahil) yanlarda en az 12 piksel; üstte ve altta telefonun çubuk payına ek 12; yanda çentik varsa o da
   eklenir. Dar telefonda pay daralmaz, içerik (kart boyu, aralık, yelpaze) küçülür. Paylar `src/stil.css`'te tek yerde (`--kenar-sayfa`,
