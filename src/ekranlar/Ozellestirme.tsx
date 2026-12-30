@@ -17,9 +17,12 @@ import { acilanKareler, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinli
 import { tarihtenBugun } from '../oyun/gunluk';
 import { MASA_DOKU_GORSELI } from './masaDokulari';
 import { KazanmaGosterisi } from './KazanmaHareketi';
+import { useGeriTusu } from './geriTusu';
+import { Sayfa } from './kaliplar';
 
-// Özelleştirme (Kemal, 1 Aralık 2026; referans karşılaştırması soru 10): masadan, Ben'den ve
-// Ayarlar'daki kısayoldan açılan tek sayfa. Dört sekme: Masa · Kartın önü · Kartın arkası · Kazanınca (5 Aralık). Her sekmede
+// Deste (eski Özelleştirme; Kemal, 1 Aralık 2026; referans karşılaştırması soru 10): ana ekrandan, Ayarlar'daki kapıdan ve
+// masadaki Mola'dan açılan tek sayfa. 30 Aralık 2026'dan beri koyu Sayfa: sol üstteki geri, gelinen yere döner ("Tamam" yok).
+// Dört sekme: Arka · Ön · Masa · Kutlama (30 Aralık; önce Masa · Kartın önü · Kartın arkası · Kazanınca). Her sekmede
 // önizlemeli ızgara, seçilende kiremit çerçeve ve işaret. Deste seçimi Ayarlar'dan buraya taşındı.
 // Kulüp etkinliğiyle açılan kart arkaları (1 Aralık 2026) etkinliğin ızgarası bitene kadar soluk ve kilitli;
 // altında "Etkinlikle açılır", süren etkinliğinkinde açılan kare sayısı. Bitince seçilebilir.
@@ -92,6 +95,7 @@ function Onizleme({ tur, s, ayarlar }: { tur: OzelTur; s: OzelSecenek; ayarlar: 
 }
 
 export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
+  useGeriTusu(kapat); // telefonun geri tuşu sayfayı kapatır; altında Mola kâğıdı açıksa o kalır (30 Aralık 2026)
   const [sekme, setSekme] = useState<OzelSekme>('arka');
   const kayit = etkinlikOku(localStorage);
   const etkin = takvim(kayit, Date.now()).etkin;
@@ -156,18 +160,11 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
   };
 
   return (
-    <div className="ayarlar-katman" onClick={kapat}>
-      <main className="ayarlar ozellestirme" role="dialog" aria-label={m('ozel.baslik')} onClick={(e) => e.stopPropagation()}>
-        <header className="ayarlar-ust">
-          <h1>{m('ozel.baslik')}</h1>
-          <button className="dugme ana" onClick={kapat}>
-            {m('ayar.tamam')}
-          </button>
-        </header>
-
-        <div className="secenekler ozel-sekmeler" role="tablist">
+    <div className="deste-katman" role="dialog" aria-label={m('ozel.baslik')}>
+      <Sayfa baslik={m('ozel.baslik')} geri={kapat} sinif="ozellestirme">
+        <div className="hap-sekmeler ozel-sekmeler" role="tablist">
           {OZEL_SEKMELER.map((t) => (
-            <button key={t} role="tab" aria-selected={t === sekme} className={t === sekme ? 'secili' : ''} onClick={() => setSekme(t)}>
+            <button key={t} type="button" role="tab" data-sekme={t} aria-selected={t === sekme} className={t === sekme ? 'secili' : ''} onClick={() => setSekme(t)}>
               {m(SEKME_ADI[t])}
             </button>
           ))}
@@ -208,7 +205,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
         ) : (
           izgara(sekme)
         )}
-      </main>
+      </Sayfa>
     </div>
   );
 }

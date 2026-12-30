@@ -64,17 +64,17 @@ const T = ['maca', 'kupa', 'karo', 'sinek'];
     await p.mouse.move(y.x + 9, y.y + 9); await p.mouse.down(); await p.mouse.move(y.x + 40, y.y - 20, { steps: 4 }); await p.mouse.move(t.x + 15, t.y + 20, { steps: 4 }); await p.mouse.up();
     await ayni(p, 'temele sürükleme', ['kaldirma', 'birakma']);
     // Ayarlar'dan kapatınca susar, açınca döner; kapatan dokunuş sessiz
-    await p.locator('.ayar-dugmesi').last().click(); await al(p);
+    await p.locator('.mola-dugmesi').click(); await p.locator('.mola-ayarlar').click(); await al(p);
     const efekt = p.locator('.ayar-bolum').first().locator('.anahtar').nth(1);
     await efekt.click(); await al(p);
-    await p.locator('.ayarlar-ust .dugme.ana').click(); await p.locator('.deste.klasik').click(); await ayni(p, 'efektler kapalı', []);
+    await p.locator('.kagit-geri').click(); await p.locator('.mola-devam').click(); await p.locator('.deste.klasik').click(); await ayni(p, 'efektler kapalı', []);
     bekle((await p.evaluate(() => window.baglamlar[0]?.state)) === 'suspended', 'efektler kapalıyken ses bağlamı uyumadı');
     await p.context().close();
   }
   {
     const p = await ac();
-    await p.locator('.ana-dugmeler .dugme').last().click(); await al(p);
-    await p.locator('.oyun-karti .dugme.ana').first().click();
+    await p.locator('.ana-yeni-oyun').click(); await al(p);
+    await p.locator('.yeni-oyun .sayfa-alt .dugme').click();
     const l = await al(p, 2600);
     bekle(l[0] === 'dugme' && l.length === 19 && l.slice(1).every((x) => x === 'dagitma'), `Spider dağıtımı: ${l.join(', ')}`);
     await p.locator('.masa .deste').click(); await ayni(p, 'Spider "Dağıt"', ['dagitma', 'dagitma', 'dagitma', 'dagitma'], 1200);

@@ -1,12 +1,13 @@
 // Mağaza paketini (küçültülmüş, R8) çalışan emülatörde dener (24 Aralık 2026; DK Lite'taki yöntem; Kemal: hiçbir paket
 // bu denemeden geçmeden imzalanmaz). Emülatörü ve paketi .github/workflows/acilis-denemesi.yml hazırlar.
 //   node araclar/android/acilis-denemesi.mjs <çıktı klasörü>
+// İlk açılışta Google'ın Avrupa izni penceresi çıkarsa "Consent"e basılır (ortak.mjs → izinPenceresi); sonra çıkarsa hatadır.
 // Sırayla: ilk açılış, ikinci açılış, uçak modunda açılış; oyunun kendi akışı (deneme-ayari.mjs → akis); ödüllü reklam (→ reklam).
 // Her adımda sayfadaki yakalanmamış betik hataları da toplanır; biri bile varsa kırmızı.
 // Biri tutmazsa çıkış kodu 1. Çıkış kodu 3: oyunda hata yok ama Google reklam vermedi; bu da geçmiş sayılmaz.
 import { appendFileSync } from 'node:fs';
 import AYAR from './deneme-ayari.mjs';
-import { adb, bekle, denemeKur, emulatorDursun, kabuk } from './ortak.mjs';
+import { adb, bekle, denemeKur, emulatorDursun, izinPenceresi, kabuk } from './ortak.mjs';
 
 const d = denemeKur(AYAR, process.argv[2] ?? 'cikti');
 const ozet = [];
@@ -39,8 +40,25 @@ async function acilis(ad, sn) {
   const once = d.hatalar.length;
   await d.ac(ad, sn);
   let eksik = AYAR.girisYazilari;
+  let izin = false;
   for (let i = 0; i < 3 && eksik.length; i++) {
-    const agac = d.ekranAgaci();
+    let agac = d.ekranAgaci();
+    // Google'ın Avrupa izni penceresi girişi örter. Yalnız ilk açılışta ve bir kez: "Consent"e basılır, pencere ayrı adla saklanır,
+    // sonra giriş yazıları aynen aranır. Sonraki açılışlarda çıkarsa cevap hatırlanmıyor demektir; basılmaz, hata yazılır.
+    const pencere = izinPenceresi(agac);
+    if (pencere && ad.startsWith('1') && !izin) {
+      izin = true;
+      console.log(`${ad}: Avrupa izni penceresi çıktı; "Consent"e basılıyor`);
+      d.yaz(`${ad}-izin-penceresi.xml`, agac);
+      d.goruntu(`${ad}-izin-penceresi`);
+      kabuk(`input tap ${pencere.x} ${pencere.y}`);
+      await bekle(6);
+      agac = d.ekranAgaci();
+    } else if (pencere) {
+      d.sorun(ad.startsWith('1') ? '"Consent"e basıldı ama Avrupa izni penceresi kapanmadı' : 'Avrupa izni penceresi yeniden çıktı: ilk açılışta verilen cevap hatırlanmıyor');
+      d.yaz(`${ad}.xml`, agac);
+      break;
+    }
     d.yaz(`${ad}.xml`, agac);
     eksik = AYAR.girisYazilari.filter((y) => !agac.includes(`text="${y}"`));
     if (eksik.length) await bekle(5);
@@ -53,7 +71,7 @@ async function acilis(ad, sn) {
     d.sorun(`betik hatalarına bakılamadı: ${e.message}`);
   }
   if (eksik.length) d.sorun(`giriş ekranında yazmıyor: ${eksik.join(', ')}`);
-  ozet.push([ad, d.hatalar.length === once ? 'temiz' : 'HATA']);
+  ozet.push([ad, (d.hatalar.length === once ? 'temiz' : 'HATA') + (izin ? ' · Avrupa izni penceresi çıktı' : '')]);
 }
 
 await acilis('1-ilk-acilis', 40);

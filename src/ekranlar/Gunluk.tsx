@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pul } from '../pul/Pul';
 import { useGeriTusu } from './geriTusu';
+import { BuyukDugme, Sayfa } from './kaliplar';
 import { ayAnahtari } from '../pul/seri';
 import { acilisKurulumu } from '../pul/acilis';
 import { m, seciliDil, type MetinAnahtari } from '../metinler';
@@ -37,12 +38,12 @@ import {
 import { odulVer } from '../oyun/odul';
 import type { SonSecim } from '../oyun/sonSecim';
 import { denemeAcikMi } from '../oyun/deneme';
-import { ceyrekTamamMi, type PulDurumu } from '../pul/seri';
-import { KoleksiyonKarti, KoleksiyonSayfasi, type PulYazilari } from '../pul/KoleksiyonSayfasi';
+import { ceyrekTamamMi, pulDurumu, type PulDurumu } from '../pul/seri';
+import { KoleksiyonSayfasi, type PulYazilari } from '../pul/KoleksiyonSayfasi';
 
 // Günlük mücadele ekranları (yol haritası 8; belge 8.1; Kemal, 15 Kasım). Kurallar
-// src/oyun/gunluk.ts'te. Burada: tarih yazısı, kazanınca yıldız, Mücadeleler sekmesindeki takvim,
-// ana ekrandaki günün kartı ve Ben → Ödüller → Pul koleksiyonu (pullar src/pul'da, oyundan bağımsız). Ay ve gün adları metin dosyasından,
+// src/oyun/gunluk.ts'te. Burada: tarih yazısı, kazanınca yıldız, Günlük sayfasındaki takvim
+// ve Albüm → Pullar (pullar src/pul'da, oyundan bağımsız). Ay ve gün adları metin dosyasından,
 // dile göre. Yıldız kodla çizilir; örnek oyunun kupası ve görseli kopyalanmaz.
 
 const ayAdi = (ay: number) => m(`ay.${ay}` as MetinAnahtari);
@@ -96,11 +97,11 @@ const ZORLUKLAR: Record<GunlukEl['oyun'], number[]> = { spider: [1, 2, 4], klasi
 export const zorlukSec = (s: SonSecim) => (s.oyun === 'spider' ? s.renk : s.cekme);
 
 // ---------------------------------------------------------------------------------------------
-// Mücadeleler sekmesi: üstte ayın pulu (ay tamamlanmadıysa soluk; Kemal, 1 Aralık 2026) ve
+// Günlük sayfası (Kemal, 30 Aralık 2026: koyu Sayfa; eski Mücadeleler sekmesi): üstte ayın pulu (ay tamamlanmadıysa soluk; Kemal, 1 Aralık 2026) ve
 // iki yanında aylar arası oklar; altında ayın adı ve yıldız sayısı, Pazartesi'den başlayan takvim.
-// Günler yuvarlak: kazanılan gün krem daire içinde kiremit yıldız, bugün kiremit dolu daire, geçmiş
+// Günler köşeli hücre: kazanılan gün krem zeminde kiremit yıldız, bugün kiremit dolu, geçmiş
 // gün krem rakam, gelecek gün soluk. Altta seçili günün oyunu ve zorluğu tek satır (dokununca
-// seçenekler açılır) ve tam genişlik "Oyna". En altta kulüp etkinliği kartı (9. paket).
+// seçenekler açılır) ve kulüp etkinliği kutusu (9. paket). Günün elini açan büyük düğme sayfanın altında hep görünür.
 
 interface TakvimOzellik {
   gorulenAy: { yil: number; ay: number };
@@ -111,9 +112,10 @@ interface TakvimOzellik {
   secimDegistir: (s: Partial<SonSecim>) => void;
   oyna: (el: GunlukEl) => void;
   etkinlikAc: () => void; // kulüp etkinliği ekranı (9. paket)
+  geri: () => void; // ana ekrana
 }
 
-export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim: sonSecim, secimDegistir, oyna, etkinlikAc }: TakvimOzellik) {
+export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim: sonSecim, secimDegistir, oyna, etkinlikAc, geri }: TakvimOzellik) {
   const bugun = tarihtenBugun();
   const kayit = gunlukOku(localStorage);
   const yarim = gunlukYarimElOku(localStorage);
@@ -150,10 +152,24 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim: s
   const zorlukDegistir = (z: number) =>
     sec(secim.oyun === 'spider' ? { renk: z as SonSecim['renk'] } : { cekme: z as SonSecim['cekme'] });
 
-  return (
-    <main className="sekme-ekrani mucadeleler">
-      <h1 className="sekme-baslik">{m('mucadele.baslik')}</h1>
+  // Sayfanın altında hep görünen büyük düğme: seçili günün eli. Gün oynanamıyorsa (1 Ocak 2027'den önce "Yakında", gelmemiş
+  // gün "Kilitli") soluk durur, basılmaz.
+  const altDugme = seciliKilitli ? (
+    <button type="button" className="dugme ana genis buyuk-dugme gunluk-oyna soluk" disabled>
+      <span className="buyuk-dugme-ust">{yakinda ? tarihYazisi(GUNLUK_ILK_GUN) : tarihYazisi(seciliGun)}</span>
+      <span className="buyuk-dugme-alt">{yakinda ? m('gunluk.yakinda') : m('ozel.kilitli')}</span>
+    </button>
+  ) : (
+    <BuyukDugme
+      ust={`${m(secim.oyun === 'spider' ? 'secim.spider' : 'secim.klasik')} · ${m(secim.oyun === 'spider' ? 'secim.renk' : 'secim.cekme', zorluk)}`}
+      alt={m(devamMi ? 'gunluk.devam' : kazanildi ? 'gunluk.yenidenOyna' : 'gunluk.oyna')}
+      onClick={() => oyna(el)}
+      sinif="gunluk-oyna"
+    />
+  );
 
+  return (
+    <Sayfa baslik={m('ana.gunlukKisa')} geri={geri} sinif="mucadeleler" alt={altDugme}>
       <section className="takvim">
         <header className="takvim-ust">
           <button
@@ -300,53 +316,17 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim: s
                 </div>
               </>
             )}
-            <button className="dugme ana genis" onClick={() => oyna(el)}>
-              {m(devamMi ? 'gunluk.devam' : kazanildi ? 'gunluk.yenidenOyna' : 'gunluk.oyna')}
-            </button>
           </>
         )}
       </section>
 
       <EtkinlikKarti ac={etkinlikAc} sinif="gunluk-etkinlik" />
-    </main>
+    </Sayfa>
   );
 }
 
 // ---------------------------------------------------------------------------------------------
-// Ana ekrandaki günün kartı: bugünün tarihi ve "Oyna"; bugün kazanıldıysa yıldız ve "Takvim".
-
-// Kartların küçük simgeleri kodla çizilir (Kemal, 1 Aralık 2026; örnek oyunun simgesi kopyalanmaz)
-export const TakvimSimgesi = () => (
-  <svg className="simge ana-kart-simge" viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5V5M10.5 2.5V5" />
-  </svg>
-);
-
-// Kart ve üstündeki "Oyna" oyunu doğrudan açmaz; Mücadeleler'deki takvim bugün seçili açılır, el
-// oradan oynanır (Kemal, 1 Aralık 2026; DK Lite'taki Günlük Bölüm düğmesiyle aynı davranış).
-export function GununKarti({ takvim }: { takvim: () => void }) {
-  const bugun = tarihtenBugun();
-  const kazanildi = yildizVarMi(gunlukOku(localStorage), bugun);
-  // Oyun Ocak 2027 ile başlar (8 Aralık 2026): ondan önce kartta "Ocak 2027 · Yakında"
-  const yakinda = baslamadanOnceMi(bugun) && !denemeAcikMi(localStorage);
-  const ilk = tarihOku(GUNLUK_ILK_GUN);
-  return (
-    <button className={`ana-kart gunluk-kart ${kazanildi ? 'kazanildi' : ''} ${yakinda ? 'yakinda' : ''}`} onClick={takvim}>
-      <span className="ana-kart-ust">
-        <TakvimSimgesi />
-        <span className="ana-kart-ad">{m('ana.gunluk')}</span>
-      </span>
-      <span className="gunluk-kart-tarih">
-        {kazanildi && <YildizSimgesi />}
-        {yakinda ? m('takvim.ay', buyukHarfle(ayAdi(ilk.ay)), ilk.yil) : tarihYazisi(bugun, true)}
-      </span>
-      <small>{m(yakinda ? 'gunluk.yakinda' : kazanildi ? 'ana.gunlukTakvim' : 'gunluk.oyna')}</small>
-    </button>
-  );
-}
-
-// ---------------------------------------------------------------------------------------------
-// Ben → Ödüller → Pul koleksiyonu (Kemal, 15 Kasım akşam; aylık rozetin yerine). Pullar ortak pul
+// Albüm → Pullar (Kemal, 15 Kasım akşam; aylık rozetin yerine). Pullar ortak pul
 // klasöründen (src/pul); bu oyuna özgü tek girdi kazanılan aylar: bütün günleri yıldızlanan aylar.
 // Ayrı bir kayıt yok: eski aylık rozetler de bu listeden geldiği için hiçbiri kaybolmaz.
 // Koleksiyon Ocak 2027'den başlar (Kemal, 7 Aralık 2026); takvim Ocak 2026'ya kadar geri gider ama 2026 ayları pul getirmez.
@@ -383,8 +363,11 @@ function pulGirdisi() {
   };
 }
 
-export const PulKoleksiyonuKarti = ({ ac }: { ac: () => void }) => (
-  <KoleksiyonKarti baslik={m('ben.pullar')} ac={ac} {...pulGirdisi()} />
-);
+// Albüm'ün sağ üstündeki sayı: kazanılan ay pulu / koleksiyonda görünen ay pulu
+export function pulSayisi() {
+  const g = pulGirdisi();
+  const k = pulDurumu(g.kazanilanAylar, g.bugun, g.ilkYil);
+  return { var: k.ayPulu, toplam: k.yillar.reduce((n, y) => n + y.ceyrekler.reduce((c, q) => c + q.aylar.length, 0), 0) };
+}
 
 export const PulKoleksiyonu = () => <KoleksiyonSayfasi {...pulGirdisi()} />;

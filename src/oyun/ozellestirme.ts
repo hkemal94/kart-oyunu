@@ -35,7 +35,7 @@ export type OzelTur = 'masa' | 'doku' | 'on' | 'arka' | 'hareket';
 export const OZEL_TURLER: OzelTur[] = ['masa', 'doku', 'on', 'arka', 'hareket'];
 // Ekrandaki sekmeler: doku, Masa sekmesinde rengin altında durur; kazanma hareketi kendi sekmesinde
 export type OzelSekme = 'masa' | 'on' | 'arka' | 'hareket';
-export const OZEL_SEKMELER: OzelSekme[] = ['masa', 'on', 'arka', 'hareket'];
+export const OZEL_SEKMELER: OzelSekme[] = ['arka', 'on', 'masa', 'hareket']; // Arka, Ön, Masa, Kutlama (Kemal, 30 Aralık 2026)
 
 // Kilit: null ise açık. "etkinlik": o numaralı kulüp etkinliğinin ızgarası bitince açılır. "pul": oyuncu o
 // kadar büyük pul (çeyreğin 4. pulu) kazanınca açılır. "yakinda": henüz oyunda olmayan tarz (Kartın önü → Düzada özel;

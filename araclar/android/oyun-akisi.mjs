@@ -26,8 +26,9 @@ const yeri = (oge) => `(() => { const r = ${oge}.getBoundingClientRect(); return
 const kartYeri = (id) => yeri(`document.querySelector('[data-kart="${id}"]')`);
 
 const OYUNLAR = {
-  spider: { ad: 'Spider', sira: 1, kartSayisi: 54, deste: '.masa-alt .deste', kural: spider },
-  klasik: { ad: 'klasik solitaire', sira: 2, kartSayisi: 28, deste: '.deste.klasik', kural: klondike },
+  spider: { ad: 'Spider', sira: 1, // Yeni oyun sayfasındaki sıra: Spider 1, 2, 4 renk; klasik 1, 3 kart
+   kartSayisi: 54, deste: '.masa-alt .deste', kural: spider },
+  klasik: { ad: 'klasik solitaire', sira: 4, kartSayisi: 28, deste: '.deste.klasik', kural: klondike },
 };
 
 export default async function oyunAkisi(d, { ucak, ozet }) {
@@ -93,13 +94,13 @@ async function sesler(d) {
   const odak = kayit().split('\n').filter((l) => l.includes(UYGULAMA) && /AudioFocus|focus/i.test(l) && /requestAudioFocus|source:|-- pack/.test(l));
   if (odak.length) throw new Error(`oyun ses odağını aldı, başka uygulamanın müziği kesilir: ${odak[0].trim()}`);
   await zil('sessiz');
-  await bas(s, '.sekme-cubugu button:nth-of-type(2)', '.mucadeleler');
+  await bas(s, '.ana-gunluk', '.mucadeleler'); // alt sekme çubuğu kalktı (30 Aralık 2026): Günlük ana ekrandaki düğmeden
   const sustu = await olunca(() => !caliyor());
   d.yaz('9-ses-sessiz.txt', kayit());
   if (!sustu) throw new Error('telefon sessizken oyunun sesi sürüyor');
   await zil('sesli');
   await bekle(1);
-  await bas(s, '.sekme-cubugu button:nth-of-type(1)', '.ana-ekran');
+  await bas(s, '.mucadeleler .sayfa-ust .yuvarlak-dugme', '.ana-ekran');
   if (!(await olunca(caliyor))) throw new Error('telefon yeniden sesli olunca oyunun sesi dönmedi');
   console.log(`sesler: ${SES_SAYISI} dosya; sesliyken çalıyor, ses odağı alınmadı, sessizken susuyor`);
   s.kapat();
@@ -164,13 +165,14 @@ async function birEl(d, oyun, ad, onceDevam = false) {
     await geriTusu(s, '.ana-ekran'); // el saklı kalır
   }
   const eskiEl = await s.oku(`!!${EL}`);
-  await bas(s, '.ana-dugmeler .dugme:last-child', eskiEl ? '.birak-soru' : '.secim');
-  if (eskiEl) await bas(s, '.birak-dugmeler .dugme.ana', '.secim');
+  await bas(s, '.ana-yeni-oyun', eskiEl ? '.yeni-el-kagidi' : '.yeni-oyun');
+  if (eskiEl) await bas(s, '.yeni-el-basla', '.yeni-oyun');
   await bekle(1);
   await s.oku(`{ let tohum = ${TOHUM + Number(ad[0])}; Math.random = ${rastgele(0).toString()}; } 1`);
   if (ad.startsWith('4')) await s.cizildi();
   if (ad.startsWith('4')) d.goruntu(`${ad}-secim`);
-  await bas(s, `.oyun-karti:nth-of-type(${o.sira}) .dugme.ana`, '.masa');
+  await bas(s, `.oyun-secenegi:nth-of-type(${o.sira})`, `.oyun-secenegi.secili:nth-of-type(${o.sira})`);
+  await bas(s, '.yeni-oyun .sayfa-alt .dugme', '.masa');
   if (!(await s.olana(`document.querySelectorAll('[data-kart]').length >= ${o.kartSayisi} && !document.querySelector('.hareket-kalkani')`, 15)))
     throw new Error(`${o.ad}: kartlar dağıtılmadı (${await s.oku(`document.querySelectorAll('[data-kart]').length`)} kart)`);
 
@@ -216,7 +218,7 @@ async function birEl(d, oyun, ad, onceDevam = false) {
   await bas(s, '.acilis .dugme.ana', '.ana-ekran');
   await bekle(0.5);
   const yazi = await s.oku(`document.querySelector('.ana-dugmeler .dugme').innerText`);
-  if (!yazi.includes('Continue game')) throw new Error(`${o.ad}: kapatıp açınca "Continue game" yok ("${yazi}")`);
+  if (!yazi.includes('Continue')) throw new Error(`${o.ad}: kapatıp açınca "Continue" yok ("${yazi}")`); // yarım el yoksa düğme "Play" der
   if (ad.startsWith('4')) await s.cizildi();
   if (ad.startsWith('4')) d.goruntu(`${ad}-ana-ekran`);
   await bas(s, '.ana-dugmeler .dugme', '.masa');

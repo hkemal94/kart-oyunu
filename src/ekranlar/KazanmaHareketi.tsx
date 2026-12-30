@@ -67,7 +67,7 @@ function Damga({ en }: { en: number }) {
           y={i < 2 ? 54 : 88}
           textAnchor="middle"
           fontSize="26"
-          fill={t === 'kupa' || t === 'karo' ? 'var(--kart-kirmizi)' : 'var(--lacivert)'}
+          fill={t === 'kupa' || t === 'karo' ? 'var(--kart-kirmizi)' : 'var(--on-siyah)'}
         >
           {TAKIM_SIMGESI[t]}
         </text>

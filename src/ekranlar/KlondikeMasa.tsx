@@ -45,6 +45,7 @@ import {
   hareketAzMi,
   konumYazisi,
   MasaDugmeleri,
+  Mola,
   OyunSonu,
   ReklamKutusu,
   useElBirakma,
@@ -140,10 +141,10 @@ interface Ozellik {
   cekme: CekmeSayisi;
   anaEkran: () => void; // masadan çıkar; yarım el saklanır (7. paket)
   oyunSecimi: () => void; // oyun sonundan
+  gunlukAc: () => void; // Kazandın'daki "Günlük": takvim sayfası (30 Aralık 2026)
   ayarlar: OyuncuAyarlari;
   ayarAc: () => void;
-  ustAcik: boolean; // Ayarlar ya da Özelleştirme masanın üstünde açık: süre durur
-  ozelAc: () => void; // Özelleştirme (masa, kartın önü, kartın arkası; 1 Aralık 2026)
+  ustAcik: boolean; // Ayarlar ya da Deste (Özelleştirme) masanın üstünde açık: süre durur, Mola kâğıdı altta bekler
   devam?: YarimEl; // kaldığı yerden açılan el (7. paket)
   baslangic?: KlondikeMasasi; // yalnız geliştirmedeki deneme eli için
   gunluk?: GunlukEl; // günlük mücadele eli (8. paket): dağıtım günün sabit karıştırmasıyla
@@ -151,7 +152,7 @@ interface Ozellik {
   arkaKullan?: (no: number) => void; // ızgara bitince oyun sonundaki "Şimdi kullan"
 }
 
-export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, ozelAc, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
+export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, gunlukAc, ayarlar, ayarAc, ustAcik, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
   // Günlük elde "Yeni el" aynı günün elini baştan dağıtır (8. paket)
   const dagitim = () => klondikeDagit(cekme, gunluk ? gunlukRastgele(gunluk) : undefined);
   const [masa, setMasa] = useState<KlondikeMasasi>(() => (devam?.masa as KlondikeMasasi | undefined) ?? baslangic ?? dagitim());
@@ -162,6 +163,8 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
   const [red, setRed] = useState<Yer | null>(null);
   const [uyari, setUyari] = useState<MetinAnahtari | null>(null);
   const [gecmis, setGecmis] = useState<KlondikeMasasi[]>([]); // geri al için önceki masalar
+  // Mola kâğıdı (30 Aralık 2026): açıkken süre durur
+  const [mola, setMola] = useState(false);
   const haklar = useHaklar();
   const [yananIpucu, setIpucu] = useState<{ masa: KlondikeMasasi; ipucu: KlondikeIpucu; sayi: number } | null>(null);
   const ipucu = masayaAit(yananIpucu, masa); // ipucu yalnız ait olduğu masada yanar
@@ -188,7 +191,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
   useGeriTusuEtkisiz(kazandi);
   // Ses ve titreşim (src/ses/)
   useSesOlaylari('klasik', { hamle: masa.hamle, eslesme: masa.temeller.reduce((t, y) => t + y.length, 0), deste: masa.deste.length, kazandi }, surukleme?.basladi || secim, red);
-  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik);
+  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik || mola);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('klasik', masa.cekme, klondikeOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)
@@ -508,14 +511,9 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
       <div className="masa-blok" ref={blokRef} style={masaPayi(kartBoy)}>
       <BilgiSatiri
         saniye={saniye}
-        baslik={m('masa.baslikKlasik', masa.cekme)}
         hamle={masa.hamle}
-        puan={puan.puan}
-        asama={puan.asama}
-        enIyi={puan.enIyi}
         ayarlar={ayarlar}
-        ayarAc={ayarAc}
-        ozelAc={ozelAc}
+        mola={() => setMola(true)}
         gunluk={gunluk && tarihYazisi(gunluk.tarih, true)}
         etkinlik={etkinlik?.no}
       />
@@ -630,14 +628,30 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
         kalanHak={haklar.geriAl}
         ipucu={ipucuBas}
         kalanIpucu={haklar.ipucu}
-        yeniEl={() => birakma.sor(yeniEl)}
-        anaEkran={anaEkran}
       />
       </div>
 
       {/* Dağıtım sürerken dokunma kapalı; masaya tek dokunuş dağıtımı hemen bitirir */}
       {hareket.kilitli && <HareketKalkani bitir={hareket.bitir} />}
       {bitirme.length > 0 && <HareketKalkani bitir={bitirmeyiBitir} />}
+
+      {mola && !ustAcik && !kazandi && (
+        <Mola
+          oyunAdi={m('masa.baslikKlasik', masa.cekme)}
+          puan={puan.puan}
+          asama={puan.asama}
+          enIyi={puan.enIyi}
+          ilerleme={m('mola.temelde', masa.temeller.reduce((t, y) => t + y.length, 0), 52)}
+          puaniGoster={ayarlar.puaniGoster}
+          devam={() => setMola(false)}
+          yeniEl={() => {
+            setMola(false);
+            birakma.sor(yeniEl);
+          }}
+          ayarAc={ayarAc}
+          anaEkran={anaEkran}
+        />
+      )}
 
       {birakma.soruAcik && <ElBirakmaSorusu evet={birakma.evet} hayir={birakma.hayir} />}
 
@@ -648,6 +662,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
             geriAlBas();
           }}
           geriAlKapali={gecmis.length === 0}
+          kalanHak={haklar.geriAl}
           yeniEl={() => {
             setKalmadi(false);
             birakma.sor(yeniEl);
@@ -660,7 +675,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
 
       {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
       {elBitti && !kutlama.goster && (
-        <OyunSonu altBaslik={m('masa.baslikKlasik', masa.cekme)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
+        <OyunSonu altBaslik={m('masa.baslikKlasik', masa.cekme)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} enIyiSure={kayit.enIyiSure} yeniEl={yeniEl} geri={oyunSecimi} anaEkran={anaEkran} gunlukAc={gunlukAc} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
       )}
     </main>
   );

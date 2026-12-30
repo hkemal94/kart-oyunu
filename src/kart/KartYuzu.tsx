@@ -16,7 +16,7 @@ import { DuzKarakter } from './duzKarakterler';
 // - İri ve sade (varsayılan): köşe en büyük, gövdede tek büyük simge; J, Q, K'de de resim yok.
 // - Klasik resimli: sayı kartlarında simge dizilimi, J, Q, K'de Kennard'ın resimleri (src/assets/kennard/).
 // - Düz çizim: sayı kartları klasik gibi, J, Q, K ajansın kendi çizdiği düz renkli karakterler (duzKarakterler.tsx).
-// Asta her tarzda tek büyük simge. Kırmızı canlı, beyazda 5,1:1; siyahlar lacivert (stil.css). Dört renkli seçenek her
+// Asta her tarzda tek büyük simge. Kırmızı canlı, beyazda 5,1:1; maça ve sinek gerçek siyah (--on-siyah, stil.css; Kemal, 30 Aralık 2026). Dört renkli seçenek her
 // tarzın üstüne açılır. Arka yüz (8 Aralık 2026, Kemal: Sürek destesi kalktı): renk geçişli, kodla çizilen arkalar
 // (src/oyun/kartArkalari.ts) ya da sade deste (düz kiremit).
 

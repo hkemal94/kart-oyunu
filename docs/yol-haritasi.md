@@ -1,7 +1,7 @@
 # Kart oyunu · Yol haritası
 
-**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android'in ilk paketi reklamlı 1.0.1 olacak; gerçek telefonda henüz açılmadı.  
-**Sırada:** Kemal üç AdMob kimliğini GitHub'a sır olarak girecek; sonra imzalı 1.0.1, reklam beyanları ve 14 günlük kapalı test.
+**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Kemal'in onayladığı 12 yeni ekranın hepsi öneride; gerçek telefonda henüz açılmadı.  
+**Sırada:** Kemal 12 yeni ekranı deneyip onaylar (ilk sürüme girer); kapalı test ondan sonra.
 
 > **TASLAK · Kemal onaylamadı.** Paketler Kems Ajans'taki yapım planı taslağından
 > (`oneriler/kart-oyunu-yapim-plani-16-11-2026.md`); sıra Kemal'in 15 Kasım kararıyla değişti:
@@ -17,6 +17,23 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 30 Aralık 2026 (öneri, `ajans/yeni-ekranlar-1`; Kemal): **yeni ekran düzeni, 2. bölüm: beş ekran; on iki ekran tamam.** Günlük (koyu sayfa: takvim,
+  seçili günün oyunu, kulüp etkinliği kutusu, altta hep görünen büyük düğme; 1 Ocak 2027'den önce soluk "Yakında"), Deste (eski Özelleştirme; sekmeler
+  Arka, Ön, Masa, Kutlama; geri, gelinen yere döner), Albüm (eski Ben; sekmeler Pullar, Kart arkaları, İstatistik; sağ üstte sayı), Kazandın (sahne:
+  oyunun kendi kartlarıyla diziliş, büyük süre, altında yalnız doğruysa "En iyi süren"; puan, aşama, yıldız, pul, etkinlik ve ödül satırları yerinde;
+  Yeni el, Yeni oyun, Ana sayfa, Günlük), Açılış (sahne: kart dizilişi, logo, Başla; yükleme çubuğu yok çünkü bekleme yok) ve krem kâğıtta "Çıkmak
+  istiyor musun?". Tanıtım yerlerindeki kartlar masadaki kartın aynısı, hep kırmızı ve siyah. Eski Ben'deki Yardım yazısı Ayarlar → Nasıl oynanır'ın
+  altında. Satılan, ödül, kayıt ve kurallar değişmedi. Bilgisayarda üç telefon boyunda ve üç dilde denendi (`docs/ekran-goruntuleri/yeni-ekranlar-2.jpg`);
+  Android simülatöründe ve gerçek telefonda denenmedi. **Kenar payı (Kemal, aynı gün):** içerik kenara yapışmaz; yanlarda en az 16 (masada 12),
+  üstte ve altta çubuk payına ek 12 piksel; dar telefonda içerik küçülür, pay daralmaz. Tarayıcı denetimi dört boyda ve üç dilde ölçer.
+  Emülatör denemesi Google'ın Avrupa izni penceresini tanır (deneme makinesi Avrupa'dan bağlanınca girişi örtüyordu): yalnız ilk açılışta
+  "Consent"e basar ve özete yazar; pencere sonraki açılışta yeniden çıkarsa hata sayılır.
+- 30 Aralık 2026 (öneri, `ajans/yeni-ekranlar-1`; Kemal): **yeni ekran düzeni, 1. bölüm: yedi ekran.** Ana ekran (kart dizilişi, logo, "Devam et"
+  büyük düğmesi, altında Yeni oyun, Günlük, Deste; sağ üstte Albüm ve Ayarlar; alt sekme çubuğu yok), Yeni oyun sayfası, Oyun (üstte yalnız Süre ve
+  Hamle, sağda Mola; altta Geri al ve İpucu), Mola, Ayarlar, "Yeni el mi?" ve "Hamle kalmadı" kâğıtları. Kâğıtlar krem, sayfalar koyu; kiremit üstünde
+  yazı beyaz. Kurallar, puan, haklar, reklam kuralları ve kayıt değişmedi; eski kayıttaki yarım el ve ayarlar aynen açılır. Günlük, Deste, Albüm,
+  Kazandın ve Açılış bugünkü hâlleriyle çalışır, 2. bölümde yenilenir. Bilgisayarda dört telefon boyunda ve üç dilde denendi
+  (`docs/ekran-goruntuleri/yeni-ekranlar-1.jpg`); Android simülatöründe ve gerçek telefonda denenmedi. Kapalı test bekliyor: önce 12 ekran biter.
 - 28 Aralık 2026 (öneri, `ajans/odullu-reklam`; Kemal): **isteğe bağlı ödüllü reklam, toplam haklar ve mücadele ödülleri; sürüm 1.0.1.** Geri al ve ipucu
   başta toplam 3'er; elde yenilenmez, düğmede kalan sayı yazar. Bitince kutu çıkar: "Reklam izle" (bir hak) ya da "Hayır, teşekkürler"; reklam yoksa kutu
   bunu söyler. Günün mücadelesi 1 + 1, ayın pulu 3 + 3, kulüp etkinliği 3 + 3 hak getirir, oyun sonunda tek satırla yazar. Web'de reklam yok, hak reklamsız

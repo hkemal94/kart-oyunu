@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css'; // başlıklar ve büyük düğme (yeni ekran düzeni, 30 Aralık 2026)
 import './stil.css';
 import { Uygulama } from './Uygulama';
 import { depoyuHazirla } from './oyun/depo';

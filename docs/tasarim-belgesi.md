@@ -24,6 +24,31 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **30 Aralık (kenar payı; Kemal, bütün oyunlar için kural):** içerik ekranın kenarına yapışmaz. Sayfa, kâğıt ve pencerelerde yanlarda en az 16,
+  oyun masasında (Spider ve klasik, kartlar dahil) yanlarda en az 12 piksel; üstte ve altta telefonun çubuk payına ek 12; yanda çentik varsa o da
+  eklenir. Dar telefonda pay daralmaz, içerik (kart boyu, aralık, yelpaze) küçülür. Paylar `src/stil.css`'te tek yerde (`--kenar-sayfa`,
+  `--kenar-masa`, `--kenar-dikey`). Zeminler ve kâğıdın şeridi bilerek kenardan kenara uzar. Ana ekranın, Açılış'ın ve Kazandın'ın kart dizilişi
+  pay içinde kalır: diziliş değişmez, gerekirse küçülür (ana ekranda soldaki kart arkası artık kenardan taşmaz). Tarayıcı denetimi her ekranda
+  ölçer (`araclar/kenar-olcumu.cjs`).
+- **30 Aralık (yeni ekran düzeni, 2. bölüm; aynı öneri):** Günlük, Deste ve Albüm koyu sayfa, Kazandın ve Açılış sahne, çıkış sorusu krem kâğıt
+  oldu; on iki ekran tamam (ayrıntı 2.0). Kazandın'ın ve Açılış'ın kartları oyunun kendi kartlarıyla kurulur (örnek: gönderi görselleri 1 ve 3; görsel
+  kesilmedi, yazısı alınmadı). Çizimdeki "yükleme çubuğu" konmadı (bekleme yok), "En iyi süren" yalnız doğruysa yazar. Deste'nin sekme adları Arka,
+  Ön, Masa, Kutlama (aday yazılar; önceden Masa, Kartın önü, Kartın arkası, Kazanınca). Eski Ben ekranı Albüm oldu; Yardım yazısı Ayarlar → Nasıl
+  oynanır'a taşındı. Satılan, ödül, kayıt ve kurallar değişmedi.
+- **30 Aralık (kartlar; Kemal ilk yedi ekrana baktı):** kart her yerde masada oynanan kartın **aynısı**: ana ekranın yelpazesi ve öbür sahneler
+  oyuncunun Deste'de seçtiği ön yüzü ve arkayı kullanır; ayrı çizim ya da ayrı tarz yok (tek istisna Deste sayfasında seçenekleri
+  gösteren önizlemeler). Desteler **iki renkli**: kupa ve karo kırmızı, maça ve sinek mavi tonu olmayan gerçek siyah (#111111); sayıda, harfte ve
+  işarette mavi ya da yeşil yok. 8 Aralık'taki "siyahlar lacivert" kalktı; arayüzün laciverti değişmedi. Resimli J, Q, K'nin içindeki maça ve sinek
+  işaretleri de siyah. Deste → Ön'deki "Dört renkli" anahtarı kalır, kapalı gelir (Kemal, 30 Aralık): yalnız oyuncu açarsa masadaki kartlar dört renkli olur; tanıtım yerlerinde
+  (ana ekran, Açılış, Kazandın, Albüm, Günlük) kart anahtar açık olsa da hep kırmızı ve siyah. Tema ayarı: karar ertelendi (bütün oyunlar için birlikte
+  bakılacak); ayar olduğu gibi kalır, yeni ekranlara açık tema çizilmez.
+- **30 Aralık (yeni ekran düzeni, 1. bölüm; Kemal 12 yeni ekranı onayladı, hepsi ilk sürüme girer; öneri `ajans/yeni-ekranlar-1`):** ekranlar üç
+  kalıptan kurulur: **Sahne** (resim ekranı kaplar), **Sayfa** (düz koyu lacivert, sol üstte geri), **Kâğıt** (oyun arkada kararır, alttan krem kâğıt
+  çıkar, üstünde baklava desenli kiremit şerit). Sayfalar hep koyu, kâğıtlar hep krem; kâğıtta yazı lacivert. Kiremit üstünde yazı **beyaz**, küçük yazı
+  kalın (Kemal, 29 Aralık; 22 Aralık'taki "lacivert yazı" kalktı; beyazın kiremit üstündeki karşıtlığı 3,0:1, öbür yazılarda 4,5:1 ölçüsü sürer). Bu
+  bölümde yedi ekran: Ana ekran, Yeni oyun, Oyun (Spider ve klasik), Mola, Ayarlar, "Yeni el mi?", "Hamle kalmadı". Alt sekme çubuğu kalktı. Kalan beşi
+  (Günlük, Deste, Albüm, Kazandın, Açılış) 2. bölümde; o güne kadar bugünkü hâlleriyle yeni ana ekrandan açılır. Kurallar, puan, haklar, reklam kuralları
+  ve kayıt biçimi değişmedi. Ayrıntı 2. bölümün başında.
 - **28 Aralık (ilk paket reklamlı; geri al ve ipucu toplam 3; mücadele ödülleri; Kemal; öneri `ajans/odullu-reklam`):** Play'e çıkacak ilk paket 1.0.1,
   yalnız isteğe bağlı ödüllü reklamlı (6 Aralık'taki "kapalı test reklamsız" kalktı). İpucu: "Her elde değil totalde 3 ücretsiz, sonra reklamla";
   "Geri al da toplam 3 olsun": 7 Aralık'taki "elde 3" kalktı. Bir reklam 1 hak, tür başına günde 5, ipucu arası 5 dakika, geri al beklemesiz. Ödüller (iki
@@ -134,7 +159,7 @@ En yeni üstte.
   Ajans, `mesai/oyun/odullu-reklam-arastirma-08-12.md`. Oyunda ve kodda değişen yok; yalnız belge (5. bölüm, 7).
 - **8 Aralık (Kemal: Kennard'lı yüzler de beğenilmedi; örnek bir solitaire'in "Kartın önü" ekranı, yalnız fikir; öneri
   `ajans/kart-yuzleri-kennard`):** Kartın önü **dört tarz** (4.2, 2. madde). Hepsi parlak beyaz zemin, hafif gölge;
-  köşede iri değer ve hemen yanında takım simgesi; kırmızı canlı #D3263A (beyazda 5,1:1), siyahlar lacivert. 1) **İri ve
+  köşede iri değer ve hemen yanında takım simgesi; kırmızı canlı #D3263A (beyazda 5,1:1), siyahlar lacivert (30 Aralık'ta gerçek siyah oldu). 1) **İri ve
   sade** (varsayılan): ortada tek büyük simge, J, Q, K'de de resim yok. 2) **Klasik resimli:** J, Q, K'de Kennard CC0
   destesinin resimleri. 3) **Düz çizim:** J, Q, K ajansın kendi çizdiği düz renkli, sevimli kral, kız, vale. 4) **Düzada
   özel:** resimli kartları Kol'un beyaz tahtadaki çizimi olacak; şimdilik kilitli "Yakında" kartı, seçilemez. Dört renkli
@@ -600,6 +625,51 @@ yerde oturup oyun açmak" hissine çevirir.
 
 ## 2. Ekranlar
 
+### 2.0 Yeni ekran düzeni (Kemal, 30 Aralık 2026) · on iki ekran
+
+Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar `src/ekranlar/kaliplar.tsx`'te, kart dizilişleri (ana ekran, Açılış, Kazandın)
+`src/ekranlar/Yelpaze.tsx`'te. İlk yedi ekran 1. bölümde, son beşi (Günlük, Deste, Albüm, Kazandın, Açılış) 2. bölümde geldi.
+
+- **Ana ekran (Sahne):** üstte oyunun kendi kartlarıyla kurulan diziliş (altta bir kart arkası, üstünde beş açık kartlık yelpaze), altında oyunun
+  logosu. Büyük düğme: yarım el varsa "Devam et · Spider · 1 renk", yoksa "Oyna" ve son seçilen oyun (yeni eli doğrudan açar). Altında üç düğme: Yeni
+  oyun, Günlük, Deste (eski Özelleştirme). Sağ üstte Albüm (bugünkü Ben ekranı) ve Ayarlar; altlarında, yalnız kulüp etkinliği sürerken, "Kulüp 0/20"
+  hapı. En altta Düzada Games. Günün tarihi ve yıldızı yalnız Günlük'te; en iyi puan Yeni oyun satırında ve Mola'da.
+- **Yeni oyun (Sayfa):** Spider 1, 2, 4 renk ve klasik 1, 3 kart çekme tek listede, her satırın altında kısa niteleme ve varsa en iyi puan; altta "Oyna"
+  düğmesi seçileni açar. Yarım el varken ana ekrandaki "Yeni oyun" önce "Yeni el mi?" diye sorar.
+- **Oyun:** üstte yalnız Süre ve Hamle hapları (günlük ya da etkinlik elinde küçük işaretiyle), sağda Mola. Altta Geri al ve İpucu, kalan hak sayısıyla.
+  Klasik solitaire aynı düzende. Üstte ve altta birer kart boyu boşluk (15 Kasım) kalktı. Sol el düzeninde Mola sola geçer.
+- **Mola (Kâğıt):** süre durur. Puan, tamamlanan dizi (klasikte temeldeki kart), aşama ve en iyi puan; "Devam et"; Yeni el, Ayarlar, Ana sayfa.
+  "Puanı göster" kapalıysa puan satırı görünmez.
+- **Ayarlar (Kâğıt):** iki kapıdan aynı kâğıt (ana ekran, Mola); geri, gelinen yere döner. İlk sayfa: Müzik (henüz müzik yok, altında "Müzik yakında"),
+  Efektler, Ses seviyesi, Titreşim; sonra Nasıl oynanır, Görünüm (tema, yazı boyu, animasyonları azalt), Masa düzeni (sol el, sayaçları gizle, puanı
+  göster, oynanamayan kartları koyulaştır, masa rengi, Deste kapısı), Dil, Hakkında (sürüm, destek, hukuk sayfaları, gizlilik seçenekleri, lisanslar).
+- **"Yeni el mi?" (Kâğıt):** eski evet / hayır kutusunun yerine. Büyük düğme vazgeçer ("Ele dön"), el alttaki "Yeni ele başla" bağlantısıyla bırakılır.
+- **"Hamle kalmadı" (Kâğıt; yalnız klasikte, kural değişmedi):** "Geri al · Son hamle · 3 hakkın var", "Yeni el", "Masaya bak".
+- Telefonun geri tuşu her kâğıtta ve sayfada bir adım geri gelir. Animasyonları azalt açıkken kâğıt kaymadan gelir. Dokunulan her şey en az 44 piksel.
+- **Günlük (Sayfa):** üstte ayın pulu ve aylar arası oklar, ayın adı ve yıldız sayısı, takvim (gün hücreleri köşeli; bugün kiremit, yıldızlı gün krem
+  zeminde yıldız, gelmemiş gün soluk). Altında seçili günün satırı (Bugün, yıldızı alındı, yarım el rozetleri; oyun ve zorluk seçimi) ve kulüp etkinliği
+  kutusu (etkinlik ekranını açar). Sayfanın altında hep görünen büyük düğme seçili günün elini açar: "Oyna", "Devam et" ya da "Yeniden oyna"; gün
+  oynanamıyorsa soluk durur (1 Ocak 2027'den önce "Yakında", gelmemiş günde "Kilitli"). Kilit, yıldız, pul ve ay geçişi kuralları değişmedi.
+- **Deste (Sayfa; eski Özelleştirme):** sekmeler Arka, Ön, Masa, Kutlama. Seçenekler oyunun kendi arkaları, yüzleri, masa renkleri ve kutlamalarıyla
+  gösterilir; kilitliler kilitli, altında nasıl açılacağı yazar. "Dört renkli" anahtarı Ön sekmesinde (varsayılan kapalı). "Tamam" düğmesi yok: sol
+  üstteki geri, gelinen yere döner (ana ekran, Ayarlar → Masa düzeni ya da masadaki Mola). Seçim dokununca kaydedilir (eskisi gibi).
+- **Albüm (Sayfa; eski Ben):** sekmeler Pullar, Kart arkaları, İstatistik; sağ üstte seçili sekmenin sayısı (kazanılan ay pulu / koleksiyondaki ay
+  pulu; açılan kart arkası / oyundaki etkinlik arkası). Eski Ben'in öteki satırları: Deste ve Ayarlar ana ekranda; Nasıl oynanır, Yardım (Nasıl
+  oynanır'ın altında) ve Hakkında Ayarlar'da.
+- **Kazandın (Sahne):** üstte oyunun kendi kartlarıyla diziliş (iki kart arkası, papaz, kız, vale, onlu, önde as), "Kazandın", oyunun adı, büyük süre.
+  Sürenin altında yalnız doğru olan yazar: süre o oyun ve zorluğun en iyisiyse "En iyi süren", değilse "En iyi süren 3:10". Altında hamle, bu elin
+  puanı, seri puanı, yeni aşama; seri puanı rekorsa "En iyi seri puanın" (30 Aralık; önce "Yeni en iyi" yazıyordu, süreyle karışıyordu), günün yıldızı, ayın pulu, büyük pul, etkinlik sonucu, ödül satırı. Düğmeler: "Yeni el"; Yeni
+  oyun, Ana sayfa, Günlük. Günlük elde "Takvime dön" ve "Ana sayfa"; etkinlik elinde "Etkinliğe dön" (arka açıldıysa önce "Şimdi kullan") ve "Ana
+  sayfa". Seçili kutlama canlandırması Kazandın'dan önce oynar (değişmedi).
+- **Açılış (Sahne):** kart dizilişi (bir kart arkası, sekizli, papaz, kız, vale, önde as), logo, "Solitaire · Spider", "Başla", altta Düzada Games,
+  şirket ve sürüm. Yükleme çubuğu konmadı: oyun açıldığında her şey yüklüdür, sahte bekleme yok. Açılışta geri tuşu krem kâğıtta "Çıkmak istiyor
+  musun?" diye sorar: büyük düğme "Hayır" (kalır), altında "Evet".
+- Tanıtım yerlerindeki kartlar (ana ekran, Açılış, Kazandın) masadaki kartın aynısıdır ve "Dört renkli" açık olsa da kırmızı ve siyah görünür; tek yerden
+  (Yelpaze) sağlanır. Deste sayfasındaki önizlemeler seçenekleri, Albüm ve Etkinlik ödül arkalarını gösterir.
+- **Kenar payı:** on iki ekranın hepsinde yanlarda en az 16 (masada 12), üstte ve altta çubuk payına ek 12 piksel; ayrıntı kararların geçmişinde.
+- Tema ayarı (açık / koyu) yeni ekranları değiştirmez: sayfalar hep koyu, kâğıtlar hep krem. Ayar yerinde durur; bugün yalnız Etkinlik ekranında ve
+  reklam kutusunda işe yarar. Tema kararı bütün oyunlar için birlikte verilecek (Kemal, 30 Aralık 2026).
+
 Dikey, kısa ve derli toplu; boş delik kalmaz, ekrana yayılmaz (Kemal'in DK Lite kuralı, burada da
 öneri). Her ekran Türkçe ve İngilizce; İngilizcede yazı uzayabileceği için düğmeler buna göre
 bırakılır (öneri).
@@ -921,7 +991,7 @@ Kemal'in kararı.
    parlak beyaz zemin (#FFFFFF), ince kenar, hafif gölge; köşe yalnız sol üstte: iri değer ve hemen sağında takım simgesi
    (Spider'ın 10 dar sütununda da okunur; üst üste binen kartta görünen şey tam bu köşe). Değerin çizgi harfleri, takım
    simgeleri ve sayı kartlarının dizilimi Adrian Kennard'ın CC0 destesinden (`docs/lisanslar.md`). Kırmızı canlı #D3263A
-   (beyazda 5,1:1; en az 4,5:1 istendi), siyahlar lacivert #0E1C4F (16:1). Asta her tarzda tek büyük simge.
+   (beyazda 5,1:1; en az 4,5:1 istendi), maça ve sinek gerçek siyah #111111 (Kemal, 30 Aralık 2026; önce lacivertti). Asta her tarzda tek büyük simge.
    - **İri ve sade** (varsayılan): köşe en büyük (değer kart eninin ~%48'i), gövdede tek büyük simge; J, Q, K'de de
      yalnız simge, resim yok. En okunaklısı.
    - **Klasik resimli:** köşe biraz küçük (~%38), sayı kartlarında simge dizilimi; J, Q, K'de Kennard'ın Goodall desenli

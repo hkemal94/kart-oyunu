@@ -15,6 +15,19 @@ export const kabuk = (komut) => {
   }
 };
 
+// Google'ın Avrupa izni penceresi (reklam kütüphanesinin kendi penceresi; deneme makinesi Avrupa'dan bağlanırsa ilk açılışta
+// oyunun girişini örter; 30 Aralık 2026). Ekran ağacında pencerenin başlığı ("… asks for your consent …") ile "Consent" düğmesi
+// BİRLİKTE varsa düğmenin ortasını döner; biri eksikse null (başka pencereye basılmaz).
+export function izinPenceresi(agac) {
+  const dugumler = agac.match(/<node [^>]*>/g) ?? [];
+  const oz = (n, ad) => new RegExp(` ${ad}="([^"]*)"`).exec(n)?.[1] ?? '';
+  const baslik = dugumler.some((n) => /asks for your consent/.test(oz(n, 'text')));
+  const dugme = dugumler.find((n) => oz(n, 'text') === 'Consent' && oz(n, 'class') === 'android.widget.Button' && oz(n, 'clickable') === 'true');
+  const k = dugme && /\[(\d+),(\d+)\]\[(\d+),(\d+)\]/.exec(oz(dugme, 'bounds'))?.slice(1).map(Number);
+  if (!baslik || !k) return null;
+  return { x: Math.round((k[0] + k[2]) / 2), y: Math.round((k[1] + k[3]) / 2) };
+}
+
 export function denemeKur({ uygulama, etkinlik }, cikti) {
   mkdirSync(cikti, { recursive: true });
   const hatalar = [];

@@ -63,7 +63,9 @@ function yardimci() {
   };
   const el = (oyun, zorluk, masa, ek = {}) => ({ surum: 1, oyun, zorluk, saniye: 5, hak: { elBasi: 3, kalan: 3 }, masa: { ...masa, hamle: masa.hamle || 3 }, ...ek });
   const devamEt = async (p) => { await p.locator('.ana-dugmeler .dugme').first().click(); await p.waitForTimeout(400); };
-  const dugme = (p, i) => p.locator('.masa-dugmeler .dugme').nth(i).click(); // 0 geri al, 1 ipucu, 2 yeni el, 3 ana ekran
+  const dugme = (p, i) => p.locator('.masa-dugmeler .dugme').nth(i).click(); // 0 geri al, 1 ipucu
+  // Yeni el artık Mola kâğıdında (30 Aralık 2026): Mola → Yeni el → "Yeni ele başla"
+  const yeniElAc = async (p) => { await p.locator('.mola-dugmesi').click(); await p.locator('.mola-yeni-el').click(); await p.locator('.yeni-el-basla').click(); };
   const oku = (p, a) => p.evaluate((x) => JSON.parse(localStorage.getItem(`kartOyunu.${x}`)), a);
   const cift = async (p, id) => { const y = await p.locator(`[data-kart="${id}"]`).boundingBox(); await p.mouse.dblclick(y.x + 8, y.y + 8); };
   const surukle = async (p, id, hedef) => {
@@ -88,7 +90,7 @@ function yardimci() {
       'başka sütuna sürükleme': [as, (p) => surukle(p, 'maca-1', '[data-kart="kupa-2"]')],
       'açılandan temele': [asAcik, (p) => cift(p, 'maca-1')],
       'açılandayken kart çekme': [asAcik, (p) => p.locator('.deste.klasik').click()],
-      'yeni el': [as, async (p) => { await dugme(p, 2); await p.locator('.birak-dugmeler .ana').click(); }],
+      'yeni el': [as, (p) => yeniElAc(p)],
       'geri al': [ayrik, (p) => dugme(p, 0), async (p) => { await surukle(p, 'maca-1', '[data-kart="kupa-2"]'); await p.waitForTimeout(300); }],
     };
     for (const [ad, [masa, yap, once]] of Object.entries(yollar)) is(1, `${cekme} kart, ipucu sonra ${ad}`, async (baslik) => {
@@ -109,7 +111,7 @@ function yardimci() {
       const p = await ac(baslik, { az, kayit: { yarimEl: el('klasik', 1, masa) } });
       await devamEt(p); await dugme(p, 1); await p.waitForTimeout(100);
       await p.locator('.bitir-dugmesi').click();
-      await p.locator('.oyun-sonu-kutu').waitFor({ timeout: 15000 });
+      await p.locator('.kazandin').waitFor({ timeout: 15000 });
       return p;
     });
 
@@ -135,14 +137,14 @@ function yardimci() {
       const p = await ac(baslik, { saat: tur === 'normal' ? undefined : simdi, kayit: { [anahtar]: el(oyun, zorluk, masa, ek), ...(tur === 'etkinlik' ? { etkinlik: { ilk: simdi - 86400e3, acilan: { 1: [] } } } : {}) } });
       const gec = (ms) => (tur === 'normal' ? p.waitForTimeout(ms) : p.clock.runFor(ms));
       if (tur === 'normal') await devamEt(p);
-      if (tur === 'günlük') { await p.locator('.sekme-cubugu button').nth(1).click(); await p.locator('.gunluk-secim .dugme.ana').click(); }
-      if (tur === 'etkinlik') { await p.locator('.etkinlik-kart').first().click(); await gec(300); await p.locator('.etkinlik-slayt').first().locator('.etkinlik-izgara > *').nth(kare).click(); await p.locator('.etkinlik-alt .dugme.ana').click(); }
+      if (tur === 'günlük') { p.locator('.ana-gunluk').click(); await p.locator('.gunluk-oyna').click(); }
+      if (tur === 'etkinlik') { await p.locator('.ana-hap').click(); await gec(300); await p.locator('.etkinlik-slayt').first().locator('.etkinlik-izgara > *').nth(kare).click(); await p.locator('.etkinlik-alt .dugme.ana').click(); }
       await gec(400);
       await dugme(p, 1); await gec(100);
       await yap(p);
       // Sınır tur sayısı değil gerçek süre: yavaş bilgisayarda 60 tur yetmiyor, yanlış kırmızı çıkıyordu (25 Aralık 2026)
-      for (const son = Date.now() + 120e3; Date.now() < son && !(await p.locator('.oyun-sonu-kutu').count()); ) { await gec(500); await p.waitForTimeout(80); } // kart hareketleri gerçek zamanla akar
-      if (!bekle((await p.locator('.oyun-sonu-kutu').count()) === 1, `${baslik}: oyun sonu gelmedi`)) return p;
+      for (const son = Date.now() + 120e3; Date.now() < son && !(await p.locator('.kazandin').count()); ) { await gec(500); await p.waitForTimeout(80); } // kart hareketleri gerçek zamanla akar
+      if (!bekle((await p.locator('.kazandin').count()) === 1, `${baslik}: oyun sonu gelmedi`)) return p;
       const a = `${oyun}-${zorluk}`;
       const puan = await oku(p, 'puan.a'), ist = JSON.stringify(await oku(p, 'istatistik'));
       bekle(puan?.enIyi?.[a] > 0, `${baslik}: puan yazılmadı ${JSON.stringify(puan)}`);
@@ -163,8 +165,8 @@ function yardimci() {
     const p = await ac(baslik, { kayit: tur === 'kayıtlı' ? { yarimEl: el('spider', 1, denemeMasasi('uzun').masa) } : {} });
     if (tur === 'kayıtlı') { await devamEt(p); await p.evaluate(() => (window.asil = Element.prototype.animate, Element.prototype.animate = () => { throw new Error('deneme'); })); await p.locator('.deste').click(); }
     else {
-      await devamEt(p); await p.evaluate(() => (window.asil = Element.prototype.animate, Element.prototype.animate = () => { throw new Error('deneme'); }));
-      await p.locator('.oyun-karti .dugme').first().click();
+      await p.locator('.ana-yeni-oyun').click(); await p.evaluate(() => (window.asil = Element.prototype.animate, Element.prototype.animate = () => { throw new Error('deneme'); }));
+      await p.locator('.yeni-oyun .sayfa-alt .dugme').click();
     }
     await p.waitForTimeout(400);
     p.hata.length = 0; // bilerek çıkarılan
@@ -181,8 +183,8 @@ function yardimci() {
   // 4. Günlük mücadele: yarım el varken başka oyun ve zorluk
   is(4, 'günlük seçim', async (baslik) => {
     const p = await ac(baslik, { saat: `${GUN}T10:00:00+03:00`, kayit: { gunlukYarimEl: el('spider', 1, denemeMasasi('uzun').masa, { tarih: GUN }) } });
-    const secim = () => p.locator('.gunluk-secim-satiri').innerText(), ana = p.locator('.gunluk-secim .dugme.ana'), sec = (i) => p.locator('.gunluk-secim .secenekler button').nth(i).click();
-    const takvim = () => p.locator('.sekme-cubugu button').nth(1).click();
+    const secim = () => p.locator('.gunluk-secim-satiri').innerText(), ana = p.locator('.gunluk-oyna .buyuk-dugme-alt'), sec = (i) => p.locator('.gunluk-secim .secenekler button').nth(i).click();
+    const takvim = () => p.locator('.ana-gunluk').click();
     await takvim();
     const once = await secim(), devam = await ana.innerText();
     bekle(/Spider/.test(once) && devam === 'Devam et', `${baslik}: yarım el seçili gelmedi (${once}, ${devam})`);
@@ -192,13 +194,13 @@ function yardimci() {
     await sec(1); bekle(/Klasik/.test(await secim()), `${baslik}: oyun değişmedi`);
     await sec(3); bekle(/3 kart/.test(await secim()), `${baslik}: 3 kart seçilemedi`);
     await goruntu(p, 'gunluk-secim');
-    await ana.click(); bekle((await p.locator('.birak-soru').count()) === 1, `${baslik}: eli bırakma sorusu çıkmadı`);
+    await ana.click(); bekle((await p.locator('.yeni-el-kagidi').count()) === 1, `${baslik}: eli bırakma sorusu çıkmadı`);
     await p.clock.runFor(400); await p.waitForTimeout(500); await goruntu(p, 'gunluk-birak');
-    await p.locator('.birak-dugmeler .ikincil').click(); // Hayır: el durur
-    bekle((await oku(p, 'gunlukYarimEl')) !== null, `${baslik}: Hayır deyince el silindi`);
-    await p.locator('.sekme-cubugu button').first().click(); await takvim();
+    await p.locator('.yeni-el-vazgec').click(); // Vazgeç: el durur
+    bekle((await oku(p, 'gunlukYarimEl')) !== null, `${baslik}: Vazgeç deyince el silindi`);
+    await p.locator('.sayfa-ust .yuvarlak-dugme').click(); await takvim();
     bekle((await ana.innerText()) === 'Devam et', `${baslik}: ekran yeniden açılınca yarım el seçili gelmedi`);
-    await p.locator('.gunluk-secim-satiri').click(); await sec(1); await ana.click(); await p.locator('.birak-dugmeler .ana').click();
+    await p.locator('.gunluk-secim-satiri').click(); await sec(1); await ana.click(); await p.locator('.yeni-el-basla').click();
     await p.clock.runFor(3000);
     bekle((await p.locator('.deste.klasik').count()) === 1, `${baslik}: yeni seçilen oyun açılmadı`);
     return p;
@@ -252,11 +254,11 @@ function yardimci() {
   // 6. Saat geri alınmışken biten günlük el: yazılmayan yıldız için "Günün yıldızı" denmez
   is(6, 'geri alınan saat', async (baslik) => {
     const p = await ac(baslik, { saat: `${GUN}T10:00:00+03:00`, kayit: { gunlukYarimEl: el('spider', 1, denemeMasasi('kazan').masa, { tarih: GUN }) } });
-    await p.locator('.sekme-cubugu button').nth(1).click(); await p.locator('.gunluk-secim .dugme.ana').click(); await p.clock.runFor(400);
+    p.locator('.ana-gunluk').click(); await p.locator('.gunluk-oyna').click(); await p.clock.runFor(400);
     await p.clock.setSystemTime(new Date('2027-03-08T10:00:00+03:00'));
     await cift(p, denemeMasasi('kazan').masa.sutunlar[1][0].id);
-    for (let i = 0; i < 40 && !(await p.locator('.oyun-sonu-kutu').count()); i++) { await p.clock.runFor(500); await p.waitForTimeout(80); }
-    bekle((await p.locator('.oyun-sonu-kutu').count()) === 1, `${baslik}: oyun sonu gelmedi`);
+    for (let i = 0; i < 40 && !(await p.locator('.kazandin').count()); i++) { await p.clock.runFor(500); await p.waitForTimeout(80); }
+    bekle((await p.locator('.kazandin').count()) === 1, `${baslik}: oyun sonu gelmedi`);
     const yazildi = !!(await oku(p, 'gunluk'))?.yildizlar?.includes(GUN), diyor = (await p.locator('.gunun-yildizi').count()) === 1;
     await goruntu(p, 'saat-geri');
     bekle(yazildi === diyor, `${baslik}: ekranda yıldız ${diyor ? 'var' : 'yok'}, kayıtta ${yazildi ? 'var' : 'yok'}`);
@@ -268,7 +270,7 @@ function yardimci() {
   for (const [oyun, zorluk] of [['klasik', 1], ['klasik', 3], ['spider', 1], ['spider', 2], ['spider', 4]]) for (const az of [true, false]) is(7, `rastgele ${oyun} ${zorluk}${az ? '' : ' (hareketli)'}`, async (baslik) => {
     const adet = az ? EL : Math.max(2, Math.round(EL / 15));
     const p = await ac(baslik, { az, boy: [360, 640], once: () => { Element.prototype.setPointerCapture = () => {}; }, kayit: { secim: { oyun, renk: oyun === 'spider' ? zorluk : 1, cekme: oyun === 'klasik' ? zorluk : 1 } } });
-    await devamEt(p); await p.locator('.oyun-karti .dugme').nth(oyun === 'spider' ? 0 : 1).click(); await p.waitForTimeout(300);
+    await devamEt(p); await p.waitForTimeout(300); // yarım el yok: büyük düğme son seçilen oyunu (kayıttaki seçim) açar
     const s = await p.evaluate(async ({ adet, az, tohum, oyun }) => {
       let r = tohum;
       const rnd = () => { r = (r + 0x6d2b79f5) >>> 0; let t = r; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -284,7 +286,7 @@ function yardimci() {
       const saglam = () => { const m = window.masaOku(); return !!m && adet52(m) === (oyun === 'spider' ? 104 : 52); };
       const durul = async () => { for (let i = 0; i < 400 && q('.hareket-kalkani'); i++) { q('.hareket-kalkani').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); await uyu(5); } };
       const kazanilan = () => Object.values(JSON.parse(localStorage.getItem('kartOyunu.istatistik') ?? '{}').oyunlar ?? JSON.parse(localStorage.getItem('kartOyunu.istatistik') ?? '{}')).reduce((t, x) => t + (x?.kazanilan ?? 0), 0);
-      const yeniEl = async () => { dugme(2).click(); await uyu(4); q('.birak-dugmeler .ana')?.click(); await uyu(az ? 4 : 30); };
+      const yeniEl = async () => { q('.mola-dugmesi').click(); await uyu(4); q('.mola-yeni-el').click(); await uyu(4); q('.yeni-el-basla')?.click(); await uyu(az ? 4 : 30); };
       for (; say.el < adet; say.el++) {
         await durul();
         const once = kazanilan();
@@ -306,14 +308,16 @@ function yardimci() {
             say.hamle++;
             const kaynak = oyun === 'spider' ? m.sutunlar[ip.kaynak][ip.sira] : ip.yer.tur === 'sutun' ? m.sutunlar[ip.yer.no][ip.yer.sira] : ip.yer.tur === 'acilan' ? m.acilan.at(-1) : m.temeller[ip.yer.no].at(-1);
             const no = oyun === 'spider' ? ip.hedef : ip.hedef.tur === 'sutun' ? ip.hedef.no : null;
-            const e = kart(kaynak.id);
-            dokun(e);
-            await uyu(0); // ilk dokunuş ekrana yansısın
-            if (no === null) dokun(kart(kaynak.id));
-            else {
-              const ust = m.sutunlar[no].at(-1);
-              const yuva = [...document.querySelectorAll('.yuva:not(.temel):not(.deste-yuvasi)')][no];
-              dokun(ust ? kart(ust.id) : yuva);
+            // Okunan masa bu arada değiştiyse (ör. "Otomatik çöz" sürerken Spider'da dizi kalkar, kartı ekrandan çıkar) ipucu eski masanındır:
+            // adım atlanır. Masa aynıyken kart ekranda yoksa bu gerçek hatadır, deneme durur.
+            const bul = (ne, e) => { if (e) return e; if (window.masaOku() !== m) return null; throw new Error(`masa değişmedi ama ${ne} ekranda yok (el ${say.el}, adım ${adim})`); };
+            const e = bul('ipucunun kartı', kart(kaynak.id));
+            if (e) {
+              dokun(e);
+              await uyu(0); // ilk dokunuş ekrana yansısın
+              const ust = no === null ? null : m.sutunlar[no].at(-1);
+              const hedef = bul('ipucunun hedefi', no === null ? kart(kaynak.id) : ust ? kart(ust.id) : [...document.querySelectorAll('.yuva:not(.temel):not(.deste-yuvasi)')][no]);
+              if (hedef) dokun(hedef);
             }
             await uyu(az ? 1 : 60);
             if (window.masaOku() === m) say.tutmayan++;
@@ -324,13 +328,13 @@ function yardimci() {
           const m2 = window.masaOku();
           if (oyun === 'spider' ? m2.tamamlanan.length === 8 : m2.temeller.flat().length === 52) {
             say.biten++;
-            for (let i = 0; i < 600 && !q('.oyun-sonu-kutu .puanlar'); i++) { await uyu(20); q('.kazanma-katmani, .kazanma')?.click(); }
-            if (!q('.oyun-sonu-kutu .puanlar') || kazanilan() !== once + 1) say.bozuk.push(`el ${say.el}: bitti ama kayıt yok (${once} → ${kazanilan()})`);
+            for (let i = 0; i < 600 && !q('.kazandin .puanlar > div + div'); i++) { await uyu(20); q('.kazanma-katmani, .kazanma')?.click(); }
+            if (!q('.kazandin .puanlar > div + div') || kazanilan() !== once + 1) say.bozuk.push(`el ${say.el}: bitti ama kayıt yok (${once} → ${kazanilan()})`);
             break;
           }
         }
         if (!window.masaOku()) { if (!say.bozuk.length) say.bozuk.push('masa yok'); say.el++; break; }
-        if (q('.oyun-sonu-kutu .puanlar')) { document.querySelector('.oyun-sonu-kutu .dugme.ana').click(); await uyu(5); } else await yeniEl();
+        if (q('.kazandin .puanlar > div + div')) { document.querySelector('.kazandin .dugme.ana').click(); await uyu(5); } else await yeniEl();
       }
       return say;
     }, { adet, az, tohum: zorluk * 1000 + (az ? 1 : 2) + (oyun === 'spider' ? 77 : 0), oyun });
@@ -344,7 +348,7 @@ function yardimci() {
     try {
       p = await f(ad);
       if (p) {
-        bekle((await p.locator('.kart-katmani, .sekme-cubugu').count()) > 0, `${ad}: ekran boş`);
+        bekle((await p.locator('.kart-katmani, .ana-ekran, .sekme-ekrani, .sayfa').count()) > 0, `${ad}: ekran boş`);
         bekle(p.hata.length === 0, `${ad}: ${p.hata[0]}`);
       }
     } catch (e) { hatalar.push(`${ad}: ${e.message.split('\n')[0]}`); }

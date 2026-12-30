@@ -55,13 +55,13 @@ const GUN = '2027-01-04T10:30:00+03:00';
       await c.close();
     };
     const dugme = (p) => p.locator('.ana-dugmeler .dugme').first().click();
-    const sekme = (p, i) => p.locator('.sekme-cubugu button').nth(i).click();
+    const sekme = (p, i) => p.locator(i === 1 ? '.ana-gunluk' : '.ana-album').click(); // 1 Günlük, 2 Albüm (alt sekme çubuğu kalktı)
     await sahne('1-ana-ekran', async () => {});
-    await sahne('2-oyun-secimi', dugme);
+    await sahne('2-oyun-secimi', (p) => p.locator('.ana-yeni-oyun').click());
     await sahne('3-spider', dugme, spider());
     await sahne('4-klasik', dugme, klasik());
     await sahne('5-kulup-etkinligi', async (p) => { await sekme(p, 1); await p.locator('.gunluk-etkinlik').click(); });
-    await sahne('6-ozellestirme', async (p) => { await sekme(p, 2); await p.locator('.ben-satir').filter({ hasText: /Özelleştir|Custom/ }).first().click(); await p.locator('.ozellestirme [role=tab]').first().click(); });
+    await sahne('6-ozellestirme', async (p) => { await p.locator('.ana-deste').click(); await p.locator('.ozellestirme [role=tab]').first().click(); });
     await sahne('7-gunluk-mucadele', (p) => sekme(p, 1));
   }
   await b.close();

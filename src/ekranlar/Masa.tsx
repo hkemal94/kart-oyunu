@@ -14,6 +14,7 @@ import {
   hareketAzMi,
   konumYazisi,
   MasaDugmeleri,
+  Mola,
   OyunSonu,
   ReklamKutusu,
   useElBirakma,
@@ -126,10 +127,10 @@ interface Ozellik {
   renk: RenkSayisi;
   anaEkran: () => void; // masadan çıkar; yarım el saklanır (7. paket)
   oyunSecimi: () => void; // oyun sonundan
+  gunlukAc: () => void; // Kazandın'daki "Günlük": takvim sayfası (30 Aralık 2026)
   ayarlar: OyuncuAyarlari;
   ayarAc: () => void;
-  ustAcik: boolean; // Ayarlar ya da Özelleştirme masanın üstünde açık: süre durur
-  ozelAc: () => void; // Özelleştirme (masa, kartın önü, kartın arkası; 1 Aralık 2026)
+  ustAcik: boolean; // Ayarlar ya da Deste (Özelleştirme) masanın üstünde açık: süre durur, Mola kâğıdı altta bekler
   devam?: YarimEl; // kaldığı yerden açılan el (7. paket)
   baslangic?: SpiderMasasi; // yalnız geliştirmedeki deneme eli için
   gunluk?: GunlukEl; // günlük mücadele eli (8. paket): dağıtım günün sabit karıştırmasıyla
@@ -137,7 +138,7 @@ interface Ozellik {
   arkaKullan?: (no: number) => void; // ızgara bitince oyun sonundaki "Şimdi kullan"
 }
 
-export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, ozelAc, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
+export function Masa({ renk, anaEkran, oyunSecimi, gunlukAc, ayarlar, ayarAc, ustAcik, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
   // Günlük elde "Yeni el" aynı günün elini baştan dağıtır (8. paket)
   const dagitim = () => spiderDagit(renk, gunluk ? gunlukRastgele(gunluk) : undefined);
   const [masa, setMasa] = useState<SpiderMasasi>(() => (devam?.masa as SpiderMasasi | undefined) ?? baslangic ?? dagitim());
@@ -149,6 +150,8 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
   const [uyari, setUyari] = useState<MetinAnahtari | null>(null);
   const [gecmis, setGecmis] = useState<SpiderMasasi[]>([]); // geri al için önceki masalar
   // Geri al ve ipucu hakları, bitince reklam kutusu (masaOrtak.tsx)
+  // Mola kâğıdı (30 Aralık 2026): açıkken süre durur
+  const [mola, setMola] = useState(false);
   const haklar = useHaklar();
   const [yananIpucu, setIpucu] = useState<{ masa: SpiderMasasi; ipucu: Ipucu; sayi: number } | null>(null);
   const ipucu = masayaAit(yananIpucu, masa); // ipucu yalnız ait olduğu masada yanar
@@ -173,7 +176,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
   // Ses ve titreşim (src/ses/)
   useSesOlaylari('spider', { hamle: masa.hamle, eslesme: masa.tamamlanan.length, deste: masa.deste.length, kazandi }, surukleme?.basladi || secim, red);
   // Süre: el başında başlar, kazanınca durur
-  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik);
+  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik || mola);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('spider', renk, spiderOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)
@@ -509,14 +512,9 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
       <div className="masa-blok" ref={blokRef} style={masaPayi(kartBoy)}>
       <BilgiSatiri
         saniye={saniye}
-        baslik={m('masa.baslik', renk)}
         hamle={masa.hamle}
-        puan={puan.puan}
-        asama={puan.asama}
-        enIyi={puan.enIyi}
         ayarlar={ayarlar}
-        ayarAc={ayarAc}
-        ozelAc={ozelAc}
+        mola={() => setMola(true)}
         gunluk={gunluk && tarihYazisi(gunluk.tarih, true)}
         etkinlik={etkinlik?.no}
       />
@@ -664,8 +662,6 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
         kalanHak={haklar.geriAl}
         ipucu={ipucuBas}
         kalanIpucu={haklar.ipucu}
-        yeniEl={() => birakma.sor(yeniEl)}
-        anaEkran={anaEkran}
       />
       </div>
 
@@ -673,13 +669,31 @@ export function Masa({ renk, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, oze
       {hareket.kilitli && <HareketKalkani bitir={hareket.bitir} />}
       {kuyruk.length > 0 && <HareketKalkani bitir={cozumuBitir} />}
 
+      {mola && !ustAcik && !kazandi && (
+        <Mola
+          oyunAdi={m('masa.baslik', renk)}
+          puan={puan.puan}
+          asama={puan.asama}
+          enIyi={puan.enIyi}
+          ilerleme={m('mola.tamamlanan', masa.tamamlanan.length, SPIDER_DIZI)}
+          puaniGoster={ayarlar.puaniGoster}
+          devam={() => setMola(false)}
+          yeniEl={() => {
+            setMola(false);
+            birakma.sor(yeniEl);
+          }}
+          ayarAc={ayarAc}
+          anaEkran={anaEkran}
+        />
+      )}
+
       {birakma.soruAcik && <ElBirakmaSorusu evet={birakma.evet} hayir={birakma.hayir} />}
 
       {haklar.kutu && <ReklamKutusu tur={haklar.kutu} kapat={haklar.kutuyuKapat} al={haklar.reklamlaAl} />}
 
       {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
       {elBitti && !kutlama.goster && (
-        <OyunSonu altBaslik={m('masa.baslik', renk)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
+        <OyunSonu altBaslik={m('masa.baslik', renk)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} enIyiSure={kayit.enIyiSure} yeniEl={yeniEl} geri={oyunSecimi} anaEkran={anaEkran} gunlukAc={gunlukAc} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
       )}
     </main>
   );

@@ -7,14 +7,14 @@ const path = require('node:path');
 const ADRES = process.env.ADRES || 'http://localhost:4620/';
 const CIKTI = process.env.CIKTI || path.join(__dirname, '../docs/magaza/gorseller');
 const logo = `data:image/svg+xml;base64,${readFileSync(path.join(__dirname, '../src/assets/logo-yazi-koyu.svg')).toString('base64')}`;
-// Açılıştaki dört kart (A♠ K♥ Q♦ J♣), yelpaze
+// Açılıştaki dizilişin dört açık kartı (30 Aralık 2026'dan beri A♥ K♦ Q♣ J♥; onaylı görsel eski dört kartla, A♠ K♥ Q♦ J♣, üretilmişti), yelpaze
 const kartlar = [0, 1, 2, 3].map((k) => ({ k, x: 560 + k * 82, y: 128 + Math.abs(k - 1.5) * 26 - 13, en: 168, aci: (k - 1.5) * 10 }));
 
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 390, height: 844 }, locale: 'tr-TR' });
   await p.goto(ADRES);
-  const acik = await p.locator('.acilis .yelpaze .kart').evaluateAll((l) => l.map((e) => ((e.style.transform = ''), e.outerHTML)));
+  const acik = await p.locator('.acilis .yelpaze-alani .kart').evaluateAll((l) => [5, 2, 3, 4].map((i) => l[i]).map((e) => (['transform', 'position', 'left', 'top'].forEach((o) => (e.style[o] = '')), e.outerHTML)));
   await p.setViewportSize({ width: 1024, height: 500 });
   await p.evaluate(({ logo, kartlar, acik }) => {
     document.body.innerHTML = '';

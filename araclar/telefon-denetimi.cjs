@@ -60,7 +60,12 @@ function taklit(kayit) {
   };
   const geri = async (p) => { await p.evaluate(() => window.TAKLIT.geri()); await p.waitForTimeout(250); };
   const basla = async (p) => { await p.locator('.acilis .dugme.ana').click(); await p.waitForTimeout(150); };
-  const sekme = async (p, i) => { await p.locator('.sekme-cubugu button').nth(i).click(); await p.waitForTimeout(150); };
+  // Yeni ekran düzeni (30 Aralık 2026): alt sekme çubuğu yok. 1 Günlük, 2 Albüm ana ekrandaki düğmelerden açılır;
+  // başka bir sayfadaysa önce sol üstteki geri düğmesiyle ana ekrana dönülür.
+  const sekme = async (p, i) => {
+    if (await p.locator('.sayfa-ust .yuvarlak-dugme').count()) { await p.locator('.sayfa-ust .yuvarlak-dugme').click(); await p.waitForTimeout(150); }
+    if (i) { await p.locator(i === 1 ? '.ana-gunluk' : '.ana-album').click(); await p.waitForTimeout(150); }
+  };
   const devamEt = async (p) => { await p.locator('.ana-dugmeler .dugme').first().click(); await p.waitForTimeout(400); };
   const say = (p, s) => p.locator(s).count();
   const cek = async (p, ad) => { if (CIKTI) { await p.waitForTimeout(500); await p.screenshot({ path: path.join(CIKTI, `${ad}.png`) }); } };
@@ -69,14 +74,25 @@ function taklit(kayit) {
   {
     const p = await ac({ kayit: { yarimEl: YARIM(), geriAl: { kalan: 0 } } });
     await basla(p); await devamEt(p);
-    await p.locator('.ayar-dugmesi').nth(1).click(); await p.waitForTimeout(200);
-    bekle((await say(p, '.ayarlar')) === 1, 'ayarlar açılmadı');
+    // Masada: Mola → Ayarlar → alt sayfa; geri tuşu her seferinde bir adım geri gelir, sonunda masa kalır
+    await p.locator('.mola-dugmesi').click(); await p.waitForTimeout(200);
+    bekle((await say(p, '.mola-kagidi')) === 1, 'mola açılmadı');
+    await p.locator('.mola-ayarlar').click(); await p.waitForTimeout(200);
+    bekle((await say(p, '.ayar-kagidi')) === 1, 'ayarlar açılmadı');
+    await p.locator('.ayar-kisayol[data-sayfa="gorunum"]').click(); await p.waitForTimeout(200);
     await geri(p);
-    bekle((await say(p, '.ayarlar')) === 0 && (await say(p, '.masa')) === 1, 'geri: ayarlar kapanıp masa kalmadı');
-    await p.locator('.masa-dugmeler .dugme').nth(2).click(); await p.waitForTimeout(200);
-    bekle((await say(p, '.birak-soru')) === 1, 'yeni el sorusu gelmedi');
+    bekle((await say(p, '.ayar-kagidi .ayar-kisayol')) > 0, 'geri: ayarların alt sayfasından ilk sayfaya dönmedi');
     await geri(p);
-    bekle((await say(p, '.birak-soru')) === 0 && (await say(p, '.masa')) === 1, 'geri: soru kapanıp masa kalmadı');
+    bekle((await say(p, '.ayar-kagidi')) === 0 && (await say(p, '.mola-kagidi')) === 1, 'geri: ayarlar kapanıp mola kalmadı');
+    await geri(p);
+    bekle((await say(p, '.kagit')) === 0 && (await say(p, '.masa')) === 1, 'geri: mola kapanıp masa kalmadı');
+    await p.locator('.mola-dugmesi').click(); await p.waitForTimeout(200);
+    await p.locator('.mola-yeni-el').click(); await p.waitForTimeout(200);
+    bekle((await say(p, '.yeni-el-kagidi')) === 1, 'yeni el sorusu gelmedi');
+    await geri(p);
+    bekle((await say(p, '.yeni-el-kagidi')) === 0 && (await say(p, '.masa')) === 1, 'geri: soru kapanıp masa kalmadı');
+    if (await say(p, '.mola-kagidi')) await geri(p);
+    bekle((await say(p, '.kagit')) === 0 && (await say(p, '.masa [data-kart]')) === 13, 'geri: sorudan sonra el yerinde değil');
     await geri(p);
     bekle((await say(p, '.ana-ekran')) === 1, 'geri: masadan ana ekrana dönmedi');
     await cek(p, 'geri-ana-ekran');
@@ -85,19 +101,19 @@ function taklit(kayit) {
     await geri(p); await geri(p);
     bekle((await say(p, '.acilis')) === 1, 'geri: ana ekrandan açılışa dönmedi');
     await geri(p);
-    bekle((await say(p, '.birak-soru')) === 1, 'geri: açılışta çıkış sorusu yok');
+    bekle((await say(p, '.cikis-kagidi')) === 1, 'geri: açılışta çıkış sorusu yok');
     await cek(p, 'geri-cikis-sorusu');
     await geri(p);
-    bekle((await say(p, '.birak-soru')) === 0, 'geri: çıkış sorusu kapanmadı');
+    bekle((await say(p, '.cikis-kagidi')) === 0, 'geri: çıkış sorusu kapanmadı');
     await geri(p);
-    await p.locator('.birak-dugmeler .dugme.ana').click(); await p.waitForTimeout(300);
+    await p.locator('.cikis-evet').click(); await p.waitForTimeout(300);
     bekle((await p.evaluate(() => window.TAKLIT?.cikis).catch(() => 0)) === 1, '"Evet" uygulamayı kapatmadı');
     await p.context().close();
   }
   // 2. Arka planda süre ve dağıtım titreşimi durur
   {
     const p = await ac();
-    await basla(p); await devamEt(p); await p.locator('.oyun-karti .dugme.ana, .oyun-karti .dugme').first().click();
+    await basla(p); await p.locator('.ana-yeni-oyun').click(); await p.locator('.yeni-oyun .sayfa-alt .dugme').click();
     await p.waitForTimeout(500);
     await p.evaluate(() => window.TAKLIT.arkaPlan(true));
     const once = await p.evaluate(() => window.TAKLIT.titresim);
@@ -156,18 +172,18 @@ function taklit(kayit) {
   bekle(/setTextZoom\(100\)/.test(java), 'telefonun yazı boyutu ayarı oyunu etkiliyor (MainActivity.java)');
   bekle(/OnBackPressedCallback\(true\)/.test(java) && java.includes("new Event('telefonGeri')"), 'geri tuşu oyuna haber verilmiyor (MainActivity.java)');
   for (const boy of [[360, 640], [412, 915]]) for (const dil of ['tr', 'en', 'pt']) for (const yaziBoyu of ['normal', 'buyuk']) {
-    const p = await ac({ boy, dil, kayit: { yarimEl: YARIM(), geriAl: { kalan: 0 }, ayarlar: { yaziBoyu } }, pay: true, yaziZoom: process.env.YAZI_ZOOM });
+    let p = await ac({ boy, dil, kayit: { yarimEl: YARIM(), geriAl: { kalan: 0 }, ayarlar: { yaziBoyu } }, pay: true, yaziZoom: process.env.YAZI_ZOOM });
     const bak = async (ad) => {
       const s = await p.evaluate(({ UST, ALT, en, boy }) => {
         const c = [];
         const gorunur = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' ? r : null; };
-        for (const e of document.querySelectorAll('button, h1, h2, a, input, .masa-bilgi, .oyun-sonu-kutu, .uyari')) {
+        for (const e of document.querySelectorAll('button, h1, h2, a, input, .masa-bilgi, .hap, .oyun-sonu-kutu, .kazandin-govde, .sayfa-sag, .uyari, .mola-bilgi, .kagit-metin')) {
           const r = gorunur(e); if (!r || e.closest('.hareket-kalkani')) continue;
           const ustte = document.elementFromPoint(r.x + r.width / 2, Math.min(boy - 1, Math.max(0, r.y + r.height / 2)));
           if (!ustte || !(e.contains(ustte) || ustte.contains(e))) continue; // üstünde pencere var
           const ad = `${e.tagName.toLowerCase()} "${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24)}"`;
           if (r.right > en + 1 || r.left < -1) c.push(`${ad} yandan taşıyor`);
-          const kayar = e.closest('.ayarlar, .sekme-ekrani, .secim, .takvim-alani');
+          const kayar = e.closest('.ayarlar, .sekme-ekrani, .kagit-govde, .sayfa-govde, .takvim-alani');
           const kaydi = kayar && (kayar.scrollTop > 0 || kayar.scrollHeight > kayar.clientHeight + 1);
           if (r.top < UST - 1 && !(kaydi && kayar.scrollTop > 0)) c.push(`${ad} kamera deliğinin altında (${Math.round(r.top)})`);
           if (r.bottom > boy - ALT + 1 && !kaydi) c.push(`${ad} alt çubuğun altında (${Math.round(boy - r.bottom)})`);
@@ -184,13 +200,20 @@ function taklit(kayit) {
     await sekme(p, 1); await bak('mucadeleler');
     await p.locator('.gunluk-etkinlik').click(); await p.waitForTimeout(200); await bak('etkinlik'); await geri(p);
     await sekme(p, 2); await bak('ben');
-    await p.locator('.ben-satir').nth(2).click(); await p.waitForTimeout(400); await bak('ayarlar');
-    await p.locator('.ayar-kisayol').last().click(); await p.waitForTimeout(200); await bak('hakkinda');
+    await sekme(p, 0); await p.locator('.ana-yeni-oyun').click(); await p.waitForTimeout(500); await bak('yeni-el-ana'); // yarım el var: önce "Yeni el mi?" sorulur
+    await p.locator('.yeni-el-vazgec').click(); await p.waitForTimeout(300);
+    await p.locator('.ana-ayar').click(); await p.waitForTimeout(500); await bak('ayarlar');
+    for (const s of ['nasil', 'gorunum', 'masa', 'dil']) { await p.locator(`.ayar-kisayol[data-sayfa="${s}"]`).click(); await p.waitForTimeout(250); await bak(`ayarlar-${s}`); await geri(p); }
+    await p.locator('.ayar-kisayol[data-sayfa="hakkinda"]').click(); await p.waitForTimeout(250); await bak('hakkinda');
     await p.locator('.hakkinda-satir').last().click(); await p.waitForTimeout(200);
     const lisans = await p.locator('.lisanslar').innerText();
     bekle(!lisans.includes('['), `${dil}: lisanslarda iç not: ${lisans.match(/.*\[.*/)?.[0]}`);
-    await geri(p); await geri(p); await geri(p); await sekme(p, 0);
+    await geri(p); await geri(p); await geri(p);
+    bekle((await say(p, '.kagit')) === 0 && (await say(p, '.ana-ekran')) === 1, 'geri: ayarlar kapanıp ana ekran kalmadı');
     await devamEt(p); await bak('masa');
+    await p.locator('.mola-dugmesi').click(); await p.waitForTimeout(500); await bak('mola');
+    await p.locator('.mola-yeni-el').click(); await p.waitForTimeout(500); await bak('yeni-el');
+    await geri(p); if (await say(p, '.mola-kagidi')) await geri(p);
     // Geri al hakkı biten el: bir hamle, sonra "Geri al" kutusu
     await p.locator('[data-kart="7-maca-1"]').click(); await p.waitForTimeout(300);
     const y = p.locator('.masa-dugmeler .dugme').first();
@@ -200,6 +223,11 @@ function taklit(kayit) {
     }
     if (await y.isEnabled()) { await y.click(); await p.waitForTimeout(300); bekle((await say(p, '.reklam-yeri')) === 1, 'geri al kutusu gelmedi'); await bak('geri-al-kutusu'); }
     else hatalar.push(`${boy.join('x')} ${dil}: geri al denenemedi`);
+    await p.context().close();
+    // Yarım el yokken: ana ekran ("Oyna") ve Yeni oyun sayfası
+    p = await ac({ boy, dil, kayit: { ayarlar: { yaziBoyu } }, pay: true, yaziZoom: process.env.YAZI_ZOOM });
+    await basla(p); await bak('ana-ekran-bos');
+    await p.locator('.ana-yeni-oyun').click(); await p.waitForTimeout(400); await bak('yeni-oyun');
     await p.context().close();
   }
   await b.close();
