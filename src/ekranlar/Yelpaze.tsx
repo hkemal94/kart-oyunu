@@ -40,6 +40,35 @@ export const ANA_YELPAZE: Dizilis = {
   ],
 };
 
+// Açılış: sol üstte bir kart arkası, sağa doğru basamak basamak inen dört açık kart, önde büyükçe duran as (örnek: gönderi görseli 3).
+export const ACILIS_YELPAZE: Dizilis = {
+  en: 3.3,
+  boy: 2.75,
+  kartlar: [
+    { kart: { takim: 'maca', deger: 1, acik: false }, x: -0.72, y: -0.56, aci: -14 },
+    { kart: ac('sinek', 8), x: -0.3, y: -0.36, aci: -6 },
+    { kart: ac('karo', 13), x: 0.1, y: -0.2, aci: -2 },
+    { kart: ac('sinek', 12), x: 0.52, y: -0.06, aci: 4 },
+    { kart: ac('kupa', 11), x: 0.94, y: 0.14, aci: 10 },
+    { kart: ac('kupa', 1), x: -0.78, y: 0.6, aci: -8 },
+  ],
+};
+
+// Kazandın: solda iki kart arkası, sağa doğru inen papaz, kız, vale, onlu ve önde as (örnek: gönderi görseli 1).
+export const KAZANDIN_YELPAZE: Dizilis = {
+  en: 3.5,
+  boy: 2.7,
+  kartlar: [
+    { kart: { takim: 'maca', deger: 1, acik: false }, x: -1.08, y: -0.42, aci: -12 },
+    { kart: { takim: 'maca', deger: 1, acik: false }, x: -0.78, y: -0.36, aci: -7 },
+    { kart: ac('maca', 13), x: 0.02, y: -0.5, aci: 3 },
+    { kart: ac('kupa', 12), x: 0.36, y: -0.34, aci: 4 },
+    { kart: ac('maca', 11), x: 0.7, y: -0.16, aci: 5 },
+    { kart: ac('kupa', 10), x: 1.04, y: 0.06, aci: 6 },
+    { kart: ac('karo', 1), x: -0.72, y: 0.58, aci: -9 },
+  ],
+};
+
 export function Yelpaze({ dizilis, sinif = '', enCokKart = 150 }: { dizilis: Dizilis; sinif?: string; enCokKart?: number }) {
   const alan = useRef<HTMLDivElement>(null);
   const [kartEn, setKartEn] = useState(0);

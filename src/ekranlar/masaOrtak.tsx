@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { useGeriTusu } from './geriTusu';
-import { BuyukDugme, Kagit, KaroDugme, Simge, YuvarlakDugme } from './kaliplar';
+import { BuyukDugme, Kagit, KaroDugme, Sahne, Simge, YuvarlakDugme } from './kaliplar';
+import { KAZANDIN_YELPAZE, Yelpaze } from './Yelpaze';
 import { HAREKET } from '../kart/hareket';
 import { m, sayi } from '../metinler';
 import { odulDurumu, odulIste, oyununUstuKapali, reklamDegisimi, reklamDinle, TELEFONDA } from '../reklam/reklam';
@@ -12,7 +13,7 @@ import { yarimElSil, yarimElYaz, yarimMi, type YarimEl } from '../oyun/yarimEl';
 import { GUNLUK_YARIM_ANAHTARI } from '../oyun/gunluk';
 import { EtkinlikSimgesi } from './etkinlikSimgesi';
 import { ETKINLIK_YARIM_ANAHTARI, etkinlikYarimElEki, type EtkinlikEli } from '../oyun/etkinlik';
-import { elBasladi, elKazanildi as istatistikKazanildi, istatistikGuncelle } from '../oyun/istatistik';
+import { elBasladi, elKazanildi as istatistikKazanildi, istatistikGuncelle, istatistikOku, istatistikYukle } from '../oyun/istatistik';
 import { geriAlHarca, hakDinle, hakEkle, ipucuHarca, kalanHak, type HakTuru } from '../oyun/haklar';
 import {
   elKazanildi,
@@ -331,6 +332,8 @@ export function useElKaydi(el: ElBilgisi, saniye: number, kazandi: boolean, deva
   const sayildi = useRef(devam); // bu elin "oynanan"ı sayıldı mı
   const kazancSayildi = useRef(false);
   const birakildi = useRef(false); // el bırakıldıysa bir daha yazılmaz
+  // Kazandın ekranı için: bu elin süresi o oyun ve zorluğun en iyisi mi (kazanç yazılırken, eski kayıtla karşılaştırılır)
+  const [enIyiSure, setEnIyiSure] = useState<{ yeni: boolean; sure: number } | null>(null);
   const son = useRef({ el, saniye, kazandi });
   son.current = { el, saniye, kazandi };
 
@@ -349,7 +352,9 @@ export function useElKaydi(el: ElBilgisi, saniye: number, kazandi: boolean, deva
     if (kazandi) {
       if (!kazancSayildi.current) {
         kazancSayildi.current = true;
+        const onceki = istatistikOku(istatistikYukle(localStorage), anahtar).enIyiSure;
         istatistikGuncelle(localStorage, (i) => istatistikKazanildi(i, anahtar, saniye));
+        setEnIyiSure({ yeni: onceki === null || saniye <= onceki, sure: onceki === null ? saniye : Math.min(onceki, saniye) });
       }
       yarimElSil(localStorage, depoAnahtari);
     } else yaz();
@@ -370,6 +375,7 @@ export function useElKaydi(el: ElBilgisi, saniye: number, kazandi: boolean, deva
   }, []);
 
   return {
+    enIyiSure,
     // El bırakıldı (eli bırakma sorusunda "Evet"): yarım el silinir
     birak: () => {
       birakildi.current = true;
@@ -379,6 +385,7 @@ export function useElKaydi(el: ElBilgisi, saniye: number, kazandi: boolean, deva
     yeniEl: () => {
       sayildi.current = false;
       kazancSayildi.current = false;
+      setEnIyiSure(null);
       birakildi.current = false;
     },
   };
@@ -581,100 +588,117 @@ export function YildizSimgesi({ dolu = true }: { dolu?: boolean }) {
   );
 }
 
-// Oyun sonu: süre, hamle, puan (bu el, seri, yeni aşama, yeni en iyi), "Yeni el", "Oyun seçimi"
-// (belge 2 ve 8.3). "Yeni el" serinin bir sonraki elidir.
-// Günlük mücadele elinde (8. paket): "Günün yıldızı" satırı (ay tamamlandıysa ayın pulu, çeyrek de
-// tamamlandıysa büyük pul) ve
-// tek düğme "Takvime dön"; seri sürer, sıradaki el takvimden seçilir.
+// Kazandın (Kemal, 30 Aralık 2026: yeni ekran düzeni; belge 2 ve 8.3). Kalıbı Sahne: üstte oyunun kendi kartlarıyla diziliş
+// (Yelpaze; masadaki kartın aynısı, hep kırmızı ve siyah), ortada büyük süre. Sürenin altındaki satır doğruyu söyler: bu süre
+// o oyun ve zorluğun en iyisiyse "En iyi süren", değilse en iyi sürenin kendisi. Eski kutudaki her bilgi durur: hamle, bu elin
+// puanı, seri puanı, yeni aşama, "Yeni en iyi", günün yıldızı, ayın pulu, büyük pul, etkinlik sonucu, ödül, "Şimdi kullan".
+// Düğmeler: "Yeni el" (serinin sıradaki eli) ve altında Yeni oyun, Ana sayfa, Günlük. Günlük elde "Takvime dön", etkinlik
+// elinde "Etkinliğe dön" (bugünkü yerleri); ikisinde de altta "Ana sayfa".
 export function OyunSonu(o: {
   altBaslik: string;
   saniye: number;
   hamle: number;
   puan: KazancSonucu | null;
+  enIyiSure: { yeni: boolean; sure: number } | null; // bu elin süresi en iyi mi, en iyi süre kaç (istatistikten)
   yeniEl: () => void;
   geri: () => void;
+  anaEkran: () => void;
+  gunlukAc: () => void;
   gunluk?: { tarih: string; yildizli: boolean; ayTamam: boolean; ceyrekTamam?: boolean; odul: number } | null;
   etkinlik?: { no: number; acildi: boolean; yarimDoldu: boolean; tamamlandi: boolean; odul: number } | null; // kulüp etkinliği eli (9. paket)
   arkaKullan?: (no: number) => void;
 }) {
   const odul = o.gunluk?.odul ?? o.etkinlik?.odul ?? 0; // iki cebe de eklenen hak (src/oyun/odul.ts)
   return (
-    <div className="oyun-sonu">
-      <section className="oyun-sonu-kutu" role="dialog" aria-label={m('sonu.baslik')}>
-        <h2>{m('sonu.baslik')}</h2>
-        <p className="oyun-sonu-alt">{o.altBaslik}</p>
-        <dl>
-          <div>
-            <dt>{m('sonu.sure')}</dt>
-            <dd>{sureYazisi(o.saniye)}</dd>
-          </div>
-          <div>
-            <dt>{m('sonu.hamle')}</dt>
-            <dd>{o.hamle}</dd>
-          </div>
-        </dl>
-        {o.puan && (
-          <>
-            <dl className="puanlar">
-              <div>
-                <dt>{m('sonu.elPuani')}</dt>
-                <dd>+{sayi(o.puan.elPuani)}</dd>
-              </div>
-              <div>
-                <dt>{m('sonu.seriPuani')}</dt>
-                <dd>{sayi(o.puan.seriPuani)}</dd>
-              </div>
-              <div>
-                <dt>{m('sonu.asama')}</dt>
-                <dd>{o.puan.yeniAsama}</dd>
-              </div>
-            </dl>
-            {o.puan.yeniEnIyi && <p className="yeni-en-iyi">{m('sonu.yeniEnIyi')}</p>}
-          </>
-        )}
-        {o.gunluk?.yildizli && (
-          <p className="gunun-yildizi">
-            <YildizSimgesi />
-            <span>{m('sonu.gununYildizi')}</span>
-            <small>{o.gunluk.tarih}</small>
+    <div className="kazandin-katman">
+      <Sahne sinif="kazandin">
+        <Yelpaze dizilis={KAZANDIN_YELPAZE} sinif="kazandin-yelpaze" />
+        <section className="kazandin-govde" role="dialog" aria-label={m('sonu.baslik')}>
+          <h2>{m('sonu.baslik')}</h2>
+          <p className="kazandin-alt">{o.altBaslik}</p>
+          <p className="kazandin-sure" aria-label={`${m('sonu.sure')} ${sureYazisi(o.saniye)}`}>
+            {sureYazisi(o.saniye)}
           </p>
-        )}
-        {o.gunluk?.ayTamam && <p className="ayin-odulu-sonu">{m('sonu.ayinPulu')}</p>}
-        {o.gunluk?.ceyrekTamam && <p className="ayin-odulu-sonu">{m('gunluk.buyukPul')}</p>}
-        {o.etkinlik && (
-          <p className="gunun-yildizi">
-            <EtkinlikSimgesi />
-            <span>{m(o.etkinlik.tamamlandi ? 'etkinlik.sonu.arka' : o.etkinlik.acildi ? 'etkinlik.sonu.kare' : o.etkinlik.yarimDoldu ? 'etkinlik.sonu.yarim' : 'etkinlik.sonu.acilmadi')}</span>
-            <small>{m('etkinlik.ad', o.etkinlik.no)}</small>
-          </p>
-        )}
-        {odul > 0 && <p className="ayin-odulu-sonu odul-satiri">{m('sonu.odul', odul)}</p>}
-        {o.etkinlik ? (
-          <>
-            {o.etkinlik.tamamlandi && o.arkaKullan && (
-              <button className="dugme ana genis" onClick={() => o.arkaKullan?.(o.etkinlik!.no)}>
-                {m('etkinlik.simdiKullan')}
-              </button>
+          {o.enIyiSure && (
+            <p className={`kazandin-en-iyi ${o.enIyiSure.yeni ? 'yeni' : ''}`}>
+              {o.enIyiSure.yeni ? m('sonu.enIyiSuren') : m('sonu.enIyiSure', sureYazisi(o.enIyiSure.sure))}
+            </p>
+          )}
+          <dl className="puanlar">
+            <div>
+              <dt>{m('sonu.hamle')}</dt>
+              <dd>{o.hamle}</dd>
+            </div>
+            {o.puan && (
+              <>
+                <div>
+                  <dt>{m('sonu.elPuani')}</dt>
+                  <dd>+{sayi(o.puan.elPuani)}</dd>
+                </div>
+                <div>
+                  <dt>{m('sonu.seriPuani')}</dt>
+                  <dd>{sayi(o.puan.seriPuani)}</dd>
+                </div>
+                <div>
+                  <dt>{m('sonu.asama')}</dt>
+                  <dd>{o.puan.yeniAsama}</dd>
+                </div>
+              </>
             )}
-            <button className={`dugme genis ${o.etkinlik.tamamlandi ? 'ikincil' : 'ana'}`} onClick={o.geri}>
-              {m('etkinlik.don')}
-            </button>
-          </>
-        ) : o.gunluk ? (
-          <button className="dugme ana genis" onClick={o.geri}>
-            {m('sonu.takvim')}
-          </button>
-        ) : (
-          <>
-            <button className="dugme ana genis" onClick={o.yeniEl}>
-              {m('sonu.yeniEl')}
-            </button>
-            <button className="dugme ikincil genis" onClick={o.geri}>
-              {m('sonu.oyunSecimi')}
-            </button>
-          </>
-        )}
-      </section>
+          </dl>
+          {o.puan?.yeniEnIyi && <p className="yeni-en-iyi">{m('sonu.yeniEnIyi')}</p>}
+          {o.gunluk?.yildizli && (
+            <p className="gunun-yildizi">
+              <YildizSimgesi />
+              <span>{m('sonu.gununYildizi')}</span>
+              <small>{o.gunluk.tarih}</small>
+            </p>
+          )}
+          {o.gunluk?.ayTamam && <p className="ayin-odulu-sonu">{m('sonu.ayinPulu')}</p>}
+          {o.gunluk?.ceyrekTamam && <p className="ayin-odulu-sonu">{m('gunluk.buyukPul')}</p>}
+          {o.etkinlik && (
+            <p className="gunun-yildizi">
+              <EtkinlikSimgesi />
+              <span>{m(o.etkinlik.tamamlandi ? 'etkinlik.sonu.arka' : o.etkinlik.acildi ? 'etkinlik.sonu.kare' : o.etkinlik.yarimDoldu ? 'etkinlik.sonu.yarim' : 'etkinlik.sonu.acilmadi')}</span>
+              <small>{m('etkinlik.ad', o.etkinlik.no)}</small>
+            </p>
+          )}
+          {odul > 0 && <p className="ayin-odulu-sonu odul-satiri">{m('sonu.odul', odul)}</p>}
+        </section>
+        <div className="kazandin-dugmeler">
+          {o.etkinlik ? (
+            <>
+              {o.etkinlik.tamamlandi && o.arkaKullan && <BuyukDugme ust={m('etkinlik.simdiKullan')} onClick={() => o.arkaKullan?.(o.etkinlik!.no)} sinif="kazandin-kullan" />}
+              {o.etkinlik.tamamlandi ? (
+                <button type="button" className="dugme genis cerceveli kazandin-don" onClick={o.geri}>
+                  {m('etkinlik.don')}
+                </button>
+              ) : (
+                <BuyukDugme ust={m('etkinlik.don')} onClick={o.geri} sinif="kazandin-don" />
+              )}
+              <button type="button" className="dugme genis cerceveli kazandin-ana" onClick={o.anaEkran}>
+                {m('mola.anaSayfa')}
+              </button>
+            </>
+          ) : o.gunluk ? (
+            <>
+              <BuyukDugme ust={m('sonu.takvim')} onClick={o.geri} sinif="kazandin-don" />
+              <button type="button" className="dugme genis cerceveli kazandin-ana" onClick={o.anaEkran}>
+                {m('mola.anaSayfa')}
+              </button>
+            </>
+          ) : (
+            <>
+              <BuyukDugme ust={m('sonu.yeniEl')} onClick={o.yeniEl} sinif="kazandin-yeni-el" />
+              <div className="karo-sira">
+                <KaroDugme simge="arti" yazi={m('ana.yeniOyun')} onClick={o.geri} sinif="kazandin-yeni-oyun" />
+                <KaroDugme simge="ev" yazi={m('mola.anaSayfa')} onClick={o.anaEkran} sinif="kazandin-ana" />
+                <KaroDugme simge="takvim" yazi={m('ana.gunlukKisa')} onClick={o.gunlukAc} sinif="kazandin-gunluk" />
+              </div>
+            </>
+          )}
+        </div>
+      </Sahne>
     </div>
   );
 }

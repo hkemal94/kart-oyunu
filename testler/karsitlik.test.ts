@@ -105,7 +105,7 @@ const oran = (a: Renk, b: Renk) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-// yol: "main.sekme-ekrani.ben h1.sekme-baslik" gibi, dıştan içe
+// yol: "main.sayfa.album header.sayfa-ust h1" gibi, dıştan içe
 function karsitlik(yol: string, tema: 'acik' | 'koyu'): number {
   const kok: Oge = { etiket: 'html', siniflar: [], tema };
   const ogeler: Oge[] = [kok, ...`div.cerceve ${yol}`.split(' ').map((p) => ({ etiket: p.split('.')[0], siniflar: p.split('.').slice(1) }))];
@@ -123,34 +123,80 @@ function karsitlik(yol: string, tema: 'acik' | 'koyu'): number {
   return oran(ustune(yazi, zemin, opaklik), zemin);
 }
 
-const ALT = 'main.sekme-ekrani.ben.alt-sayfa';
-// Yeni ekran düzeni (30 Aralık 2026): Ayarlar, Mola ve sorular krem kâğıtta; Yeni oyun koyu sayfada; ana ekran sahnede.
+// Yeni ekran düzeni (30 Aralık 2026): Ayarlar, Mola ve sorular krem kâğıtta; Yeni oyun, Günlük, Deste ve Albüm koyu sayfada;
+// ana ekran, Kazandın ve Açılış sahnede. Eski Ben sekmesi ve alt sayfaları kalktı: yazıları Albüm'e ve Ayarlar kâğıdına taşındı,
+// burada yeni yerlerinde ölçülür (ölçü aynı, 4,5:1).
 const KAGIT = 'div.kagit-katman section.kagit div.kagit-govde';
 const AYAR = 'div.kagit-katman section.kagit.ayar-kagidi div.kagit-govde';
-const OZEL = 'div.ayarlar-katman main.ayarlar.ozellestirme';
-const MUC = 'main.sekme-ekrani.mucadeleler';
+const OZEL = 'div.deste-katman main.sayfa.ozellestirme';
+const MUC = 'main.sayfa.mucadeleler';
+const ALBUM = 'main.sayfa.album';
 const ANA = 'main.sahne.ana-ekran';
 const YENI = 'main.sayfa.yeni-oyun';
 const MASA = 'main.masa div.masa-blok';
+const KAZANDIN = 'main.masa div.kazandin-katman main.sahne.kazandin';
+const ACILIS = 'div.acilis-dokunma main.sahne.acilis';
 const KUNYE = 'div.hakkinda div.hakkinda-kunye';
 const YAZILAR = [
-  // Sayfa başlıkları ve bloğun dışındaki yazılar
-  'main.sekme-ekrani.ben h1.sekme-baslik',
-  `${ALT} header.alt-sayfa-ust h1.sekme-baslik`,
-  `${ALT} header.alt-sayfa-ust button.geri-dugmesi`,
-  `${ALT} p.ben-metin`,
-  `${ALT} p.ben-not`,
-  `${ALT} div.arkalar p.ben-not`,
-  `${ALT} div.pul-koleksiyonu p.pul-sayac`,
-  `${ALT} div.pul-koleksiyonu p.pul-not`,
-  ...[ALT, AYAR].flatMap((s) => ['h2.hakkinda-ad', 'p.hakkinda-alt', 'p.hakkinda-sirket', 'p.hakkinda-imza', 'p.ben-metin'].map((y) => `${s} ${KUNYE} ${y}`)),
-  `${MUC} h1.sekme-baslik`,
-  `${MUC} section.gunluk-secim header.gunluk-secim-ust strong`,
-  `${MUC} section.gunluk-secim p.gunluk-kilitli`,
-  `${MUC} section.gunluk-secim button.gunluk-secim-satiri`,
-  'header.eski-geri button.yuvarlak-dugme',
-  `${OZEL} header.ayarlar-ust h1`,
-  `${OZEL} h2.ozel-bolum`,
+  // Albüm (Sayfa): başlık, sayı, sekmeler, pullar, kart arkaları, istatistik
+  `${ALBUM} header.sayfa-ust h1`,
+  `${ALBUM} header.sayfa-ust span.sayfa-sag`,
+  `${ALBUM} div.sayfa-govde div.hap-sekmeler button`,
+  `${ALBUM} div.sayfa-govde div.hap-sekmeler button.secili`,
+  `${ALBUM} div.sayfa-govde div.album-govde p.ben-not`,
+  `${ALBUM} div.sayfa-govde div.album-govde div.arkalar p.ben-not`,
+  `${ALBUM} div.sayfa-govde div.album-govde div.arkalar div.arkalar-izgara figure.arkalar-hucre figcaption`,
+  `${ALBUM} div.sayfa-govde div.album-govde div.pul-koleksiyonu p.pul-sayac`,
+  `${ALBUM} div.sayfa-govde div.album-govde div.pul-koleksiyonu p.pul-not`,
+  `${ALBUM} div.sayfa-govde div.album-govde table.istatistik thead th`,
+  `${ALBUM} div.sayfa-govde div.album-govde table.istatistik tbody td`,
+  `${ALBUM} div.sayfa-govde div.album-govde div.pul-koleksiyonu section.pul-yil h2`,
+  `${ALBUM} div.sayfa-govde div.album-govde div.pul-koleksiyonu section.pul-yil figure.pul-ceyrek figcaption`,
+  `${ALBUM} div.sayfa-govde div.album-govde div.pul-koleksiyonu section.pul-yil span.pul-hucre span.pul-ay`,
+  `${ALBUM} div.sayfa-govde div.album-govde div.pul-koleksiyonu section.pul-yil span.pul-hucre.gelecek span.pul-ay`,
+  ...['h2.hakkinda-ad', 'p.hakkinda-alt', 'p.hakkinda-sirket', 'p.hakkinda-imza', 'p.ben-metin'].map((y) => `${AYAR} ${KUNYE} ${y}`),
+  // Günlük (Sayfa)
+  `${MUC} header.sayfa-ust h1`,
+  `${MUC} div.sayfa-govde section.takvim div.takvim-baslik strong`,
+  `${MUC} div.sayfa-govde section.takvim div.takvim-baslik span`,
+  `${MUC} div.sayfa-govde section.takvim p.takvim-odul`,
+  `${MUC} div.sayfa-govde section.takvim div.takvim-izgara span.takvim-gun-adi`,
+  `${MUC} div.sayfa-govde section.takvim div.takvim-izgara button.takvim-gun`,
+  `${MUC} div.sayfa-govde section.gunluk-secim header.gunluk-secim-ust strong`,
+  `${MUC} div.sayfa-govde section.gunluk-secim header.gunluk-secim-ust small.rozet-acik`,
+  `${MUC} div.sayfa-govde section.gunluk-secim p.gunluk-kilitli`,
+  `${MUC} div.sayfa-govde section.gunluk-secim button.gunluk-secim-satiri`,
+  `${MUC} div.sayfa-govde section.gunluk-secim div.secenekler button`,
+  `${MUC} div.sayfa-govde section.gunluk-secim div.secenekler button.secili`,
+  `${MUC} div.sayfa-govde button.ana-kart.etkinlik-kart.gunluk-etkinlik span.ana-kart-ust span.ana-kart-ad`,
+  `${MUC} div.sayfa-govde button.ana-kart.etkinlik-kart.gunluk-etkinlik span.etkinlik-kart-bilgi span`,
+  `${MUC} div.sayfa-govde button.ana-kart.etkinlik-kart.gunluk-etkinlik small.soluk`,
+  // Deste (Sayfa)
+  `${OZEL} header.sayfa-ust h1`,
+  `${OZEL} div.sayfa-govde h2.ozel-bolum`,
+  `${OZEL} div.sayfa-govde div.hap-sekmeler.ozel-sekmeler button`,
+  `${OZEL} div.sayfa-govde div.hap-sekmeler.ozel-sekmeler button.secili`,
+  `${OZEL} div.sayfa-govde div.ozel-izgara button.ozel-secenek span.ozel-ad`,
+  `${OZEL} div.sayfa-govde div.ozel-izgara button.ozel-secenek small.ozel-kilit-yazi`,
+  `${OZEL} div.sayfa-govde label.ayar-satiri.ozel-dort-renk span.ayar-yazi span`,
+  `${OZEL} div.sayfa-govde label.ayar-satiri.ozel-dort-renk span.ayar-yazi small`,
+  // Kazandın ve Açılış (Sahne)
+  `${KAZANDIN} section.kazandin-govde h2`,
+  `${KAZANDIN} section.kazandin-govde p.kazandin-alt`,
+  `${KAZANDIN} section.kazandin-govde p.kazandin-sure`,
+  `${KAZANDIN} section.kazandin-govde p.kazandin-en-iyi`,
+  `${KAZANDIN} section.kazandin-govde p.kazandin-en-iyi.yeni`,
+  `${KAZANDIN} section.kazandin-govde dl.puanlar dt`,
+  `${KAZANDIN} section.kazandin-govde dl.puanlar dd`,
+  `${KAZANDIN} section.kazandin-govde p.yeni-en-iyi`,
+  `${KAZANDIN} section.kazandin-govde p.gunun-yildizi span`,
+  `${KAZANDIN} section.kazandin-govde p.gunun-yildizi small`,
+  `${KAZANDIN} section.kazandin-govde p.ayin-odulu-sonu`,
+  `${KAZANDIN} div.kazandin-dugmeler button.dugme.genis.cerceveli`,
+  `${KAZANDIN} div.kazandin-dugmeler div.karo-sira button.karo-dugme span`,
+  `${ACILIS} div.acilis-orta p.alt-yazi`,
+  `${ACILIS} footer.acilis-alt span.sirket`,
+  `${ACILIS} footer.acilis-alt span.surum`,
   // Yeni oyun (Sayfa) ve ana ekran (Sahne)
   `${YENI} header.sayfa-ust h1`,
   `${YENI} header.sayfa-ust button.yuvarlak-dugme`,
@@ -183,31 +229,14 @@ const YAZILAR = [
   `${AYAR} section.ayar-bolum div.ayar-secim div.secenekler button.secili`,
   `${AYAR} div.kurallar section.ben-bolum.kural h2`,
   `${AYAR} div.kurallar section.ben-bolum.kural ul`,
+  `${AYAR} div.kurallar section.ben-bolum.kural.yardim p`,
   `${AYAR} div.hakkinda section.ben-bolum.liste button.ben-satir`,
   `${AYAR} div.hakkinda section.ben-bolum.liste div.hukuk-metni p`,
   `${AYAR} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.hukuk-alt`,
   `${AYAR} div.hakkinda section.ben-bolum.liste dl.hukuk-metni.lisanslar dd`,
   `${AYAR} div.hakkinda section.ben-bolum.liste div.ben-satir.destek-satiri small`,
-  // Blokların içi
-  `${OZEL} div.secenekler.ozel-sekmeler button`,
-  `${OZEL} div.secenekler.ozel-sekmeler button.secili`,
-  `${OZEL} div.ozel-izgara button.ozel-secenek span.ozel-ad`,
-  `${OZEL} label.ayar-satiri.ozel-dort-renk span.ayar-yazi small`,
-  'main.sekme-ekrani.ben section.ben-bolum h2',
-  'main.sekme-ekrani.ben section.ben-bolum button.odul-karti small',
-  'main.sekme-ekrani.ben section.ben-bolum.liste button.ben-satir',
-  `${ALT} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.hukuk-alt`,
-  `${ALT} div.hakkinda section.ben-bolum.liste dl.hukuk-metni.lisanslar dd`,
-  `${ALT} table.istatistik thead th`,
-  `${ALT} table.istatistik tbody td`,
-  `${ALT} div.pul-koleksiyonu section.pul-yil h2`,
-  `${ALT} div.pul-koleksiyonu section.pul-yil figure.pul-ceyrek figcaption`,
-  `${ALT} div.pul-koleksiyonu section.pul-yil span.pul-hucre span.pul-ay`,
-  `${ALT} div.pul-koleksiyonu section.pul-yil span.pul-hucre.gelecek span.pul-ay`,
-  `${MUC} section.takvim div.takvim-izgara span.takvim-gun-adi`,
-  `${MUC} section.takvim div.takvim-izgara button.takvim-gun`,
-  `${MUC} section.gunluk-secim small.rozet-acik`,
 ];
+const TEMASIZ = [KAGIT, AYAR, YENI, ANA, MASA, OZEL, MUC, ALBUM, KAZANDIN, ACILIS];
 
 // Kiremit zeminli düğme ve etiketler: yazı iki temada da BEYAZ, küçük yazı kalın (Kemal, 29 Aralık 2026). 22 Aralık'taki
 // karar (lacivert yazı, 5,5:1) kalktı; bu testin beklentisi yalnız o kararın gerektirdiği kadar değişti: beklenen renk
@@ -215,21 +244,22 @@ const YAZILAR = [
 // durmaz, onun yerine burada renkleri, kalınlıkları ve oranın bilinen değerden düşmediği ölçülür. Öbür bütün yazılar
 // için 4,5:1 ölçüsü aynen sürer.
 const KIREMIT = [
-  'main.acilis button.dugme.ana',
+  `${ACILIS} div.acilis-orta button.dugme.ana`,
+  `${KAZANDIN} div.kazandin-dugmeler button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-ust`,
+  `${MUC} footer.sayfa-alt button.dugme.ana.genis.buyuk-dugme.gunluk-oyna span.buyuk-dugme-ust`,
+  `${MUC} footer.sayfa-alt button.dugme.ana.genis.buyuk-dugme.gunluk-oyna span.buyuk-dugme-alt`,
   `${ANA} section.ana-dugmeler button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-ust`,
   `${ANA} section.ana-dugmeler button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-alt`,
   `${YENI} footer.sayfa-alt button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-ust`,
   `${KAGIT} button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-ust`,
   `${MASA} div.oyun-alani button.dugme.ana.bitir-dugmesi`,
-  `${MUC} section.gunluk-secim button.dugme.ana.genis`,
-  `${MUC} section.takvim div.takvim-baslik small.rozet-yakinda`,
-  `${MUC} section.takvim div.takvim-izgara button.takvim-gun.bugun`,
-  `${MUC} button.ana-kart.etkinlik-kart.gunluk-etkinlik small`,
-  `${OZEL} header.ayarlar-ust button.dugme.ana`,
-  `${ALT} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.taslak-isareti`,
+  `${MUC} div.sayfa-govde section.takvim div.takvim-baslik strong small.rozet-yakinda`,
+  `${MUC} div.sayfa-govde section.takvim div.takvim-izgara button.takvim-gun.bugun`,
+  `${MUC} div.sayfa-govde button.ana-kart.etkinlik-kart.gunluk-etkinlik small`,
+  `${AYAR} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.taslak-isareti`,
   'main.etkinlik-ekrani section.etkinlik-alt button.dugme.ana.genis',
   'main.etkinlik-ekrani div.etkinlik-izgara button.etkinlik-kare.zor',
-  'div.oyun-sonu section.oyun-sonu-kutu button.dugme.ana',
+  'div.oyun-sonu section.oyun-sonu-kutu button.dugme.ana', // reklam kutusu
 ];
 
 // Yazının kalınlığı: en yakın atadan miras alınır
@@ -247,7 +277,7 @@ test('menü sayfalarındaki her yazı zemininden en az 4,5:1 ayrılır (koyu tem
   const dusuk = YAZILAR.map((y) => [y, karsitlik(y, 'koyu')] as const).filter(([, o]) => o < 4.5);
   assert.deepEqual(dusuk.map(([y, o]) => `${o.toFixed(2)} ${y}`), []);
   // Sayfa, sahne, masa ve kâğıt tema ayarına bağlı değil: açık temada da aynı ölçü
-  const acikta = YAZILAR.filter((y) => [KAGIT, AYAR, YENI, ANA, MASA].some((b) => y.startsWith(b))).map((y) => [y, karsitlik(y, 'acik')] as const).filter(([, o]) => o < 4.5);
+  const acikta = YAZILAR.filter((y) => TEMASIZ.some((b) => y.startsWith(b))).map((y) => [y, karsitlik(y, 'acik')] as const).filter(([, o]) => o < 4.5);
   assert.deepEqual(acikta.map(([y, o]) => `${o.toFixed(2)} ${y}`), []);
 });
 
@@ -261,6 +291,6 @@ test('kiremit üstündeki yazı iki temada da beyaz ve kalın', () => {
 
 test('karşıtlık hesabı: bilinen değerler', () => {
   assert.equal(oran([255, 255, 255, 1], [0, 0, 0, 1]).toFixed(1), '21.0');
-  // Açık temada sayfa başlığı: kremin üstünde lacivert
-  assert.ok(karsitlik('main.sekme-ekrani.ben h1.sekme-baslik', 'acik') > 13);
+  // Kâğıt başlığı: kremin üstünde lacivert (eski Ben sayfasının başlığı kalktı; aynı renk çifti kâğıtta ölçülür)
+  assert.ok(karsitlik(`${KAGIT} header.kagit-ust h1`, 'acik') > 13);
 });

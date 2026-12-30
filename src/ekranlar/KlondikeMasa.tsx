@@ -141,6 +141,7 @@ interface Ozellik {
   cekme: CekmeSayisi;
   anaEkran: () => void; // masadan çıkar; yarım el saklanır (7. paket)
   oyunSecimi: () => void; // oyun sonundan
+  gunlukAc: () => void; // Kazandın'daki "Günlük": takvim sayfası (30 Aralık 2026)
   ayarlar: OyuncuAyarlari;
   ayarAc: () => void;
   ustAcik: boolean; // Ayarlar ya da Deste (Özelleştirme) masanın üstünde açık: süre durur, Mola kâğıdı altta bekler
@@ -151,7 +152,7 @@ interface Ozellik {
   arkaKullan?: (no: number) => void; // ızgara bitince oyun sonundaki "Şimdi kullan"
 }
 
-export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ustAcik, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
+export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, gunlukAc, ayarlar, ayarAc, ustAcik, devam, baslangic, gunluk, etkinlik, arkaKullan }: Ozellik) {
   // Günlük elde "Yeni el" aynı günün elini baştan dağıtır (8. paket)
   const dagitim = () => klondikeDagit(cekme, gunluk ? gunlukRastgele(gunluk) : undefined);
   const [masa, setMasa] = useState<KlondikeMasasi>(() => (devam?.masa as KlondikeMasasi | undefined) ?? baslangic ?? dagitim());
@@ -674,7 +675,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, ayarlar, ayarAc, ust
 
       {kutlama.goster && <KazanmaKatmani tur={kutlama.tur} atla={kutlama.atla} />}
       {elBitti && !kutlama.goster && (
-        <OyunSonu altBaslik={m('masa.baslikKlasik', masa.cekme)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} yeniEl={yeniEl} geri={oyunSecimi} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
+        <OyunSonu altBaslik={m('masa.baslikKlasik', masa.cekme)} saniye={saniye} hamle={masa.hamle} puan={puan.sonuc} enIyiSure={kayit.enIyiSure} yeniEl={yeniEl} geri={oyunSecimi} anaEkran={anaEkran} gunlukAc={gunlukAc} gunluk={gunlukSonuc} etkinlik={etkinlikSonuc} arkaKullan={arkaKullan} />
       )}
     </main>
   );

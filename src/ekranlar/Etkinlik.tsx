@@ -423,19 +423,9 @@ function NasilCalisir({ kapat }: { kapat: () => void }) {
 // Yalnız kozmetik kataloğunda oyunda olan arkalar görünür (8 Aralık 2026)
 const arkasiOyundaMi = (no: number) => oyundaMi('kartArkasi', etkinlikArkasi(no));
 
-export function KartArkalariKarti({ ac }: { ac: () => void }) {
-  const acilan = acilanArkalar(etkinlikOku(localStorage)).filter(arkasiOyundaMi);
-  return (
-    <button className="odul-karti arka-karti" onClick={ac}>
-      <span>{m('ben.arkalar')}</span>
-      <span className="arka-karti-seri" aria-hidden="true">
-        {acilan.slice(-3).map((no) => (
-          <KartYuzu key={no} kart={{ takim: 'maca', deger: 1, acik: false }} genislik={22} arka={etkinlikArkasi(no)} />
-        ))}
-      </span>
-      <small>{acilan.length ? m('ben.arkalarSayi', acilan.length) : m('ben.arkalarBos')}</small>
-    </button>
-  );
+// Albüm'ün sağ üstündeki sayı: açılan kart arkası / oyundaki etkinlik arkası
+export function arkaSayisi() {
+  return { var: acilanArkalar(etkinlikOku(localStorage)).filter(arkasiOyundaMi).length, toplam: ETKINLIKLER.filter((e) => arkasiOyundaMi(e.no)).length };
 }
 
 export function KartArkalari() {

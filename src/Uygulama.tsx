@@ -5,9 +5,7 @@ import { Masa } from './ekranlar/Masa';
 import { KlondikeMasa } from './ekranlar/KlondikeMasa';
 import { HataSiniri } from './ekranlar/HataSiniri';
 import { AnaEkran } from './ekranlar/AnaEkran';
-import { Ben, type BenSayfasi } from './ekranlar/Ben';
-import { YuvarlakDugme } from './ekranlar/kaliplar';
-import { m } from './metinler';
+import { Album, type AlbumSekmesi } from './ekranlar/Album';
 import { Mucadeleler } from './ekranlar/Gunluk';
 import { EtkinlikEkrani } from './ekranlar/Etkinlik';
 import {
@@ -79,7 +77,7 @@ function masaDokusuSec(d: MasaDokusu) {
 import { denemeMasasi, gunlukDenemesi, klondikeDenemesi, onayliPulDenemesi, pulDenemesi, type DenemeTuru, type KlondikeDenemeTuru } from './kart/deneme';
 
 type Ekran = 'acilis' | 'sekmeler' | 'secim' | 'spider' | 'klasik' | 'etkinlik';
-// Menü ekranları: ana ekran (Sahne), Günlük (bugünkü Mücadeleler) ve Albüm (bugünkü Ben). Alt sekme çubuğu 30 Aralık 2026'da
+// Menü ekranları: ana ekran (Sahne), Günlük (eski Mücadeleler) ve Albüm (eski Ben). Alt sekme çubuğu 30 Aralık 2026'da
 // kalktı; Günlük ve Albüm ana ekrandaki düğmelerden açılır, üstlerindeki geri düğmesi ana ekrana döner.
 type Sekme = 'ana' | 'mucadeleler' | 'ben';
 
@@ -87,7 +85,7 @@ type Sekme = 'ana' | 'mucadeleler' | 'ben';
 // ?deneme=klasik-orta (ya da ?deneme=klasik-bitir: bitmeye yakın el, 4. paket; ?deneme=klasik-coz1 ve ?deneme=coz: otomatik çöz, 5 Aralık) yazılınca hazır bir el doğrudan masada açılır (ekran görüntüsü ve elle
 // deneme için). ?deneme=gunluk-kazan bugünün günlük eli olarak bir hamlede biten Spider'ı açar;
 // ?deneme=takvim takvime hazır yıldızlar koyar (8. paket); ?deneme=pullar pul koleksiyonu için
-// hazır yıldızlar koyar (Ben → Ödüller → Pul koleksiyonu); ?deneme=pullar-onayli görseli olan pulların
+// hazır yıldızlar koyar (Albüm → Pullar); ?deneme=pullar-onayli görseli olan pulların
 // aylarını tamamlar. Yayındaki oyunda çalışmaz.
 function denemeOku() {
   if (!import.meta.env.DEV) return null;
@@ -182,7 +180,7 @@ export function Uygulama() {
     s.addEventListener('change', degisti);
     return () => s.removeEventListener('change', degisti);
   }, [ayarlar.animasyon]);
-  // Özelleştirme (1 Aralık 2026): masadan, Ben'den ve Ayarlar'daki kısayoldan; her ekranın üstüne açılır
+  // Deste (eski Özelleştirme; 1 Aralık 2026): ana ekrandan, Ayarlar'daki kapıdan ve masadaki Mola'dan; her ekranın üstüne koyu sayfa olarak açılır
   const [ozelAcik, setOzelAcik] = useState(false);
   const ozelAc = () => {
     setAyarAcik(false);
@@ -192,7 +190,7 @@ export function Uygulama() {
   const [deneme] = useState(denemeOku);
   const [ekran, setEkran] = useState<Ekran>(deneme ? deneme.oyun : 'acilis');
   const [sekme, setSekme] = useState<Sekme>('ana');
-  const [benSayfa, setBenSayfa] = useState<BenSayfasi | null>(null);
+  const [albumSekme, setAlbumSekme] = useState<AlbumSekmesi>('pullar');
   const [secim, setSecim] = useState<SonSecim>(() => {
     const s = sonSecimOku(localStorage);
     if (deneme?.oyun === 'spider') return { ...s, oyun: 'spider', renk: deneme.renk };
@@ -260,7 +258,6 @@ export function Uygulama() {
 
   const anaEkranaDon = () => {
     setSekme('ana');
-    setBenSayfa(null);
     setEkran('sekmeler');
   };
   const masayaGit = (oyun: 'spider' | 'klasik', d?: YarimEl, g?: GunlukEl, e?: EtkinlikEli) => {
@@ -320,11 +317,10 @@ export function Uygulama() {
       setGorulenAy(ayi(gunluk.tarih));
     }
     setSekme('mucadeleler');
-    setBenSayfa(null);
     setEkran('sekmeler');
   };
 
-  // Etkinlik ekranı: ana ekrandaki ve Mücadeleler'deki karttan açılır; geri, açıldığı sekmeye döner
+  // Etkinlik ekranı: ana ekrandaki ve Günlük'teki kutudan açılır; geri, açıldığı sekmeye döner
   const etkinlikAc = (geri: Sekme) => {
     setEtkinlikGeri(geri);
     setEkran('etkinlik');
@@ -356,11 +352,17 @@ export function Uygulama() {
     if (etkinlikBirak) etkinlikBaslat(etkinlikBirak.el, etkinlikBirak.kare);
   };
   const etkinligeDon = () => setEkran('etkinlik');
+  // Günlük sayfası: takvim bugün seçili açılır, el oradan oynanır (Kemal, 1 Aralık). Ana ekrandan ve Kazandın'dan.
+  const gunlugeGit = () => {
+    setSeciliGun(takvimGunu(tarihtenBugun()));
+    setGorulenAy(ayi(tarihtenBugun()));
+    setSekme('mucadeleler');
+    setEkran('sekmeler');
+  };
   const arkaKullan = (no: number) => ayarDegistir({ deste: `etkinlik-${no}` });
 
   const sekmeSec = (s: Sekme) => {
     setSekme(s);
-    setBenSayfa(null);
     setEkran('sekmeler');
   };
   const masada = ekran === 'spider' || ekran === 'klasik';
@@ -374,8 +376,8 @@ export function Uygulama() {
 
   // Telefonun geri tuşu (Kemal, 8 Aralık 2026; src/ekranlar/geriTusu.ts): oyunun içinde bir önceki yere döner.
   // Önce üstte açık kâğıt ya da pencere kapanır (Ayarlar, Deste, Mola, sorular: her biri kendi geri işini taşır), sonra:
-  // masadan ana ekrana (yarım el saklanır, "Devam et" çalışır), Yeni oyun'dan ve etkinlikten geldiği yere, Albüm'ün alt
-  // sayfasından Albüm'e, Günlük ve Albüm'den ana ekrana, ana ekrandan açılışa. Geri tuşu oyunu hiçbir zaman kendiliğinden
+  // masadan ana ekrana (yarım el saklanır, "Devam et" çalışır), Yeni oyun'dan ve etkinlikten geldiği yere,
+  // Günlük ve Albüm'den ana ekrana, ana ekrandan açılışa. Geri tuşu oyunu hiçbir zaman kendiliğinden
   // kapatmaz (Kemal, 8 Aralık 2026): açılışta "Çıkmak istiyor musun?" sorusu çıkar; yalnız "Evet" oyundan çıkar.
   const [cikisSoru, setCikisSoru] = useState(false);
   useGeriTusu(() => {
@@ -383,7 +385,6 @@ export function Uygulama() {
     if (masada) return anaEkranaDon();
     if (ekran === 'secim') return sekmeSec('ana');
     if (ekran === 'etkinlik') return sekmeSec(etkinlikGeri);
-    if (benSayfa) return setBenSayfa(null);
     if (sekme !== 'ana') return sekmeSec('ana');
     setEkran('acilis');
   });
@@ -398,23 +399,15 @@ export function Uygulama() {
           devamEt={devamEt}
           oyna={oyna}
           yeniOyun={yeniOyun}
-          gunluk={() => {
-            // Günlük: takvim bugün seçili açılır, el oradan oynanır (Kemal, 1 Aralık)
-            setSeciliGun(takvimGunu(tarihtenBugun()));
-            setGorulenAy(ayi(tarihtenBugun()));
-            sekmeSec('mucadeleler');
-          }}
+          gunluk={gunlugeGit}
           deste={ozelAc}
-          album={() => sekmeSec('ben')}
+          album={() => {
+            setAlbumSekme('pullar');
+            sekmeSec('ben');
+          }}
           ayarAc={ayarAc}
           etkinlik={() => etkinlikAc('ana')}
         />
-      )}
-      {/* Günlük ve Albüm 2. bölümde Sayfa kalıbına geçecek; o zamana kadar bugünkü hâlleri, üstlerinde geri düğmesiyle */}
-      {ekran === 'sekmeler' && sekme !== 'ana' && !benSayfa && (
-        <header className="eski-geri">
-          <YuvarlakDugme simge="geri" ad={m('ben.geri')} onClick={() => sekmeSec('ana')} />
-        </header>
       )}
       {ekran === 'sekmeler' && sekme === 'mucadeleler' && (
         <Mucadeleler
@@ -426,9 +419,10 @@ export function Uygulama() {
           secimDegistir={gunlukSecimDegistir}
           oyna={gunlukOyna}
           etkinlikAc={() => etkinlikAc('mucadeleler')}
+          geri={() => sekmeSec('ana')}
         />
       )}
-      {ekran === 'sekmeler' && sekme === 'ben' && <Ben sayfa={benSayfa} sayfaAc={setBenSayfa} ayarAc={ayarAc} ozelAc={ozelAc} />}
+      {ekran === 'sekmeler' && sekme === 'ben' && <Album sekme={albumSekme} sekmeSec={setAlbumSekme} geri={() => sekmeSec('ana')} />}
       {ekran === 'etkinlik' && (
         <EtkinlikEkrani geri={() => sekmeSec(etkinlikGeri)} oyna={etkinlikOyna} deste={ayarlar.deste} kullan={arkaKullan} />
       )}
@@ -442,6 +436,7 @@ export function Uygulama() {
               renk={etkinlik && etkinlikKare ? (etkinlikKare.oyunZorluk as SonSecim['renk']) : gunluk ? (gunluk.zorluk as SonSecim['renk']) : secim.renk}
               anaEkran={anaEkranaDon}
               oyunSecimi={etkinlik ? etkinligeDon : gunluk ? takvimeDon : () => setEkran('secim')}
+              gunlukAc={gunlugeGit}
               gunluk={gunluk}
               etkinlik={etkinlik}
               arkaKullan={(no) => {
@@ -460,6 +455,7 @@ export function Uygulama() {
               cekme={etkinlik && etkinlikKare ? (etkinlikKare.oyunZorluk as SonSecim['cekme']) : gunluk ? (gunluk.zorluk as SonSecim['cekme']) : secim.cekme}
               anaEkran={anaEkranaDon}
               oyunSecimi={etkinlik ? etkinligeDon : gunluk ? takvimeDon : () => setEkran('secim')}
+              gunlukAc={gunlugeGit}
               gunluk={gunluk}
               etkinlik={etkinlik}
               arkaKullan={(no) => {

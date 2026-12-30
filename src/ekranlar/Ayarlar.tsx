@@ -3,7 +3,7 @@ import { m, seciliDil, type MetinAnahtari } from '../metinler';
 import { ANIMASYONLAR, DILLER, MASA_RENKLERI, TEMALAR, YAZI_BOYLARI, type OyuncuAyarlari } from '../oyun/oyuncuAyarlari';
 import { OZEL_SECENEKLER } from '../oyun/ozellestirme';
 import { HakkindaIcerik } from './Hakkinda';
-import { NasilOynanir } from './Ben';
+import { NasilOynanir } from './Album';
 import { MAGAZA } from '../oyun/surum';
 import { Kagit, Simge } from './kaliplar';
 
