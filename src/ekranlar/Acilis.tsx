@@ -24,6 +24,7 @@ export function Acilis({ basla }: { basla: () => void }) {
               key={i}
               kart={k}
               genislik={104}
+              dortRenk={false} // tanıtım yerinde kart hep kırmızı ve siyah (Kemal, 30 Aralık 2026)
               stil={{ transform: `rotate(${(i - 1.5) * 10}deg) translateY(${Math.abs(i - 1.5) * 10}px)` }}
             />
           ))}

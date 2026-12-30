@@ -233,6 +233,68 @@ const SPIDER_SONU = {
     bekle(Math.abs((await sure()) - once - 5) <= 1, `kapanınca süre kaldığı yerden sürmedi (${once} → ${await sure()})`);
     await p.context().close();
   }
+  // 11. Kart her yerde masadaki kartın aynısı, desteler iki renkli (Kemal, 30 Aralık 2026): varsayılan ayarda ana ekranın
+  //     yelpazesinde ve masada maça ile sinek gerçek siyah (mavi ya da yeşil tonu yok), kupa ile karo kırmızı; mavi ya da yeşil
+  //     işaret yok. Deste'de ön yüz ve arka değişince ana ekrandaki kartlar da hemen değişir.
+  {
+    const renkler = (p, kok) => p.evaluate((kok) => [...document.querySelectorAll(`${kok} .kart.yuz`)].map((e) => {
+      const [r, g, b] = getComputedStyle(e).color.match(/\d+/g).map(Number);
+      const takim = /(maça|sinek|kupa|karo)/.exec(e.getAttribute('aria-label'))?.[1];
+      return { takim, r, g, b, isaret: getComputedStyle([...e.querySelectorAll('svg > path')].at(-1)).fill };
+    }), kok);
+    const bak = async (p, kok, ad) => {
+      const l = await renkler(p, kok);
+      bekle(l.length >= 5, `${ad}: kart bulunamadı (${l.length})`);
+      for (const k of l) {
+        const siyah = k.takim === 'maça' || k.takim === 'sinek';
+        if (siyah) bekle(k.r === k.g && k.g === k.b && k.r < 40, `${ad}: ${k.takim} siyah değil (${k.r}, ${k.g}, ${k.b})`);
+        else bekle(k.r > 180 && k.g < 80 && k.b < 90, `${ad}: ${k.takim} kırmızı değil (${k.r}, ${k.g}, ${k.b})`);
+        bekle(k.isaret === `rgb(${k.r}, ${k.g}, ${k.b})`, `${ad}: ${k.takim} işaretinin rengi kartınkinden ayrı (${k.isaret})`);
+      }
+      return l;
+    };
+    const p = await ac({ saat: null });
+    await basla(p); await p.waitForTimeout(300);
+    const ana = await bak(p, '.ana-ekran', 'ana ekran');
+    bekle(new Set(ana.map((k) => k.takim)).size === 4, 'ana ekranın yelpazesinde dört takım yok');
+    bekle((await p.locator('.ana-ekran .kart.yuz image, .ana-ekran .kart.dort-renk').count()) === 0, 'ana ekranın kartı varsayılan tarzda değil (resimli ya da dört renkli)');
+    bekle((await p.locator('.ana-ekran .kart.arka').getAttribute('class')) === (await (async () => { await devamEt(p); await p.waitForTimeout(3000); return p.locator('.masa .kart.arka').first().getAttribute('class'); })()).replace(/ ?cevir-\S+/g, ''), 'ana ekrandaki kart arkası masadakiyle aynı değil');
+    await p.context().close();
+    for (const sira of [2, 3]) { // Spider 4 renk ve klasik 1 kart: dört takım da masada
+      const q = await ac({ saat: null }); await basla(q); await yeniOyun(q, sira); await q.waitForTimeout(3500);
+      await bak(q, '.masa', `masa ${sira}`);
+      await q.context().close();
+    }
+    // Deste'de ön yüz değişince ana ekrandaki kartlar da hemen değişir (klasik resimli: J, Q, K resimli olur)
+    const d = await ac({ saat: null });
+    await basla(d); await d.locator('.ana-deste').click(); await d.waitForTimeout(300);
+    const sekmeler = d.locator('.ozel-sekmeler button');
+    for (let i = 0; i < (await sekmeler.count()) && !(await d.locator('.ozel-secenek image').count()); i++) { await sekmeler.nth(i).click(); await d.waitForTimeout(200); }
+    await d.locator('.ozel-secenek').filter({ has: d.locator('image') }).first().click(); await d.waitForTimeout(200);
+    bekle((await d.evaluate(() => JSON.parse(localStorage.getItem('kartOyunu.ayarlar')).on)) === 'klasik', 'Deste\'de klasik resimli seçilemedi');
+    await d.locator('.ayarlar-ust .dugme.ana, .sayfa-ust .yuvarlak-dugme').first().click(); await d.waitForTimeout(300);
+    bekle((await d.locator('.ana-ekran .kart.yuz image').count()) === 3, 'Deste\'de ön yüz değişti ama ana ekrandaki kartlar değişmedi');
+    await bak(d, '.ana-ekran', 'ana ekran (Deste seçiminden sonra)');
+    // "Dört renkli" açıkken: masa dört renkli (karo mavi, sinek yeşil), tanıtım yerleri (ana ekran, açılış) yine iki renkli
+    {
+      const q = await ac({ saat: null, kayit: { ayarlar: { dortRenk: true } } });
+      bekle((await q.locator('.acilis .kart.dort-renk').count()) === 0 && (await q.locator('.acilis .kart.siyah').count()) > 0, 'dört renk açıkken açılıştaki kartlar iki renkli değil');
+      await basla(q); await q.waitForTimeout(300);
+      bekle((await q.locator('.ana-ekran .kart.dort-renk').count()) === 0, 'dört renk açıkken ana ekrandaki kartlar dört renkli');
+      await bak(q, '.ana-ekran', 'ana ekran (dört renk açık)');
+      await yeniOyun(q, 3); await q.waitForTimeout(3500);
+      const l = await renkler(q, '.masa');
+      const karo = l.find((k) => k.takim === 'karo'), sinek = l.find((k) => k.takim === 'sinek'), maca = l.find((k) => k.takim === 'maça'), kupa = l.find((k) => k.takim === 'kupa');
+      bekle((await q.locator('.masa .kart.yuz:not(.dort-renk)').count()) === 0, 'dört renk açıkken masada iki renkli kart var');
+      bekle(!karo || karo.b > karo.r + 40, `dört renk açıkken karo mavi değil (${JSON.stringify(karo)})`);
+      bekle(!sinek || sinek.g > sinek.r + 30, `dört renk açıkken sinek yeşil değil (${JSON.stringify(sinek)})`);
+      bekle(!maca || (maca.r === maca.g && maca.g === maca.b && maca.r < 40), `dört renk açıkken maça siyah değil (${JSON.stringify(maca)})`);
+      bekle(!kupa || (kupa.r > 180 && kupa.g < 80), `dört renk açıkken kupa kırmızı değil (${JSON.stringify(kupa)})`);
+      bekle(!!karo || !!sinek, 'dört renk denemesinde masada karo ya da sinek açık değil');
+      await q.context().close();
+    }
+    await d.context().close();
+  }
   await b.close();
   if (hatalar.length) { console.error('tarayici-denetimi:\n  - ' + hatalar.join('\n  - ')); process.exit(1); }
   console.log('Tarayıcı denetimi: hepsi doğru.');

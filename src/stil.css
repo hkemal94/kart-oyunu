@@ -1,7 +1,8 @@
 /* Renkler marka kitinden (KKM docs/02-marka-kiti.md): lacivert, krem, kiremit.
    Kiremidin kendisi kartın küçük köşesinde okunmuyor; kartta canlı ama koyu bir kırmızı.
    Kartın ön yüzü (Kemal, 8 Aralık 2026: dört tarz): parlak beyaz zemin, hafif gölge; kırmızı canlı (--on-kirmizi,
-   beyazda 5,1:1), siyahlar lacivert (16:1). */
+   beyazda 5,1:1). Desteler iki renkli (Kemal, 30 Aralık 2026): kupa ve karo kırmızı, maça ve sinek mavi tonu olmayan gerçek
+   siyah (--on-siyah; arayüzün laciverti değil). 8 Aralık'taki "siyahlar lacivert" kalktı. */
 :root {
   --lacivert: #0e1c4f;
   --lacivert-acik: #1a2a63;
@@ -13,6 +14,7 @@
   --kiremit-koyu: #d4565b; /* büyük kiremit düğmenin alt kenarı */
   --kart-kirmizi: #b8383d; /* kazanma hareketindeki kırmızı simgeler */
   --on-kirmizi: #d3263a; /* kartın ön yüzündeki kırmızı: canlı, beyaz zeminde 5,1:1 (8 Aralık 2026; en az 4,5:1) */
+  --on-siyah: #111111; /* kartın ön yüzündeki siyah takım (maça, sinek): sayı, harf ve işaret; beyazda 18,9:1 (Kemal, 30 Aralık 2026) */
   --kart-mavi: #2a5aa8; /* dört renkli ön yüzde karo (onaylı 7 Aralık) */
   --kart-yesil: #2b5c4e; /* dört renkli ön yüzde sinek (onaylı 7 Aralık; Derin Çam Yeşili'nin koyusu) */
   font-family: 'Poppins', system-ui, sans-serif;
@@ -38,11 +40,11 @@ button:disabled { cursor: default; }
 .kart { position: relative; flex: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); overflow: hidden; }
 .kart.yuz { background: #fff; border: 1px solid rgba(14, 28, 79, 0.22); }
 .kart.kirmizi { color: var(--on-kirmizi); }
-.kart.siyah { color: var(--lacivert); }
+.kart.siyah { color: var(--on-siyah); }
 /* Dört renkli ön yüz (5 Aralık; Özelleştirme → Kartın önü): maça siyah, kupa kırmızı, karo mavi, sinek yeşil.
    Mavi ve yeşil Kemal onaylı (7 Aralık 2026): yeşil marka kitinin Derin Çam Yeşili'nin koyusu, mavi kitte
    olmadığı için lacivertten ayrılan orta mavi. */
-.kart.dort-renk.takim-maca { color: var(--lacivert); }
+.kart.dort-renk.takim-maca { color: var(--on-siyah); }
 .kart.dort-renk.takim-kupa { color: var(--on-kirmizi); }
 .kart.dort-renk.takim-karo { color: var(--kart-mavi); }
 .kart.dort-renk.takim-sinek { color: var(--kart-yesil); }
@@ -84,8 +86,9 @@ button:disabled { cursor: default; }
 .kart-yeri.tasiniyor .kart { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45); }
 .kart-yeri.secili .kart { outline: 2px solid var(--kiremit); outline-offset: -1px; }
 .kart-yeri.secili .kart { transform: translateY(-3px); }
-/* O an oynanamayan açık kart bir iki ton koyu (ayar: "Oynanamayan kartları koyulaştır") */
-.kart.yuz::after { content: ''; position: absolute; inset: 0; background: rgba(14, 28, 79, 0.24); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+/* O an oynanamayan açık kart bir iki ton koyu (ayar: "Oynanamayan kartları koyulaştır"). Koyuluk çarpılarak biner (30 Aralık 2026):
+   beyaz zemin eskisi gibi mavimsi griye döner (#c5c9d5, eski rgba(14, 28, 79, 0.24) ile aynı ton), siyah sayı ve işaret mavileşmeden siyah kalır. */
+.kart.yuz::after { content: ''; position: absolute; inset: 0; background: #c5c9d5; mix-blend-mode: multiply; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .kart-yeri.soluk .kart.yuz::after { opacity: 1; }
 .kart-yeri.akan { pointer-events: none; }
 /* Dağıtım ve akış sürerken masanın üstünde görünmez kalkan: dokunuş hareketi hemen bitirir */
@@ -700,7 +703,7 @@ body, .sekme-ekrani, .ayarlar { touch-action: manipulation; }
 .ana-hap::after { content: ''; position: absolute; inset: -5px 0; }
 .ana-grup { grid-row: 1 / 3; grid-column: 1; min-height: 0; padding: 52px 0 clamp(10px, 3vh, 28px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2.2vh, 22px); }
 .ana-ekran.hapli .ana-grup { padding-top: 92px; }
-.ana-grup .yelpaze-alani { flex: 0 1 auto; min-height: 96px; width: min(100%, 430px); aspect-ratio: 3.15 / 2.1; height: auto; }
+.ana-grup .yelpaze-alani { flex: 0 1 auto; min-height: 96px; width: min(100%, 430px); aspect-ratio: 3.4 / 2.1; height: auto; }
 .ana-grup .oyun-adi.logolu { flex: none; width: min(250px, 66%); margin: 0; line-height: 0; }
 .ana-ekran .yazi-logosu img { display: block; width: 100%; height: auto; }
 .ana-dugmeler { grid-row: 3; width: 100%; max-width: var(--icerik-en); justify-self: center; gap: 12px; padding: 0 clamp(4px, 3vw, 16px); }

@@ -1,12 +1,15 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
-import type { Deste, KartOnu } from '../oyun/oyuncuAyarlari';
 
 // Kart dizilişi (Kemal, 30 Aralık 2026): sahnelerin büyük resmi ayrı bir görsel değil; oyunun kendi kartlarıyla (KartYuzu,
 // oyundaki arkalar) kodla kurulur. Diziliş bir listedir: her kartın yeri (kart eninin katı olarak, alanın ortasına göre),
 // açısı ve açık ya da kapalı oluşu. Aynı bileşen öbür sahnelerin dizilişlerini de kurar (yeni liste yazmak yeter).
 // Kart eni alanın enine ve boyuna göre hesaplanır; büyük boyda da nettir (kartlar çizgiyle çizilir).
+// Kart her yerde masada oynanan kartın aynısıdır (Kemal, 30 Aralık 2026): diziliş kartın tarzını, rengini ya da arkasını
+// seçemez; oyuncunun Deste'de seçtiği ön yüz ve arka kullanılır. Tek sabit: tanıtım yerlerinde kart hep kırmızı ve siyahtır;
+// oyuncu "Dört renkli"yi açmışsa yalnız masadaki kartlar dört renkli olur (Kemal, 30 Aralık 2026). Bu kural yalnız burada
+// zorlanır (dortRenk={false}); ekranlar ayrıca yazmaz. testler/kartRengi.test.ts denetler.
 
 export interface DizilisKarti {
   kart: Pick<Kart, 'takim' | 'deger' | 'acik'>;
@@ -19,20 +22,14 @@ export interface Dizilis {
   kartlar: DizilisKarti[]; // sırayla çizilir: sonraki öncekinin üstünde
   en: number; // dizilişin kapladığı en ve boy (kart eninin katı): kart eni alana bundan sığdırılır
   boy: number;
-  on?: KartOnu; // açık kartların tarzı ve arka yüz: verilmezse oyuncunun seçtiği
-  dortRenk?: boolean;
-  arka?: Deste;
 }
 
 const ac = (takim: Kart['takim'], deger: number) => ({ takim, deger, acik: true });
 
 // Ana ekran: altta bir kart arkası, üstünde beş açık kartlık yelpaze; soldan sağa hafif döner (örnek: gönderi görseli 2).
 export const ANA_YELPAZE: Dizilis = {
-  en: 3.15,
+  en: 3.4,
   boy: 2.1,
-  on: 'klasik',
-  dortRenk: true,
-  arka: 'gecis-kiremit',
   kartlar: [
     { kart: { takim: 'maca', deger: 1, acik: false }, x: -1.36, y: 0.2, aci: -26 },
     { kart: ac('karo', 9), x: -0.92, y: 0.07, aci: -17 },
@@ -64,9 +61,7 @@ export function Yelpaze({ dizilis, sinif = '', enCokKart = 150 }: { dizilis: Diz
             key={i}
             kart={d.kart}
             genislik={kartEn}
-            on={dizilis.on}
-            dortRenk={dizilis.dortRenk}
-            arka={dizilis.arka}
+            dortRenk={false}
             stil={{
               position: 'absolute',
               left: `calc(50% + ${d.x * kartEn - kartEn / 2}px)`,

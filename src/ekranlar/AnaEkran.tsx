@@ -11,9 +11,8 @@ import duzadaGames from '../assets/duzada-games-yatay-ters.svg';
 // kaplar. Sağ üstte Albüm ve Ayarlar; altında, yalnız kulüp etkinliği sürerken, etkinlik hapı (açılan kare / kare sayısı).
 // Altta büyük kiremit düğme: yarım el varsa "Devam et" ve o elin oyunu; yoksa "Oyna" ve son seçilen oyun (yeni el açar).
 // Onun altında üç düğme: Yeni oyun, Günlük, Deste. En altta Düzada Games imzası. Alt sekme çubuğu yok.
-// Sahnenin resmi tek yerde: aşağıdaki ANA_RESIM (src/ekranlar/Yelpaze.tsx → ANA_YELPAZE).
-
-const ANA_RESIM = <Yelpaze dizilis={ANA_YELPAZE} sinif="ana-yelpaze" />;
+// Kart dizilişi (src/ekranlar/Yelpaze.tsx → ANA_YELPAZE) masada oynanan kartın aynısıyla kurulur: oyuncunun seçtiği ön yüz, arka ve
+// renk ayarı (Kemal, 30 Aralık 2026). Her çizimde yeniden kurulur ki Deste'de seçim değişince buradaki kartlar da hemen değişsin.
 
 interface Ozellik {
   secim: SonSecim; // yarım el yokken büyük düğmenin açacağı oyun: son seçilen
@@ -58,7 +57,7 @@ export function AnaEkran({ secim, yarimEl, devamEt, oyna, yeniOyun, gunluk, dest
 
       {/* Kart dizilişi ve logo tek grup; üst düğmelerle alt düğmeler arasındaki boşlukta ortalanır */}
       <div className="ana-grup">
-        {ANA_RESIM}
+        <Yelpaze dizilis={ANA_YELPAZE} sinif="ana-yelpaze" />
         <h1 className="oyun-adi logolu">
           <YaziLogosu zemin="koyu" />
         </h1>

@@ -24,6 +24,13 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **30 Aralık (kartlar; Kemal ilk yedi ekrana baktı):** kart her yerde masada oynanan kartın **aynısı**: ana ekranın yelpazesi ve öbür sahneler
+  oyuncunun Deste'de seçtiği ön yüzü ve arkayı kullanır; ayrı çizim ya da ayrı tarz yok (tek istisna Deste sayfasında seçenekleri
+  gösteren önizlemeler). Desteler **iki renkli**: kupa ve karo kırmızı, maça ve sinek mavi tonu olmayan gerçek siyah (#111111); sayıda, harfte ve
+  işarette mavi ya da yeşil yok. 8 Aralık'taki "siyahlar lacivert" kalktı; arayüzün laciverti değişmedi. Resimli J, Q, K'nin içindeki maça ve sinek
+  işaretleri de siyah. Deste → Ön'deki "Dört renkli" anahtarı kalır, kapalı gelir (Kemal, 30 Aralık): yalnız oyuncu açarsa masadaki kartlar dört renkli olur; tanıtım yerlerinde
+  (ana ekran, Açılış, Kazandın, Albüm, Günlük) kart anahtar açık olsa da hep kırmızı ve siyah. Tema ayarı: karar ertelendi (bütün oyunlar için birlikte
+  bakılacak); ayar olduğu gibi kalır, yeni ekranlara açık tema çizilmez.
 - **30 Aralık (yeni ekran düzeni, 1. bölüm; Kemal 12 yeni ekranı onayladı, hepsi ilk sürüme girer; öneri `ajans/yeni-ekranlar-1`):** ekranlar üç
   kalıptan kurulur: **Sahne** (resim ekranı kaplar), **Sayfa** (düz koyu lacivert, sol üstte geri), **Kâğıt** (oyun arkada kararır, alttan krem kâğıt
   çıkar, üstünde baklava desenli kiremit şerit). Sayfalar hep koyu, kâğıtlar hep krem; kâğıtta yazı lacivert. Kiremit üstünde yazı **beyaz**, küçük yazı
@@ -141,7 +148,7 @@ En yeni üstte.
   Ajans, `mesai/oyun/odullu-reklam-arastirma-08-12.md`. Oyunda ve kodda değişen yok; yalnız belge (5. bölüm, 7).
 - **8 Aralık (Kemal: Kennard'lı yüzler de beğenilmedi; örnek bir solitaire'in "Kartın önü" ekranı, yalnız fikir; öneri
   `ajans/kart-yuzleri-kennard`):** Kartın önü **dört tarz** (4.2, 2. madde). Hepsi parlak beyaz zemin, hafif gölge;
-  köşede iri değer ve hemen yanında takım simgesi; kırmızı canlı #D3263A (beyazda 5,1:1), siyahlar lacivert. 1) **İri ve
+  köşede iri değer ve hemen yanında takım simgesi; kırmızı canlı #D3263A (beyazda 5,1:1), siyahlar lacivert (30 Aralık'ta gerçek siyah oldu). 1) **İri ve
   sade** (varsayılan): ortada tek büyük simge, J, Q, K'de de resim yok. 2) **Klasik resimli:** J, Q, K'de Kennard CC0
   destesinin resimleri. 3) **Düz çizim:** J, Q, K ajansın kendi çizdiği düz renkli, sevimli kral, kız, vale. 4) **Düzada
   özel:** resimli kartları Kol'un beyaz tahtadaki çizimi olacak; şimdilik kilitli "Yakında" kartı, seçilemez. Dört renkli
@@ -951,7 +958,7 @@ Kemal'in kararı.
    parlak beyaz zemin (#FFFFFF), ince kenar, hafif gölge; köşe yalnız sol üstte: iri değer ve hemen sağında takım simgesi
    (Spider'ın 10 dar sütununda da okunur; üst üste binen kartta görünen şey tam bu köşe). Değerin çizgi harfleri, takım
    simgeleri ve sayı kartlarının dizilimi Adrian Kennard'ın CC0 destesinden (`docs/lisanslar.md`). Kırmızı canlı #D3263A
-   (beyazda 5,1:1; en az 4,5:1 istendi), siyahlar lacivert #0E1C4F (16:1). Asta her tarzda tek büyük simge.
+   (beyazda 5,1:1; en az 4,5:1 istendi), maça ve sinek gerçek siyah #111111 (Kemal, 30 Aralık 2026; önce lacivertti). Asta her tarzda tek büyük simge.
    - **İri ve sade** (varsayılan): köşe en büyük (değer kart eninin ~%48'i), gövdede tek büyük simge; J, Q, K'de de
      yalnız simge, resim yok. En okunaklısı.
    - **Klasik resimli:** köşe biraz küçük (~%38), sayı kartlarında simge dizilimi; J, Q, K'de Kennard'ın Goodall desenli

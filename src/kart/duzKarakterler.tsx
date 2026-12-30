@@ -2,7 +2,7 @@ import { TAKIM_YOLU, SIMGE_KUTUSU, type TakimAdi } from './kartOnu';
 
 // "Düz çizim" tarzının resimli kartları (Kemal, 8 Aralık 2026: "sade, düz renkli, sevimli kral, kız ve vale"; ajansın
 // kendi çizimi, docs/lisanslar.md). Basit geometrik şekiller, marka renkleri: lacivert, kiremit, krem, bal; yüz beyaz.
-// Giysi takımın rengini alır (currentColor: kırmızı, lacivert ya da dört renkte takımın rengi), göğüste bal renginde
+// Giysi takımın rengini alır (currentColor: kırmızı, siyah ya da dört renkte takımın rengi), göğüste bal renginde
 // takım simgesi. Yazı ve ad yok. Çizim 100 × 112 kutuda (omuzdan yukarı portre; masadaki kısa kartta da büyük
 // görünsün); KartYuzu kartın gövdesine sığdırır.
 
