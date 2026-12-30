@@ -5,7 +5,7 @@
 Dördü de hazır olmadan paket testçiye gitmez.
 
 1. **AdMob:** uygulama ve iki ödüllü birim açıldı (Kemal, 28 Aralık 2026). Kalan: üç kimlik GitHub'a sır olarak girilir (`android-paketi.md` → "AdMob
-   kimlikleri"), yüklenecek sürüm (1.0.1) test listesine eklenir.
+   kimlikleri"), yüklenecek sürüm (1.0.2) test listesine eklenir.
 2. **Testçi listesi:** Google grubu Play'deki kanala bağlanır (10. adım). Adres buraya yazılmaz.
 3. **Testers Community siparişi:** ücretli. Kol sayfayı açar, ödeme anında Kemal'e sorulur; ödemeyi yalnız Kemal yapar.
 4. **Kemal'in telefonu:** aynı imzalı paket, 11. adımdan önce Play'in dahili uygulama paylaşımıyla açılır.
@@ -37,7 +37,7 @@ Kim: **Kemal** = giriş, parola, onay kutuları · **Kol** = ekranları açar ve
 | 8 | Kol | Kullanıcı artır → Mağaza varlığı → **Mağaza girişi** | `magaza-girisi.md`: ad, iki açıklama, simge, öne çıkan görsel, ekran görüntüleri; önce Türkçe, sonra "Çeviri ekle → İngilizce" | Metin ve görsellere (1. adımda verilmiş olur) |
 | 9 | Kol | Test ve sürüm → Test → **Kapalı test** → hazır gelen Alpha kanalı → Ülkeler | DK Lite'taki ülkelerin aynısı (öneri) | |
 | 10 | Kol, Kemal | Aynı kanal → **Test kullanıcıları** → Google Grupları | Grup adresi (depoya yazılmaz). Geri bildirim: contact@kems.company | Testçi hizmetinin ödemesine (yukarıda, 3. hazırlık) |
-| 11 | Kol | Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.1`, kod `2`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
+| 11 | Kol | Aynı kanal → **Yeni sürüm oluştur** → `app-release.aab`'ı yükle | İmza sorulursa **Google'ın oluşturduğu anahtar** (önerilen). Ekranda `1.0.2`, kod `3`. Sürüm notu aşağıda | Google'ın bu uygulamanın imza anahtarını saklamasına |
 | 12 | Kol, Kemal | İleri → hata yoksa Kaydet → Yayınlama genel bakışı → **İncelemeye gönder** | Uyarı çıkarsa metni not edilir; hata çıkarsa durulur, ajansa yazılır | Google'ın incelemesine |
 | 13 | Kol | Test kullanıcıları → **katılım bağlantısını kopyala** (inceleme geçince) | Gruba "Davet yazısı" ile gider | Davetin gönderilmesine |
 | 14 | Testçiler | Bağlantı → **Test kullanıcısı ol** → Play'den indir | En az **12 kişi** katılınca 14 gün başlar | |
@@ -84,7 +84,7 @@ Düzada Cards Club, first closed test build. Please send bugs and suggestions to
 </en-US>
 ```
 
-Sürüm adı kutusu: `1.0.1 (2)` (yalnız Play Console'da görünür).
+Sürüm adı kutusu: `1.0.2 (3)` (yalnız Play Console'da görünür).
 
 ## Davet yazısı (taslak; Kemal düzenler)
 
