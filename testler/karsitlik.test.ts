@@ -184,6 +184,10 @@ const YAZILAR = [
   `${AYAR} div.kurallar section.ben-bolum.kural h2`,
   `${AYAR} div.kurallar section.ben-bolum.kural ul`,
   `${AYAR} div.hakkinda section.ben-bolum.liste button.ben-satir`,
+  `${AYAR} div.hakkinda section.ben-bolum.liste div.hukuk-metni p`,
+  `${AYAR} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.hukuk-alt`,
+  `${AYAR} div.hakkinda section.ben-bolum.liste dl.hukuk-metni.lisanslar dd`,
+  `${AYAR} div.hakkinda section.ben-bolum.liste div.ben-satir.destek-satiri small`,
   // Blokların içi
   `${OZEL} div.secenekler.ozel-sekmeler button`,
   `${OZEL} div.secenekler.ozel-sekmeler button.secili`,

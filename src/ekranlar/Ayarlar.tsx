@@ -92,7 +92,15 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
         <>
           {/* Ses (8 Aralık 2026): müzik ve efekt ayrı kanal, ortak seviye. Müzik dosyası yok; satır bunu söyler. */}
           <section className="ayar-bolum">
-            {satir('mahalleSesi', 'ayar.sesYakinda')}
+            {/* Müzik dosyası gelene kadar: kapalı görünür, soluk, basılamaz (Kemal, 30 Aralık 2026: çalışır gibi gösterilmez).
+                Kayıtlı tercih (ayarlar.mahalleSesi) okunmaz ve değişmez; müzik gelince anahtar eski tercihle açılır. */}
+            <label className="ayar-satiri kullanilamaz">
+              <span className="ayar-yazi">
+                <span>{m('ayar.mahalleSesi')}</span>
+                <small>{m('ayar.sesYakinda')}</small>
+              </span>
+              <input type="checkbox" role="switch" className="anahtar" checked={false} disabled aria-disabled="true" aria-label={`${m('ayar.mahalleSesi')}: ${m('ayar.kullanilamiyor')}`} readOnly />
+            </label>
             {satir('ses')}
             <label className="ayar-satiri ses-seviyesi">
               <span className="ayar-yazi">
@@ -137,7 +145,7 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
           {satir('sayaclariGizle', 'ayar.sayaclariGizle.aciklama')}
           {satir('puaniGoster', 'ayar.puaniGoster.aciklama')}
           {satir('koyulastir', 'ayar.koyulastir.aciklama')}
-          {/* Masa rengi (Kemal, 5 Aralık): yalnız renk örnekleri, ad yok; Özelleştirme → Masa'da da aynı seçim */}
+          {/* Masa rengi (Kemal, 5 Aralık): yalnız renk örnekleri, ad yok; Deste → Masa'da da aynı seçim */}
           <div className="ayar-satiri masa-rengi">
             <span className="ayar-yazi">
               <span>{m('ayar.masaRengi')}</span>

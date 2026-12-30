@@ -482,7 +482,7 @@ export function Mola(o: {
       <div className="mola-bilgi">
         <p className="mola-satir">{[...(o.puaniGoster ? [m('masa.puan', sayi(o.puan))] : []), o.ilerleme].join(' · ')}</p>
         {o.puaniGoster && (
-          <p className="mola-satir kucuk">{[m('masa.asama', o.asama), m('mola.enIyi', o.enIyi === null ? m('ana.enIyiYok') : sayi(o.enIyi))].join(' · ')}</p>
+          <p className="mola-satir kucuk">{[m('masa.asama', o.asama), ...(o.enIyi === null ? [] : [m('mola.enIyi', sayi(o.enIyi))])].join(' · ')}</p>
         )}
       </div>
       <BuyukDugme ust={m('ana.devamKisa')} alt={o.oyunAdi} onClick={o.devam} sinif="mola-devam" />

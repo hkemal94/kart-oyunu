@@ -42,7 +42,7 @@ export function AnaEkran({ secim, yarimEl, devamEt, oyna, yeniOyun, gunluk, dest
   const etkin = etkinlikTakvimi(kayit, Date.now()).etkin;
 
   return (
-    <Sahne sinif={`ana-ekran ${etkin ? 'hapli' : ''}`} resim={ANA_RESIM}>
+    <Sahne sinif={`ana-ekran ${etkin ? 'hapli' : ''}`}>
       <header className="ana-ust">
         <div className="ana-ust-dugmeler">
           <YuvarlakDugme simge="album" ad={m('ana.album')} onClick={album} sinif="ana-album" />
@@ -56,10 +56,13 @@ export function AnaEkran({ secim, yarimEl, devamEt, oyna, yeniOyun, gunluk, dest
         )}
       </header>
 
-      <div className="ana-bosluk" aria-hidden="true" />
-      <h1 className="oyun-adi logolu">
-        <YaziLogosu zemin="koyu" />
-      </h1>
+      {/* Kart dizilişi ve logo tek grup; üst düğmelerle alt düğmeler arasındaki boşlukta ortalanır */}
+      <div className="ana-grup">
+        {ANA_RESIM}
+        <h1 className="oyun-adi logolu">
+          <YaziLogosu zemin="koyu" />
+        </h1>
+      </div>
 
       <section className="ana-dugmeler">
         {yarimEl ? (
