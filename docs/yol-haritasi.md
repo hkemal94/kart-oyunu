@@ -1,7 +1,7 @@
 # Kart oyunu · Yol haritası
 
-**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Android'in ilk paketi reklamlı 1.0.1 olacak; gerçek telefonda henüz açılmadı.  
-**Sırada:** Kemal üç AdMob kimliğini GitHub'a sır olarak girecek; sonra imzalı 1.0.1, reklam beyanları ve 14 günlük kapalı test.
+**Kısaca:** Spider ve klasik solitaire web'de oynanıyor; Kemal'in onayladığı 12 yeni ekranın ilk yedisi öneride; gerçek telefonda henüz açılmadı.  
+**Sırada:** önce oyun hazır olsun: 12 yeni ekran ilk sürüme girer (1. bölüm öneride, 2. bölüm: Günlük, Deste, Albüm, Kazandın, Açılış); kapalı test ondan sonra.
 
 > **TASLAK · Kemal onaylamadı.** Paketler Kems Ajans'taki yapım planı taslağından
 > (`oneriler/kart-oyunu-yapim-plani-16-11-2026.md`); sıra Kemal'in 15 Kasım kararıyla değişti:
@@ -17,6 +17,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 30 Aralık 2026 (öneri, `ajans/yeni-ekranlar-1`; Kemal): **yeni ekran düzeni, 1. bölüm: yedi ekran.** Ana ekran (kart dizilişi, logo, "Devam et"
+  büyük düğmesi, altında Yeni oyun, Günlük, Deste; sağ üstte Albüm ve Ayarlar; alt sekme çubuğu yok), Yeni oyun sayfası, Oyun (üstte yalnız Süre ve
+  Hamle, sağda Mola; altta Geri al ve İpucu), Mola, Ayarlar, "Yeni el mi?" ve "Hamle kalmadı" kâğıtları. Kâğıtlar krem, sayfalar koyu; kiremit üstünde
+  yazı beyaz. Kurallar, puan, haklar, reklam kuralları ve kayıt değişmedi; eski kayıttaki yarım el ve ayarlar aynen açılır. Günlük, Deste, Albüm,
+  Kazandın ve Açılış bugünkü hâlleriyle çalışır, 2. bölümde yenilenir. Bilgisayarda dört telefon boyunda ve üç dilde denendi
+  (`docs/ekran-goruntuleri/yeni-ekranlar-1.jpg`); Android simülatöründe ve gerçek telefonda denenmedi. Kapalı test bekliyor: önce 12 ekran biter.
 - 28 Aralık 2026 (öneri, `ajans/odullu-reklam`; Kemal): **isteğe bağlı ödüllü reklam, toplam haklar ve mücadele ödülleri; sürüm 1.0.1.** Geri al ve ipucu
   başta toplam 3'er; elde yenilenmez, düğmede kalan sayı yazar. Bitince kutu çıkar: "Reklam izle" (bir hak) ya da "Hayır, teşekkürler"; reklam yoksa kutu
   bunu söyler. Günün mücadelesi 1 + 1, ayın pulu 3 + 3, kulüp etkinliği 3 + 3 hak getirir, oyun sonunda tek satırla yazar. Web'de reklam yok, hak reklamsız

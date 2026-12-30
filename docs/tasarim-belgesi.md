@@ -24,6 +24,13 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **30 Aralık (yeni ekran düzeni, 1. bölüm; Kemal 12 yeni ekranı onayladı, hepsi ilk sürüme girer; öneri `ajans/yeni-ekranlar-1`):** ekranlar üç
+  kalıptan kurulur: **Sahne** (resim ekranı kaplar), **Sayfa** (düz koyu lacivert, sol üstte geri), **Kâğıt** (oyun arkada kararır, alttan krem kâğıt
+  çıkar, üstünde baklava desenli kiremit şerit). Sayfalar hep koyu, kâğıtlar hep krem; kâğıtta yazı lacivert. Kiremit üstünde yazı **beyaz**, küçük yazı
+  kalın (Kemal, 29 Aralık; 22 Aralık'taki "lacivert yazı" kalktı; beyazın kiremit üstündeki karşıtlığı 3,0:1, öbür yazılarda 4,5:1 ölçüsü sürer). Bu
+  bölümde yedi ekran: Ana ekran, Yeni oyun, Oyun (Spider ve klasik), Mola, Ayarlar, "Yeni el mi?", "Hamle kalmadı". Alt sekme çubuğu kalktı. Kalan beşi
+  (Günlük, Deste, Albüm, Kazandın, Açılış) 2. bölümde; o güne kadar bugünkü hâlleriyle yeni ana ekrandan açılır. Kurallar, puan, haklar, reklam kuralları
+  ve kayıt biçimi değişmedi. Ayrıntı 2. bölümün başında.
 - **28 Aralık (ilk paket reklamlı; geri al ve ipucu toplam 3; mücadele ödülleri; Kemal; öneri `ajans/odullu-reklam`):** Play'e çıkacak ilk paket 1.0.1,
   yalnız isteğe bağlı ödüllü reklamlı (6 Aralık'taki "kapalı test reklamsız" kalktı). İpucu: "Her elde değil totalde 3 ücretsiz, sonra reklamla";
   "Geri al da toplam 3 olsun": 7 Aralık'taki "elde 3" kalktı. Bir reklam 1 hak, tür başına günde 5, ipucu arası 5 dakika, geri al beklemesiz. Ödüller (iki
@@ -599,6 +606,29 @@ ipucu takılınca bırakmak yerine denemeyi sürdürtür. Kulüp evinin masası 
 yerde oturup oyun açmak" hissine çevirir.
 
 ## 2. Ekranlar
+
+### 2.0 Yeni ekran düzeni (Kemal, 30 Aralık 2026) · 1. bölüm
+
+Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar `src/ekranlar/kaliplar.tsx`'te, kart dizilişi `src/ekranlar/Yelpaze.tsx`'te;
+2. bölümün ekranları aynı parçalarla kurulur.
+
+- **Ana ekran (Sahne):** üstte oyunun kendi kartlarıyla kurulan diziliş (altta bir kart arkası, üstünde beş açık kartlık yelpaze), altında oyunun
+  logosu. Büyük düğme: yarım el varsa "Devam et · Spider · 1 renk", yoksa "Oyna" ve son seçilen oyun (yeni eli doğrudan açar). Altında üç düğme: Yeni
+  oyun, Günlük, Deste (eski Özelleştirme). Sağ üstte Albüm (bugünkü Ben ekranı) ve Ayarlar; altlarında, yalnız kulüp etkinliği sürerken, "Kulüp 0/20"
+  hapı. En altta Düzada Games. Günün tarihi ve yıldızı yalnız Günlük'te; en iyi puan Yeni oyun satırında ve Mola'da.
+- **Yeni oyun (Sayfa):** Spider 1, 2, 4 renk ve klasik 1, 3 kart çekme tek listede, her satırın altında kısa niteleme ve varsa en iyi puan; altta "Oyna"
+  düğmesi seçileni açar. Yarım el varken ana ekrandaki "Yeni oyun" önce "Yeni el mi?" diye sorar.
+- **Oyun:** üstte yalnız Süre ve Hamle hapları (günlük ya da etkinlik elinde küçük işaretiyle), sağda Mola. Altta Geri al ve İpucu, kalan hak sayısıyla.
+  Klasik solitaire aynı düzende. Üstte ve altta birer kart boyu boşluk (15 Kasım) kalktı. Sol el düzeninde Mola sola geçer.
+- **Mola (Kâğıt):** süre durur. Puan, tamamlanan dizi (klasikte temeldeki kart), aşama ve en iyi puan; "Devam et"; Yeni el, Ayarlar, Ana sayfa.
+  "Puanı göster" kapalıysa puan satırı görünmez.
+- **Ayarlar (Kâğıt):** iki kapıdan aynı kâğıt (ana ekran, Mola); geri, gelinen yere döner. İlk sayfa: Müzik (henüz müzik yok, altında "Müzik yakında"),
+  Efektler, Ses seviyesi, Titreşim; sonra Nasıl oynanır, Görünüm (tema, yazı boyu, animasyonları azalt), Masa düzeni (sol el, sayaçları gizle, puanı
+  göster, oynanamayan kartları koyulaştır, masa rengi, Deste kapısı), Dil, Hakkında (sürüm, destek, hukuk sayfaları, gizlilik seçenekleri, lisanslar).
+- **"Yeni el mi?" (Kâğıt):** eski evet / hayır kutusunun yerine. Büyük düğme vazgeçer ("Ele dön"), el alttaki "Yeni ele başla" bağlantısıyla bırakılır.
+- **"Hamle kalmadı" (Kâğıt; yalnız klasikte, kural değişmedi):** "Geri al · Son hamle · 3 hakkın var", "Yeni el", "Masaya bak".
+- Telefonun geri tuşu her kâğıtta ve sayfada bir adım geri gelir. Animasyonları azalt açıkken kâğıt kaymadan gelir. Dokunulan her şey en az 44 piksel.
+- Tema ayarı (açık / koyu) yeni ekranları değiştirmez; 2. bölüme kadar yalnız eski hâliyle duran ekranlarda (Günlük, Albüm, Deste) işe yarar.
 
 Dikey, kısa ve derli toplu; boş delik kalmaz, ekrana yayılmaz (Kemal'in DK Lite kuralı, burada da
 öneri). Her ekran Türkçe ve İngilizce; İngilizcede yazı uzayabileceği için düğmeler buna göre

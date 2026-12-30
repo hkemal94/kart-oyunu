@@ -27,6 +27,8 @@ Sürek Kulübü destesinin 74 arka görseli (`src/assets/surek/`, Canva masası 
 oyundan kalktı ve silindi (Kemal: "çok karışık"); geçmişi git'te. Onaylı yeni arka geldikçe yukarıya satır olarak girer.
 Masadaki "Geri al" ve "İpucu" simgeleri (ok ve ampul) kodla çizilir; dışarıdan yüklenen
 simge yok, lisans gerekmez.
+Yeni ekran düzeninin simgeleri de (30 Aralık 2026: geri, artı, takvim, deste, albüm, mola, ev, yenile, çark; `src/ekranlar/kaliplar.tsx`) ve kâğıtların
+üstündeki baklava desenli şerit ajansın kodla çizdiği düz çizgi şekilleridir; hazır simge takımı eklenmedi, lisans gerekmez.
 
 Yazılım kütüphaneleri (8 Aralık 2026'da oyundaki listeyle karşılaştırıldı; `package.json` ve derlenen paket):
 
