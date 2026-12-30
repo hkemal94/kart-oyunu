@@ -24,6 +24,11 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **30 Aralık (yeni ekran düzeni, 2. bölüm; aynı öneri):** Günlük, Deste ve Albüm koyu sayfa, Kazandın ve Açılış sahne, çıkış sorusu krem kâğıt
+  oldu; on iki ekran tamam (ayrıntı 2.0). Kazandın'ın ve Açılış'ın kartları oyunun kendi kartlarıyla kurulur (örnek: gönderi görselleri 1 ve 3; görsel
+  kesilmedi, yazısı alınmadı). Çizimdeki "yükleme çubuğu" konmadı (bekleme yok), "En iyi süren" yalnız doğruysa yazar. Deste'nin sekme adları Arka,
+  Ön, Masa, Kutlama (aday yazılar; önceden Masa, Kartın önü, Kartın arkası, Kazanınca). Eski Ben ekranı Albüm oldu; Yardım yazısı Ayarlar → Nasıl
+  oynanır'a taşındı. Satılan, ödül, kayıt ve kurallar değişmedi.
 - **30 Aralık (kartlar; Kemal ilk yedi ekrana baktı):** kart her yerde masada oynanan kartın **aynısı**: ana ekranın yelpazesi ve öbür sahneler
   oyuncunun Deste'de seçtiği ön yüzü ve arkayı kullanır; ayrı çizim ya da ayrı tarz yok (tek istisna Deste sayfasında seçenekleri
   gösteren önizlemeler). Desteler **iki renkli**: kupa ve karo kırmızı, maça ve sinek mavi tonu olmayan gerçek siyah (#111111); sayıda, harfte ve
@@ -614,10 +619,10 @@ yerde oturup oyun açmak" hissine çevirir.
 
 ## 2. Ekranlar
 
-### 2.0 Yeni ekran düzeni (Kemal, 30 Aralık 2026) · 1. bölüm
+### 2.0 Yeni ekran düzeni (Kemal, 30 Aralık 2026) · on iki ekran
 
-Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar `src/ekranlar/kaliplar.tsx`'te, kart dizilişi `src/ekranlar/Yelpaze.tsx`'te;
-2. bölümün ekranları aynı parçalarla kurulur.
+Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar `src/ekranlar/kaliplar.tsx`'te, kart dizilişleri (ana ekran, Açılış, Kazandın)
+`src/ekranlar/Yelpaze.tsx`'te. İlk yedi ekran 1. bölümde, son beşi (Günlük, Deste, Albüm, Kazandın, Açılış) 2. bölümde geldi.
 
 - **Ana ekran (Sahne):** üstte oyunun kendi kartlarıyla kurulan diziliş (altta bir kart arkası, üstünde beş açık kartlık yelpaze), altında oyunun
   logosu. Büyük düğme: yarım el varsa "Devam et · Spider · 1 renk", yoksa "Oyna" ve son seçilen oyun (yeni eli doğrudan açar). Altında üç düğme: Yeni
@@ -635,7 +640,28 @@ Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar 
 - **"Yeni el mi?" (Kâğıt):** eski evet / hayır kutusunun yerine. Büyük düğme vazgeçer ("Ele dön"), el alttaki "Yeni ele başla" bağlantısıyla bırakılır.
 - **"Hamle kalmadı" (Kâğıt; yalnız klasikte, kural değişmedi):** "Geri al · Son hamle · 3 hakkın var", "Yeni el", "Masaya bak".
 - Telefonun geri tuşu her kâğıtta ve sayfada bir adım geri gelir. Animasyonları azalt açıkken kâğıt kaymadan gelir. Dokunulan her şey en az 44 piksel.
-- Tema ayarı (açık / koyu) yeni ekranları değiştirmez; 2. bölüme kadar yalnız eski hâliyle duran ekranlarda (Günlük, Albüm, Deste) işe yarar.
+- **Günlük (Sayfa):** üstte ayın pulu ve aylar arası oklar, ayın adı ve yıldız sayısı, takvim (gün hücreleri köşeli; bugün kiremit, yıldızlı gün krem
+  zeminde yıldız, gelmemiş gün soluk). Altında seçili günün satırı (Bugün, yıldızı alındı, yarım el rozetleri; oyun ve zorluk seçimi) ve kulüp etkinliği
+  kutusu (etkinlik ekranını açar). Sayfanın altında hep görünen büyük düğme seçili günün elini açar: "Oyna", "Devam et" ya da "Yeniden oyna"; gün
+  oynanamıyorsa soluk durur (1 Ocak 2027'den önce "Yakında", gelmemiş günde "Kilitli"). Kilit, yıldız, pul ve ay geçişi kuralları değişmedi.
+- **Deste (Sayfa; eski Özelleştirme):** sekmeler Arka, Ön, Masa, Kutlama. Seçenekler oyunun kendi arkaları, yüzleri, masa renkleri ve kutlamalarıyla
+  gösterilir; kilitliler kilitli, altında nasıl açılacağı yazar. "Dört renkli" anahtarı Ön sekmesinde (varsayılan kapalı). "Tamam" düğmesi yok: sol
+  üstteki geri, gelinen yere döner (ana ekran, Ayarlar → Masa düzeni ya da masadaki Mola). Seçim dokununca kaydedilir (eskisi gibi).
+- **Albüm (Sayfa; eski Ben):** sekmeler Pullar, Kart arkaları, İstatistik; sağ üstte seçili sekmenin sayısı (kazanılan ay pulu / koleksiyondaki ay
+  pulu; açılan kart arkası / oyundaki etkinlik arkası). Eski Ben'in öteki satırları: Deste ve Ayarlar ana ekranda; Nasıl oynanır, Yardım (Nasıl
+  oynanır'ın altında) ve Hakkında Ayarlar'da.
+- **Kazandın (Sahne):** üstte oyunun kendi kartlarıyla diziliş (iki kart arkası, papaz, kız, vale, onlu, önde as), "Kazandın", oyunun adı, büyük süre.
+  Sürenin altında yalnız doğru olan yazar: süre o oyun ve zorluğun en iyisiyse "En iyi süren", değilse "En iyi süren 3:10". Altında hamle, bu elin
+  puanı, seri puanı, yeni aşama; seri puanı rekorsa "En iyi seri puanın" (30 Aralık; önce "Yeni en iyi" yazıyordu, süreyle karışıyordu), günün yıldızı, ayın pulu, büyük pul, etkinlik sonucu, ödül satırı. Düğmeler: "Yeni el"; Yeni
+  oyun, Ana sayfa, Günlük. Günlük elde "Takvime dön" ve "Ana sayfa"; etkinlik elinde "Etkinliğe dön" (arka açıldıysa önce "Şimdi kullan") ve "Ana
+  sayfa". Seçili kutlama canlandırması Kazandın'dan önce oynar (değişmedi).
+- **Açılış (Sahne):** kart dizilişi (bir kart arkası, sekizli, papaz, kız, vale, önde as), logo, "Solitaire · Spider", "Başla", altta Düzada Games,
+  şirket ve sürüm. Yükleme çubuğu konmadı: oyun açıldığında her şey yüklüdür, sahte bekleme yok. Açılışta geri tuşu krem kâğıtta "Çıkmak istiyor
+  musun?" diye sorar: büyük düğme "Hayır" (kalır), altında "Evet".
+- Tanıtım yerlerindeki kartlar (ana ekran, Açılış, Kazandın) masadaki kartın aynısıdır ve "Dört renkli" açık olsa da kırmızı ve siyah görünür; tek yerden
+  (Yelpaze) sağlanır. Deste sayfasındaki önizlemeler seçenekleri, Albüm ve Etkinlik ödül arkalarını gösterir.
+- Tema ayarı (açık / koyu) yeni ekranları değiştirmez: sayfalar hep koyu, kâğıtlar hep krem. Ayar yerinde durur; bugün yalnız Etkinlik ekranında ve
+  reklam kutusunda işe yarar. Tema kararı bütün oyunlar için birlikte verilecek (Kemal, 30 Aralık 2026).
 
 Dikey, kısa ve derli toplu; boş delik kalmaz, ekrana yayılmaz (Kemal'in DK Lite kuralı, burada da
 öneri). Her ekran Türkçe ve İngilizce; İngilizcede yazı uzayabileceği için düğmeler buna göre
