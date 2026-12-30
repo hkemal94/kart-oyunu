@@ -20,16 +20,12 @@ export interface DizilisKarti {
 
 export interface Dizilis {
   kartlar: DizilisKarti[]; // sırayla çizilir: sonraki öncekinin üstünde
-  en: number; // dizilişin kapladığı en ve boy (kart eninin katı): kart eni alana bundan sığdırılır
-  boy: number;
 }
 
 const ac = (takim: Kart['takim'], deger: number) => ({ takim, deger, acik: true });
 
 // Ana ekran: altta bir kart arkası, üstünde beş açık kartlık yelpaze; soldan sağa hafif döner (örnek: gönderi görseli 2).
 export const ANA_YELPAZE: Dizilis = {
-  en: 3.4,
-  boy: 2.1,
   kartlar: [
     { kart: { takim: 'maca', deger: 1, acik: false }, x: -1.36, y: 0.2, aci: -26 },
     { kart: ac('karo', 9), x: -0.92, y: 0.07, aci: -17 },
@@ -42,8 +38,6 @@ export const ANA_YELPAZE: Dizilis = {
 
 // Açılış: sol üstte bir kart arkası, sağa doğru basamak basamak inen dört açık kart, önde büyükçe duran as (örnek: gönderi görseli 3).
 export const ACILIS_YELPAZE: Dizilis = {
-  en: 3.3,
-  boy: 2.75,
   kartlar: [
     { kart: { takim: 'maca', deger: 1, acik: false }, x: -0.72, y: -0.56, aci: -14 },
     { kart: ac('sinek', 8), x: -0.3, y: -0.36, aci: -6 },
@@ -56,8 +50,6 @@ export const ACILIS_YELPAZE: Dizilis = {
 
 // Kazandın: solda iki kart arkası, sağa doğru inen papaz, kız, vale, onlu ve önde as (örnek: gönderi görseli 1).
 export const KAZANDIN_YELPAZE: Dizilis = {
-  en: 3.5,
-  boy: 2.7,
   kartlar: [
     { kart: { takim: 'maca', deger: 1, acik: false }, x: -1.08, y: -0.42, aci: -12 },
     { kart: { takim: 'maca', deger: 1, acik: false }, x: -0.78, y: -0.36, aci: -7 },
@@ -69,19 +61,38 @@ export const KAZANDIN_YELPAZE: Dizilis = {
   ],
 };
 
+// Dizilişin gerçek sınır kutusu (kart eninin katı), dönmüş kartların köşeleri dahil. Kart eni alana bundan sığdırılır ve diziliş
+// kutunun ortasına oturur: hiçbir kart alanın, dolayısıyla ekranın kenar payının dışına çıkmaz (Kemal, 30 Aralık 2026: kenar payı).
+// Dar ekranda diziliş değişmez, yalnız küçülür.
+const KART_BOY = 1.42;
+function sinir(d: Dizilis) {
+  let sol = Infinity, sag = -Infinity, ust = Infinity, alt = -Infinity;
+  for (const c of d.kartlar) {
+    const r = (c.aci * Math.PI) / 180;
+    const yariEn = (Math.abs(Math.cos(r)) + Math.abs(Math.sin(r)) * KART_BOY) / 2;
+    const yariBoy = (Math.abs(Math.sin(r)) + Math.abs(Math.cos(r)) * KART_BOY) / 2;
+    sol = Math.min(sol, c.x - yariEn);
+    sag = Math.max(sag, c.x + yariEn);
+    ust = Math.min(ust, c.y - yariBoy);
+    alt = Math.max(alt, c.y + yariBoy);
+  }
+  return { sol, sag, ust, alt };
+}
+
 export function Yelpaze({ dizilis, sinif = '', enCokKart = 150 }: { dizilis: Dizilis; sinif?: string; enCokKart?: number }) {
   const alan = useRef<HTMLDivElement>(null);
   const [kartEn, setKartEn] = useState(0);
+  const k = sinir(dizilis);
   useLayoutEffect(() => {
     const a = alan.current;
     if (!a) return;
-    const olc = () => setKartEn(Math.max(0, Math.floor(Math.min(a.clientWidth / dizilis.en, a.clientHeight / dizilis.boy, enCokKart))));
+    const olc = () => setKartEn(Math.max(0, Math.floor(Math.min(a.clientWidth / (k.sag - k.sol), a.clientHeight / (k.alt - k.ust), enCokKart))));
     olc();
     const g = new ResizeObserver(olc);
     g.observe(a);
     return () => g.disconnect();
   }, [dizilis, enCokKart]);
-  const kartBoy = kartEn * 1.42;
+  const kartBoy = kartEn * KART_BOY;
   return (
     <div ref={alan} className={`yelpaze-alani ${sinif}`} aria-hidden="true">
       {kartEn > 0 &&
@@ -93,8 +104,8 @@ export function Yelpaze({ dizilis, sinif = '', enCokKart = 150 }: { dizilis: Diz
             dortRenk={false}
             stil={{
               position: 'absolute',
-              left: `calc(50% + ${d.x * kartEn - kartEn / 2}px)`,
-              top: `calc(50% + ${d.y * kartEn - kartBoy / 2}px)`,
+              left: `calc(50% + ${(d.x - (k.sol + k.sag) / 2) * kartEn - kartEn / 2}px)`,
+              top: `calc(50% + ${(d.y - (k.ust + k.alt) / 2) * kartEn - kartBoy / 2}px)`,
               transform: `rotate(${d.aci}deg)`,
             }}
           />

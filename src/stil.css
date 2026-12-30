@@ -132,7 +132,7 @@ button:disabled { cursor: default; }
 /* Altta başparmak hizasında düğmeler: tek satır, dört düğme */
 .simge { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* Oyun sonu */
-.oyun-sonu { position: absolute; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(14, 28, 79, 0.72); animation: belir 0.35s ease-out 0.35s both; }
+.oyun-sonu { position: absolute; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; padding: max(20px, var(--pay-ust)) max(20px, var(--pay-sag)) max(20px, var(--pay-alt)) max(20px, var(--pay-sol)); background: rgba(14, 28, 79, 0.72); animation: belir 0.35s ease-out 0.35s both; }
 .oyun-sonu-kutu { width: 100%; max-width: 320px; background: var(--krem); color: var(--lacivert); border-radius: 18px; padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
 .oyun-sonu-kutu h2 { margin: 0; font-size: 24px; font-weight: 600; }
 .oyun-sonu-kutu dl { display: flex; margin: 0 0 6px; border-top: 1px solid rgba(14, 28, 79, 0.15); border-bottom: 1px solid rgba(14, 28, 79, 0.15); }
@@ -230,18 +230,32 @@ button:disabled { cursor: default; }
    ekranı doldursun"; örnek ekran için "Bu uygun işte"). Bütün ekranlarda yalnız ince bir pay:
    parmak ekran kenarına değmesin; çentik ve alt çubuk güvenli alanı ayrıca eklenir. Menü
    ekranlarında içerik ortada, yayılmadan; masada çerçeve yok, masa ekranın tamamını kaplar. */
-:root { --kenar: clamp(8px, 2.6vmin, 12px); --icerik-en: 440px; }
+/* KENAR PAYI (Kemal, 30 Aralık 2026; bütün oyunlar için kural): içerik ekranın kenarına yapışmaz. Sayfa, kâğıt ve pencerelerde yanlarda
+   en az 16, oyun masasında (kartlar dahil) yanlarda en az 12; üstte ve altta telefonun çubuk payına EK 12. Yanda çentik varsa o da eklenir.
+   Dar telefonda pay daralmaz, içerik küçülür. Paylar yalnız burada tanımlanır; ekranlar aşağıdaki hazır toplamları kullanır.
+   Zeminler ve kâğıdın şeridi bilerek kenardan kenara uzar. araclar/tarayici-denetimi.cjs her ekranda ölçer. */
+:root {
+  --kenar-sayfa: 16px;
+  --kenar-masa: 12px;
+  --kenar-dikey: 12px;
+  --pay-ust: calc(var(--kenar-dikey) + env(safe-area-inset-top));
+  --pay-alt: calc(var(--kenar-dikey) + env(safe-area-inset-bottom));
+  --pay-sol: calc(var(--kenar-sayfa) + env(safe-area-inset-left));
+  --pay-sag: calc(var(--kenar-sayfa) + env(safe-area-inset-right));
+  --pay-sol-masa: calc(var(--kenar-masa) + env(safe-area-inset-left));
+  --pay-sag-masa: calc(var(--kenar-masa) + env(safe-area-inset-right));
+  --icerik-en: 440px;
+}
 /* Menü ekranları dikeyde ortalanmaz: içerik üstten (güvenli alan payının hemen altından) başlar,
    kalan boşluk altta (Mücadeleler, Ben, oyun seçimi: Kemal, 16 Kasım; Ana ekran: Kemal, 1 Aralık,
    eskiden ortalandığı için üstte boşluk kalıyordu). */
-.acilis { padding: calc(var(--kenar) + env(safe-area-inset-top)) var(--kenar) calc(var(--kenar) + env(safe-area-inset-bottom)); }
 /* Ana ekran: uzun telefonda öğeler büyür, ortada büyük boşluk kalmaz (kompakt) */
 
 /* Düğmeler altta, başparmak hizasında; ad ve en iyi puan kalan alanın ortasında (Kemal, 1 Aralık) */
 
 /* Masa: çerçeve yok, ekranın tamamı. Üstte bilgi satırı, hemen altında kartlar (üstten başlar),
    en altta alt şerit ve düğmeler. */
-.masa { padding: calc(6px + env(safe-area-inset-top)) calc(var(--kenar) + env(safe-area-inset-right)) calc(var(--kenar) + env(safe-area-inset-bottom)) calc(var(--kenar) + env(safe-area-inset-left)); }
+.masa { padding: var(--pay-ust) var(--pay-sag-masa) var(--pay-alt) var(--pay-sol-masa); }
 /* Masa hata verirse boş ekran yerine kutu (src/ekranlar/HataSiniri.tsx; 24 Aralık 2026) */
 .masa.hata-ekrani { align-items: center; justify-content: center; }
 .masa-blok { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -398,7 +412,7 @@ button:disabled { cursor: default; }
 .mucadeleler .etkinlik-kart .etkinlik-kart-bilgi { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; } /* dar ekranda "Oyna" karttan taşmasın */
 .mucadeleler .etkinlik-kart small { flex: none; }
 
-.etkinlik-ekrani { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4vh, 12px); background: var(--lacivert); color: var(--krem); padding: calc(var(--kenar) + env(safe-area-inset-top)) var(--kenar) calc(var(--kenar) + 6px + env(safe-area-inset-bottom)); overflow: hidden; }
+.etkinlik-ekrani { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4vh, 12px); background: var(--lacivert); color: var(--krem); padding: var(--pay-ust) var(--pay-sag) calc(var(--pay-alt) + 6px) var(--pay-sol); overflow: hidden; }
 .etkinlik-ust { width: 100%; max-width: var(--icerik-en); display: flex; align-items: center; justify-content: space-between; }
 .etkinlik-ust h1 { margin: 0; font-size: 18px; font-weight: 600; }
 .etkinlik-ust-dugme { border: none; background: transparent; color: var(--krem); padding: 8px; display: flex; }
@@ -537,7 +551,7 @@ div.surum-satiri { cursor: default; }
 .acilis-orta { text-align: center; padding-bottom: 28px; }
 .acilis .oyun-adi { text-wrap: balance; line-height: 1.15; }
 .acilis .oyun-adi::after { content: ''; display: block; width: 36px; height: 3px; margin: 10px auto 0; border-radius: 2px; background: var(--kiremit); }
-.acilis-alt { position: absolute; left: 0; right: 0; bottom: calc(var(--kenar) + 6px + env(safe-area-inset-bottom)); }
+.acilis-alt { position: absolute; left: 0; right: 0; bottom: var(--pay-alt); }
 .acilis .dugme.ana { box-shadow: 0 8px 20px rgba(242, 107, 111, 0.3); }
 
 /* Ana ekran (Kemal, 8 Aralık 2026: "renksiz, ölü duruyor"): üstte iki açık kart, renkli üst şerit ve renkli simge;
@@ -653,7 +667,7 @@ body { touch-action: manipulation; }
 .kagit :focus-visible { outline: 3px solid var(--lacivert); outline-offset: 2px; }
 
 /* Sahne */
-.sahne { flex: 1; min-height: 0; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); color: var(--krem); background: radial-gradient(120% 62% at 50% 30%, #1f3277 0%, var(--lacivert) 66%); padding: calc(var(--kenar) + 4px + env(safe-area-inset-top)) calc(var(--kenar) + 4px + env(safe-area-inset-right)) calc(var(--kenar) + env(safe-area-inset-bottom)) calc(var(--kenar) + 4px + env(safe-area-inset-left)); touch-action: manipulation; }
+.sahne { flex: 1; min-height: 0; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); color: var(--krem); background: radial-gradient(120% 62% at 50% 30%, #1f3277 0%, var(--lacivert) 66%); padding: var(--pay-ust) var(--pay-sag) var(--pay-alt) var(--pay-sol); touch-action: manipulation; }
 .sahne > * { position: relative; z-index: 1; min-width: 0; }
 .sahne > .sahne-resim { z-index: 0; pointer-events: none; }
 .yelpaze-alani { position: relative; width: 100%; height: 100%; }
@@ -675,7 +689,7 @@ body { touch-action: manipulation; }
 .ana-imza { grid-row: 4; display: flex; justify-content: center; padding: clamp(12px, 2.4vh, 22px) 0 clamp(2px, 1vh, 10px); }
 
 /* Sayfa */
-.sayfa { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--lacivert); color: var(--krem); padding: calc(var(--kenar) + 4px + env(safe-area-inset-top)) calc(var(--kenar) + 4px + env(safe-area-inset-right)) calc(var(--kenar) + 4px + env(safe-area-inset-bottom)) calc(var(--kenar) + 4px + env(safe-area-inset-left)); touch-action: manipulation; }
+.sayfa { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--lacivert); color: var(--krem); padding: var(--pay-ust) var(--pay-sag) var(--pay-alt) var(--pay-sol); touch-action: manipulation; }
 .sayfa > * { width: 100%; max-width: var(--icerik-en); align-self: center; }
 .sayfa-ust { flex: none; display: flex; align-items: center; gap: 12px; padding-bottom: clamp(8px, 2vh, 18px); }
 .sayfa-ust h1 { flex: 1; min-width: 0; margin: 0; font-size: 24px; font-weight: 700; line-height: 1.15; }
@@ -710,23 +724,23 @@ body { touch-action: manipulation; }
 
 /* Kâğıt */
 .kagit-katman { position: absolute; inset: 0; z-index: 1000; display: flex; align-items: flex-end; justify-content: center; background: rgba(7, 15, 44, 0.62); animation: belir 0.2s ease-out; touch-action: manipulation; }
-.kagit { width: 100%; max-height: calc(100% - 12px - env(safe-area-inset-top)); display: flex; flex-direction: column; background: var(--krem); color: var(--lacivert); outline: none; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3); animation: kagit-cik 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.kagit { width: 100%; max-height: calc(100% - var(--pay-ust)); display: flex; flex-direction: column; background: var(--krem); color: var(--lacivert); outline: none; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3); animation: kagit-cik 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes kagit-cik { from { transform: translateY(100%); } to { transform: none; } }
 [data-hareket='az'] .kagit, [data-hareket='az'] .kagit-katman { animation: none; }
 .kagit-serit { flex: none; height: 24px; background: var(--kiremit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='24'%3E%3Cpath d='M13 5.5l5 6.5-5 6.5-5-6.5z' fill='%23fff'/%3E%3C/svg%3E") center / 26px 24px repeat-x; }
-.kagit-govde { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px clamp(16px, 6vw, 28px) calc(18px + env(safe-area-inset-bottom)); }
+.kagit-govde { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px calc(clamp(var(--kenar-sayfa), 6vw, 28px) + env(safe-area-inset-right)) calc(6px + var(--pay-alt)) calc(clamp(var(--kenar-sayfa), 6vw, 28px) + env(safe-area-inset-left)); }
 .kagit-govde > * { width: 100%; max-width: var(--icerik-en); align-self: center; flex: none; }
 .kagit-ust { position: relative; min-height: 44px; display: flex; align-items: center; justify-content: center; }
 .kagit-ust h1 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.15; text-align: center; text-wrap: balance; }
 .kagit-ust.geri-var h1 { padding: 0 44px; }
-.kagit-geri { position: absolute; left: -10px; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: none; background: transparent; color: var(--lacivert); display: flex; align-items: center; justify-content: center; }
+.kagit-geri { position: absolute; left: 0; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: none; background: transparent; color: var(--lacivert); display: flex; align-items: center; justify-content: flex-start; }
 .kagit-geri .simge { width: 26px; height: 26px; stroke-width: 1.7; }
 .kagit-metin { margin: -4px 0 4px; text-align: center; font-size: 15px; line-height: 1.4; }
 .kagit-baglanti { width: auto; align-self: center; min-height: 44px; padding: 0 16px; border: none; background: transparent; color: var(--lacivert); font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .dugme.cerceveli { min-height: 52px; padding: 8px 20px; background: transparent; color: var(--lacivert); font-size: 16px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--lacivert); }
 .kagit .karo-dugme { background: #fffdf9; color: var(--lacivert); border-color: rgba(14, 28, 79, 0.16); }
 .kagit .buyuk-dugme { box-shadow: 0 4px 0 var(--kiremit-koyu); margin-bottom: 4px; }
-.soru-kagidi .kagit-govde { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.soru-kagidi .kagit-govde { padding-bottom: var(--pay-alt); }
 
 /* Mola */
 .mola-bilgi { padding: 8px 12px; border-radius: 12px; background: rgba(14, 28, 79, 0.07); text-align: center; font-variant-numeric: tabular-nums; }

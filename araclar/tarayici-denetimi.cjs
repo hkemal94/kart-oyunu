@@ -4,8 +4,10 @@
 // Hakkında baştan açılır; Mücadeleler'de kart taşmaz; günlük el sayfa yenilenince kaldığı yerden sürer ve yıldız gelir.
 // Ayrıca klasikte "hamle kalmadı" uyarısı ve ayarlar açıkken duran süre.
 // Çalıştırma: npm run build, npx vite preview --port 4173, node araclar/tarayici-denetimi.cjs   (ADRES=… başka adres)
+// Son adım kenar payını ölçer (araclar/kenar-olcumu.cjs; tek başına da çalışır).
 // Playwright bu depoda kurulu değildir; bilgisayarda kurulu olanı kullanır (gerekirse NODE_PATH=$(npm root -g)).
 const { chromium } = require('playwright');
+const { kenarDenetimi } = require('./kenar-olcumu.cjs');
 const ADRES = process.env.ADRES || 'http://localhost:4173/';
 const CIKTI = process.env.CIKTI; // klasör verilirse görüntü kaydeder
 const SAAT = '2027-02-10T10:00:00+03:00';
@@ -294,6 +296,13 @@ const SPIDER_SONU = {
       await q.context().close();
     }
     await d.context().close();
+  }
+  // 12. Kenar payı (Kemal, 30 Aralık 2026): her ekranda görünen düğme, kart ve yazı kutuları ekranın kenarından en az pay kadar uzak
+  // (sayfa ve kâğıtta yanlarda 16, masada 12; üstte ve altta çubuk payına ek 12). Dört boy, üç dil; çubuk ve çentik taklidiyle bir ölçü;
+  // en dar telefonlarda en uzun Spider sütunu. Ölçüm araclar/kenar-olcumu.cjs'te.
+  {
+    const olculer = await kenarDenetimi(b, ADRES, hatalar, { CIKTI });
+    console.log('Uzun Spider sütunu:', JSON.stringify(olculer));
   }
   await b.close();
   if (hatalar.length) { console.error('tarayici-denetimi:\n  - ' + hatalar.join('\n  - ')); process.exit(1); }

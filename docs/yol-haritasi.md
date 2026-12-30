@@ -24,7 +24,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   Yeni el, Yeni oyun, Ana sayfa, Günlük), Açılış (sahne: kart dizilişi, logo, Başla; yükleme çubuğu yok çünkü bekleme yok) ve krem kâğıtta "Çıkmak
   istiyor musun?". Tanıtım yerlerindeki kartlar masadaki kartın aynısı, hep kırmızı ve siyah. Eski Ben'deki Yardım yazısı Ayarlar → Nasıl oynanır'ın
   altında. Satılan, ödül, kayıt ve kurallar değişmedi. Bilgisayarda üç telefon boyunda ve üç dilde denendi (`docs/ekran-goruntuleri/yeni-ekranlar-2.jpg`);
-  Android simülatöründe ve gerçek telefonda denenmedi.
+  Android simülatöründe ve gerçek telefonda denenmedi. **Kenar payı (Kemal, aynı gün):** içerik kenara yapışmaz; yanlarda en az 16 (masada 12),
+  üstte ve altta çubuk payına ek 12 piksel; dar telefonda içerik küçülür, pay daralmaz. Tarayıcı denetimi dört boyda ve üç dilde ölçer.
 - 30 Aralık 2026 (öneri, `ajans/yeni-ekranlar-1`; Kemal): **yeni ekran düzeni, 1. bölüm: yedi ekran.** Ana ekran (kart dizilişi, logo, "Devam et"
   büyük düğmesi, altında Yeni oyun, Günlük, Deste; sağ üstte Albüm ve Ayarlar; alt sekme çubuğu yok), Yeni oyun sayfası, Oyun (üstte yalnız Süre ve
   Hamle, sağda Mola; altta Geri al ve İpucu), Mola, Ayarlar, "Yeni el mi?" ve "Hamle kalmadı" kâğıtları. Kâğıtlar krem, sayfalar koyu; kiremit üstünde

@@ -24,6 +24,12 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **30 Aralık (kenar payı; Kemal, bütün oyunlar için kural):** içerik ekranın kenarına yapışmaz. Sayfa, kâğıt ve pencerelerde yanlarda en az 16,
+  oyun masasında (Spider ve klasik, kartlar dahil) yanlarda en az 12 piksel; üstte ve altta telefonun çubuk payına ek 12; yanda çentik varsa o da
+  eklenir. Dar telefonda pay daralmaz, içerik (kart boyu, aralık, yelpaze) küçülür. Paylar `src/stil.css`'te tek yerde (`--kenar-sayfa`,
+  `--kenar-masa`, `--kenar-dikey`). Zeminler ve kâğıdın şeridi bilerek kenardan kenara uzar. Ana ekranın, Açılış'ın ve Kazandın'ın kart dizilişi
+  pay içinde kalır: diziliş değişmez, gerekirse küçülür (ana ekranda soldaki kart arkası artık kenardan taşmaz). Tarayıcı denetimi her ekranda
+  ölçer (`araclar/kenar-olcumu.cjs`).
 - **30 Aralık (yeni ekran düzeni, 2. bölüm; aynı öneri):** Günlük, Deste ve Albüm koyu sayfa, Kazandın ve Açılış sahne, çıkış sorusu krem kâğıt
   oldu; on iki ekran tamam (ayrıntı 2.0). Kazandın'ın ve Açılış'ın kartları oyunun kendi kartlarıyla kurulur (örnek: gönderi görselleri 1 ve 3; görsel
   kesilmedi, yazısı alınmadı). Çizimdeki "yükleme çubuğu" konmadı (bekleme yok), "En iyi süren" yalnız doğruysa yazar. Deste'nin sekme adları Arka,
@@ -660,6 +666,7 @@ Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar 
   musun?" diye sorar: büyük düğme "Hayır" (kalır), altında "Evet".
 - Tanıtım yerlerindeki kartlar (ana ekran, Açılış, Kazandın) masadaki kartın aynısıdır ve "Dört renkli" açık olsa da kırmızı ve siyah görünür; tek yerden
   (Yelpaze) sağlanır. Deste sayfasındaki önizlemeler seçenekleri, Albüm ve Etkinlik ödül arkalarını gösterir.
+- **Kenar payı:** on iki ekranın hepsinde yanlarda en az 16 (masada 12), üstte ve altta çubuk payına ek 12 piksel; ayrıntı kararların geçmişinde.
 - Tema ayarı (açık / koyu) yeni ekranları değiştirmez: sayfalar hep koyu, kâğıtlar hep krem. Ayar yerinde durur; bugün yalnız Etkinlik ekranında ve
   reklam kutusunda işe yarar. Tema kararı bütün oyunlar için birlikte verilecek (Kemal, 30 Aralık 2026).
 
