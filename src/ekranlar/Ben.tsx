@@ -145,7 +145,7 @@ const KURALLAR: { baslik: MetinAnahtari; maddeler: MetinAnahtari[] }[] = [
   { baslik: 'nasil.ortak.baslik', maddeler: ['nasil.ortak.1', 'nasil.ortak.2', 'nasil.ortak.3'] },
 ];
 
-function NasilOynanir() {
+export function NasilOynanir() {
   return (
     <div className="kurallar">
       {KURALLAR.map((k) => (

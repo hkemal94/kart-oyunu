@@ -17,6 +17,7 @@ import { acilanKareler, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinli
 import { tarihtenBugun } from '../oyun/gunluk';
 import { MASA_DOKU_GORSELI } from './masaDokulari';
 import { KazanmaGosterisi } from './KazanmaHareketi';
+import { useGeriTusu } from './geriTusu';
 
 // Özelleştirme (Kemal, 1 Aralık 2026; referans karşılaştırması soru 10): masadan, Ben'den ve
 // Ayarlar'daki kısayoldan açılan tek sayfa. Dört sekme: Masa · Kartın önü · Kartın arkası · Kazanınca (5 Aralık). Her sekmede
@@ -92,6 +93,7 @@ function Onizleme({ tur, s, ayarlar }: { tur: OzelTur; s: OzelSecenek; ayarlar: 
 }
 
 export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
+  useGeriTusu(kapat); // telefonun geri tuşu sayfayı kapatır; altında Mola kâğıdı açıksa o kalır (30 Aralık 2026)
   const [sekme, setSekme] = useState<OzelSekme>('arka');
   const kayit = etkinlikOku(localStorage);
   const etkin = takvim(kayit, Date.now()).etkin;

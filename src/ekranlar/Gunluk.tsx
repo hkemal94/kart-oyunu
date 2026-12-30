@@ -313,39 +313,6 @@ export function Mucadeleler({ gorulenAy, ayDegistir, seciliGun, gunSec, secim: s
 }
 
 // ---------------------------------------------------------------------------------------------
-// Ana ekrandaki günün kartı: bugünün tarihi ve "Oyna"; bugün kazanıldıysa yıldız ve "Takvim".
-
-// Kartların küçük simgeleri kodla çizilir (Kemal, 1 Aralık 2026; örnek oyunun simgesi kopyalanmaz)
-export const TakvimSimgesi = () => (
-  <svg className="simge ana-kart-simge" viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5V5M10.5 2.5V5" />
-  </svg>
-);
-
-// Kart ve üstündeki "Oyna" oyunu doğrudan açmaz; Mücadeleler'deki takvim bugün seçili açılır, el
-// oradan oynanır (Kemal, 1 Aralık 2026; DK Lite'taki Günlük Bölüm düğmesiyle aynı davranış).
-export function GununKarti({ takvim }: { takvim: () => void }) {
-  const bugun = tarihtenBugun();
-  const kazanildi = yildizVarMi(gunlukOku(localStorage), bugun);
-  // Oyun Ocak 2027 ile başlar (8 Aralık 2026): ondan önce kartta "Ocak 2027 · Yakında"
-  const yakinda = baslamadanOnceMi(bugun) && !denemeAcikMi(localStorage);
-  const ilk = tarihOku(GUNLUK_ILK_GUN);
-  return (
-    <button className={`ana-kart gunluk-kart ${kazanildi ? 'kazanildi' : ''} ${yakinda ? 'yakinda' : ''}`} onClick={takvim}>
-      <span className="ana-kart-ust">
-        <TakvimSimgesi />
-        <span className="ana-kart-ad">{m('ana.gunluk')}</span>
-      </span>
-      <span className="gunluk-kart-tarih">
-        {kazanildi && <YildizSimgesi />}
-        {yakinda ? m('takvim.ay', buyukHarfle(ayAdi(ilk.ay)), ilk.yil) : tarihYazisi(bugun, true)}
-      </span>
-      <small>{m(yakinda ? 'gunluk.yakinda' : kazanildi ? 'ana.gunlukTakvim' : 'gunluk.oyna')}</small>
-    </button>
-  );
-}
-
-// ---------------------------------------------------------------------------------------------
 // Ben → Ödüller → Pul koleksiyonu (Kemal, 15 Kasım akşam; aylık rozetin yerine). Pullar ortak pul
 // klasöründen (src/pul); bu oyuna özgü tek girdi kazanılan aylar: bütün günleri yıldızlanan aylar.
 // Ayrı bir kayıt yok: eski aylık rozetler de bu listeden geldiği için hiçbiri kaybolmaz.

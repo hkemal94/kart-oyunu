@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { useGeriTusu } from './geriTusu';
+import { BuyukDugme, Kagit, KaroDugme, Simge, YuvarlakDugme } from './kaliplar';
 import { HAREKET } from '../kart/hareket';
 import { m, sayi } from '../metinler';
 import { odulDurumu, odulIste, oyununUstuKapali, reklamDegisimi, reklamDinle, TELEFONDA } from '../reklam/reklam';
@@ -42,9 +43,8 @@ export function sureYazisi(saniye: number): string {
 // Çerçeve yok; masa ekranın tamamını kaplar: üstte bilgi satırı, hemen altında kartlar, en altta
 // alt şerit ve düğmeler. Kartların alanı aradaki bütün yükseklik; kart boyu ve aralık
 // (src/kart/duzen.ts) bu alana göre hesaplanır. Kartlar üstten başlar, elin başında alt boş kalır.
-// Üst ve alt pay (Kemal, 15 Kasım: "Altlı üstlü birer kart boyu kadar artırır mısın sayfa kenarını"):
-// bilgi satırının üstünde ve düğmelerin altında birer kart boyu boşluk (masaPayi). Kart boyu payın
-// eklenmediği yükseklikten (tamBoy) hesaplanır, kart değişmez; kartların alanı (boy) pay kadar kısalır.
+// Üst ve alt pay (masaPayi): 15 Kasım'daki birer kart boyu boşluk yeni ekran düzeniyle (30 Aralık 2026) kalktı. Kart boyu payın
+// eklenmediği yükseklikten (tamBoy) hesaplanır.
 export function useMasaBlogu() {
   const masaRef = useRef<HTMLElement>(null);
   const blokRef = useRef<HTMLDivElement>(null);
@@ -192,9 +192,10 @@ export function useKayanlar() {
   return { kayanlar, isaretle };
 }
 
-// Masa bloğunun üst ve alt payı: birer kart boyu (yukarıda useMasaBlogu)
-export function masaPayi(kartBoy: number) {
-  return { paddingTop: kartBoy, paddingBottom: kartBoy };
+// Masa bloğunun üst ve alt payı. Yeni ekran düzeninde (Kemal, 30 Aralık 2026) haplar ekranın üstünden, düğmeler altından
+// başlar; 15 Kasım'daki birer kart boyu boşluk kalktı. Kart boyu yine payın eklenmediği yükseklikten hesaplanır.
+export function masaPayi(_kartBoy: number) {
+  return { paddingTop: 6, paddingBottom: 8 };
 }
 
 // Süre: el başında başlar, el bitince durur; yeni elde sıfırlanır. Kaldığı yerden açılan elde
@@ -402,186 +403,138 @@ export function useElBirakma(yarim: boolean, seriyiBitir: () => void) {
   };
 }
 
+// "Yeni el mi?" kâğıdı (Kemal, 30 Aralık 2026; eski evet / hayır kutusu). Büyük düğme vazgeçer ve ele döner; el, altındaki
+// küçük bağlantıyla bırakılır. Boşluğa dokunma ve geri tuşu da vazgeçer (8 Aralık 2026).
 export function ElBirakmaSorusu({ evet, hayir }: { evet: () => void; hayir: () => void }) {
-  useGeriTusu(hayir); // geri tuşu "Hayır" gibi: soru kapanır, el sürer (8 Aralık 2026)
   return (
-    <div className="oyun-sonu hizli" onClick={hayir}>
-      <section
-        className="oyun-sonu-kutu"
-        role="alertdialog"
-        aria-label={m('masa.birak.soru')}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <p className="birak-soru">{m('masa.birak.soru')}</p>
-        <div className="birak-dugmeler">
-          <button className="dugme ikincil" onClick={hayir}>
-            {m('masa.birak.hayir')}
-          </button>
-          <button className="dugme ana" onClick={evet}>
-            {m('masa.birak.evet')}
-          </button>
-        </div>
-      </section>
-    </div>
+    <Kagit baslik={m('yeniEl.baslik')} kapat={hayir} uyari sinif="soru-kagidi yeni-el-kagidi">
+      <p className="kagit-metin">{m('yeniEl.metin')}</p>
+      <BuyukDugme ust={m('yeniEl.vazgec')} alt={m('yeniEl.eleDon')} onClick={hayir} sinif="yeni-el-vazgec" />
+      <button type="button" className="kagit-baglanti yeni-el-basla" onClick={evet}>
+        {m('yeniEl.basla')}
+      </button>
+    </Kagit>
   );
 }
 
-// Üst bilgi (Kemal, 1 Aralık 2026; referans karşılaştırması soru 9): üstte solda oyun ve zorluk,
-// sağda Özelleştirme ve ayar düğmeleri; ortada puan büyük, altında süre, hamle ve aşama; sağda küçük
-// "En iyi". Ayarlarda "sayaçları gizle" açıksa süre ve hamle, "her hamlede puanı göster" kapalıysa
-// puan, aşama ve en iyi görünmez (5. paket).
+// Üst bilgi (Kemal, 30 Aralık 2026: yeni ekran düzeni): solda iki hap, Süre ve Hamle; günlük ya da etkinlik elinde yanlarında
+// küçük işaret; sağda Mola düğmesi. Puan, aşama, en iyi, tamamlanan, Yeni el, Ayarlar ve Ana sayfa Mola'dadır. Ayarlarda
+// "sayaçları gizle" açıksa süre ve hamle görünmez (5. paket). Sol el düzeninde Mola sola geçer.
+const hap = (yazi: (deger: string) => string, deger: string | number) => {
+  const [on, arka] = yazi('\u0001').split('\u0001');
+  return (
+    <span className="hap">
+      {on}
+      <b>{deger}</b>
+      {arka}
+    </span>
+  );
+};
 export function BilgiSatiri(o: {
   saniye: number;
-  baslik: string;
   hamle: number;
-  puan: number;
-  asama: number;
-  enIyi: number | null;
   ayarlar: OyuncuAyarlari;
-  ayarAc: () => void;
-  ozelAc: () => void;
-  gunluk?: string; // günlük mücadele elinde günün tarihi (8. paket): başlığın yanında küçük işaret
-  etkinlik?: number; // kulüp etkinliği elinde etkinliğin sırası (9. paket): başlığın yanında küçük işaret
+  mola: () => void;
+  gunluk?: string; // günlük mücadele elinde günün tarihi (8. paket): hapların yanında küçük işaret
+  etkinlik?: number; // kulüp etkinliği elinde etkinliğin sırası (9. paket): hapların yanında küçük işaret
 }) {
   const sayac = !o.ayarlar.sayaclariGizle;
-  const puan = o.ayarlar.puaniGoster;
-  const alt = [
-    ...(sayac ? [m('masa.sure', sureYazisi(o.saniye)), m('masa.hamle', o.hamle)] : []),
-    ...(puan ? [m('masa.asama', o.asama)] : []),
-  ];
   return (
-    <header className="masa-bilgi">
-      <div className="masa-bilgi-ust">
-        <span className="masa-bilgi-baslik">
-          {o.baslik}
-          {o.gunluk && (
-            <small className="gunluk-isaret" aria-label={m('gunluk.masaIsaret', o.gunluk)}>
-              <YildizSimgesi />
-              {o.gunluk}
-            </small>
-          )}
-          {o.etkinlik !== undefined && (
-            <small className="gunluk-isaret" aria-label={m('etkinlik.ad', o.etkinlik)}>
-              <EtkinlikSimgesi />
-              {o.etkinlik}
-            </small>
-          )}
-        </span>
-        <button className="ayar-dugmesi" onClick={o.ozelAc} aria-label={m('ozel.baslik')}>
-          {/* Özelleştirme: iki kart üst üste (kodla çizilir) */}
-          <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M5.5 2.5h7v10h-7z" />
-            <path d="M5.5 4.5 3 5.2l2.2 8.3 5.3-1" />
-          </svg>
-        </button>
-        <button className="ayar-dugmesi" onClick={o.ayarAc} aria-label={m('masa.ayarlar')}>
-          <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M2.5 4.5h7M12.5 4.5h1M2.5 11.5h1M6.5 11.5h7" />
-            <circle cx="11" cy="4.5" r="1.5" />
-            <circle cx="5" cy="11.5" r="1.5" />
-          </svg>
-        </button>
+    <header className={`masa-bilgi ${o.ayarlar.solEl ? 'sol-el' : ''}`}>
+      <div className="masa-sayaclar">
+        {sayac && hap((d) => m('masa.sure', d), sureYazisi(o.saniye))}
+        {sayac && hap((d) => m('masa.hamle', d), o.hamle)}
+        {o.gunluk && (
+          <small className="gunluk-isaret" aria-label={m('gunluk.masaIsaret', o.gunluk)}>
+            <YildizSimgesi />
+            {o.gunluk}
+          </small>
+        )}
+        {o.etkinlik !== undefined && (
+          <small className="gunluk-isaret" aria-label={m('etkinlik.ad', o.etkinlik)}>
+            <EtkinlikSimgesi />
+            {o.etkinlik}
+          </small>
+        )}
       </div>
-      {(puan || alt.length > 0) && (
-        <div className="masa-bilgi-puan">
-          <span aria-hidden="true" />
-          <div className="masa-puan">
-            {puan && <strong aria-label={m('masa.puan', sayi(o.puan))}>{sayi(o.puan)}</strong>}
-          </div>
-          {puan ? (
-            <span className="masa-en-iyi">
-              <small>{m('masa.enIyi')}</small>
-              {o.enIyi === null ? m('ana.enIyiYok') : sayi(o.enIyi)}
-            </span>
-          ) : (
-            <span aria-hidden="true" />
-          )}
-          {/* Süre, hamle, aşama (Kemal, 5 Aralık: "skor sayıları sıkışık"): puanın altında, tam genişlikte
-              kendi satırında, aralarında geniş boşluk; "En iyi"nin altına sıkışmaz */}
-          {alt.length > 0 && (
-            <div className="masa-sayaclar">
-              {alt.map((y) => (
-                <span key={y}>{y}</span>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+      <YuvarlakDugme simge="mola" ad={m('masa.mola')} onClick={o.mola} sinif="mola-dugmesi" />
     </header>
   );
 }
 
-// Alt şerit (yol haritası 4): geri al, ipucu, yeni el, ana ekran. Simgeler kodla çizilir; düğmeler
-// başparmak boyunda, simge üstte yazı altta (Kemal, 15 Kasım: örnek ekran).
-// "Ana ekran" (7. paket) eli bırakmadan masadan çıkar: el saklanır, ana ekranda "Oyuna devam et".
-// Sol el düzeninde (5. paket) sıra ayna gibi ters döner; deste de öbür yana geçer.
-export function MasaDugmeleri(o: {
-  solEl: boolean;
-  geriAl: () => void;
-  geriAlKapali: boolean;
-  kalanHak: number;
-  ipucu: () => void;
-  kalanIpucu: number;
+// Mola kâğıdı (Kemal, 30 Aralık 2026): masadaki Mola düğmesinden açılır; açıkken süre durur. İçinde puan ve tamamlanan
+// (Spider'da dizi, klasikte temeldeki kart), altında aşama ve en iyi puan; "Devam et" ele döner; Yeni el, Ayarlar, Ana sayfa.
+// "Her hamlede puanı göster" kapalıysa puan, aşama ve en iyi burada da görünmez.
+export function Mola(o: {
+  oyunAdi: string;
+  puan: number;
+  asama: number;
+  enIyi: number | null;
+  ilerleme: string; // "tamamlanan 2 / 8" ya da "temelde 12 / 52"
+  puaniGoster: boolean;
+  devam: () => void;
   yeniEl: () => void;
+  ayarAc: () => void;
   anaEkran: () => void;
 }) {
   return (
+    <Kagit baslik={m('masa.mola')} kapat={o.devam} sinif="mola-kagidi">
+      <div className="mola-bilgi">
+        <p className="mola-satir">{[...(o.puaniGoster ? [m('masa.puan', sayi(o.puan))] : []), o.ilerleme].join(' · ')}</p>
+        {o.puaniGoster && (
+          <p className="mola-satir kucuk">{[m('masa.asama', o.asama), m('mola.enIyi', o.enIyi === null ? m('ana.enIyiYok') : sayi(o.enIyi))].join(' · ')}</p>
+        )}
+      </div>
+      <BuyukDugme ust={m('ana.devamKisa')} alt={o.oyunAdi} onClick={o.devam} sinif="mola-devam" />
+      <div className="karo-sira">
+        <KaroDugme simge="yenile" yazi={m('masa.yeniEl')} onClick={o.yeniEl} sinif="mola-yeni-el" />
+        <KaroDugme simge="ayar" yazi={m('masa.ayarlar')} onClick={o.ayarAc} sinif="mola-ayarlar" />
+        <KaroDugme simge="ev" yazi={m('mola.anaSayfa')} onClick={o.anaEkran} sinif="mola-ana-sayfa" />
+      </div>
+    </Kagit>
+  );
+}
+
+// Alt şerit (Kemal, 30 Aralık 2026: yeni ekran düzeni): yalnız Geri al ve İpucu, her birinde kalan hak sayısı. Yeni el ve
+// Ana sayfa Mola'da. Simgeler kodla çizilir. Sol el düzeninde (5. paket) sıra ayna gibi ters döner; deste de öbür yana geçer.
+export function MasaDugmeleri(o: { solEl: boolean; geriAl: () => void; geriAlKapali: boolean; kalanHak: number; ipucu: () => void; kalanIpucu: number }) {
+  return (
     <nav className={`masa-dugmeler ${o.solEl ? 'sol-el' : ''}`}>
       <button className="dugme ince" onClick={o.geriAl} disabled={o.geriAlKapali}>
-        <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M5.5 3.5 2.5 6.5l3 3M3 6.5h6.5a4 4 0 0 1 0 8H7" />
-        </svg>
+        <Simge ad="geriAl" />
         {m('masa.geriAl')}
         <span className="hak" aria-label={m('masa.geriAlHak', o.kalanHak)}>
           {o.kalanHak}
         </span>
       </button>
       <button className="dugme ince" onClick={o.ipucu}>
-        <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M6 12.5h4M6.5 14.5h3M8 1.5a4.5 4.5 0 0 0-2.5 8.2c.4.3.5.7.5 1.3v.5h4V11c0-.6.1-1 .5-1.3A4.5 4.5 0 0 0 8 1.5Z" />
-        </svg>
+        <Simge ad="ipucu" />
         {m('masa.ipucu')}
         <span className="hak" aria-label={m('masa.ipucuHak', o.kalanIpucu)}>
           {o.kalanIpucu}
         </span>
       </button>
-      <button className="dugme ince" onClick={o.yeniEl}>
-        <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M12.5 1.5v3h-3" />
-        </svg>
-        {m('masa.yeniEl')}
-      </button>
-      <button className="dugme ince" onClick={o.anaEkran}>
-        <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M2.5 7.5 8 2.5l5.5 5M4 6.5v7h8v-7" />
-        </svg>
-        {m('masa.anaEkran')}
-      </button>
     </nav>
   );
 }
 
-// Klasik solitaire'de deste bir tur hamlesiz dönüp el kilitlenince (Kemal, 23 Aralık 2026). Oyunu bitirmez.
-export function HamleKalmadi(o: { geriAl: () => void; geriAlKapali: boolean; yeniEl: () => void; kapat: () => void }) {
-  useGeriTusu(o.kapat);
+// "Hamle kalmadı" kâğıdı: klasik solitaire'de deste bir tur hamlesiz dönüp el kilitlenince (Kemal, 23 Aralık 2026; kâğıt
+// düzeni 30 Aralık 2026). Oyunu bitirmez. Büyük düğme son hamleyi geri alır (kalan hak yazar; hak yoksa reklam kutusu açılır),
+// çerçeveli düğme yeni el ister, bağlantı kâğıdı kapatır.
+export function HamleKalmadi(o: { geriAl: () => void; geriAlKapali: boolean; kalanHak: number; yeniEl: () => void; kapat: () => void }) {
   return (
-    <div className="oyun-sonu hizli" onClick={o.kapat}>
-      <section className="oyun-sonu-kutu" role="alertdialog" aria-label={m('masa.kalmadi.baslik')} onClick={(e) => e.stopPropagation()}>
-        <h2 className="kucuk">{m('masa.kalmadi.baslik')}</h2>
-        <p className="reklam-yeri">{m('masa.kalmadi.metin')}</p>
-        <div className="birak-dugmeler">
-          <button className="dugme ikincil" onClick={o.geriAl} disabled={o.geriAlKapali}>
-            {m('masa.geriAl')}
-          </button>
-          <button className="dugme ana" onClick={o.yeniEl}>
-            {m('masa.yeniEl')}
-          </button>
-        </div>
-        <button className="dugme ikincil genis" onClick={o.kapat}>
-          {m('masa.kalmadi.kapat')}
-        </button>
-      </section>
-    </div>
+    <Kagit baslik={m('masa.kalmadi.baslik')} kapat={o.kapat} uyari sinif="soru-kagidi kalmadi-kagidi">
+      <p className="kagit-metin">{m('kalmadi.metin')}</p>
+      {!o.geriAlKapali && (
+        <BuyukDugme ust={m('masa.geriAl')} alt={o.kalanHak > 0 ? m('kalmadi.sonHamle', o.kalanHak) : m('kalmadi.sonHamleHaksiz')} onClick={o.geriAl} sinif="kalmadi-geri-al" />
+      )}
+      <button type="button" className={`dugme genis ${o.geriAlKapali ? 'ana' : 'cerceveli'} kalmadi-yeni-el`} onClick={o.yeniEl}>
+        {m('masa.yeniEl')}
+      </button>
+      <button type="button" className="kagit-baglanti kalmadi-kapat" onClick={o.kapat}>
+        {m('masa.kalmadi.kapat')}
+      </button>
+    </Kagit>
   );
 }
 

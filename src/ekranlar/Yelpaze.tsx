@@ -1,0 +1,80 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import { KartYuzu } from '../kart/KartYuzu';
+import type { Kart } from '../kart/kart';
+import type { Deste, KartOnu } from '../oyun/oyuncuAyarlari';
+
+// Kart dizilişi (Kemal, 30 Aralık 2026): sahnelerin büyük resmi ayrı bir görsel değil; oyunun kendi kartlarıyla (KartYuzu,
+// oyundaki arkalar) kodla kurulur. Diziliş bir listedir: her kartın yeri (kart eninin katı olarak, alanın ortasına göre),
+// açısı ve açık ya da kapalı oluşu. Aynı bileşen öbür sahnelerin dizilişlerini de kurar (yeni liste yazmak yeter).
+// Kart eni alanın enine ve boyuna göre hesaplanır; büyük boyda da nettir (kartlar çizgiyle çizilir).
+
+export interface DizilisKarti {
+  kart: Pick<Kart, 'takim' | 'deger' | 'acik'>;
+  x: number; // kartın ortasının alanın ortasına yatay uzaklığı (kart eninin katı)
+  y: number; // kartın ortasının alanın ortasına dikey uzaklığı (kart eninin katı)
+  aci: number; // derece; saat yönünde artı
+}
+
+export interface Dizilis {
+  kartlar: DizilisKarti[]; // sırayla çizilir: sonraki öncekinin üstünde
+  en: number; // dizilişin kapladığı en ve boy (kart eninin katı): kart eni alana bundan sığdırılır
+  boy: number;
+  on?: KartOnu; // açık kartların tarzı ve arka yüz: verilmezse oyuncunun seçtiği
+  dortRenk?: boolean;
+  arka?: Deste;
+}
+
+const ac = (takim: Kart['takim'], deger: number) => ({ takim, deger, acik: true });
+
+// Ana ekran: altta bir kart arkası, üstünde beş açık kartlık yelpaze; soldan sağa hafif döner (örnek: gönderi görseli 2).
+export const ANA_YELPAZE: Dizilis = {
+  en: 3.15,
+  boy: 2.1,
+  on: 'klasik',
+  dortRenk: true,
+  arka: 'gecis-kiremit',
+  kartlar: [
+    { kart: { takim: 'maca', deger: 1, acik: false }, x: -1.36, y: 0.2, aci: -26 },
+    { kart: ac('karo', 9), x: -0.92, y: 0.07, aci: -17 },
+    { kart: ac('sinek', 11), x: -0.42, y: -0.06, aci: -9 },
+    { kart: ac('maca', 12), x: 0.1, y: -0.12, aci: -2 },
+    { kart: ac('kupa', 13), x: 0.6, y: -0.08, aci: 5 },
+    { kart: ac('maca', 1), x: 1.12, y: 0.04, aci: 13 },
+  ],
+};
+
+export function Yelpaze({ dizilis, sinif = '', enCokKart = 150 }: { dizilis: Dizilis; sinif?: string; enCokKart?: number }) {
+  const alan = useRef<HTMLDivElement>(null);
+  const [kartEn, setKartEn] = useState(0);
+  useLayoutEffect(() => {
+    const a = alan.current;
+    if (!a) return;
+    const olc = () => setKartEn(Math.max(0, Math.floor(Math.min(a.clientWidth / dizilis.en, a.clientHeight / dizilis.boy, enCokKart))));
+    olc();
+    const g = new ResizeObserver(olc);
+    g.observe(a);
+    return () => g.disconnect();
+  }, [dizilis, enCokKart]);
+  const kartBoy = kartEn * 1.42;
+  return (
+    <div ref={alan} className={`yelpaze-alani ${sinif}`} aria-hidden="true">
+      {kartEn > 0 &&
+        dizilis.kartlar.map((d, i) => (
+          <KartYuzu
+            key={i}
+            kart={d.kart}
+            genislik={kartEn}
+            on={dizilis.on}
+            dortRenk={dizilis.dortRenk}
+            arka={dizilis.arka}
+            stil={{
+              position: 'absolute',
+              left: `calc(50% + ${d.x * kartEn - kartEn / 2}px)`,
+              top: `calc(50% + ${d.y * kartEn - kartBoy / 2}px)`,
+              transform: `rotate(${d.aci}deg)`,
+            }}
+          />
+        ))}
+    </div>
+  );
+}
