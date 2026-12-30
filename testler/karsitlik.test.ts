@@ -1,4 +1,4 @@
-// Koyu temada yazı ile zemin arasındaki karşıtlık (22 Aralık 2026: sayfa başlıkları lacivert üstünde lacivert kalmıştı). Tarayıcı
+// Yazı ile zemin arasındaki karşıtlık; koyu temada ve tema ayarına bağlı olmayan yeni ekranlarda (22 Aralık 2026: sayfa başlıkları lacivert üstünde lacivert kalmıştı). Tarayıcı
 // gerekmez: stil.css okunur, aşağıdaki her yazı için renk, zemin ve opaklık kuralların sırasına ve ağırlığına göre bulunur.
 // Yeni menü sayfası ya da yeni yazı türü eklenince YAZILAR'a satır girer. Küçük yazı en az 4,5:1.
 // Burada olmayanlar: basılamayan soluk ögeler (gelecek günler, kilitli seçenekler).
@@ -124,10 +124,14 @@ function karsitlik(yol: string, tema: 'acik' | 'koyu'): number {
 }
 
 const ALT = 'main.sekme-ekrani.ben.alt-sayfa';
-const AYAR = 'div.ayarlar-katman main.ayarlar';
+// Yeni ekran düzeni (30 Aralık 2026): Ayarlar, Mola ve sorular krem kâğıtta; Yeni oyun koyu sayfada; ana ekran sahnede.
+const KAGIT = 'div.kagit-katman section.kagit div.kagit-govde';
+const AYAR = 'div.kagit-katman section.kagit.ayar-kagidi div.kagit-govde';
 const OZEL = 'div.ayarlar-katman main.ayarlar.ozellestirme';
 const MUC = 'main.sekme-ekrani.mucadeleler';
-const ANA = 'main.sekme-ekrani.ana-ekran';
+const ANA = 'main.sahne.ana-ekran';
+const YENI = 'main.sayfa.yeni-oyun';
+const MASA = 'main.masa div.masa-blok';
 const KUNYE = 'div.hakkinda div.hakkinda-kunye';
 const YAZILAR = [
   // Sayfa başlıkları ve bloğun dışındaki yazılar
@@ -144,20 +148,43 @@ const YAZILAR = [
   `${MUC} section.gunluk-secim header.gunluk-secim-ust strong`,
   `${MUC} section.gunluk-secim p.gunluk-kilitli`,
   `${MUC} section.gunluk-secim button.gunluk-secim-satiri`,
-  'main.secim header.secim-ust h1',
-  'main.secim header.secim-ust span.secim-oyun-adi',
-  'main.secim nav.secim-alt button.acik',
-  `${AYAR} header.ayarlar-ust h1`,
-  `${AYAR} header.ayarlar-ust button.geri-dugmesi`,
-  `${AYAR} h1.ayarlar-alt-baslik`,
+  'header.eski-geri button.yuvarlak-dugme',
   `${OZEL} header.ayarlar-ust h1`,
   `${OZEL} h2.ozel-bolum`,
-  // Blokların içi
-  `${AYAR} section.ayar-bolum h2`,
-  `${AYAR} section.ayar-bolum small.ayar-not`,
+  // Yeni oyun (Sayfa) ve ana ekran (Sahne)
+  `${YENI} header.sayfa-ust h1`,
+  `${YENI} header.sayfa-ust button.yuvarlak-dugme`,
+  `${YENI} div.sayfa-govde div.oyun-secenekleri h2`,
+  `${YENI} div.sayfa-govde div.oyun-secenekleri button.oyun-secenegi span.oyun-secenegi-yazi strong`,
+  `${YENI} div.sayfa-govde div.oyun-secenekleri button.oyun-secenegi span.oyun-secenegi-yazi small`,
+  `${YENI} div.sayfa-govde div.oyun-secenekleri button.oyun-secenegi.secili span.oyun-secenegi-yazi small`,
+  `${ANA} header.ana-ust button.yuvarlak-dugme`,
+  `${ANA} header.ana-ust button.ana-hap`,
+  `${ANA} section.ana-dugmeler div.karo-sira button.karo-dugme span`,
+  // Masa: haplar ve alt düğmeler
+  `${MASA} header.masa-bilgi div.masa-sayaclar span.hap`,
+  `${MASA} header.masa-bilgi button.yuvarlak-dugme.mola-dugmesi`,
+  `${MASA} nav.masa-dugmeler button.dugme.ince`,
+  `${MASA} nav.masa-dugmeler button.dugme.ince span.hak`,
+  // Kâğıtlar (Mola, sorular, Ayarlar): krem zeminde lacivert yazı
+  `${KAGIT} header.kagit-ust h1`,
+  `${KAGIT} header.kagit-ust button.kagit-geri`,
+  `${KAGIT} p.kagit-metin`,
+  `${KAGIT} button.kagit-baglanti`,
+  `${KAGIT} button.dugme.genis.cerceveli`,
+  `${KAGIT} div.mola-bilgi p.mola-satir`,
+  `${KAGIT} div.mola-bilgi p.mola-satir.kucuk`,
+  `${KAGIT} div.karo-sira button.karo-dugme span`,
+  `${AYAR} section.ayar-bolum label.ayar-satiri span.ayar-yazi span`,
   `${AYAR} section.ayar-bolum label.ayar-satiri span.ayar-yazi small`,
+  `${AYAR} section.ayar-bolum.kapilar button.ayar-satiri.ayar-kisayol span.ayar-deger`,
+  `${AYAR} section.ayar-bolum div.ayar-secim span.ayar-yazi small`,
   `${AYAR} section.ayar-bolum div.ayar-secim div.secenekler button`,
   `${AYAR} section.ayar-bolum div.ayar-secim div.secenekler button.secili`,
+  `${AYAR} div.kurallar section.ben-bolum.kural h2`,
+  `${AYAR} div.kurallar section.ben-bolum.kural ul`,
+  `${AYAR} div.hakkinda section.ben-bolum.liste button.ben-satir`,
+  // Blokların içi
   `${OZEL} div.secenekler.ozel-sekmeler button`,
   `${OZEL} div.secenekler.ozel-sekmeler button.secili`,
   `${OZEL} div.ozel-izgara button.ozel-secenek span.ozel-ad`,
@@ -166,7 +193,6 @@ const YAZILAR = [
   'main.sekme-ekrani.ben section.ben-bolum button.odul-karti small',
   'main.sekme-ekrani.ben section.ben-bolum.liste button.ben-satir',
   `${ALT} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.hukuk-alt`,
-  `${ALT} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.taslak-isareti`,
   `${ALT} div.hakkinda section.ben-bolum.liste dl.hukuk-metni.lisanslar dd`,
   `${ALT} table.istatistik thead th`,
   `${ALT} table.istatistik tbody td`,
@@ -176,49 +202,57 @@ const YAZILAR = [
   `${ALT} div.pul-koleksiyonu section.pul-yil span.pul-hucre.gelecek span.pul-ay`,
   `${MUC} section.takvim div.takvim-izgara span.takvim-gun-adi`,
   `${MUC} section.takvim div.takvim-izgara button.takvim-gun`,
-  `${MUC} section.takvim div.takvim-izgara button.takvim-gun.bugun`,
-  `${MUC} section.takvim div.takvim-baslik small.rozet-yakinda`,
   `${MUC} section.gunluk-secim small.rozet-acik`,
-  `${MUC} button.ana-kart.etkinlik-kart.gunluk-etkinlik small`,
-  `${ANA} button.ana-kart.gunluk-kart small`,
-  `${ANA} button.ana-kart.gunluk-kart.yakinda small`,
-  `${ANA} button.ana-kart.gunluk-kart.kazanildi small`,
-  `${ANA} button.ana-kart.etkinlik-kart small`,
-  `${ANA} button.ana-kart.etkinlik-kart small.soluk`,
-  `${ANA} button.ana-kart.gunluk-kart span.gunluk-kart-tarih`,
-  'main.secim section.oyun-karti p',
-  'nav.sekme-cubugu button',
-  'nav.sekme-cubugu button.secili',
 ];
 
-// Kiremit zeminli düğme ve etiketler: yazı iki temada da lacivert (Kemal, 22 Aralık 2026).
+// Kiremit zeminli düğme ve etiketler: yazı iki temada da BEYAZ, küçük yazı kalın (Kemal, 29 Aralık 2026). 22 Aralık'taki
+// karar (lacivert yazı, 5,5:1) kalktı; bu testin beklentisi yalnız o kararın gerektirdiği kadar değişti: beklenen renk
+// lacivertten beyaza döndü, beyazın kiremit üstündeki oranı 3,0:1 olduğu için bu yazılar 4,5:1 listesinde (YAZILAR)
+// durmaz, onun yerine burada renkleri, kalınlıkları ve oranın bilinen değerden düşmediği ölçülür. Öbür bütün yazılar
+// için 4,5:1 ölçüsü aynen sürer.
 const KIREMIT = [
   'main.acilis button.dugme.ana',
-  `${ANA} section.ana-dugmeler button.dugme.ana.genis`,
-  `${ANA} button.ana-kart.gunluk-kart small`,
-  `${ANA} button.ana-kart.gunluk-kart svg.simge.ana-kart-simge`,
-  `${ANA} button.ana-kart.etkinlik-kart small`,
-  'main.secim section.oyun-karti button.dugme.ana.genis',
+  `${ANA} section.ana-dugmeler button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-ust`,
+  `${ANA} section.ana-dugmeler button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-alt`,
+  `${YENI} footer.sayfa-alt button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-ust`,
+  `${KAGIT} button.dugme.ana.genis.buyuk-dugme span.buyuk-dugme-ust`,
+  `${MASA} div.oyun-alani button.dugme.ana.bitir-dugmesi`,
   `${MUC} section.gunluk-secim button.dugme.ana.genis`,
   `${MUC} section.takvim div.takvim-baslik small.rozet-yakinda`,
   `${MUC} section.takvim div.takvim-izgara button.takvim-gun.bugun`,
   `${MUC} button.ana-kart.etkinlik-kart.gunluk-etkinlik small`,
-  `${AYAR} header.ayarlar-ust button.dugme.ana`,
+  `${OZEL} header.ayarlar-ust button.dugme.ana`,
   `${ALT} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.taslak-isareti`,
   'main.etkinlik-ekrani section.etkinlik-alt button.dugme.ana.genis',
   'main.etkinlik-ekrani div.etkinlik-izgara button.etkinlik-kare.zor',
   'div.oyun-sonu section.oyun-sonu-kutu button.dugme.ana',
 ];
 
-test('koyu tema: menü sayfalarındaki her yazı zemininden en az 4,5:1 ayrılır', () => {
+// Yazının kalınlığı: en yakın atadan miras alınır
+function kalinlik(yol: string): number {
+  const ogeler: Oge[] = [{ etiket: 'html', siniflar: [] }, ...`div.cerceve ${yol}`.split(' ').map((p) => ({ etiket: p.split('.')[0], siniflar: p.split('.').slice(1) }))];
+  let k = 400;
+  for (let i = 0; i < ogeler.length; i++) {
+    const d = deger(ogeler.slice(0, i + 1), 'font-weight');
+    if (d && d !== 'inherit') k = Number(d);
+  }
+  return k;
+}
+
+test('menü sayfalarındaki her yazı zemininden en az 4,5:1 ayrılır (koyu tema; sayfa ve kâğıtlar açık temada da)', () => {
   const dusuk = YAZILAR.map((y) => [y, karsitlik(y, 'koyu')] as const).filter(([, o]) => o < 4.5);
   assert.deepEqual(dusuk.map(([y, o]) => `${o.toFixed(2)} ${y}`), []);
+  // Sayfa, sahne, masa ve kâğıt tema ayarına bağlı değil: açık temada da aynı ölçü
+  const acikta = YAZILAR.filter((y) => [KAGIT, AYAR, YENI, ANA, MASA].some((b) => y.startsWith(b))).map((y) => [y, karsitlik(y, 'acik')] as const).filter(([, o]) => o < 4.5);
+  assert.deepEqual(acikta.map(([y, o]) => `${o.toFixed(2)} ${y}`), []);
 });
 
-test('kiremit üstündeki yazı iki temada da lacivert, en az 4,5:1', () => {
-  for (const tema of ['acik', 'koyu'] as const) for (const y of KIREMIT) assert.equal(karsitlik(y, tema).toFixed(1), '5.5', `${tema}: ${y}`);
-  // Kiremit zemin yazan hiçbir kural krem yazı vermez
-  for (const k of kurallar) if (k.ozellik.background === 'var(--kiremit)') assert.notEqual(k.ozellik.color, 'var(--krem)', JSON.stringify(k.yol.at(-1)));
+test('kiremit üstündeki yazı iki temada da beyaz ve kalın', () => {
+  assert.equal(deger([{ etiket: 'html', siniflar: [] }], '--kiremit-ustu'), '#fff');
+  for (const tema of ['acik', 'koyu'] as const) for (const y of KIREMIT) assert.equal(karsitlik(y, tema).toFixed(1), '3.0', `${tema}: ${y}`);
+  for (const y of KIREMIT) assert.ok(kalinlik(y) >= 600, `kiremit üstünde ince yazı: ${y}`);
+  // Kiremit zemin yazan ve yazı rengi veren her kural beyazı (--kiremit-ustu) verir; krem ya da lacivert vermez
+  for (const k of kurallar) if (/^var\(--kiremit\)/.test(k.ozellik.background ?? '') && k.ozellik.color) assert.equal(k.ozellik.color, 'var(--kiremit-ustu)', JSON.stringify(k.yol.at(-1)));
 });
 
 test('karşıtlık hesabı: bilinen değerler', () => {
