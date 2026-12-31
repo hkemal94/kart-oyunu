@@ -203,6 +203,7 @@ export function masaPayi(_kartBoy: number) {
 // saklanan süreden sürer (7. paket).
 // Oyun arka plandayken süre durur (23 Aralık 2026; src/oyun/sure.ts).
 // durdu: masanın üstünde Ayarlar, Hakkında ya da Özelleştirme açıkken de süre durur (Kemal, 23 Aralık 2026).
+// Hak bitti kutusu açıkken de durur (Kemal, 31 Aralık 2026).
 // Reklam (ya da Google'ın onay formu) oyunun üstündeyken de durur (28 Aralık 2026).
 export function useSure(bitti: boolean, baslangicSaniye = 0, ustAcik = false) {
   const reklamda = useSyncExternalStore(reklamDinle, oyununUstuKapali);
@@ -545,8 +546,8 @@ export function HamleKalmadi(o: { geriAl: () => void; geriAlKapali: boolean; kal
   );
 }
 
-// Geri al ya da ipucu hakkı bitince çıkan kutu (Kemal, 28 Aralık 2026): isteğe bağlı ödüllü reklam. Ne kazanılacağı ve "Hayır,
-// teşekkürler" her zaman görünür. Reklam hazır değilse, bekleme sürüyorsa ya da günün sınırı dolduysa düğmenin yerinde sakin bir
+// Geri al ya da ipucu hakkı bitince çıkan kutu (Kemal, 28 Aralık 2026): isteğe bağlı ödüllü reklam. Ne kazanılacağı yalnız
+// hak o an alınabiliyorsa yazar (31 Aralık 2026); "Hayır, teşekkürler" her zaman görünür. Reklam hazır değilse, bekleme sürüyorsa ya da günün sınırı dolduysa düğmenin yerinde sakin bir
 // cümle yazar. Web sürümünde reklam yok: düğme hakkı hemen verir, sınırlar aynı.
 export function ReklamKutusu({ tur, kapat, al }: { tur: OdulTuru; kapat: () => void; al: () => void }) {
   useGeriTusu(kapat);
@@ -561,11 +562,13 @@ export function ReklamKutusu({ tur, kapat, al }: { tur: OdulTuru; kapat: () => v
     <div className="oyun-sonu hizli" onClick={kapat}>
       <section className="oyun-sonu-kutu" role="dialog" aria-label={m(`masa.reklam.${tur}.baslik`)} data-reklam={d.durum} onClick={(e) => e.stopPropagation()}>
         <h2 className="kucuk">{m(`masa.reklam.${tur}.baslik`)}</h2>
-        <p className="reklam-yeri">{m(TELEFONDA ? `masa.reklam.${tur}.odul` : `masa.reklam.web.${tur}`, SINIRLAR[tur].hak)}</p>
         {d.durum === 'hazir' ? (
-          <button className="dugme ana genis" onClick={al}>
-            {m(TELEFONDA ? 'masa.reklam.izle' : 'masa.reklam.web.al')}
-          </button>
+          <>
+            <p className="reklam-yeri">{m(TELEFONDA ? `masa.reklam.${tur}.odul` : `masa.reklam.web.${tur}`, SINIRLAR[tur].hak)}</p>
+            <button className="dugme ana genis" onClick={al}>
+              {m(TELEFONDA ? 'masa.reklam.izle' : 'masa.reklam.web.al')}
+            </button>
+          </>
         ) : (
           <p className="reklam-durumu" role="status">
             {d.durum === 'bekle' ? m('masa.reklam.bekle', d.dk) : m(d.durum === 'doldu' ? 'masa.reklam.doldu' : 'masa.reklam.yok')}

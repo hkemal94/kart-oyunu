@@ -221,7 +221,7 @@ function taklit(kayit) {
       const a = await p.locator('[data-kart="7-maca-1"]').boundingBox();
       await p.mouse.move(a.x + 9, a.y + 9); await p.mouse.down(); await p.mouse.move(a.x + 60, a.y + 20, { steps: 5 }); await p.mouse.move(a.x + 40 + a.width, a.y + 20, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(500);
     }
-    if (await y.isEnabled()) { await y.click(); await p.waitForTimeout(300); bekle((await say(p, '.reklam-yeri')) === 1, 'geri al kutusu gelmedi'); await bak('geri-al-kutusu'); }
+    if (await y.isEnabled()) { await y.click(); await p.waitForTimeout(300); bekle((await say(p, '.oyun-sonu-kutu[data-reklam]')) === 1, 'geri al kutusu gelmedi'); await bak('geri-al-kutusu'); }
     else hatalar.push(`${boy.join('x')} ${dil}: geri al denenemedi`);
     await p.context().close();
     // Yarım el yokken: ana ekran ("Oyna") ve Yeni oyun sayfası

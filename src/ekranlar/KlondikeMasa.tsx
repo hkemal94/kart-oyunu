@@ -191,7 +191,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, gunlukAc, ayarlar, a
   useGeriTusuEtkisiz(kazandi);
   // Ses ve titreşim (src/ses/)
   useSesOlaylari('klasik', { hamle: masa.hamle, eslesme: masa.temeller.reduce((t, y) => t + y.length, 0), deste: masa.deste.length, kazandi }, surukleme?.basladi || secim, red);
-  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik || mola);
+  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik || mola || !!haklar.kutu);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('klasik', masa.cekme, klondikeOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)

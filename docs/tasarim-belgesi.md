@@ -1148,6 +1148,8 @@ yerine geçer; eski maddeler üstü çizili, "(geçersiz, 9 Aralık)" diye durur
   (`src/oyun/ayarlar.json` → `reklam`). Web'de aynı sınırlar. Gelir tahmini: veri yok.
 - **Yapılan (28 Aralık, `ajans/odullu-reklam`):** ek ipucu ve ek geri al. Kilitli paketi bir el deneme yok (kilitli paket yok). Reklam açıkken elin süresi, kart
   sesleri ve titreşim durur. Her istek kişiselleştirilmemiş, içerik sınıfı PG; Avrupa'da Google'ın onay formu ve Hakkında'da "Gizlilik seçenekleri".
+- **Hak bitti penceresi (Kemal, 31 Aralık 2026):** pencere açıkken elin süresi durur. "Bir hak gelir / kazanırsın" cümlesi yalnız hak o an alınabiliyorsa görünür;
+  bekleme varken, günün hakkı dolunca ya da reklam yokken yalnız o durumun cümlesi yazar.
 - Mağaza sürümünün gizlilik, veri güvenliği ve yaş formları reklamlı hâle göre yeniden yazılacak (veri sorumlusu
   14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası). `docs/magaza/` altındaki veri güvenliği ve yaş formları 22 Aralık'ta ödüllü reklama göre yazıldı. Oyundaki gizlilik ve KVKK metinleri 14 Aralık'ta
   ödüllü reklamı da anlatır (taslak; Kararların geçmişi).

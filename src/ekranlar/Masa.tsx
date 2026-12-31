@@ -176,7 +176,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, gunlukAc, ayarlar, ayarAc, us
   // Ses ve titreşim (src/ses/)
   useSesOlaylari('spider', { hamle: masa.hamle, eslesme: masa.tamamlanan.length, deste: masa.deste.length, kazandi }, surukleme?.basladi || secim, red);
   // Süre: el başında başlar, kazanınca durur
-  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik || mola);
+  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik || mola || !!haklar.kutu);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('spider', renk, spiderOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)

@@ -93,6 +93,7 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
   const cek = async (p, ad) => { if (CIKTI) { await p.waitForTimeout(400); await p.screenshot({ path: path.join(CIKTI, `${ad}.png`) }); } };
   const desteden = async (p) => { await p.locator('.deste.klasik').click(); await p.waitForTimeout(450); };
   const sn = async (p) => { const [, a, c] = /(\d+):(\d\d)/.exec(await p.locator('.masa-sayaclar').innerText()); return a * 60 + +c; };
+  const sureDurur = async (p, ad) => { const s = await sn(p); await p.waitForTimeout(2300); bekle((await sn(p)) === s, `${ad} açıkken elin süresi işledi`); };
 
   // 1. İpucu: toplam 3; aynı masada bir hak; yeni elde yenilenmez; bitince kutu
   {
@@ -108,9 +109,11 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     await dugme(p, 1).click(); await p.waitForTimeout(150);
     bekle((await durum(p)) === 'hazir', `ipucu bitince kutu: ${await durum(p)}`);
     await cek(p, `${TUR}-ipucu-kutusu`);
+    await sureDurur(p, 'ipucu kutusu');
     // "Hayır, teşekkürler"
     await kutu(p).locator('.ikincil').click();
     bekle((await durum(p)) === null && (await hak(p, 1)) === 0, '"Hayır, teşekkürler" kapatmadı');
+    { const s = await sn(p); await p.waitForTimeout(2300); bekle((await sn(p)) > s, 'kutu kapanınca süre yürümedi'); }
     await dugme(p, 1).click();
     if (TUR === 'telefon') {
       await kutu(p).locator('.ana').click(); await p.waitForTimeout(300);
@@ -141,6 +144,8 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     bekle((await yaniyor(p)) && (await durum(p)) === null, 'reklamdan sonra aynı masada ipucu yeniden gösterilmedi');
     await desteden(p); await dugme(p, 1).click(); await p.waitForTimeout(150);
     bekle((await durum(p)) === 'bekle' && /5 dakika/.test(await kutu(p).innerText()), 'ipucu için 5 dakika beklemesi yazmıyor');
+    bekle((await kutu(p).locator('.reklam-yeri').count()) === 0, 'bekleme varken ne kazanılacağı da yazıyor');
+    await sureDurur(p, 'bekleme kutusu');
     await cek(p, `${TUR}-ipucu-bekle`);
     await p.context().close();
   }
@@ -154,7 +159,7 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     for (let i = 0; i < 5; i++) {
       await dugme(p, 0).click(); await p.waitForTimeout(150);
       if (!bekle((await durum(p)) === 'hazir', `geri al kutusu ${i + 1}: ${await durum(p)}`)) break;
-      if (!i) await cek(p, `${TUR}-geri-al-kutusu`);
+      if (!i) { await cek(p, `${TUR}-geri-al-kutusu`); await sureDurur(p, 'geri al kutusu'); }
       await kutu(p).locator('.ana').click(); await p.waitForTimeout(200);
       if (TUR === 'telefon') { await p.evaluate(() => window.TAKLIT.bitir(true)); await p.waitForTimeout(300); }
       bekle((await hak(p, 0)) === 1, 'reklam bir geri al hakkı vermedi');
@@ -162,6 +167,7 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     }
     await dugme(p, 0).click(); await p.waitForTimeout(150);
     bekle((await durum(p)) === 'doldu', `günde 5'ten sonra kutu: ${await durum(p)}`);
+    bekle((await kutu(p).locator('.reklam-yeri').count()) === 0, 'günün hakkı dolmuşken ne kazanılacağı da yazıyor');
     await cek(p, `${TUR}-gun-doldu`);
     await p.reload(); await p.locator('.acilis .dugme.ana').click(); await devam(p);
     bekle((await hak(p, 0)) === 0, 'kapatıp açınca geri al yenilendi');

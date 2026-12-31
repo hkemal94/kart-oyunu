@@ -291,7 +291,7 @@ function yardimci() {
         await durul();
         const once = kazanilan();
         for (let adim = 0; adim < 160; adim++) {
-          if (q('.reklam-yeri') && !q('.hata-ekrani')) { [...document.querySelectorAll('.oyun-sonu-kutu .dugme')].at(-1).click(); await uyu(4); }
+          if (q('.oyun-sonu-kutu[data-reklam]') && !q('.hata-ekrani')) { [...document.querySelectorAll('.oyun-sonu-kutu .dugme')].at(-1).click(); await uyu(4); }
           dugme(1)?.click(); await uyu(az ? 3 : 20);
           const ip = window.ipucuOku(), m = window.masaOku();
           if (!m || q('.hata-ekrani')) break;
