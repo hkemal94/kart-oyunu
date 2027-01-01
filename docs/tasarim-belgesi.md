@@ -24,6 +24,7 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **1 Ocak 2027 (sürüm 1.0.4, kod 5; Kemal: "ek istemem, bu hâliyle hazırla"):** Tıknaz ayrı bir kart önü; başlangıçta İri ve sade seçili kalır.
 - **30 Aralık (reklamlar teker teker yüklenir; sürüm 1.0.3, kod 4):** önlem. DK Lite'ın Android 15 denemesinde hazır görünen reklam bir kez
   açılmadı. Neden kanıtlanmadı. En güçlü aday: reklam eklentisi (`@capacitor-community/admob` 9.0.1) yüklenen reklamları iş parçacığı güvenli
   olmayan bir tabloda, reklam birimine göre saklıyor; Google'ın kitaplığı "yüklendi" haberini arka plan iş parçacıklarında veriyor. Ayrı birimler
@@ -70,12 +71,12 @@ En yeni üstte.
   deneme: iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca aynı el (`docs/magaza/android-paketi.md`).
 - **24 Aralık (kapalı test; Kemal):** yayına ikinci girecek oyun bu. Uygulama kimliği `company.kems.cardsclub` **kesin**. Mağaza ve yayın adı **Düzada
   Cards Club**. Yükleme anahtarı DK Lite'tan ayrı. Kapalı test paketi reklamsız (6 Aralık kararı sürer); Play beyanları yüklenen pakete göre girilir.
-  Testçi hizmeti ücretli, ödeme anında Kemal'e sorulur. Simgenin altındaki ad bugün "Cards Club"; uzun ad kesilir, böyle kalır
+  Testçi hizmeti ücretli, ödeme anında Kemal'e sorulur. Simgenin altındaki ad **"Düzada Cards Club"** (Kemal, 31 Aralık 2026; önceki: "Cards Club"); sonu kesilebilir
   (`docs/magaza/android-paketi.md`). Mağaza metni, lacivert öne çıkan görsel ve Kart kategorisi onaylı. Gizlilik ve KVKK metninin başına kapalı
   testte reklam olmadığını söyleyen cümle girdi; reklamlı sürümle birlikte kalkar. Sıra: `docs/magaza/kapali-test.md`.
 - **24 Aralık (Android paketi; öneri `ajans/android-paketi`):** telefon uygulamasının ilk adımı. Yöntem DK Lite'taki gibi Capacitor. Uygulama
-  kimliği `company.kems.cardsclub` (24 Aralık'ta kesinleşti). Telefondaki ad "Cards Club" (web bildirgesindeki
-  kısa ad). Kapalı test reklamsız (Kemal, 6 Aralık): pakette reklam kodu ve reklam kimliği izni yok; geri al hakkı bitince kutuda "Dokununca bir hak
+  kimliği `company.kems.cardsclub` (24 Aralık'ta kesinleşti). Telefondaki ad o gün "Cards Club"dı, 31 Aralık'ta "Düzada Cards Club" oldu (web bildirgesindeki
+  kısa ad da). Kapalı test reklamsız (Kemal, 6 Aralık): pakette reklam kodu ve reklam kimliği izni yok; geri al hakkı bitince kutuda "Dokununca bir hak
   gelir." yazar, ipucu serbest. Bu geçici hâldir, ödüllü reklam kararı (5. bölüm) aynı. Geri tuşu 8 Aralık kararı gibi: masadan ana ekrana, el
   saklanır, soru yok; çıkış sorusu yalnız açılışta. Telefonun yazı boyutu ayarı oyunu etkilemez (oyunda Yazı boyu var). Yedekleme DK Lite'taki
   gibi açık, hukuki metinlere cümlesi girdi. Emeği geçenler satırında yalnız "Kems Company" (DK Lite'taki karar). En eski tarayıcı Chrome 80;
@@ -256,7 +257,7 @@ En yeni üstte.
 - **5 Aralık (Kemal'in dört isteği; öneri `ajans/kart-acilisi-otomatik-coz`):** (1) **Kart açılışı:**
   "pat diye açılıyor, makul bir kart açılışı olsun". Kapalı kart açılan her yerde (Spider ve klasikte üstteki
   kart kalkınca, klasikte desteden çekilince) kart kendi dikey ekseninde döner: önce arka yüz yana döner,
-  sonra ön yüz gelir; toplam 0,3 saniye (DENEME, ayar dosyası `hareket → acilis`). Telefonda "hareketi
+  sonra ön yüz gelir; toplam 0,42 saniye (1 Ocak 2027; önce 0,3; ayar dosyası `hareket → acilis`). Telefonda "hareketi
   azalt" açıksa dönmez, yalnız yumuşakça belirir. (2) **Otomatik çöz:** klasik solitaire'deki "Bitir"
   düğmesinin adı "Otomatik çöz" oldu (İngilizcesi "Auto-solve"); koşul aynı (bütün kartlar açık, deste ve
   açılanlar boş). Bu koşulda el her zaman kazanılır (1.3); düğme artık yalnız çözümün adımları kazanılmış
@@ -1148,6 +1149,8 @@ yerine geçer; eski maddeler üstü çizili, "(geçersiz, 9 Aralık)" diye durur
   (`src/oyun/ayarlar.json` → `reklam`). Web'de aynı sınırlar. Gelir tahmini: veri yok.
 - **Yapılan (28 Aralık, `ajans/odullu-reklam`):** ek ipucu ve ek geri al. Kilitli paketi bir el deneme yok (kilitli paket yok). Reklam açıkken elin süresi, kart
   sesleri ve titreşim durur. Her istek kişiselleştirilmemiş, içerik sınıfı PG; Avrupa'da Google'ın onay formu ve Hakkında'da "Gizlilik seçenekleri".
+- **Hak bitti penceresi (Kemal, 31 Aralık 2026):** pencere açıkken elin süresi durur. "Bir hak gelir / kazanırsın" cümlesi yalnız hak o an alınabiliyorsa görünür;
+  bekleme varken, günün hakkı dolunca ya da reklam yokken yalnız o durumun cümlesi yazar.
 - Mağaza sürümünün gizlilik, veri güvenliği ve yaş formları reklamlı hâle göre yeniden yazılacak (veri sorumlusu
   14 Aralık'ta geldi: H. Kemal Gündoğdu, Kems Company; yol haritası). `docs/magaza/` altındaki veri güvenliği ve yaş formları 22 Aralık'ta ödüllü reklama göre yazıldı. Oyundaki gizlilik ve KVKK metinleri 14 Aralık'ta
   ödüllü reklamı da anlatır (taslak; Kararların geçmişi).

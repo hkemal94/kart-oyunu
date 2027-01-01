@@ -34,6 +34,12 @@ export const DEGER_YOLU: Record<number, string> = {
   13: 'M-285 -460L-85 -460M-185 -460L-185 460M-285 460L-85 460M85 -460L285 -460M185 -440L-170 155M85 460L285 460M185 440L-10 -70',
 };
 
+// Tıknaz kart önünde A ve K: kalın çizgide iki ayak birbirine değmesin diye iç uçlar kısa (1 Ocak 2027)
+export const TIKNAZ_DEGER_YOLU: Record<number, string> = {
+  1: 'M-280 460L-145 460M-200 450L0 -460L200 450M145 460L280 460M-120 130L120 130',
+  13: 'M-285 -460L-135 -460M-185 -460L-185 460M-285 460L-135 460M135 -460L285 -460M185 -440L-170 155M135 460L285 460M185 440L-10 -70',
+};
+
 // Simgenin yeri: x 0 (sol sütun) … 1 (sağ sütun), y 0 (üst) … 1 (alt)
 export interface SimgeYeri {
   x: number;

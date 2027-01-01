@@ -17,7 +17,9 @@ export const HAREKET = {
   kayma: sure('kayma', 240), // taşınan kartın yerine kayması (çift dokunuş dahil)
   akis: sure('akis', 700), // tamamlanan 13 kartın "Tamamlanan diziler"e akışının toplamı
   akisUcusu: sure('akisUcusu', 220), // akışta bir kartın uçuşu
-  acilis: sure('acilis', 300), // kapalı kartın açılırken dönmesi (Kemal, 5 Aralık; onaylı 7 Aralık)
+  acilis: sure('acilis', 420), // kapalı kartın açılırken dönmesi (Kemal, 5 Aralık; 1 Ocak 2027: daha yumuşak)
+  acilisBekleme: sure('acilisBekleme', 110), // kart dönmeden önceki kısa an (Kemal, 1 Ocak 2027)
+  acilisDalgasi: sure('acilisDalgasi', 55), // dağıtım bitince soldan sağa açılan kartlar arası (Kemal, 1 Ocak 2027)
   kazanma: sure('kazanma', 1600), // el kazanılınca oynayan hareket (Kemal, 5 Aralık; onaylı 7 Aralık)
   cozum: sure('cozum', 90), // otomatik çözde iki kart arası (Kemal, 5 Aralık; onaylı 7 Aralık)
 };

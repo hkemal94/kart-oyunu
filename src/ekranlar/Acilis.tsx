@@ -14,7 +14,7 @@ export function Acilis({ basla }: { basla: () => void }) {
     <div className="acilis-dokunma" onClick={basla}>
       <Sahne sinif="acilis">
         <div className="acilis-orta">
-          <Yelpaze dizilis={ACILIS_YELPAZE} sinif="acilis-yelpaze" />
+          <Yelpaze dizilis={ACILIS_YELPAZE} sinif="acilis-yelpaze" acilan />
           <h1 className="oyun-adi logolu">
             <YaziLogosu zemin="koyu" />
           </h1>

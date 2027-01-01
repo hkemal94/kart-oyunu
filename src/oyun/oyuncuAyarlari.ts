@@ -40,8 +40,8 @@ export const masaMi = (d: unknown): d is MasaRengi => typeof d === 'string' && M
 // resimleri. Düz çizim: J, Q, K ajansın kendi çizdiği düz renkli karakterler (src/kart/duzKarakterler.tsx). Dördüncü tarz
 // (Düzada özel, Kol'un çizimi) henüz yok: Özelleştirme'de kilitli "Yakında" kartı, seçilemez; bu listeye girmez.
 // Dört renkli (5 Aralık, onaylı 7 Aralık) artık ayrı bir çeşit değil, her tarzın üstüne açılan seçenek (dortRenk).
-export type KartOnu = 'iri' | 'klasik' | 'duz';
-export const KART_ONLERI: KartOnu[] = ['iri', 'klasik', 'duz'];
+export type KartOnu = 'iri' | 'tiknaz' | 'klasik' | 'duz';
+export const KART_ONLERI: KartOnu[] = ['iri', 'tiknaz', 'klasik', 'duz'];
 export const kartOnuMu = (d: unknown): d is KartOnu => typeof d === 'string' && KART_ONLERI.includes(d as KartOnu);
 // 8 Aralık 2026'dan önceki seçimler: Sade ve İri köşeli "İri ve sade"ye geçer; dört renkli çeşitlerde dört renk açık kalır
 const ESKI_ONLER: Record<string, { on: KartOnu; dortRenk: boolean }> = {

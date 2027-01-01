@@ -22,6 +22,7 @@ import {
   ayriKayit,
   useHaklar,
   useHareket,
+  useKapaliGelen,
   useKayanlar,
   masaPayi,
   useMasaBlogu,
@@ -165,6 +166,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, gunlukAc, ayarlar, ayarAc, us
   // Masa ekranı doldurur; kart alanı bilgi satırı ile alt şerit arasındaki yükseklik (masaOrtak.tsx)
   const { masaRef, blokRef, alanRef, alan } = useMasaBlogu();
   const hareket = useHareket(alanRef);
+  const kapaliGelen = useKapaliGelen();
   const koyulasacak = useMemo(() => koyulasacakKartlar(masa), [masa]);
   // Otomatik çöz: bulunan çözüm (hangi masa için bulunduğuyla) ve oynanmakta olan hamleleri
   const [cozum, setCozum] = useState<{ masa: SpiderMasasi; hamleler: CozumHamlesi[] } | null>(null);
@@ -176,7 +178,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, gunlukAc, ayarlar, ayarAc, us
   // Ses ve titreşim (src/ses/)
   useSesOlaylari('spider', { hamle: masa.hamle, eslesme: masa.tamamlanan.length, deste: masa.deste.length, kazandi }, surukleme?.basladi || secim, red);
   // Süre: el başında başlar, kazanınca durur
-  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik || mola);
+  const { saniye, sifirla: sureyiSifirla } = useSure(kazandi, devam?.saniye, ustAcik || mola || !!haklar.kutu);
   // Puan ve seri (6. paket; src/kart/puan.ts). El yarımken bırakmak seriyi bitirir.
   const puan = usePuan('spider', renk, spiderOzeti(masa, saniye), kazandi);
   // Kaldığı yerden devam ve istatistik (7. paket)
@@ -301,7 +303,13 @@ export function Masa({ renk, anaEkran, oyunSecimi, gunlukAc, ayarlar, ayarAc, us
       const kime = { x: tamamR.left + sira * yelpazeAdim - alanR.left, y: tamamR.top - alanR.top };
       ucuslar.push({ id: a.k.id, kime, gecikme: akisBasi + j * AKIS_ADIMI, sure: HAREKET.akisUcusu });
     });
+    // Gelen açık kartlar kapalı uçar, hepsi yerine oturunca açılır; dizi tamamlayan dağıtımda akış bekletilmez
+    if (istek.dagitilan.length) {
+      const gelen = new Set(istek.dagitilan);
+      kapaliGelen.gizle(istek.akanlar.length ? [] : masa.sutunlar.flatMap((s) => s.filter((k) => k.acik && gelen.has(k.id)).map((k) => k.id)));
+    }
     hareket.baslat(ucuslar, () => {
+      kapaliGelen.ac();
       if (istek.akanlar.length) setAkanlar([]);
     });
   }, [istek?.no]);
@@ -580,7 +588,7 @@ export function Masa({ renk, anaEkran, oyunSecimi, gunlukAc, ayarlar, ayarAc, us
                 >
                   {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir. Gövde şeridin altından yalnız
                       üstü örtülen kartta başlar; sütunun en alttaki kartı tam boy (Kemal, 8 Aralık) */}
-                  <KartYuzu key={ipucuMu(c, i) ? `ip-${ipucu?.sayi}` : 'k'} kart={k} genislik={kartEn} yukseklik={kartBoy} cevir govdeUstu={i < masa.sutunlar[c].length - 1 ? aralik.acik : 0} />
+                  <KartYuzu key={ipucuMu(c, i) ? `ip-${ipucu?.sayi}` : 'k'} kart={kapaliGelen.gorunen(k)} genislik={kartEn} yukseklik={kartBoy} cevir govdeUstu={i < masa.sutunlar[c].length - 1 ? aralik.acik : 0} />
                 </div>
               );
             })}
