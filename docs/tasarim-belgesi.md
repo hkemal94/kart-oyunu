@@ -70,12 +70,12 @@ En yeni üstte.
   deneme: iki açılış, uçak modu, Spider ve klasikten birer el, kapatıp açınca aynı el (`docs/magaza/android-paketi.md`).
 - **24 Aralık (kapalı test; Kemal):** yayına ikinci girecek oyun bu. Uygulama kimliği `company.kems.cardsclub` **kesin**. Mağaza ve yayın adı **Düzada
   Cards Club**. Yükleme anahtarı DK Lite'tan ayrı. Kapalı test paketi reklamsız (6 Aralık kararı sürer); Play beyanları yüklenen pakete göre girilir.
-  Testçi hizmeti ücretli, ödeme anında Kemal'e sorulur. Simgenin altındaki ad bugün "Cards Club"; uzun ad kesilir, böyle kalır
+  Testçi hizmeti ücretli, ödeme anında Kemal'e sorulur. Simgenin altındaki ad **"Düzada Cards Club"** (Kemal, 31 Aralık 2026; önceki: "Cards Club"); sonu kesilebilir
   (`docs/magaza/android-paketi.md`). Mağaza metni, lacivert öne çıkan görsel ve Kart kategorisi onaylı. Gizlilik ve KVKK metninin başına kapalı
   testte reklam olmadığını söyleyen cümle girdi; reklamlı sürümle birlikte kalkar. Sıra: `docs/magaza/kapali-test.md`.
 - **24 Aralık (Android paketi; öneri `ajans/android-paketi`):** telefon uygulamasının ilk adımı. Yöntem DK Lite'taki gibi Capacitor. Uygulama
-  kimliği `company.kems.cardsclub` (24 Aralık'ta kesinleşti). Telefondaki ad "Cards Club" (web bildirgesindeki
-  kısa ad). Kapalı test reklamsız (Kemal, 6 Aralık): pakette reklam kodu ve reklam kimliği izni yok; geri al hakkı bitince kutuda "Dokununca bir hak
+  kimliği `company.kems.cardsclub` (24 Aralık'ta kesinleşti). Telefondaki ad o gün "Cards Club"dı, 31 Aralık'ta "Düzada Cards Club" oldu (web bildirgesindeki
+  kısa ad da). Kapalı test reklamsız (Kemal, 6 Aralık): pakette reklam kodu ve reklam kimliği izni yok; geri al hakkı bitince kutuda "Dokununca bir hak
   gelir." yazar, ipucu serbest. Bu geçici hâldir, ödüllü reklam kararı (5. bölüm) aynı. Geri tuşu 8 Aralık kararı gibi: masadan ana ekrana, el
   saklanır, soru yok; çıkış sorusu yalnız açılışta. Telefonun yazı boyutu ayarı oyunu etkilemez (oyunda Yazı boyu var). Yedekleme DK Lite'taki
   gibi açık, hukuki metinlere cümlesi girdi. Emeği geçenler satırında yalnız "Kems Company" (DK Lite'taki karar). En eski tarayıcı Chrome 80;

@@ -20,7 +20,8 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 - 31 Aralık 2026 (`ajans/hak-bitti-penceresi`; Kemal): **hak bitti penceresi.** İpucu ya da Geri al hakkı bitince çıkan pencere açıkken süre durur, kapanınca
   kaldığı yerden sürer (reklam izlenirken zaten duruyordu). Bekleme sürerken, günün hakkı dolunca ya da reklam yokken ne kazanılacağı yazmaz; yalnız durum
   cümlesi kalır (web ve telefon). Bilgisayarda web ve taklit telefonla denendi; Android simülatöründe ve gerçek telefonda denenmedi. Kemal'in öbür
-  yorumlarıyla tek pakette toplanacak; sürüm numarası değişmedi.
+  yorumlarıyla tek pakette toplanacak; sürüm numarası değişmedi. **Simgenin altındaki ad:** "Düzada Cards Club" (Kemal, 31 Aralık; sonu
+  kesilebilir, Play'deki ad aynı); web'de ana ekrana eklenince de.
 - 30 Aralık 2026 (öneri, `ajans/1-0-2-paket`): **sürüm 1.0.3 (4): reklamlar teker teker yüklenir.** Önlem: DK Lite'ın denemesinde hazır görünen reklam bir kez açılmadı; nedeni kanıtlanmadı, en güçlü aday iki reklam aynı anda yüklenirken reklam eklentisinin birini kaybetmesi. Bu oyunda da iki reklam aynı anda yükleniyordu; artık sırayla yüklenir. Kutunun davranışı aynı: reklam açılamazsa "Şu an reklam yok" yazar, düğme yeni reklam gelince döner. Deneme araçları iki reklam yerinin ikisinde de ödülün bir kez geldiğini, yarıda kapanınca ve reddedilince gelmediğini sınar. 1.0.2 (3) imzalanmıştı; yerine bu sürüm geçer. Gerçek telefonda denenmedi.
 - 30 Aralık 2026 (öneri, `ajans/yeni-ekranlar-1`; Kemal): **yeni ekran düzeni, 2. bölüm: beş ekran; on iki ekran tamam.** Günlük (koyu sayfa: takvim,
   seçili günün oyunu, kulüp etkinliği kutusu, altta hep görünen büyük düğme; 1 Ocak 2027'den önce soluk "Yakında"), Deste (eski Özelleştirme; sekmeler

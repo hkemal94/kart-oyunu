@@ -1,6 +1,6 @@
 {
   "name": "Düzada Cards Club",
-  "short_name": "Cards Club",
+  "short_name": "Düzada Cards Club",
   "description": "Kems Company'nin tek kişilik kart oyunu, Düzada evreninde. Spider ve klasik solitaire oynanır.",
   "start_url": "./",
   "display": "standalone",

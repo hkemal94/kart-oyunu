@@ -20,8 +20,8 @@ Yöntem ve kararlar DK Lite'taki gibi (Capacitor: oyun paketin içinde durur, in
 | Yedekleme | Açık, DK Lite'taki gibi: telefonda Google yedeklemesi açıksa kayıt oyuncunun kendi yedeğine girebilir | `AndroidManifest.xml` |
 | Reklam | Yalnız isteğe bağlı ödüllü reklam (AdMob; `@capacitor-community/admob` 9.0.1): geri al ve ipucu. Kişiselleştirilmemiş, içerik sınıfı PG | `src/reklam/`, `AndroidManifest.xml` |
 
-**Simgenin altındaki ad:** "Düzada Cards Club" sığmaz. Android'in yazı tipiyle ölçüldü: 12–14 boyunda 102–118 birim yer ister; 360 birimlik ekranda
-dört sütunda bir simgeye en çok 90 birim düşer, telefon adı "Düzada Car…" diye keser. "Cards Club" 58–68 birim, sığar. **Böyle kalır (Kemal, 24 Aralık 2026).**
+**Simgenin altındaki ad: "Düzada Cards Club" (Kemal, 31 Aralık 2026; sonunun kesilmesi sorun değil).** Bütünü sığmaz. Android'in yazı tipiyle ölçüldü: 12–14 boyunda 102–118 birim yer ister; 360 birimlik ekranda
+dört sütunda bir simgeye en çok 90 birim düşer, telefon adı "Düzada Car…" diye keser. Önceki ad "Cards Club"dı (24 Aralık).
 Gerçek telefonda bakılmadı.
 
 **Reklamın yeri:** ipucu ya da geri al hakkı bitince açılan kutuda "Reklam izle"; yanında hep "Hayır, teşekkürler". Reklam hazır değilse kutuda "Şu an

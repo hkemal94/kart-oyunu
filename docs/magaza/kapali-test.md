@@ -113,7 +113,7 @@ Sürüm adı kutusu: `1.0.3 (4)` (yalnız Play Console'da görünür).
 | Öne çıkan görsel | **Lacivert** (`gorseller/play-one-cikan-1024x500.png`) | 24 Aralık 2026 |
 | Mağaza metni (`magaza-girisi.md`) | **Onaylı** | 24 Aralık 2026 |
 | Kategori | **Kart** | 24 Aralık 2026 |
-| Simgenin altındaki ad | **Cards Club** | 24 Aralık 2026 |
+| Simgenin altındaki ad | **Düzada Cards Club** (sonu kesilebilir; Play'deki ad değişmedi) | 31 Aralık 2026 |
 | Play'e girilecek gizlilik adresi | **kems.company:** `https://kems.company/cards-club/gizlilik/` (İngilizcesi `https://kems.company/en/cards-club/privacy/`); ikisi de yayında | 25 Aralık 2026 |
 
 Açık:

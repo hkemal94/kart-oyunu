@@ -1,6 +1,6 @@
 {
   "appId": "company.kems.cardsclub",
-  "appName": "Cards Club",
+  "appName": "Düzada Cards Club",
   "webDir": "dist",
   "android": {
     "allowMixedContent": false,
