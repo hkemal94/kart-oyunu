@@ -21,7 +21,7 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
   telefonun açılışındaki kartın zemini krem yerine beyaz; kart arkalarının kenarı da beyaz. Deste → Ön'e dördüncü seçenek geldi: Tıknaz
   (İri ve sade gibi, sayı ve işaretler aynı boyda daha geniş); eski üç kart önü aynı, başlangıçta yine İri ve sade seçili. Kart açılışı: dağıtımda bütün kartlar kapalı gelir, dağıtım bitince öndekiler soldan sağa birer birer döner; oyunda alttaki
   kart, üstündeki uzaklaşınca kısa bir an sonra hafifçe kalkarak açılır (0,42 saniye, önce 0,3). Açılış ekranında kartlar ortadan yelpazeye açılır,
-  logo ve düğme yumuşakça belirir. "Animasyonları azalt" açıkken hareket yok. Bilgisayarda denendi; Android simülatöründe ve telefonda denenmedi.
+  logo ve düğme yumuşakça belirir. "Animasyonları azalt" açıkken hareket yok. Bilgisayarda ve Android 13–16 simülatöründe denendi (dördü de yeşil, paket imzalandı); gerçek telefonda denenmedi, Play'e yüklenmedi.
 - 31 Aralık 2026 (`ajans/hak-bitti-penceresi`; Kemal): **hak bitti penceresi.** İpucu ya da Geri al hakkı bitince çıkan pencere açıkken süre durur, kapanınca
   kaldığı yerden sürer (reklam izlenirken zaten duruyordu). Bekleme sürerken, günün hakkı dolunca ya da reklam yokken ne kazanılacağı yazmaz; yalnız durum
   cümlesi kalır (web ve telefon). Bilgisayarda web ve taklit telefonla denendi; Android simülatöründe ve gerçek telefonda denenmedi. Kemal'in öbür
