@@ -213,9 +213,9 @@ export function onayliPulDenemesi(bugun: string): GunlukKaydi {
 
 // Kulüp etkinliği (9. paket) için hazır kayıtlar (yalnız geliştirmede, ekran görüntüsü ve elle deneme):
 // - etkinlik: 1. etkinlik bitmiş (kart arkası açık), 2. etkinlik sürüyor (7 kare açık, 8 gün kaldı),
-//   3. etkinlik sırada.
+//   üçüncüsü sırada.
 // - etkinlik-gecmis: 1. ve 2. etkinliğin süresi bitmiş (1.'de 12 kare açık, iki kare yarım dolu;
-//   2.'ye hiç başlanmamış), 3. etkinlik sürüyor.
+//   2.'ye hiç başlanmamış), üçüncüsü sürüyor.
 // - etkinlik-kazan: 2. etkinliğin 19 karesi açık; kalan karenin eli bir hamlede biten Spider.
 export function etkinlikDenemesi(tur: 'etkinlik' | 'etkinlik-gecmis' | 'etkinlik-kazan', simdi: number): { kayit: EtkinlikKaydi; el: EtkinlikEli } {
   const gun = GUN_MS;

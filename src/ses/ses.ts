@@ -8,7 +8,7 @@ import { efektAyarla, efektBeklet, sesCal } from './efekt.ts';
 // Titreşim olayları
 export type SesOlayi = 'kart' | 'eslesme' | 'kazanma';
 
-// DENEME: müzik (ortam) dosyası yok
+// DENEME: müzik (ortam) dosyası yok. Dosya buraya eklenince müzik çalar ve Ayarlar'daki Müzik satırı görünür (tek yer)
 export const MUZIK_DOSYALARI: string[] = [];
 
 // Titreşim süreleri (milisaniye). Kemal onaylı (8 Aralık 2026, "Titreşim desenleri" sorusunun cevabı):

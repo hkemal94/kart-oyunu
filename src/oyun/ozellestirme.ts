@@ -26,7 +26,7 @@ import {
   etkinlikNo,
 } from './oyuncuAyarlari.ts';
 import { KATALOG, oyundakiler, type Acilis, type KozmetikGrubu, type KozmetikKatalogu } from './kozmetikKatalogu.ts';
-import { acilanArkalar, etkinlikOku } from './etkinlik.ts';
+import { acilanArkalar, ekranNo, etkinlikOku, etkinlikSirasi } from './etkinlik.ts';
 import { PUL_ILK_YIL, gunlukOku, pulAylari } from './gunluk.ts';
 import { denemeAcikMi } from './deneme.ts';
 import { pulDurumu } from '../pul/seri.ts';
@@ -38,9 +38,8 @@ export type OzelSekme = 'masa' | 'on' | 'arka' | 'hareket';
 export const OZEL_SEKMELER: OzelSekme[] = ['arka', 'on', 'masa', 'hareket']; // Arka, Ön, Masa, Kutlama (Kemal, 30 Aralık 2026)
 
 // Kilit: null ise açık. "etkinlik": o numaralı kulüp etkinliğinin ızgarası bitince açılır. "pul": oyuncu o
-// kadar büyük pul (çeyreğin 4. pulu) kazanınca açılır. "yakinda": henüz oyunda olmayan tarz (Kartın önü → Düzada özel;
-// 8 Aralık 2026), hiçbir yolla açılmaz; katalogda yok, yalnız ekranda yer tutar.
-export type OzelKilit = null | { tur: 'etkinlik'; no: number } | { tur: 'pul'; sayi: number } | { tur: 'yakinda' };
+// kadar büyük pul (çeyreğin 4. pulu) kazanınca açılır.
+export type OzelKilit = null | { tur: 'etkinlik'; no: number } | { tur: 'pul'; sayi: number };
 
 export interface OzelSecenek {
   id: string;
@@ -72,7 +71,7 @@ export const KATALOG_GRUBU: Record<OzelTur, KozmetikGrubu> = {
 };
 
 // Katalogdaki açılış → ekrandaki kilit. Onaylı yollar (7 ve 8 Aralık 2026) katalogda: çuha baştan açık (varsayılan),
-// taş 3. etkinlik, ahşap 1. büyük pul, keten 2. büyük pul; akış 2. etkinlik, damga 1. büyük pul (pul görüntüsü olduğu
+// taş oyuncunun 3. etkinliği (katalogda etkinlik-8; 1 Ocak 2027'den önce 3), ahşap 1. büyük pul, keten 2. büyük pul; akış 2. etkinlik, damga 1. büyük pul (pul görüntüsü olduğu
 // için; pul ödülü değil); kulüp etkinliği arkası kendi etkinliğiyle.
 export function acilistanKilit(a: Acilis): OzelKilit {
   if (a.tur === 'etkinlik') return { tur: 'etkinlik', no: a.sira };
@@ -82,18 +81,18 @@ export function acilistanKilit(a: Acilis): OzelKilit {
 
 // Seçeneğin ekrandaki adının metin anahtarı. Masa renklerinin adı yok: "Masa rengi 1" gibi sıra yalnız ekran okuyucu
 // için. Doku, ön yüz ve hareket adları betimleyici; kozmetiğin adı değil.
-function adi(tur: OzelTur, id: string, sira: number): Pick<OzelSecenek, 'ad' | 'adDeger'> {
+function adi(tur: OzelTur, id: string, sira: number, k: KozmetikKatalogu): Pick<OzelSecenek, 'ad' | 'adDeger'> {
   if (tur === 'masa') return { ad: 'ozel.masa.renk', adDeger: sira + 1 };
   if (tur === 'doku') return { ad: `ozel.doku.${id}` };
   if (tur === 'on') return { ad: `ozel.on.${id}` };
   if (tur === 'hareket') return { ad: `ozel.hareket.${id}` };
   const no = etkinlikNo(id);
-  return no === null ? { ad: `ayar.deste.${id}` } : { ad: 'ozel.arka.etkinlik', adDeger: no };
+  return no === null ? { ad: `ayar.deste.${id}` } : { ad: 'ozel.arka.etkinlik', adDeger: ekranNo(no, etkinlikSirasi(k)) };
 }
 
 // Her sekmenin oyundaki seçenekleri, kilitleri açılmamış hâliyle (katalogdaki sırayla)
 export function katalogSecenekleri(tur: OzelTur, k: KozmetikKatalogu = KATALOG): OzelSecenek[] {
-  return oyundakiler(KATALOG_GRUBU[tur], k).map((o, i) => ({ id: o.id, ...adi(tur, o.id, i), kilit: acilistanKilit(o.acilis) }));
+  return oyundakiler(KATALOG_GRUBU[tur], k).map((o, i) => ({ id: o.id, ...adi(tur, o.id, i, k), kilit: acilistanKilit(o.acilis) }));
 }
 
 export const OZEL_SECENEKLER: Record<OzelTur, OzelSecenek[]> = Object.fromEntries(
@@ -103,7 +102,6 @@ export const OZEL_SECENEKLER: Record<OzelTur, OzelSecenek[]> = Object.fromEntrie
 // Kilit bugünkü duruma göre açıldı mı
 export function kilitAcikMi(k: OzelKilit, g: KilitGirdisi = []): boolean {
   if (k === null) return true;
-  if (k.tur === 'yakinda') return false;
   const d = durumu(g);
   if (k.tur === 'etkinlik') return d.etkinlikler.includes(k.no);
   return d.buyukPul >= k.sayi;

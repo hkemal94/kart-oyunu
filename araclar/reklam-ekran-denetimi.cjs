@@ -211,7 +211,7 @@ function taklit({ kayit, telefon, avrupa, internetYok }) {
     for (const [ad, acilan, beklenen, satir] of [['etkinlik', [...Array(20).keys()].filter((i) => i !== kare), '6,6', 'Ödül: 3 ipucu ve 3 geri al hakkı'], ['etkinlik-karesi', [], '3,3', null]]) {
       const p = await ac({ saat: an, kayit: { etkinlik: { ilk: an - 86400e3, acilan: { 1: acilan } }, etkinlikYarimEl: el('spider', kazan.renk, kazan.masa, { etkinlik: 1, kare }) } });
       await p.locator('.ana-hap').click(); await p.clock.runFor(300);
-      await p.locator('.etkinlik-slayt').first().locator('.etkinlik-izgara > *').nth(kare).click(); await p.locator('.etkinlik-alt .dugme.ana').click(); await p.clock.runFor(400);
+      await p.locator('.etkinlik-slayt').first().locator('.etkinlik-izgara > *').nth(kare).click(); await p.locator('.etkinlik-oyna').click(); await p.clock.runFor(400);
       await cift(p);
       const y = await sonu(p);
       bekle((await cepler(p)) === beklenen, `${ad}: cepler ${await cepler(p)}, beklenen ${beklenen}`);

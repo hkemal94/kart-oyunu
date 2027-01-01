@@ -11,8 +11,8 @@ android {
         applicationId "company.kems.cardsclub"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5
-        versionName "1.0.4" // Oyunda yazan sürüm de buradan okunur (vite.config.ts)
+        versionCode 6
+        versionName "1.0.5" // Oyunda yazan sürüm de buradan okunur (vite.config.ts)
         // AdMob uygulama kimliği (AndroidManifest.xml). Gerçek kimlik depoda yazmaz: ADMOB_UYGULAMA ortam değişkeninden gelir ve
         // yalnız mağaza paketine girer (aşağıda release); yoksa Google'ın test uygulama kimliği. İmzalanacak pakette değişkenin
         // zorunlu olduğunu araclar/admob-kimlikleri.mjs ve araclar/android/aab-denetimi.mjs denetler.

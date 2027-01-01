@@ -10,6 +10,7 @@ import { Mucadeleler } from './ekranlar/Gunluk';
 import { EtkinlikEkrani } from './ekranlar/Etkinlik';
 import {
   ayniKareMi,
+  eskiKaydiYenile,
   etkinlikOku,
   etkinlikYarimElOku,
   etkinlikYarimElSil,
@@ -40,7 +41,7 @@ import { Ayarlar } from './ekranlar/Ayarlar';
 import { Ozellestirme } from './ekranlar/Ozellestirme';
 import { dilSec } from './metinler';
 import { desteSec, onYuzSec } from './kart/KartYuzu';
-import { ayarlariOku, ayarlariYaz, gorunenTema, hareketAzaltilir, ilkDil, MASA_RENKLERI, type Animasyon, type MasaDokusu, type MasaRengi, type OyuncuAyarlari, type Tema, type YaziBoyu } from './oyun/oyuncuAyarlari';
+import { ayarlariOku, ayarlariYaz, etkinlikArkasi, etkinlikNo, gorunenTema, hareketAzaltilir, ilkDil, MASA_RENKLERI, type Animasyon, type MasaDokusu, type MasaRengi, type OyuncuAyarlari, type Tema, type YaziBoyu } from './oyun/oyuncuAyarlari';
 import { sesAyarla } from './ses/ses';
 import { oyundanCik, useGeriTusu } from './ekranlar/geriTusu';
 import { CikisSorusu } from './ekranlar/CikisSorusu';
@@ -115,7 +116,11 @@ function ilkAyarlar(): OyuncuAyarlari {
   // Kulüp etkinliği: ilk açılışta ilk etkinlik başlar (Kemal onaylı, 7 Aralık 2026; src/oyun/etkinlik.ts)
   const ek = etkinlikOku(localStorage);
   if (ek.ilk === null) etkinlikYaz(localStorage, ilkAcilis(ek, Date.now()));
-  const okunan = ayarlariOku(localStorage);
+  // Eski kayıttaki çizilmemiş etkinliğin emeği oynanan etkinliğe taşınır; seçili arkası da onunkine döner (1 Ocak 2027)
+  const tasinan = eskiKaydiYenile(localStorage);
+  let okunan = ayarlariOku(localStorage);
+  const yeniArka = tasinan[etkinlikNo(okunan.deste) ?? 0];
+  if (yeniArka) ayarlariYaz(localStorage, (okunan = { ...okunan, deste: etkinlikArkasi(yeniArka) }));
   // Açılmamış bir etkinlik arkası seçili kalmışsa (ör. kayıt silindi) varsayılan arkaya dönülür
   // Açılmamış (ya da deneme anahtarı kapanınca yeniden kilitlenen) doku seçili kalmışsa varsayılana (çuha) dönülür
   // Kozmetik kataloğunda oyundan çıkarılmış bir seçim kalmışsa da varsayılana dönülür (8 Aralık 2026)

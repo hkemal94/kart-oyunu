@@ -4,9 +4,13 @@ import assert from 'node:assert/strict';
 import {
   acilanArkalar,
   bosEtkinlik,
+  ekranNo,
+  eskiKaydiTasi,
+  eskiKaydiYenile,
   ETKINLIK_SAYISI,
   ETKINLIKLER,
   etkinlikOku,
+  etkinlikSirasi,
   etkinlikYarimElOku,
   etkinlikYarimElSil,
   etkinlikYarimElYaz,
@@ -29,6 +33,7 @@ import { spiderDagit } from '../src/kart/spider.ts';
 import { DESTELER, desteMi, etkinlikNo } from '../src/oyun/oyuncuAyarlari.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
+import katalog from '../src/oyun/kozmetikler.json' with { type: 'json' };
 import ayarlar from '../src/oyun/ayarlar.json' with { type: 'json' };
 
 const GUN = 14;
@@ -164,12 +169,12 @@ test('süresi biten etkinlik: kalan her kare iki el (12 açık → 16 el); açı
 
 test('hiç başlanmamış geçmiş etkinlik 20 × 2 = 40 el; süresiz açık kalır', () => {
   const k = basla();
-  const cokSonra = T0 + 300 * GUN_MS; // 19 × 14 = 266 günden sonra
+  const cokSonra = T0 + 300 * GUN_MS; // bütün etkinliklerin süresinden (10 × 14 = 140 gün) sonra
   const t = takvim(k, cokSonra, GUN);
   assert.ok(t.donemler.every((d) => d.durum === 'gecmis'));
   assert.equal(t.etkin, null);
-  assert.deepEqual(gecmisEl(k, 3), { yapilan: 0, toplam: 40 });
-  assert.equal(kareAc(k, 3, 0, cokSonra, GUN).yarimDoldu, true);
+  assert.deepEqual(gecmisEl(k, 8), { yapilan: 0, toplam: 40 });
+  assert.equal(kareAc(k, 8, 0, cokSonra, GUN).yarimDoldu, true);
 });
 
 test('kayıt okuma: bozuk değerler atılır, yarım kare açık sayılmaz', () => {
@@ -221,4 +226,101 @@ test('etkinlik arkaları deste olarak saklanabilir', () => {
   assert.ok(desteMi('etkinlik-19'));
   assert.ok(DESTELER.every(desteMi));
   assert.ok(!desteMi('baska'));
+});
+
+// ---------------------------------------------------------------------------------------------
+// Çizilmemiş etkinlik oyuncuya gelmez (Kemal, 1 Ocak 2027)
+
+test('oynanış sırası: yalnız çizilmiş etkinlikler; ekrandaki numara 1den başlar, atlamaz', () => {
+  assert.deepEqual(etkinlikSirasi(), [1, 2, 8, 9, 10, 11, 12, 13, 18, 19]);
+  assert.deepEqual(etkinlikSirasi().map((n) => ekranNo(n)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+});
+
+test('ikinciyi bitiren üçüncü olarak çizilmiş etkinliğe geçer; bütün sıra çizilmişlerden gider ve biter', () => {
+  let k = basla();
+  let an = T0;
+  for (const [i, no] of etkinlikSirasi().entries()) {
+    const t = takvim(k, an, GUN);
+    assert.equal(t.etkin?.no, no);
+    assert.equal(t.sirada, etkinlikSirasi()[i + 1] ?? null);
+    for (const kare of hepsi) k = kareAc(k, no, kare, ++an, GUN).kayit;
+  }
+  assert.deepEqual(acilanArkalar(k), etkinlikSirasi());
+  assert.equal(takvim(k, an + 1, GUN).etkin, null);
+});
+
+test('çizimi gelen etkinlik sıranın sonuna girer, öncekilerin yeri değişmez', () => {
+  const k = JSON.parse(JSON.stringify(katalog));
+  k.gruplar.kartArkasi.ogeler['etkinlik-3'].oyunda = true;
+  assert.deepEqual(etkinlikSirasi(k), [...etkinlikSirasi(), 3]);
+});
+
+// 1.0.4'ün yazdığı kayıt, olduğu gibi: 1 bitmiş, 2'nin süresi dolmuş (bir kare sonradan açılmış, biri yarım), 3 sürüyor
+const eskiKayit = () => ({
+  ilk: T0,
+  acilan: { 1: hepsi, 2: [0, 4, 9], 3: [0, 3, 7, 12, 19] },
+  sonradan: { 2: [9] },
+  yarim: { 2: [5] },
+  biten: { 1: T0 + 3 * GUN_MS },
+});
+const zorluklar = (no: number, l: number[]) => l.map((i) => kareler(no)[i].zorluk).sort();
+
+test('eski kayıt: çizilmemiş 3te açılan kareler aynı sıradaki etkinliğe geçer; süre, öbür etkinlikler ve arkalar aynı', () => {
+  const d = bellek();
+  d.setItem('kartOyunu.etkinlik', JSON.stringify(eskiKayit()));
+  assert.deepEqual(eskiKaydiYenile(d), { 3: 8 });
+  const k = etkinlikOku(d);
+  const e = eskiKayit();
+  assert.equal(k.acilan[3], undefined);
+  assert.equal(k.acilan[8].length, 5);
+  assert.equal(new Set(k.acilan[8]).size, 5);
+  assert.deepEqual(zorluklar(8, k.acilan[8]), zorluklar(3, e.acilan[3])); // kalan iş aynı
+  assert.deepEqual([k.ilk, k.acilan[1], k.acilan[2], k.sonradan, k.yarim, k.biten], [e.ilk, e.acilan[1], e.acilan[2], e.sonradan, e.yarim, e.biten]);
+  const t = takvim(k, T0 + 20 * GUN_MS, GUN);
+  assert.deepEqual(t.donemler.map((x) => [x.no, x.durum]), [[1, 'bitti'], [2, 'gecmis'], [8, 'etkin']]);
+  assert.equal(t.etkin?.bitis, T0 + (3 + 14 + 14) * GUN_MS);
+  // İkinci açılışta kayıt değişmez
+  const yazili = d.getItem('kartOyunu.etkinlik');
+  assert.deepEqual(eskiKaydiYenile(d), {});
+  assert.equal(d.getItem('kartOyunu.etkinlik'), yazili);
+});
+
+test('eski kayıt: 3ü bitirip 4te olan oyuncunun açtığı arka kaybolmaz; 3 → 8, 4 → 9, yarım kareler de taşınır', () => {
+  const e = { ...eskiKayit(), acilan: { 1: hepsi, 2: hepsi, 3: hepsi, 4: [1, 2] }, sonradan: { 4: [2] }, yarim: { 4: [6, 8] }, biten: { 1: T0 + 1, 2: T0 + 2, 3: T0 + 3 } };
+  const { kayit: k, tasinan } = eskiKaydiTasi(e, null);
+  assert.deepEqual(tasinan, { 3: 8, 4: 9 });
+  assert.deepEqual(acilanArkalar(k), [1, 2, 8]);
+  assert.equal(k.biten[8], T0 + 3);
+  assert.deepEqual(k.acilan[8], hepsi);
+  assert.deepEqual([k.acilan[9].length, k.sonradan[9].length, k.yarim[9].length], [2, 1, 2]);
+  assert.ok(k.acilan[9].includes(k.sonradan[9][0]) && k.yarim[9].every((i) => !k.acilan[9].includes(i)));
+  assert.equal(takvim(k, T0 + 4, GUN).etkin?.no, 9);
+});
+
+test('eski kayıt: çizilmiş etkinliğin kaydı hiç değişmez; dolu yere taşınmaz', () => {
+  const temiz = { ...eskiKayit(), acilan: { 1: hepsi, 8: [1, 2] } };
+  assert.equal(eskiKaydiTasi(temiz, null).kayit, temiz);
+  // 3'ün sırasındaki 8'e zaten dokunulmuş: sıradaki boş etkinliğe gider
+  const { kayit, tasinan } = eskiKaydiTasi({ ...temiz, acilan: { ...temiz.acilan, 3: [4] } }, null);
+  assert.deepEqual(tasinan, { 3: 9 }); // 2'de de yarım kare var
+  assert.deepEqual(kayit.acilan[8], [1, 2]);
+});
+
+test('eski kayıt: çizilmemiş etkinlikteki yarım el aynı oyun ve zorlukta bir kareye geçer, el sürer', () => {
+  for (const no of [3, 4, 5, 6, 7])
+    for (const kare of hepsi) {
+      const x = kareler(no)[kare];
+      if (x.oyun !== 'spider') continue;
+      const d = bellek();
+      const el: YarimEl = { oyun: 'spider', zorluk: x.oyunZorluk as 1 | 2 | 4, masa: { ...spiderDagit(x.oyunZorluk as 1 | 2 | 4), hamle: 3 }, saniye: 12 };
+      // Öbür karelerin yarısı açık; elin karesi kapalı
+      etkinlikYaz(d, { ilk: T0, acilan: { [no]: hepsi.filter((i) => i !== kare && i % 2 === 0) }, sonradan: {}, yarim: {}, biten: {} });
+      etkinlikYarimElYaz(d, { no, kare }, el);
+      const yeniNo = eskiKaydiYenile(d)[no];
+      const y = etkinlikYarimElOku(d);
+      assert.equal(y?.no, yeniNo);
+      assert.equal(y?.el.saniye, 12);
+      assert.deepEqual([kareler(yeniNo)[y!.kare].oyun, kareler(yeniNo)[y!.kare].oyunZorluk], ['spider', x.oyunZorluk]);
+      assert.ok(!etkinlikOku(d).acilan[yeniNo].includes(y!.kare));
+    }
 });

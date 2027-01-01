@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Oyundaki bütün kart kozmetikleri ve açılma yolları (Kemal, 8 Aralık 2026). Oyun yalnız bu dosyadan okur; KKM → Oyunlar bu dosyayı düzenler. oyunda: false olan öğe oyunda hiç görünmez. acilis.tur: hep (baştan açık) | etkinlik (sira: kulüp etkinliğinin numarası; ızgara bitince açılır) | buyukPul (sira: oyuncunun kaçıncı büyük pulu). Her grupta tek varsayilan öğe olur; o öğe oyunda ve baştan açık (hep) olmalı. Kulüp etkinliği arkası etkinlik-N yalnız N. etkinlikle açılır. Öğe kimlikleri (anahtarlar) kodla çizilen kozmetiklere bağlıdır, değiştirilmez; masa rengi dışında yeni öğe eklemek koda iş ister. ad yalnız KKM'de görünür (betim, kozmetiğin adı değil); oyundaki yazılar src/metinler'den gelir.",
+  "_aciklama": "Oyundaki bütün kart kozmetikleri ve açılma yolları (Kemal, 8 Aralık 2026). Oyun yalnız bu dosyadan okur; KKM → Oyunlar bu dosyayı düzenler. oyunda: false olan öğe oyunda hiç görünmez. Çizilmemiş kulüp etkinliği arkası (etkinlik-N) oyunda: false durur; o etkinlik oyuncunun sırasına da girmez, ekrandaki numaralar atlamadan sayılır (etkinlik-8 ekranda 3.). Oyundaki bir öğe yalnız oyundaki bir etkinlikle açılabilir. acilis.tur: hep (baştan açık) | etkinlik (sira: kulüp etkinliğinin numarası; ızgara bitince açılır) | buyukPul (sira: oyuncunun kaçıncı büyük pulu). Her grupta tek varsayilan öğe olur; o öğe oyunda ve baştan açık (hep) olmalı. Kulüp etkinliği arkası etkinlik-N yalnız N. etkinlikle açılır. Öğe kimlikleri (anahtarlar) kodla çizilen kozmetiklere bağlıdır, değiştirilmez; masa rengi dışında yeni öğe eklemek koda iş ister. ad yalnız KKM'de görünür (betim, kozmetiğin adı değil); oyundaki yazılar src/metinler'den gelir.",
   "gruplar": {
     "masaRengi": {
       "ad": "Masa rengi",
@@ -78,7 +78,7 @@
           "oyunda": true,
           "acilis": {
             "tur": "etkinlik",
-            "sira": 3
+            "sira": 8
           }
         },
         "keten": {
@@ -189,7 +189,7 @@
         },
         "etkinlik-3": {
           "ad": "Kulüp etkinliği 3 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 3
@@ -197,7 +197,7 @@
         },
         "etkinlik-4": {
           "ad": "Kulüp etkinliği 4 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 4
@@ -205,7 +205,7 @@
         },
         "etkinlik-5": {
           "ad": "Kulüp etkinliği 5 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 5
@@ -213,7 +213,7 @@
         },
         "etkinlik-6": {
           "ad": "Kulüp etkinliği 6 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 6
@@ -221,7 +221,7 @@
         },
         "etkinlik-7": {
           "ad": "Kulüp etkinliği 7 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 7
@@ -277,7 +277,7 @@
         },
         "etkinlik-14": {
           "ad": "Kulüp etkinliği 14 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 14
@@ -285,7 +285,7 @@
         },
         "etkinlik-15": {
           "ad": "Kulüp etkinliği 15 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 15
@@ -293,7 +293,7 @@
         },
         "etkinlik-16": {
           "ad": "Kulüp etkinliği 16 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 16
@@ -301,7 +301,7 @@
         },
         "etkinlik-17": {
           "ad": "Kulüp etkinliği 17 arkası (yer tutucu)",
-          "oyunda": true,
+          "oyunda": false,
           "acilis": {
             "tur": "etkinlik",
             "sira": 17

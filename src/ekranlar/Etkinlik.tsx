@@ -1,18 +1,19 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useGeriTusu } from './geriTusu';
+import { BuyukDugme, Kagit, Sayfa, YuvarlakDugme } from './kaliplar';
 import { m, type MetinAnahtari } from '../metinler';
 import { KartYuzu } from '../kart/KartYuzu';
 import { EtkinlikArkasi } from '../kart/etkinlikArkalari';
 import { etkinlikArkasi, type Deste } from '../oyun/oyuncuAyarlari';
-import { oyundaMi } from '../oyun/kozmetikKatalogu';
 import { tarihtenBugun } from '../oyun/gunluk';
 import { odulVer } from '../oyun/odul';
 import {
   acilanArkalar,
   acilanKareler,
   ayniKareMi,
+  ekranNo,
   ETKINLIKLER,
   etkinlikOku,
+  etkinlikSirasi,
   etkinlikYarimElOku,
   etkinlikYaz,
   gecmisEl,
@@ -35,8 +36,8 @@ import { tarihYazisi } from './Gunluk';
 // Kulüp etkinliği ekranları (yol haritası 9; belge 8.2; Kemal'in cevapları, 1 Aralık 2026). Kurallar
 // src/oyun/etkinlik.ts'te. Burada: ana ekran ve Mücadeleler'deki etkinlik kartı, etkinlik ekranı (yana
 // kaydırılan kartlar, 4×5 kilitli renkli kareler, "Nasıl çalışır"), masada kazanınca kare açma, Ben →
-// Ödüller → Kart arkaları. Etkinlikler ekranda yalnız sırasıyla anılır; kart arkalarının görseli gelene
-// kadar kodla çizilen yer tutucu (src/kart/etkinlikArkalari.tsx).
+// Ödüller → Kart arkaları. Etkinlikler ekranda yalnız sırasıyla anılır; kart arkası çizilmemiş etkinlik görünmez
+// (Kemal, 1 Ocak 2027). Ekran 1 Ocak 2027'den beri ortak koyu Sayfa, "Nasıl çalışır" krem Kâğıt (kaliplar.tsx).
 
 const ZORLUK_ADI: Record<Kare['zorluk'], MetinAnahtari> = { kolay: 'etkinlik.kolay', orta: 'etkinlik.orta', zor: 'etkinlik.zor' };
 
@@ -128,7 +129,7 @@ type Slayt = { tur: 'donem'; donem: Donem } | { tur: 'sirada'; no: number };
 
 // Kartın genişliği ekrana göre: başlık, noktalar ve alttaki satırlar sığsın
 function useKartEni() {
-  const hesapla = () => Math.round(Math.max(150, Math.min(300, window.innerWidth * 0.74, (window.innerHeight - 320) / 1.42)));
+  const hesapla = () => Math.round(Math.max(150, Math.min(300, window.innerWidth * 0.74, (window.innerHeight - 326) / 1.42)));
   const [en, setEn] = useState(hesapla);
   useEffect(() => {
     const d = () => setEn(hesapla());
@@ -177,79 +178,61 @@ export function EtkinlikEkrani({ geri, oyna, deste, kullan }: Ozellik) {
   const slayt = slaytlar[sira];
 
   return (
-    <main className="etkinlik-ekrani">
-      <header className="etkinlik-ust">
-        <button className="etkinlik-ust-dugme" onClick={geri} aria-label={m('ben.geri')}>
-          <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M10 3.5 5.5 8 10 12.5" />
-          </svg>
-        </button>
-        <h1>{m('ana.etkinlik')}</h1>
-        <button className="etkinlik-ust-dugme" onClick={() => setBilgi(true)} aria-label={m('etkinlik.nasil')}>
-          <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="8" cy="8" r="6.5" />
-            <path d="M8 7.2v4M8 4.8v.1" />
-          </svg>
-        </button>
-      </header>
+    <>
+      <Sayfa
+        baslik={m('ana.etkinlik')}
+        geri={geri}
+        sinif="etkinlik-ekrani"
+        sag={<YuvarlakDugme simge="bilgi" ad={m('etkinlik.nasil')} onClick={() => setBilgi(true)} />}
+        alt={slayt && <SlaytDugmesi slayt={slayt} secili={secili} deste={deste} kullan={kullan} devamMi={(e) => !!yarim && ayniKareMi(yarim, e)} oyna={oyna} etkineDon={() => git(etkinSira)} />}
+      >
+        <p className="etkinlik-sure">
+          {t.etkin ? (
+            <>
+              <small>{m('etkinlik.sonu', ekranNo(t.etkin.no))}</small>
+              <strong>
+                <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.5" />
+                  <path d="M8 4.5V8l2.4 1.6" />
+                </svg>
+                {sureYazisiUzun(t.etkin.bitis, simdi)}
+              </strong>
+            </>
+          ) : (
+            <strong>{m('etkinlik.siradakiYakinda')}</strong>
+          )}
+        </p>
 
-      <p className="etkinlik-sure">
-        {t.etkin ? (
-          <>
-            <small>{m('etkinlik.sonu', t.etkin.no)}</small>
-            <strong>
-              <svg className="simge" viewBox="0 0 16 16" aria-hidden="true">
-                <circle cx="8" cy="8" r="6.5" />
-                <path d="M8 4.5V8l2.4 1.6" />
-              </svg>
-              {sureYazisiUzun(t.etkin.bitis, simdi)}
-            </strong>
-          </>
-        ) : (
-          <strong>{m('etkinlik.siradakiYakinda')}</strong>
-        )}
-      </p>
-
-      <div className="etkinlik-serit" ref={serit} onScroll={kaydi} style={{ paddingInline: `calc(50% - ${en / 2}px)` }}>
-        {slaytlar.map((s) => {
-          const no = s.tur === 'donem' ? s.donem.no : s.no;
-          return (
-            <EtkinlikSlayti
-              key={no}
-              no={no}
-              durum={s.tur === 'donem' ? s.donem.durum : 'sirada'}
-              en={en}
-              secili={s === slayt ? secili : null}
-              sec={(i) => {
-                if (s !== slayt) return;
-                setSecili(i);
-              }}
-            />
-          );
-        })}
-      </div>
-      {slaytlar.length > 1 && (
-        <div className="etkinlik-noktalar" aria-hidden="true">
-          {slaytlar.map((_, i) => (
-            <span key={i} className={i === sira ? 'secili' : ''} />
-          ))}
+        <div className="etkinlik-serit" ref={serit} onScroll={kaydi} style={{ paddingInline: `calc(50% - ${en / 2}px)` }}>
+          {slaytlar.map((s) => {
+            const no = s.tur === 'donem' ? s.donem.no : s.no;
+            return (
+              <EtkinlikSlayti
+                key={no}
+                no={no}
+                durum={s.tur === 'donem' ? s.donem.durum : 'sirada'}
+                en={en}
+                secili={s === slayt ? secili : null}
+                sec={(i) => {
+                  if (s !== slayt) return;
+                  setSecili(i);
+                }}
+              />
+            );
+          })}
         </div>
-      )}
+        {slaytlar.length > 1 && (
+          <div className="etkinlik-noktalar" aria-hidden="true">
+            {slaytlar.map((_, i) => (
+              <span key={i} className={i === sira ? 'secili' : ''} />
+            ))}
+          </div>
+        )}
 
-      {slayt && (
-        <SlaytAlti
-          slayt={slayt}
-          secili={secili}
-          deste={deste}
-          kullan={kullan}
-          devamMi={(e) => !!yarim && ayniKareMi(yarim, e)}
-          oyna={oyna}
-          etkineDon={() => git(etkinSira)}
-        />
-      )}
-
+        {slayt && <SlaytYazisi slayt={slayt} secili={secili} />}
+      </Sayfa>
       {bilgi && <NasilCalisir kapat={() => setBilgi(false)} />}
-    </main>
+    </>
   );
 }
 
@@ -261,9 +244,9 @@ function EtkinlikSlayti({ no, durum, en, secili, sec }: { no: number; durum: Don
   const liste = kareler(no);
   const gecmis = durum === 'gecmis' ? gecmisEl(kayit, no) : null;
   return (
-    <section className={`etkinlik-slayt ${durum}`} style={{ width: en }} aria-label={m('etkinlik.ad', no)}>
+    <section className={`etkinlik-slayt ${durum}`} style={{ width: en }} aria-label={m('etkinlik.ad', ekranNo(no))}>
       <header className="etkinlik-slayt-ust">
-        <strong>{m('etkinlik.ad', no)}</strong>
+        <strong>{m('etkinlik.ad', ekranNo(no))}</strong>
         <span>
           {gecmis
             ? m('etkinlik.elSayisi', gecmis.yapilan, gecmis.toplam)
@@ -320,7 +303,39 @@ const KilitSimgesi = () => (
   </svg>
 );
 
-function SlaytAlti({
+// Kartın altındaki yazı: seçili karenin zorluğu, biten etkinliğin tarihi ya da neden kilitli olduğu
+function SlaytYazisi({ slayt, secili }: { slayt: Slayt; secili: number | null }) {
+  if (slayt.tur === 'sirada') return <p className="etkinlik-alt-satir">{m('etkinlik.onceBunu')}</p>;
+  const { no, durum } = slayt.donem;
+  if (durum === 'bitti') {
+    const biten = etkinlikOku(localStorage).biten[no];
+    return (
+      <p className="etkinlik-alt-satir">
+        {m('etkinlik.arkaAcildi')}
+        {biten !== undefined && <small> · {tarihYazisi(tarihtenBugun(new Date(biten)))}</small>}
+      </p>
+    );
+  }
+  const kare = secili === null ? null : kareler(no)[secili];
+  return (
+    <>
+      <p className="etkinlik-alt-satir">
+        {kare ? (
+          <>
+            <span className={`etkinlik-renk ${kare.zorluk}`} aria-hidden="true" />
+            {m(ZORLUK_ADI[kare.zorluk])}
+          </>
+        ) : (
+          m('etkinlik.kareSec')
+        )}
+      </p>
+      {durum === 'gecmis' && <p className="etkinlik-alt-not">{m('etkinlik.suresiBitti')}</p>}
+    </>
+  );
+}
+
+// Sayfanın altında hep görünen büyük düğme (Günlük'teki gibi): üstte karenin oyunu, altta "Oyna". Kare seçilmeden soluk durur.
+function SlaytDugmesi({
   slayt,
   secili,
   deste,
@@ -337,95 +352,52 @@ function SlaytAlti({
   oyna: (el: EtkinlikEli, kare: Kare) => void;
   etkineDon: () => void;
 }) {
-  if (slayt.tur === 'sirada')
-    return (
-      <section className="etkinlik-alt">
-        <p className="etkinlik-alt-satir">{m('etkinlik.onceBunu')}</p>
-        <button className="dugme ikincil genis" onClick={etkineDon}>
-          {m('etkinlik.etkineDon')}
-        </button>
-      </section>
-    );
-  const { donem } = slayt;
-  const no = donem.no;
-  if (donem.durum === 'bitti') {
-    const biten = etkinlikOku(localStorage).biten[no];
-    const kullaniliyor = deste === etkinlikArkasi(no);
-    return (
-      <section className="etkinlik-alt">
-        <p className="etkinlik-alt-satir">
-          {m('etkinlik.arkaAcildi')}
-          {biten !== undefined && <small> · {tarihYazisi(tarihtenBugun(new Date(biten)))}</small>}
-        </p>
-        {/* Kozmetik kataloğunda oyundan çıkarılmış arka seçilemez (8 Aralık 2026) */}
-        {oyundaMi('kartArkasi', etkinlikArkasi(no)) && (
-          <button className={`dugme genis ${kullaniliyor ? 'ikincil' : 'ana'}`} onClick={() => kullan(no)} disabled={kullaniliyor}>
-            {m(kullaniliyor ? 'etkinlik.kullaniliyor' : 'etkinlik.kullan')}
-          </button>
-        )}
-      </section>
-    );
-  }
-  const kare = secili === null ? null : kareler(no)[secili];
-  const el = secili === null ? null : { no, kare: secili };
-  return (
-    <section className="etkinlik-alt">
-      {donem.durum === 'gecmis' && <p className="etkinlik-alt-not">{m('etkinlik.suresiBitti')}</p>}
-      <p className={`etkinlik-alt-satir ${kare ? kare.zorluk : ''}`}>
-        {kare ? (
-          <>
-            <span className={`etkinlik-renk ${kare.zorluk}`} aria-hidden="true" />
-            {m(ZORLUK_ADI[kare.zorluk])} · {oyunYazisi(kare)}
-          </>
-        ) : (
-          m('etkinlik.kareSec')
-        )}
-      </p>
-      <button className="dugme ana genis" disabled={!kare} onClick={() => kare && el && oyna(el, kare)}>
-        {m(el && devamMi(el) ? 'gunluk.devam' : 'gunluk.oyna')}
-      </button>
-    </section>
+  const soluk = (yazi: MetinAnahtari) => (
+    <button type="button" className="dugme ana genis buyuk-dugme etkinlik-oyna soluk" disabled>
+      <span className="buyuk-dugme-ust">{m(yazi)}</span>
+    </button>
   );
+  if (slayt.tur === 'sirada') return <BuyukDugme ust={m('etkinlik.etkineDon')} onClick={etkineDon} sinif="etkinlik-oyna" />;
+  const { no, durum } = slayt.donem;
+  if (durum === 'bitti') return deste === etkinlikArkasi(no) ? soluk('etkinlik.kullaniliyor') : <BuyukDugme ust={m('etkinlik.kullan')} onClick={() => kullan(no)} sinif="etkinlik-oyna" />;
+  if (secili === null) return soluk('gunluk.oyna');
+  const kare = kareler(no)[secili];
+  const el = { no, kare: secili };
+  return <BuyukDugme ust={oyunYazisi(kare)} alt={m(devamMi(el) ? 'gunluk.devam' : 'gunluk.oyna')} onClick={() => oyna(el, kare)} sinif="etkinlik-oyna" />;
 }
 
+// "Nasıl çalışır": krem kâğıt (Kemal, 1 Ocak 2027; önce ortada pencereydi). Geri tuşu, Esc ve boşluğa dokunma kapatır.
 function NasilCalisir({ kapat }: { kapat: () => void }) {
-  useGeriTusu(kapat); // telefonun geri tuşu pencereyi kapatır (8 Aralık 2026)
   return (
-    <div className="oyun-sonu hizli" onClick={kapat}>
-      <section className="oyun-sonu-kutu etkinlik-bilgi" role="dialog" aria-label={m('etkinlik.nasil')} onClick={(e) => e.stopPropagation()}>
-        <h2>{m('etkinlik.nasil')}</h2>
-        <ol>
-          {(['etkinlik.nasil.1', 'etkinlik.nasil.2', 'etkinlik.nasil.3', 'etkinlik.nasil.4'] as const).map((a) => (
-            <li key={a}>{m(a)}</li>
-          ))}
-        </ol>
-        <p className="etkinlik-renkler">
-          {(['kolay', 'orta', 'zor'] as const).map((z) => (
-            <span key={z}>
-              <span className={`etkinlik-renk ${z}`} aria-hidden="true" />
-              <b>{m(ZORLUK_ADI[z])}</b>
-              {/* Zorluğun oyun karşılığı (Kemal, 1 Aralık) */}
-              <small>{ZORLUK_OYUNLARI[z].map((o) => oyunYazisi({ zorluk: z, ...o })).join(' / ')}</small>
-            </span>
-          ))}
-        </p>
-        <button className="dugme ana genis" onClick={kapat}>
-          {m('ayar.tamam')}
-        </button>
-      </section>
-    </div>
+    <Kagit baslik={m('etkinlik.nasil')} kapat={kapat} sinif="etkinlik-bilgi">
+      <ol>
+        {(['etkinlik.nasil.1', 'etkinlik.nasil.2', 'etkinlik.nasil.3', 'etkinlik.nasil.4'] as const).map((a) => (
+          <li key={a}>{m(a)}</li>
+        ))}
+      </ol>
+      <div className="etkinlik-renkler">
+        {(['kolay', 'orta', 'zor'] as const).map((z) => (
+          <p key={z}>
+            <span className={`etkinlik-renk ${z}`} aria-hidden="true" />
+            <b>{m(ZORLUK_ADI[z])}</b>
+            {/* Zorluğun oyun karşılığı (Kemal, 1 Aralık) */}
+            <small>{ZORLUK_OYUNLARI[z].map((o) => oyunYazisi({ zorluk: z, ...o })).join(' / ')}</small>
+          </p>
+        ))}
+      </div>
+      <BuyukDugme ust={m('ayar.tamam')} onClick={kapat} />
+    </Kagit>
   );
 }
 
 // ---------------------------------------------------------------------------------------------
 // Ben → Ödüller → Kart arkaları (Kemal, 1 Aralık: Kartpostal koleksiyonu bu karta dönüştü).
 
-// Yalnız kozmetik kataloğunda oyunda olan arkalar görünür (8 Aralık 2026)
-const arkasiOyundaMi = (no: number) => oyundaMi('kartArkasi', etkinlikArkasi(no));
-
+// Yalnız oynanan etkinliklerin arkaları sayılır ve görünür, oyuncunun sırasıyla (src/oyun/etkinlik.ts → etkinlikSirasi).
 // Albüm'ün sağ üstündeki sayı: açılan kart arkası / oyundaki etkinlik arkası
 export function arkaSayisi() {
-  return { var: acilanArkalar(etkinlikOku(localStorage)).filter(arkasiOyundaMi).length, toplam: ETKINLIKLER.filter((e) => arkasiOyundaMi(e.no)).length };
+  const sira = etkinlikSirasi();
+  return { var: acilanArkalar(etkinlikOku(localStorage)).filter((no) => sira.includes(no)).length, toplam: sira.length };
 }
 
 export function KartArkalari() {
@@ -433,14 +405,14 @@ export function KartArkalari() {
   return (
     <div className="arkalar">
       <div className="arkalar-izgara">
-        {ETKINLIKLER.filter((e) => arkasiOyundaMi(e.no)).map((e) => {
-          const biten = kayit.biten[e.no];
+        {etkinlikSirasi().map((no) => {
+          const biten = kayit.biten[no];
           return (
-            <figure key={e.no} className={`arkalar-hucre ${biten === undefined ? 'kilitli' : ''}`}>
-              <KartYuzu kart={{ takim: 'maca', deger: 1, acik: false }} genislik={64} arka={etkinlikArkasi(e.no)} />
+            <figure key={no} className={`arkalar-hucre ${biten === undefined ? 'kilitli' : ''}`}>
+              <KartYuzu kart={{ takim: 'maca', deger: 1, acik: false }} genislik={64} arka={etkinlikArkasi(no)} />
               {biten === undefined && <KilitSimgesi />}
               <figcaption>
-                {m('etkinlik.ad', e.no)}
+                {m('etkinlik.ad', ekranNo(no))}
                 <small>{biten === undefined ? m('ozel.kilitli') : tarihYazisi(tarihtenBugun(new Date(biten)))}</small>
               </figcaption>
             </figure>

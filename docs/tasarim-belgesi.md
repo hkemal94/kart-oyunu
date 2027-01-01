@@ -24,6 +24,10 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **1 Ocak 2027 (sürüm 1.0.5, kod 6; Kemal: kesik seçim kenarı, etkinlik ekranı, boş yerleri gizle):** hazır olana kadar görünmez. Kart arkası
+  çizilmemiş kulüp etkinliği (3–7, 14–17) oyuncunun sırasına, Deste'ye ve Albüm'e girmez; ekrandaki numaralar atlamadan sayılır (8.2). "Müzik yakında"
+  satırı ve Deste → Ön'deki kilitli "Düzada özel" kutusu kalktı; müzik dosyası `src/ses/ses.ts` → `MUZIK_DOSYALARI`'na, kart önü kozmetik kataloğuna
+  girince görünürler. Kulüp etkinliği ekranı Sayfa, "Nasıl çalışır" Kâğıt oldu (2.0). Seçim çerçevesi kutunun içinde çizilir, kenar payı 16 kalır.
 - **1 Ocak 2027 (sürüm 1.0.4, kod 5; Kemal: "ek istemem, bu hâliyle hazırla"):** Tıknaz ayrı bir kart önü; başlangıçta İri ve sade seçili kalır.
 - **30 Aralık (reklamlar teker teker yüklenir; sürüm 1.0.3, kod 4):** önlem. DK Lite'ın Android 15 denemesinde hazır görünen reklam bir kez
   açılmadı. Neden kanıtlanmadı. En güçlü aday: reklam eklentisi (`@capacitor-community/admob` 9.0.1) yüklenen reklamları iş parçacığı güvenli
@@ -651,7 +655,7 @@ Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar 
   Klasik solitaire aynı düzende. Üstte ve altta birer kart boyu boşluk (15 Kasım) kalktı. Sol el düzeninde Mola sola geçer.
 - **Mola (Kâğıt):** süre durur. Puan, tamamlanan dizi (klasikte temeldeki kart), aşama ve en iyi puan; "Devam et"; Yeni el, Ayarlar, Ana sayfa.
   "Puanı göster" kapalıysa puan satırı görünmez.
-- **Ayarlar (Kâğıt):** iki kapıdan aynı kâğıt (ana ekran, Mola); geri, gelinen yere döner. İlk sayfa: Müzik (henüz müzik yok, altında "Müzik yakında"),
+- **Ayarlar (Kâğıt):** iki kapıdan aynı kâğıt (ana ekran, Mola); geri, gelinen yere döner. İlk sayfa: (müzik dosyası gelince Müzik; gelene kadar görünmez)
   Efektler, Ses seviyesi, Titreşim; sonra Nasıl oynanır, Görünüm (tema, yazı boyu, animasyonları azalt), Masa düzeni (sol el, sayaçları gizle, puanı
   göster, oynanamayan kartları koyulaştır, masa rengi, Deste kapısı), Dil, Hakkında (sürüm, destek, hukuk sayfaları, gizlilik seçenekleri, lisanslar).
 - **"Yeni el mi?" (Kâğıt):** eski evet / hayır kutusunun yerine. Büyük düğme vazgeçer ("Ele dön"), el alttaki "Yeni ele başla" bağlantısıyla bırakılır.
@@ -664,6 +668,9 @@ Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar 
 - **Deste (Sayfa; eski Özelleştirme):** sekmeler Arka, Ön, Masa, Kutlama. Seçenekler oyunun kendi arkaları, yüzleri, masa renkleri ve kutlamalarıyla
   gösterilir; kilitliler kilitli, altında nasıl açılacağı yazar. "Dört renkli" anahtarı Ön sekmesinde (varsayılan kapalı). "Tamam" düğmesi yok: sol
   üstteki geri, gelinen yere döner (ana ekran, Ayarlar → Masa düzeni ya da masadaki Mola). Seçim dokununca kaydedilir (eskisi gibi).
+- **Kulüp etkinliği (Sayfa; 1 Ocak 2027):** sağ üstte yuvarlak bilgi düğmesi ("Nasıl çalışır" krem kâğıdını açar). Ortada kalan süre ve yana kaydırılan
+  kartlar (8.2), altında seçili karenin zorluğu. Sayfanın altında hep görünen büyük düğme: üstte karenin oyunu, altında "Oyna" ya da "Devam et"; kare
+  seçilmeden soluk durur. Bitmiş etkinlikte "Kullan" ya da soluk "Kullanılıyor", sıradakinde "Süren etkinliğe dön".
 - **Albüm (Sayfa; eski Ben):** sekmeler Pullar, Kart arkaları, İstatistik; sağ üstte seçili sekmenin sayısı (kazanılan ay pulu / koleksiyondaki ay
   pulu; açılan kart arkası / oyundaki etkinlik arkası). Eski Ben'in öteki satırları: Deste ve Ayarlar ana ekranda; Nasıl oynanır, Yardım (Nasıl
   oynanır'ın altında) ve Hakkında Ayarlar'da.
@@ -678,8 +685,8 @@ Aşağıdaki eski maddelerle çelişen yerde bu başlık geçerlidir. Kalıplar 
 - Tanıtım yerlerindeki kartlar (ana ekran, Açılış, Kazandın) masadaki kartın aynısıdır ve "Dört renkli" açık olsa da kırmızı ve siyah görünür; tek yerden
   (Yelpaze) sağlanır. Deste sayfasındaki önizlemeler seçenekleri, Albüm ve Etkinlik ödül arkalarını gösterir.
 - **Kenar payı:** on iki ekranın hepsinde yanlarda en az 16 (masada 12), üstte ve altta çubuk payına ek 12 piksel; ayrıntı kararların geçmişinde.
-- Tema ayarı (açık / koyu) yeni ekranları değiştirmez: sayfalar hep koyu, kâğıtlar hep krem. Ayar yerinde durur; bugün yalnız Etkinlik ekranında ve
-  reklam kutusunda işe yarar. Tema kararı bütün oyunlar için birlikte verilecek (Kemal, 30 Aralık 2026).
+- Tema ayarı (açık / koyu) yeni ekranları değiştirmez: sayfalar hep koyu, kâğıtlar hep krem. Ayar yerinde durur; bugün yalnız
+  reklam kutusunda işe yarar (Etkinlik ekranı 1 Ocak 2027'de Sayfa oldu). Tema kararı bütün oyunlar için birlikte verilecek (Kemal, 30 Aralık 2026).
 
 Dikey, kısa ve derli toplu; boş delik kalmaz, ekrana yayılmaz (Kemal'in DK Lite kuralı, burada da
 öneri). Her ekran Türkçe ve İngilizce; İngilizcede yazı uzayabileceği için düğmeler buna göre
@@ -1010,8 +1017,8 @@ Kemal'in kararı.
    - **Düz çizim:** sayı kartları klasik gibi; J, Q, K ajansın kendi çizimi: omuzdan yukarı, düz renkli, sevimli kral
      (üç uçlu taç, sakal), kız (omuza inen saç, küçük taç, kolye), vale (tüylü bere, yaka). Giysi takımın renginde,
      göğüste bal renginde takım simgesi; marka renkleri ve beyaz; yazı, ad yok (`src/kart/duzKarakterler.tsx`).
-   - **Düzada özel:** J, Q, K Kol'un beyaz tahtadaki çizimi olacak. Çizim gelene kadar Özelleştirme'de kilitli
-     "Yakında" kartı; seçilemez, ayarlara ve kozmetik kataloğuna girmez.
+   - **Düzada özel:** J, Q, K Kol'un beyaz tahtadaki çizimi olacak. Çizim gelene kadar oyunda
+     görünmez (1 Ocak 2027; önce kilitli "Yakında" kartıydı).
    - **Dört renkli** (onaylı 7 Aralık): her tarza açılan anahtar (Kartın önü sekmesinin altında); maça lacivert, kupa
      kırmızı, karo mavi, sinek yeşil.
    Masada üst üste binen kartta gövde görünen şeridin altından başlar; resimli kartın resmi gövde çok kısaysa çizilmez,
@@ -1068,7 +1075,7 @@ kapandı, kayıt silindi) oyun açılışta varsayılana döner.
     Seçim yapmamış oyuncuya uygulanır; bu sürümden önceki kayıtlarda "düz" her oyuncuda yazılı olduğu için eski
     "düz" de seçilmemiş sayılır. Açılmamış bir doku seçili kalırsa da çuhaya dönülür.
   - Ahşap: dikey tahtalar, damar. 1. büyük pul.
-  - Taş: yarım kaydırmalı kesme taş derzi. Kulüp etkinliği 3.
+  - Taş: yarım kaydırmalı kesme taş derzi. Oyuncunun 3. kulüp etkinliği (katalogda etkinlik-8; 1 Ocak 2027'den önce 3).
   - Keten: sık dokuma. 2. büyük pul.
   - Masa renkleri (Ayarlar ve Özelleştirme → Masa → Renk): lacivert (varsayılan), çuha yeşili, çam yeşili, gri ve
     **8 Aralık'tan beri koyu bordo** `#5A2328` (kiremit tonlu sıcak renk; **DENEME**, ton onay bekliyor). Bordo beş
@@ -1101,7 +1108,7 @@ Biçim:
   "_aciklama": "…",
   "gruplar": {
     "masaRengi":  { "ad": "Masa rengi",       "ogeler": { "lacivert": { "ad": "Lacivert", "oyunda": true, "acilis": { "tur": "hep" }, "varsayilan": true, "renk": "#0e1c4f" } } },
-    "masaDokusu": { "ad": "Masa dokusu",      "ogeler": { "tas": { "ad": "Taş", "oyunda": true, "acilis": { "tur": "etkinlik", "sira": 3 } } } },
+    "masaDokusu": { "ad": "Masa dokusu",      "ogeler": { "tas": { "ad": "Taş", "oyunda": true, "acilis": { "tur": "etkinlik", "sira": 8 } } } },
     "kartOnu":    { "ad": "Kartın önü",       "ogeler": { … } },
     "kartArkasi": { "ad": "Kartın arkası",    "ogeler": { … } },
     "kazanma":    { "ad": "Kazanma hareketi", "ogeler": { … } }
@@ -1122,8 +1129,9 @@ Biçim:
   kod ister, kimlik değiştirilmez. Masa rengi koddan bağımsızdır: dosyaya yeni renk (`#rrggbb`) eklenebilir. Kulüp
   etkinliği arkası `etkinlik-N` yalnız N. etkinlikle açılır (etkinliğin kendi ödülü).
 - **Oyundan çıkarılan öğe:** oyuncu onu seçmişse oyun açılışta grubun varsayılanına döner. Kulüp etkinliği arkası
-  çıkarılırsa etkinlik yine oynanır (etkinlik ekranındaki kart görünür), ama arka Özelleştirme'de ve Ben → Kart
-  arkaları'nda çıkmaz, "Kullan" düğmesi görünmez.
+  çıkarılırsa etkinlik de oyuncunun sırasından çıkar, Deste'de ve Albüm'de görünmez (1 Ocak 2027; önceden etkinlik yine
+  oynanırdı). O etkinlikle açılan başka bir öğe oyundaysa derleme durur: açılamayan ödül kalmaz.
+- **`sira` etkinliğin kalıcı numarasıdır**, ekranda yazan değil: etkinlik-8 oyuncunun 3. etkinliğidir (8.2).
 
 ## 5. Para modeli
 
@@ -1503,7 +1511,12 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
 - **Sıra:** önce yedi kartpostal yeri (aşağıdaki sırayla), sonra 4.2'deki 12 paket deste (beş mahallenin
   ikişer destesi, sonra iki renk destesi). Yedi yerin adı Kemal'in 15 Kasım seçimi olduğu için etkinlik
   kartının altında küçük "konu" satırı olarak görünür; destelerin adı [Kemal], konu satırı boş. 12
-  destenin kendi sırası 4.2'deki yazılış sırası (onaylı 7 Aralık).
+  destenin kendi sırası 4.2'deki yazılış sırası (onaylı 7 Aralık). **Değişti (Kemal, 1 Ocak 2027: hazır olana kadar görünmez):**
+  oyuncuya yalnız kart arkası çizilmiş etkinlikler gelir: 1, 2, 8, 9, 10, 11, 12, 13, 18, 19. Ekranda 1'den 10'a atlamadan
+  numaralanır. 3–7 ve 14–17'nin çizimi gelince görsel `src/kart/etkinlikArkalari.tsx`'e bağlanır ve katalogda `oyunda: true` yapılır;
+  etkinlik sıranın sonuna eklenir, süren oyuncuların sırası kaymaz (`src/oyun/etkinlik.ts` → OYNANIS_SIRASI). On etkinlik bitince
+  "Sıradaki etkinlik yakında" yazar. **Eski kayıt (1.0.4 ve öncesi):** çizilmemiş etkinlikte açılan kareler, yarım el, bitmişse
+  açılan arka ve seçili arka, aynı sırada artık oynanan etkinliğe taşınır (3 → 8, 4 → 9…); kare sayısı, zorlukları ve süre korunur.
   1. İskele ve The Imperial Kemsköy
   2. Liman ve Deniz Feneri
   3. Dirlik Stadı
@@ -1536,7 +1549,7 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
   başlar (herkes için uydurma bir tarih yerine). Yayın sürümünde ortak bir takvim
   istenirse yalnız bu kural değişir.
 - **Ekranlar:** ana ekranda ve Mücadeleler'de Kulüp etkinliği kartı (kalan gün, x/20, "Oyna"); dokununca
-  etkinlik ekranı. Etkinlik ekranı: üstte geri, "Kulüp etkinliği", (i); altında süren etkinliğin bitişine
+  etkinlik ekranı. Etkinlik ekranı (yerleşimi 2.0'da, 1 Ocak 2027): üstte geri, "Kulüp etkinliği", (i); altında süren etkinliğin bitişine
   kalan süre (gün ve saat; son gün saat ve dakika); ortada yana kaydırılan kartlar: bitmiş etkinlik
   (açılmış arka, "Kullan" ya da "Kullanılıyor"), süren etkinlik (arkanın üstünde 4×5 kilitli renkli
   kare; kare seçilince zorluk, oyun ve "Oyna"), süresi biten etkinlik (aynı ızgara, iki kat bedel,
@@ -1546,10 +1559,8 @@ geçti; aşağıda eski kararlar "değişti" diye işaretli.
   yarısı açıldı"), son karede "Kart arkası açıldı", "Şimdi kullan" ve "Etkinliğe dön". Etkinlik yarım
   eli ayrı saklanır; başka bir karenin yarım eli varken yeni kare seçilirse eli bırakma sorusu çıkar.
 - **Görseller:** kart arkalarını İllüstratör taslak çizer, Kemal Canva'da seçip onaylar (Kemal). O
-  zamana kadar açıkça yer tutucu kod çizimi: lacivert zemin, kesik krem çerçeve, ortada etkinliğin
-  sırası; yer adı ve başka yazı yok. Onaylı görsel gelince yalnız `src/kart/etkinlikArkalari.tsx`
-  değişir. **22 Aralık 2026:** 8, 9 (Liman), 10, 11 (İskele), 12, 13 (Çiftlik) ve 19. etkinliğin (Renk 2) görseli girdi;
-  aynı gün 1 (İskele), 2 (Liman) ve 18 (Renk 1) de girdi (şimdilik onaylı, ikinci tur çıkışa yakın); 3–7 ve 14–17 numaralı yer tutucuda. Kart arkaları yazısız; yalnız künyedeki öğeler (4.2). Görsel üretimi Kemal onayıyla.
+  zamana kadar etkinlik görünmez (1 Ocak 2027; numaralı yer tutucu çizim kalktı). **22 Aralık 2026:** 8, 9 (Liman), 10, 11 (İskele), 12, 13 (Çiftlik) ve 19. etkinliğin (Renk 2) görseli girdi;
+  aynı gün 1 (İskele), 2 (Liman) ve 18 (Renk 1) de girdi (şimdilik onaylı, ikinci tur çıkışa yakın); 3–7 ve 14–17 çizim bekliyor. Kart arkaları yazısız; yalnız künyedeki öğeler (4.2). Görsel üretimi Kemal onayıyla.
 - Eski kararlar: "Resimler Düzada kartpostalları" (Kems'in önerisi, Kemal seçti, 15 Kasım) **değişti
   (Kemal, 1 Aralık):** resim kart arkası; yedi yer kart arkalarının ilk yedi konusu oldu. "Biten resim
   koleksiyona girer" **değişti (Kemal, 1 Aralık):** Ödüller → Kart arkaları. "Kartpostallar yazısız"

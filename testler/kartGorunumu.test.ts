@@ -7,7 +7,7 @@ import { DEGER_YOLU, resimliMi, simgeDizilimi, TAKIM_YOLU } from '../src/kart/ka
 import { GECIS_ARKALARI, GECIS_IDLERI, gecisArkasiMi } from '../src/oyun/kartArkalari.ts';
 import { arkaSvg } from '../src/kart/arkaCizimi.ts';
 import { DESTELER } from '../src/oyun/oyuncuAyarlari.ts';
-import { ETKINLIKLER } from '../src/oyun/etkinlik.ts';
+import { ETKINLIKLER, etkinlikSirasi } from '../src/oyun/etkinlik.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
 
@@ -81,6 +81,8 @@ test('kulüp etkinliği arkalarının görselleri (22 Aralık 2026): numara konu
   const kaynak = readFileSync(new URL('../src/kart/etkinlikArkalari.tsx', import.meta.url), 'utf8');
   const bagli = [...kaynak.matchAll(/^ {2}(\d+): etkinlikArka(\d+), \/\/ (\S+)$/gm)].map((e) => [Number(e[1]), Number(e[2]), e[3]] as const);
   assert.deepEqual(bagli.map((b) => b[0]), [1, 2, 8, 9, 10, 11, 12, 13, 18, 19]);
+  // Oyuncunun sırasına giren her etkinliğin görseli bağlı, görseli olan her etkinlik sırada (1 Ocak 2027)
+  assert.deepEqual([...etkinlikSirasi()].sort((a, b) => a - b), bagli.map((b) => b[0]));
   for (const [no, dosya, konu] of bagli) {
     assert.equal(no, dosya);
     assert.equal(ETKINLIKLER[no - 1].konu, konu);

@@ -12,7 +12,7 @@ import { dagitmaTitresiminiDurdur } from '../ses/ses';
 import { yarimElSil, yarimElYaz, yarimMi, type YarimEl } from '../oyun/yarimEl';
 import { GUNLUK_YARIM_ANAHTARI } from '../oyun/gunluk';
 import { EtkinlikSimgesi } from './etkinlikSimgesi';
-import { ETKINLIK_YARIM_ANAHTARI, etkinlikYarimElEki, type EtkinlikEli } from '../oyun/etkinlik';
+import { ekranNo, ETKINLIK_YARIM_ANAHTARI, etkinlikYarimElEki, type EtkinlikEli } from '../oyun/etkinlik';
 import { elBasladi, elKazanildi as istatistikKazanildi, istatistikGuncelle, istatistikOku, istatistikYukle } from '../oyun/istatistik';
 import { geriAlHarca, hakDinle, hakEkle, ipucuHarca, kalanHak, type HakTuru } from '../oyun/haklar';
 import {
@@ -477,9 +477,9 @@ export function BilgiSatiri(o: {
           </small>
         )}
         {o.etkinlik !== undefined && (
-          <small className="gunluk-isaret" aria-label={m('etkinlik.ad', o.etkinlik)}>
+          <small className="gunluk-isaret" aria-label={m('etkinlik.ad', ekranNo(o.etkinlik))}>
             <EtkinlikSimgesi />
-            {o.etkinlik}
+            {ekranNo(o.etkinlik)}
           </small>
         )}
       </div>
@@ -681,7 +681,7 @@ export function OyunSonu(o: {
             <p className="gunun-yildizi">
               <EtkinlikSimgesi />
               <span>{m(o.etkinlik.tamamlandi ? 'etkinlik.sonu.arka' : o.etkinlik.acildi ? 'etkinlik.sonu.kare' : o.etkinlik.yarimDoldu ? 'etkinlik.sonu.yarim' : 'etkinlik.sonu.acilmadi')}</span>
-              <small>{m('etkinlik.ad', o.etkinlik.no)}</small>
+              <small>{m('etkinlik.ad', ekranNo(o.etkinlik.no))}</small>
             </p>
           )}
           {odul > 0 && <p className="ayin-odulu-sonu odul-satiri">{m('sonu.odul', odul)}</p>}
