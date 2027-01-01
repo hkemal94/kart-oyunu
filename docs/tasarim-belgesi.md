@@ -24,6 +24,7 @@ reklam sıklığı sayısı yok: "veri yok".
 
 En yeni üstte.
 
+- **1 Ocak 2027 (sürüm 1.0.4, kod 5; Kemal: "ek istemem, bu hâliyle hazırla"):** Tıknaz ayrı bir kart önü; başlangıçta İri ve sade seçili kalır.
 - **30 Aralık (reklamlar teker teker yüklenir; sürüm 1.0.3, kod 4):** önlem. DK Lite'ın Android 15 denemesinde hazır görünen reklam bir kez
   açılmadı. Neden kanıtlanmadı. En güçlü aday: reklam eklentisi (`@capacitor-community/admob` 9.0.1) yüklenen reklamları iş parçacığı güvenli
   olmayan bir tabloda, reklam birimine göre saklıyor; Google'ın kitaplığı "yüklendi" haberini arka plan iş parçacıklarında veriyor. Ayrı birimler

@@ -9,7 +9,7 @@ Yöntem ve kararlar DK Lite'taki gibi (Capacitor: oyun paketin içinde durur, in
 | Alan | Değer | Nerede |
 |---|---|---|
 | Uygulama kimliği | `company.kems.cardsclub` **(kesin; Kemal, 24 Aralık 2026). Play'de kalıcıdır, değişmez** | `capacitor.config.json`, `android/app/build.gradle` |
-| Sürüm | 1.0.3 (versionCode 4; on iki yeni ekran ve reklamların teker teker yüklenmesi, 30 Aralık 2026; 1.0.2 (3) imzalandı, yerine bu geçer). Oyunda "1.0.2" yazar, buradan okunur | `android/app/build.gradle` |
+| Sürüm | 1.0.4 (versionCode 5; beyaz simge, yumuşak kart açılışı, Tıknaz kart önü, hak bitti penceresi, 1 Ocak 2027; yerine geçtiği 1.0.3 (4) dahili testte). Oyunda "1.0.4" yazar, buradan okunur | `android/app/build.gradle` |
 | Telefondaki ad | **Cards Club** (mağaza adı "Düzada Cards Club"; aşağıda "Simgenin altındaki ad") | `android/app/src/main/res/values/strings.xml` |
 | Ekran | Dikey, tam ekran; çubuklar kenardan kaydırınca görünür | `AndroidManifest.xml`, `MainActivity.java` |
 | Simge | Kemal'in seçtiği simge; ön katman, lacivert zemin, tek renk katman (`simge/`'den) | `res/mipmap-*` |
