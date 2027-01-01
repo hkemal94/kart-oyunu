@@ -4,16 +4,17 @@ import { ANIMASYONLAR, DILLER, MASA_RENKLERI, TEMALAR, YAZI_BOYLARI, type Oyuncu
 import { OZEL_SECENEKLER } from '../oyun/ozellestirme';
 import { HakkindaIcerik } from './Hakkinda';
 import { NasilOynanir } from './Album';
+import { MUZIK_DOSYALARI } from '../ses/ses';
 import { MAGAZA } from '../oyun/surum';
 import { Kagit, Simge } from './kaliplar';
 
 // Ayarlar (Kemal, 30 Aralık 2026: yeni ekran düzeni; belge 2, "Ayarlar"). Kalıbı Kâğıt: ana ekrandaki düğmeden ve Mola'dan
 // aynı kâğıt açılır; geri oku (ya da telefonun geri tuşu, boşluğa dokunma) geldiği yere döner. Değişiklik anında geçerli olur
-// ve telefonda saklanır (src/oyun/oyuncuAyarlari.ts). İlk sayfa: Müzik, Efektler, Ses seviyesi, Titreşim; altında beş satır,
+// ve telefonda saklanır (src/oyun/oyuncuAyarlari.ts). İlk sayfa: Efektler, Ses seviyesi, Titreşim; altında beş satır,
 // her biri kâğıdın içinde tek alt sayfa açar (Kemal, 8 Aralık 2026: en fazla bir alt seviye): Nasıl oynanır · Görünüm (tema,
 // yazı boyu, animasyonları azalt) · Masa düzeni (sol el, sayaçlar, puan, koyulaştır, masa rengi, Deste kısayolu) · Dil ·
 // Hakkında (sürüm, gizlilik, koşullar, KVKK, lisanslar, destek). Ses ve titreşim src/ses/'e bağlı; kart sesleri var
-// (25 Aralık 2026), müzik dosyası yok: Müzik satırında "Müzik yakında" yazar.
+// (25 Aralık 2026), müzik dosyası yok: gelene kadar Müzik satırı görünmez.
 
 type Anahtar = 'ses' | 'mahalleSesi' | 'titresim' | 'solEl' | 'sayaclariGizle' | 'puaniGoster' | 'koyulastir';
 type AltSayfa = 'nasil' | 'gorunum' | 'masa' | 'dil' | 'hakkinda';
@@ -90,17 +91,10 @@ export function Ayarlar({ ayarlar, degistir, kapat, ozelAc }: Ozellik) {
     >
       {sayfa === null && (
         <>
-          {/* Ses (8 Aralık 2026): müzik ve efekt ayrı kanal, ortak seviye. Müzik dosyası yok; satır bunu söyler. */}
+          {/* Ses (8 Aralık 2026): müzik ve efekt ayrı kanal, ortak seviye. Müzik dosyası gelene kadar (src/ses/ses.ts →
+              MUZIK_DOSYALARI) Müzik satırı görünmez (Kemal, 1 Ocak 2027); kayıtlı tercih durur, satır onunla geri gelir. */}
           <section className="ayar-bolum">
-            {/* Müzik dosyası gelene kadar: kapalı görünür, soluk, basılamaz (Kemal, 30 Aralık 2026: çalışır gibi gösterilmez).
-                Kayıtlı tercih (ayarlar.mahalleSesi) okunmaz ve değişmez; müzik gelince anahtar eski tercihle açılır. */}
-            <label className="ayar-satiri kullanilamaz">
-              <span className="ayar-yazi">
-                <span>{m('ayar.mahalleSesi')}</span>
-                <small>{m('ayar.sesYakinda')}</small>
-              </span>
-              <input type="checkbox" role="switch" className="anahtar" checked={false} disabled aria-disabled="true" aria-label={`${m('ayar.mahalleSesi')}: ${m('ayar.kullanilamiyor')}`} readOnly />
-            </label>
+            {MUZIK_DOSYALARI.length > 0 && satir('mahalleSesi')}
             {satir('ses')}
             <label className="ayar-satiri ses-seviyesi">
               <span className="ayar-yazi">

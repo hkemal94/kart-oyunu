@@ -24,6 +24,7 @@
 
 import { ayarSayisi } from './ayarOku.ts';
 import { tohumluRastgele } from './gunluk.ts';
+import { KATALOG, oyundaMi, type KozmetikKatalogu } from './kozmetikKatalogu.ts';
 import { yarimElOku, yarimElSil, yarimElYaz, type Depo, type YarimEl } from './yarimEl.ts';
 
 // ---------------------------------------------------------------------------------------------
@@ -32,7 +33,7 @@ import { yarimElOku, yarimElSil, yarimElYaz, type Depo, type YarimEl } from './y
 // Destelerin adı [Kemal] olduğu için ekranda konu yazmaz.
 
 export interface Etkinlik {
-  no: number; // 1'den başlar; ekranda "Kulüp etkinliği {no}"
+  no: number; // 1'den başlar; kalıcı kimlik (kayıt ve görsel bununla tutulur). Ekranda ekranNo(no) yazar
   konu: string; // kod içi kimlik
   konuYazisi: boolean; // metin dosyasında "etkinlik.konu.{no}" var mı (yalnız Kemal'in seçtiği yer adları)
 }
@@ -47,6 +48,17 @@ export const ETKINLIKLER: Etkinlik[] = [
 ].map((e, i) => ({ ...e, no: i + 1 }));
 
 export const ETKINLIK_SAYISI = ETKINLIKLER.length;
+
+// Oynanış sırası (Kemal, 1 Ocak 2027: "hazır olana kadar görünmez"). Oyuncu yalnız kart arkası çizilmiş, yani kozmetik
+// kataloğunda (kozmetikler.json → kartArkasi → etkinlik-N) "oyunda: true" olan etkinliklere gelir. Çizilmemişler bu listenin
+// sonunda bekler: görseli gelip "oyunda: true" yapılan etkinlik sona eklenir, süren oyuncuların sırası kaymaz (3'ten önce
+// başka biri çizilirse o, burada 3'ün önüne alınır).
+const OYNANIS_SIRASI = [1, 2, 8, 9, 10, 11, 12, 13, 18, 19, 3, 4, 5, 6, 7, 14, 15, 16, 17];
+export const etkinlikSirasi = (k: KozmetikKatalogu = KATALOG): number[] => OYNANIS_SIRASI.filter((no) => oyundaMi('kartArkasi', `etkinlik-${no}`, k));
+const SIRA = etkinlikSirasi();
+
+// Ekranda yazan sıra: oynanan etkinlikler 1, 2, 3… diye atlamadan sayılır. Sırada olmayan etkinlik ekrana çıkmaz.
+export const ekranNo = (no: number, sira: number[] = SIRA): number => (sira.includes(no) ? sira.indexOf(no) + 1 : no);
 
 // ---------------------------------------------------------------------------------------------
 // Izgara: 4 sütun × 5 satır (Kemal). Kare sırası soldan sağa, yukarıdan aşağıya.
@@ -185,21 +197,21 @@ export function takvim(k: EtkinlikKaydi, simdi: number, gun = etkinlikGunu()): T
   const donemler: Donem[] = [];
   if (k.ilk === null) return { donemler, etkin: null, sirada: null };
   let s = k.ilk;
-  for (const e of ETKINLIKLER) {
+  for (const [i, no] of SIRA.entries()) {
     const bitis = s + gun * GUN_MS;
-    const biten = k.biten[e.no];
+    const biten = k.biten[no];
     if (biten !== undefined && biten >= s && biten < bitis) {
-      donemler.push({ no: e.no, baslangic: s, bitis, durum: 'bitti' });
+      donemler.push({ no, baslangic: s, bitis, durum: 'bitti' });
       s = biten;
       continue;
     }
     if (simdi < bitis) {
-      const etkin: Donem = { no: e.no, baslangic: s, bitis, durum: 'etkin' };
+      const etkin: Donem = { no, baslangic: s, bitis, durum: 'etkin' };
       donemler.push(etkin);
-      return { donemler, etkin, sirada: e.no < ETKINLIK_SAYISI ? e.no + 1 : null };
+      return { donemler, etkin, sirada: SIRA[i + 1] ?? null };
     }
     // Süresi biten: ızgara sonradan (iki kat bedelle) bittiyse kart arkası açıktır, yine "bitti" görünür
-    donemler.push({ no: e.no, baslangic: s, bitis, durum: arkaAcikMi(k, e.no) ? 'bitti' : 'gecmis' });
+    donemler.push({ no, baslangic: s, bitis, durum: arkaAcikMi(k, no) ? 'bitti' : 'gecmis' });
     s = bitis;
   }
   return { donemler, etkin: null, sirada: null };
@@ -307,3 +319,77 @@ export const etkinlikYarimElYaz = (depo: Depo, e: EtkinlikEli, el: YarimEl) =>
 export const etkinlikYarimElSil = (depo: Depo) => yarimElSil(depo, ETKINLIK_YARIM_ANAHTARI);
 
 export const ayniKareMi = (y: EtkinlikYarimEl, e: EtkinlikEli) => y.no === e.no && y.kare === e.kare;
+
+// ---------------------------------------------------------------------------------------------
+// Eski kayıt (1.0.4 ve öncesi): çizilmemiş etkinlikler de sıradaydı. Oyuncu onlardan birinde kare açmış, yarım el bırakmış ya
+// da ızgarayı bitirmiş olabilir. Emeği, aynı sırada artık oynanan etkinliğe taşınır (3. sıradaki 3 → 8, 4 → 9…; o etkinliğe
+// zaten dokunulmuşsa sıradaki dokunulmamışa): açık ve yarım kare sayısı, süre ve açılan arka korunur. Çizilmiş etkinliklerin
+// kaydına dokunulmaz. Taşınacak bir şey yoksa kayıt aynen döner; taşınan kayıt ikinci kez taşınmaz.
+
+// Kareler taşınırken zorluğu (olabiliyorsa oyunu da) aynı olan kareyle eşleşir; ızgaraların zorluk sayıları aynı olduğu için
+// kalan iş değişmez. once: yarım elin karesi; eldeki oyun sürsün diye ilk o eşleşir.
+function kareEslemesi(eski: number, yeni: number, once?: number): number[] {
+  const a = kareler(eski);
+  const b = kareler(yeni);
+  const esi: number[] = Array(KARE_SAYISI).fill(-1);
+  const bos = new Set(b.keys());
+  const sira = [...a.keys()].sort((x, y) => Number(y === once) - Number(x === once));
+  const ayniZorluk = (x: Kare, y: Kare) => x.zorluk === y.zorluk;
+  for (const uyar of [(x: Kare, y: Kare) => ayniZorluk(x, y) && ayniEl(x, y), ayniZorluk, () => true])
+    for (const i of sira) {
+      if (esi[i] >= 0) continue;
+      const j = [...bos].find((n) => uyar(a[i], b[n]));
+      if (j === undefined) continue;
+      esi[i] = j;
+      bos.delete(j);
+    }
+  return esi;
+}
+const ayniEl = (x: Pick<Kare, 'oyun' | 'oyunZorluk'>, y: Pick<Kare, 'oyun' | 'oyunZorluk'>) => x.oyun === y.oyun && x.oyunZorluk === y.oyunZorluk;
+
+export interface Tasima {
+  kayit: EtkinlikKaydi;
+  el: EtkinlikEli | null; // yarım elin yeni yeri
+  tasinan: Record<number, number>; // eski etkinlik → yeni etkinlik
+}
+
+export function eskiKaydiTasi(k: EtkinlikKaydi, el: EtkinlikEli | null, sira: number[] = SIRA): Tasima {
+  const dolu = (no: number) => !!k.acilan[no]?.length || !!k.yarim[no]?.length || k.biten[no] !== undefined || el?.no === no;
+  const tasinacak = ETKINLIKLER.map((e) => e.no).filter((no) => !sira.includes(no) && dolu(no));
+  const sonuc: Tasima = { kayit: k, el, tasinan: {} };
+  for (const no of tasinacak) {
+    const bosMu = (n: number | undefined): n is number => n !== undefined && !dolu(n) && !Object.values(sonuc.tasinan).includes(n);
+    const yeni = [sira[no - 1], ...sira].find(bosMu);
+    if (yeni === undefined) continue; // yer kalmadı: kayıtta durur, ekranda görünmez
+    const esi = kareEslemesi(no, yeni, el?.no === no ? el.kare : undefined);
+    const tasi = (l: Record<string, number[]>) => {
+      const { [no]: eski, ...kalan } = l;
+      return eski ? { ...kalan, [yeni]: eski.map((i) => esi[i]).sort((a, b) => a - b) } : l;
+    };
+    const { [no]: an, ...biten } = sonuc.kayit.biten;
+    sonuc.kayit = {
+      ...sonuc.kayit,
+      acilan: tasi(sonuc.kayit.acilan),
+      sonradan: tasi(sonuc.kayit.sonradan),
+      yarim: tasi(sonuc.kayit.yarim),
+      biten: an === undefined ? sonuc.kayit.biten : { ...biten, [yeni]: an },
+    };
+    if (el?.no === no) sonuc.el = { no: yeni, kare: esi[el.kare] };
+    sonuc.tasinan[no] = yeni;
+  }
+  return sonuc;
+}
+
+// Açılışta bir kez: kaydı ve etkinlik yarım elini taşır, telefona yazar. Dönen eşleme seçili kart arkası içindir (Uygulama).
+export function eskiKaydiYenile(depo: Depo): Record<number, number> {
+  const y = etkinlikYarimElOku(depo);
+  const t = eskiKaydiTasi(etkinlikOku(depo), y && { no: y.no, kare: y.kare });
+  if (!Object.keys(t.tasinan).length) return {};
+  // Yarım elin oyunu yeni karede yoksa (bugünkü ızgaralarda olmaz) el kapanır: kayıp sayılmaz, kare kapalı kalır
+  if (y && t.el && t.el.no !== y.no) {
+    if (ayniEl(kareler(t.el.no)[t.el.kare], { oyun: y.el.oyun, oyunZorluk: y.el.zorluk })) etkinlikYarimElYaz(depo, t.el, y.el);
+    else etkinlikYarimElSil(depo);
+  }
+  etkinlikYaz(depo, t.kayit);
+  return t.tasinan;
+}

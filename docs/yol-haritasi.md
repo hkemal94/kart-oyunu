@@ -17,6 +17,12 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 1 Ocak 2027 (`ajans/1-0-5-duzeltmeler`; Kemal'in seçtiği üç düzeltme): **sürüm 1.0.5 (6).** (1) Deste'de seçili kutunun kiremit çerçevesi dört sekmede de tam
+  görünür; klavye odağı da kesilmez. (2) Kulüp etkinliği ekranı öbür sayfalarla aynı dilde: krem geri düğmesi, solda iri başlık, sağda bilgi, altta hep
+  görünen büyük düğme; "Nasıl çalışır" krem kâğıtta. Kurallar, kareler, süre aynı. (3) Hazır olmayan görünmez: kart arkası çizilmemiş dokuz etkinlik
+  oyuncunun sırasından, Deste'den ve Albüm'den çıktı (Albüm'de toplam 10), ekrandaki numaralar 1'den 10'a atlamadan gider; Müzik satırı ve "Düzada özel"
+  kutusu da gizli. Taş dokusu yine 3. etkinlikle açılır. Eski kayıtta çizilmemiş etkinlikte açılmış kareler ve arkalar yerine gelen etkinliğe taşınır.
+  Bilgisayarda üç telefon boyunda denendi; **Android simülatöründe ve gerçek telefonda denenmedi**, paket imzalanmadı, Play'e yüklenmedi.
 - 1 Ocak 2027 (`ajans/hak-bitti-penceresi`; Kemal'in telefon yorumları): **sürüm 1.0.4 (5): beyaz kart, yeni "Tıknaz" kart önü, yumuşak açılış.** Uygulama simgesindeki ve
   telefonun açılışındaki kartın zemini krem yerine beyaz; kart arkalarının kenarı da beyaz. Deste → Ön'e dördüncü seçenek geldi: Tıknaz
   (İri ve sade gibi, sayı ve işaretler aynı boyda daha geniş); eski üç kart önü aynı, başlangıçta yine İri ve sade seçili. Kart açılışı: dağıtımda bütün kartlar kapalı gelir, dağıtım bitince öndekiler soldan sağa birer birer döner; oyunda alttaki

@@ -12,13 +12,13 @@ import etkinlikArka18 from '../assets/etkinlik-arka-18.webp';
 import etkinlikArka19 from '../assets/etkinlik-arka-19.webp';
 
 // Kulüp etkinliğiyle açılan kart arkaları (Kemal, 1 Aralık 2026; belge 8.2). Çizimleri İllüstratör taslak
-// çizer, Kemal Canva'da seçip onaylar. Onaylanan görsel gelince YALNIZ bu dosya değişir: görsel
+// çizer, Kemal Canva'da seçip onaylar. Onaylanan görsel
 // src/assets/ altına konur ve aşağıdaki GORSELLER'e etkinlik numarasıyla eklenir, ör.
 //   import etkinlikArka1 from '../assets/etkinlik-arka-1.webp';   { 1: etkinlikArka1, … }
 // Görsel kart oranında (1 × 1,42), kenarına kadar kendi çerçeve rengiyle dolu olur: krem ya da beyaz pay kalmaz.
 // Onu 22 Aralık 2026'da girdi (Kemal; 1, 2 ve 18 şimdilik onaylı, ikinci tur çıkışa yakın); kaynakları docs/lisanslar.md.
-// Görseli olmayan arka açıkça yer tutucu olarak kodla çizilir: lacivert zemin, krem çerçeve, ortada
-// etkinliğin sıra numarası. Yer adı ve başka yazı yok (kart arkaları yazısız; belge 4.2 ve 8.2).
+// Görseli olmayan etkinlik oyunda görünmez (Kemal, 1 Ocak 2027): src/oyun/kozmetikler.json'da "oyunda: false" durur. Görsel
+// buraya bağlanınca o satır true yapılır; etkinlik sıraya, Deste'ye ve Albüm'e kendiliğinden girer.
 
 const GORSELLER: Record<number, string> = {
   1: etkinlikArka1, // kartpostal-iskele
@@ -33,18 +33,6 @@ const GORSELLER: Record<number, string> = {
   19: etkinlikArka19, // deste-renk-2
 };
 
-export const gorseliVarMi = (no: number) => no in GORSELLER;
-
 export function EtkinlikArkasi({ no, sinif, stil }: { no: number; sinif?: string; stil: CSSProperties }) {
-  const gorsel = GORSELLER[no];
-  if (gorsel)
-    return <div className={`kart arka etkinlik-arka ${sinif ?? ''}`} style={{ ...stil, backgroundImage: `url(${gorsel})` }} aria-label={m('kart.kapali')} />;
-  const genislik = typeof stil.width === 'number' ? stil.width : 40;
-  return (
-    <div className={`kart arka etkinlik-arka yer-tutucu ${sinif ?? ''}`} style={stil} aria-label={m('kart.kapali')}>
-      <span className="etkinlik-arka-cerceve" style={{ inset: Math.max(2, genislik * 0.07), borderWidth: Math.max(1, genislik * 0.02) }}>
-        <span style={{ fontSize: genislik * 0.3 }}>{no}</span>
-      </span>
-    </div>
-  );
+  return <div className={`kart arka etkinlik-arka ${sinif ?? ''}`} style={{ ...stil, backgroundImage: `url(${GORSELLER[no]})` }} aria-label={m('kart.kapali')} />;
 }

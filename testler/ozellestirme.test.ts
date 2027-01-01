@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { gecerliHareket, OZEL_SECENEKLER, OZEL_TURLER, acikMi, gecerliDeste, gecerliDoku, kilitAcikMi, kilitDurumuOku, secenekler, seciliId, secilirMi } from '../src/oyun/ozellestirme.ts';
 import { gunlukYaz, tarihYaz, ayinGunSayisi } from '../src/oyun/gunluk.ts';
 import { DENEME_ANAHTARI } from '../src/oyun/deneme.ts';
-import { ETKINLIK_SAYISI } from '../src/oyun/etkinlik.ts';
+import { etkinlikSirasi } from '../src/oyun/etkinlik.ts';
 import { DESTELER } from '../src/oyun/oyuncuAyarlari.ts';
 import tr from '../src/metinler/tr.json' with { type: 'json' };
 import en from '../src/metinler/en.json' with { type: 'json' };
@@ -15,7 +15,10 @@ test('kartın arkası: desteler hep açık, ardından kulüp etkinliklerinin ark
   for (const t of OZEL_TURLER) if (t !== 'doku' && t !== 'hareket' && t !== 'arka') for (const s of OZEL_SECENEKLER[t]) assert.ok(acikMi(s), `${t}/${s.id}`);
   assert.ok(OZEL_SECENEKLER.arka.slice(0, DESTELER.length).every(acikMi));
   const arka = secenekler('arka');
-  assert.equal(arka.length, DESTELER.length + ETKINLIK_SAYISI);
+  assert.equal(arka.length, DESTELER.length + 10);
+  // Yalnız çizilmiş arkalar; ekrandaki numaraları atlamaz (Kemal, 1 Ocak 2027)
+  assert.deepEqual(arka.slice(DESTELER.length).map((s) => s.id), etkinlikSirasi().map((n) => `etkinlik-${n}`));
+  assert.deepEqual(arka.slice(DESTELER.length).map((s) => s.adDeger), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.ok(arka.slice(DESTELER.length).every((s) => !acikMi(s) && s.kilit?.tur === 'etkinlik'));
 });
 
@@ -51,14 +54,13 @@ test('masa: her renk bir seçenek, seçili olan ayardaki renk (5 Aralık)', () =
   assert.equal(secilirMi('masa', 'cuha'), true);
 });
 
-test('kartın önü: üç tarz açık (Düzada özel yalnız ekranda, kilitli); seçili olan ayardaki tarz (8 Aralık 2026)', () => {
+test('kartın önü: dört tarz açık, çizilmemiş tarz görünmez; seçili olan ayardaki tarz (8 Aralık 2026)', () => {
   assert.deepEqual(OZEL_SECENEKLER.on.map((s) => s.id), ['iri', 'tiknaz', 'klasik', 'duz']);
   assert.ok(OZEL_SECENEKLER.on.every(acikMi));
   assert.equal(seciliId('on', 'surek'), 'iri');
   assert.equal(seciliId('on', 'surek', 'lacivert', 'duz'), 'duz');
   assert.equal(secilirMi('on', 'klasik'), true);
   assert.equal(secilirMi('on', 'duzada'), false);
-  assert.equal(kilitAcikMi({ tur: 'yakinda' }, { deneme: true, buyukPul: 99, etkinlikler: [1, 2, 3] }), false);
 });
 
 // Bellekte saklama (telefonun tarayıcısı yerine)
@@ -77,7 +79,7 @@ test('masa dokusu: düz ve çuha açık (çuha 8 Aralık 2026); öbürleri etkin
   assert.equal(kilit('cuha'), null);
   assert.equal(secilirMi('doku', 'cuha'), true);
   assert.equal(secilirMi('doku', 'tas'), false);
-  assert.equal(secilirMi('doku', 'tas', [3]), true);
+  assert.equal(secilirMi('doku', 'tas', [8]), true);
   assert.equal(secilirMi('doku', 'ahsap', { buyukPul: 0 }), false);
   assert.equal(secilirMi('doku', 'ahsap', { buyukPul: 1 }), true);
   assert.equal(secilirMi('doku', 'keten', { buyukPul: 1 }), false);

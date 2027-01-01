@@ -38,7 +38,7 @@ export const masaMi = (d: unknown): d is MasaRengi => typeof d === 'string' && M
 // Kartın önü (Kemal, 8 Aralık 2026: dört tarz). Hepsi beyaz zeminde, köşede iri değer ve hemen yanında takım simgesi.
 // İri ve sade (varsayılan): ortada tek büyük simge, J, Q, K'de de resim yok. Klasik resimli: J, Q, K'de Kennard'ın CC0
 // resimleri. Düz çizim: J, Q, K ajansın kendi çizdiği düz renkli karakterler (src/kart/duzKarakterler.tsx). Dördüncü tarz
-// (Düzada özel, Kol'un çizimi) henüz yok: Özelleştirme'de kilitli "Yakında" kartı, seçilemez; bu listeye girmez.
+// (Düzada özel, Kol'un çizimi) henüz yok, oyunda görünmez (1 Ocak 2027); çizim gelince bu listeye ve kozmetik kataloğuna girer.
 // Dört renkli (5 Aralık, onaylı 7 Aralık) artık ayrı bir çeşit değil, her tarzın üstüne açılan seçenek (dortRenk).
 export type KartOnu = 'iri' | 'tiknaz' | 'klasik' | 'duz';
 export const KART_ONLERI: KartOnu[] = ['iri', 'tiknaz', 'klasik', 'duz'];

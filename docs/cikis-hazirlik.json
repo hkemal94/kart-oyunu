@@ -239,7 +239,7 @@
      "id": "muzik",
      "ad": "Müzik",
      "durum": "yarim",
-     "not": "Altyapı var (src/ses/ses.ts müzik kanalı, döngü, seviye; anahtar Ayarlar → Ses → Müzik) ama müzik dosyası yok (MUZIK_DOSYALARI boş, DENEME); oyun sessiz. Kaynak Kemal'e sorulacak (12. paket)"
+     "not": "Altyapı var (src/ses/ses.ts müzik kanalı, döngü, seviye; anahtar dosya gelince Ayarlar'da görünür) ama müzik dosyası yok (MUZIK_DOSYALARI boş, DENEME); oyun sessiz. Kaynak Kemal'e sorulacak (12. paket)"
     },
     {
      "id": "dokunmaSesi",
@@ -257,7 +257,7 @@
      "id": "ayarMuzikEfektAyri",
      "ad": "Müzik ve efekt ayrı aç-kapa",
      "durum": "var",
-     "not": "Ayarlar → Ses: Müzik ve Efektler ayrı anahtar, görünür ve modüle bağlı; kapalı kanal hiçbir şey çalmaz (testler/ses.test.ts). 'Mahalle sesi' kaydı Müzik oldu. Müzik dosyası gelene kadar altında 'Müzik yakında'"
+     "not": "Ayarlar → Ses: Müzik ve Efektler ayrı anahtar, görünür ve modüle bağlı; kapalı kanal hiçbir şey çalmaz (testler/ses.test.ts). 'Mahalle sesi' kaydı Müzik oldu. Müzik dosyası gelene kadar Müzik satırı görünmez (1 Ocak 2027)"
     },
     {
      "id": "sesSeviyesi",

@@ -138,7 +138,7 @@ function yardimci() {
       const gec = (ms) => (tur === 'normal' ? p.waitForTimeout(ms) : p.clock.runFor(ms));
       if (tur === 'normal') await devamEt(p);
       if (tur === 'günlük') { p.locator('.ana-gunluk').click(); await p.locator('.gunluk-oyna').click(); }
-      if (tur === 'etkinlik') { await p.locator('.ana-hap').click(); await gec(300); await p.locator('.etkinlik-slayt').first().locator('.etkinlik-izgara > *').nth(kare).click(); await p.locator('.etkinlik-alt .dugme.ana').click(); }
+      if (tur === 'etkinlik') { await p.locator('.ana-hap').click(); await gec(300); await p.locator('.etkinlik-slayt').first().locator('.etkinlik-izgara > *').nth(kare).click(); await p.locator('.etkinlik-oyna').click(); }
       await gec(400);
       await dugme(p, 1); await gec(100);
       await yap(p);

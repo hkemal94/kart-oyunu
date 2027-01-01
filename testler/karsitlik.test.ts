@@ -126,6 +126,7 @@ function karsitlik(yol: string, tema: 'acik' | 'koyu'): number {
 // Yeni ekran düzeni (30 Aralık 2026): Ayarlar, Mola ve sorular krem kâğıtta; Yeni oyun, Günlük, Deste ve Albüm koyu sayfada;
 // ana ekran, Kazandın ve Açılış sahnede. Eski Ben sekmesi ve alt sayfaları kalktı: yazıları Albüm'e ve Ayarlar kâğıdına taşındı,
 // burada yeni yerlerinde ölçülür (ölçü aynı, 4,5:1).
+const ETK = 'main.sayfa.etkinlik-ekrani';
 const KAGIT = 'div.kagit-katman section.kagit div.kagit-govde';
 const AYAR = 'div.kagit-katman section.kagit.ayar-kagidi div.kagit-govde';
 const OZEL = 'div.deste-katman main.sayfa.ozellestirme';
@@ -138,6 +139,19 @@ const KAZANDIN = 'main.masa div.kazandin-katman main.sahne.kazandin';
 const ACILIS = 'div.acilis-dokunma main.sahne.acilis';
 const KUNYE = 'div.hakkinda div.hakkinda-kunye';
 const YAZILAR = [
+  // Kulüp etkinliği (Sayfa) ve "Nasıl çalışır" (Kâğıt); 1 Ocak 2027
+  `${ETK} header.sayfa-ust h1`,
+  `${ETK} header.sayfa-ust span.sayfa-sag button.yuvarlak-dugme`,
+  `${ETK} div.sayfa-govde p.etkinlik-sure small`,
+  `${ETK} div.sayfa-govde p.etkinlik-sure strong`,
+  `${ETK} div.sayfa-govde div.etkinlik-serit section.etkinlik-slayt header.etkinlik-slayt-ust span`,
+  `${ETK} div.sayfa-govde div.etkinlik-serit section.etkinlik-slayt small.etkinlik-konu`,
+  `${ETK} div.sayfa-govde p.etkinlik-alt-satir`,
+  `${ETK} div.sayfa-govde p.etkinlik-alt-satir small`,
+  `${ETK} div.sayfa-govde p.etkinlik-alt-not`,
+  `${KAGIT} ol li`,
+  `${KAGIT} div.etkinlik-renkler p b`,
+  `${KAGIT} div.etkinlik-renkler p small`,
   // Albüm (Sayfa): başlık, sayı, sekmeler, pullar, kart arkaları, istatistik
   `${ALBUM} header.sayfa-ust h1`,
   `${ALBUM} header.sayfa-ust span.sayfa-sag`,
@@ -236,7 +250,7 @@ const YAZILAR = [
   `${AYAR} div.hakkinda section.ben-bolum.liste dl.hukuk-metni.lisanslar dd`,
   `${AYAR} div.hakkinda section.ben-bolum.liste div.ben-satir.destek-satiri small`,
 ];
-const TEMASIZ = [KAGIT, AYAR, YENI, ANA, MASA, OZEL, MUC, ALBUM, KAZANDIN, ACILIS];
+const TEMASIZ = [ETK, KAGIT, AYAR, YENI, ANA, MASA, OZEL, MUC, ALBUM, KAZANDIN, ACILIS];
 
 // Kiremit zeminli düğme ve etiketler: yazı iki temada da BEYAZ, küçük yazı kalın (Kemal, 29 Aralık 2026). 22 Aralık'taki
 // karar (lacivert yazı, 5,5:1) kalktı; bu testin beklentisi yalnız o kararın gerektirdiği kadar değişti: beklenen renk
@@ -257,8 +271,9 @@ const KIREMIT = [
   `${MUC} div.sayfa-govde section.takvim div.takvim-izgara button.takvim-gun.bugun`,
   `${MUC} div.sayfa-govde button.ana-kart.etkinlik-kart.gunluk-etkinlik small`,
   `${AYAR} div.hakkinda section.ben-bolum.liste div.hukuk-metni p.taslak-isareti`,
-  'main.etkinlik-ekrani section.etkinlik-alt button.dugme.ana.genis',
-  'main.etkinlik-ekrani div.etkinlik-izgara button.etkinlik-kare.zor',
+  `${ETK} footer.sayfa-alt button.dugme.ana.genis.buyuk-dugme.etkinlik-oyna span.buyuk-dugme-ust`,
+  `${ETK} footer.sayfa-alt button.dugme.ana.genis.buyuk-dugme.etkinlik-oyna span.buyuk-dugme-alt`,
+  `${ETK} div.sayfa-govde div.etkinlik-izgara button.etkinlik-kare.zor`,
   'div.oyun-sonu section.oyun-sonu-kutu button.dugme.ana', // reklam kutusu
 ];
 

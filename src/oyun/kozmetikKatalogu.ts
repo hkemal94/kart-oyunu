@@ -70,6 +70,11 @@ export function katalogHatalari(veri: unknown, b: Bilinenler): string[] {
   const h: string[] = [];
   if (!nesneMi(veri) || !nesneMi(veri.gruplar)) return ['"gruplar" nesnesi yok'];
   const gruplar = veri.gruplar;
+  const arkalar = nesneMi(gruplar.kartArkasi) && nesneMi(gruplar.kartArkasi.ogeler) ? gruplar.kartArkasi.ogeler : {};
+  const etkinlikOyunda = (no: number) => {
+    const o = arkalar[`etkinlik-${no}`];
+    return nesneMi(o) && o.oyunda === true;
+  };
   for (const anahtar of Object.keys(gruplar))
     if (!KOZMETIK_GRUPLARI.includes(anahtar as KozmetikGrubu)) h.push(`bilinmeyen grup: ${anahtar}`);
   for (const g of KOZMETIK_GRUPLARI) {
@@ -97,6 +102,8 @@ export function katalogHatalari(veri: unknown, b: Bilinenler): string[] {
       } else if (a.tur === 'etkinlik') {
         if (!tamSayiMi(a.sira) || a.sira < 1 || a.sira > b.etkinlikSayisi)
           h.push(`${yer}: etkinlik sırası 1 ile ${b.etkinlikSayisi} arasında tam sayı olmalı`);
+        // Arkası oyunda olmayan etkinlik sıraya girmez: onunla açılan ödül hiç açılamazdı (1 Ocak 2027)
+        else if (g !== 'kartArkasi' && o.oyunda === true && !etkinlikOyunda(a.sira)) h.push(`${yer}: ${a.sira}. kulüp etkinliği oyunda değil, bu öğe açılamaz`);
       } else if (a.tur === 'buyukPul') {
         if (!tamSayiMi(a.sira) || a.sira < 1) h.push(`${yer}: büyük pul sırası 1 ya da büyük tam sayı olmalı`);
       } else h.push(`${yer}: açılış türü hep, etkinlik ya da buyukPul olmalı`);

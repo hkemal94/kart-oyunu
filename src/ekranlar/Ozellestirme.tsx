@@ -13,7 +13,7 @@ import {
   type OzelSekme,
   type OzelTur,
 } from '../oyun/ozellestirme';
-import { acilanKareler, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinlik';
+import { acilanKareler, ekranNo, etkinlikOku, KARE_SAYISI, takvim } from '../oyun/etkinlik';
 import { tarihtenBugun } from '../oyun/gunluk';
 import { MASA_DOKU_GORSELI } from './masaDokulari';
 import { KazanmaGosterisi } from './KazanmaHareketi';
@@ -27,7 +27,7 @@ import { Sayfa } from './kaliplar';
 // Kulüp etkinliğiyle açılan kart arkaları (1 Aralık 2026) etkinliğin ızgarası bitene kadar soluk ve kilitli;
 // altında "Etkinlikle açılır", süren etkinliğinkinde açılan kare sayısı. Bitince seçilebilir.
 // Masa sekmesinde rengin altında doku (5 Aralık); kilitli dokunun altında hangi etkinlikle ya da kaçıncı büyük
-// pulla açıldığı yazar. Paketler (13. paket) bu sayfanın içinde açılacak; şimdilik "Yakında". Önizlemeler
+// pulla açıldığı yazar. Hazır olmayan seçenek görünmez (1 Ocak 2027). Önizlemeler
 // oyundaki kartlarla kodla çizilir; yeni görsel yok.
 
 interface Ozellik {
@@ -39,11 +39,6 @@ interface Ozellik {
 const SEKME_ADI: Record<OzelSekme, MetinAnahtari> = { masa: 'ozel.masa', on: 'ozel.on', arka: 'ozel.arka', hareket: 'ozel.hareket' };
 
 const on = (takim: Kart['takim'], deger: number) => ({ takim, deger, acik: true });
-
-// Kartın önünün dördüncü tarzı (Kemal, 8 Aralık 2026): Düzada özel, resimli kartları Kol'un beyaz tahtadaki çizimi.
-// Çizim gelene kadar kilitli "Yakında" yeri; seçilemez, ayarlara ve kozmetik kataloğuna girmez.
-const DUZADA_ID = 'duzada';
-const DUZADA_YERI: OzelSecenek = { id: DUZADA_ID, ad: 'ozel.on.duzada', kilit: { tur: 'yakinda' } };
 
 function MasaOrnegi({ renk, doku }: { renk: MasaRengi; doku: MasaDokusu }) {
   return (
@@ -69,13 +64,6 @@ function Onizleme({ tur, s, ayarlar }: { tur: OzelTur; s: OzelSecenek; ayarlar: 
     return (
       <span className="ozel-hareket" aria-hidden="true">
         {s.id === 'yok' ? <span className="ozel-hareket-yok" /> : <KazanmaGosterisi tur={s.id as KazanmaHareketi} durgun olcek={0.42} />}
-      </span>
-    );
-  if (tur === 'on' && s.id === DUZADA_ID)
-    return (
-      <span className="ozel-ikili" aria-hidden="true">
-        <span className="ozel-yakinda-kart" />
-        <span className="ozel-yakinda-kart" />
       </span>
     );
   if (tur === 'on')
@@ -113,10 +101,9 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
   const arkalar = secenekler('arka', kilit);
 
   const kilitYazisi = (tur: OzelTur, k: NonNullable<OzelSecenek['kilit']>) => {
-    if (k.tur === 'yakinda') return m('ozel.on.yakinda');
     if (k.tur === 'pul') return m('ozel.pulla', k.sayi);
     if (etkin?.no === k.no) return `${m('ana.etkinlik')} · ${m('etkinlik.kareSayisi', acilanKareler(kayit, k.no).length, KARE_SAYISI)}`;
-    return tur === 'arka' ? m('ozel.etkinlikle') : m('ozel.etkinlikNo', k.no);
+    return tur === 'arka' ? m('ozel.etkinlikle') : m('ozel.etkinlikNo', ekranNo(k.no));
   };
 
   const izgara = (tur: OzelTur, liste = secenekler(tur, kilit), ekSinif = '') => {
@@ -176,7 +163,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
             {/* Altı deste üç sütunda iki tam sıra (boş hücre kalmaz); hangileri görünür, kozmetik kataloğunda */}
             {izgara('arka', arkalar.filter((s) => etkinlikNo(s.id) === null), 'desteler')}
             <h2 className="ozel-bolum">{m('ozel.arka.etkinlikler')}</h2>
-            {izgara('arka', arkalar.filter((s) => etkinlikNo(s.id) !== null))}
+            {izgara('arka', arkalar.filter((s) => etkinlikNo(s.id) !== null).sort((a, b) => (a.adDeger ?? 0) - (b.adDeger ?? 0)))}
           </>
         ) : sekme === 'masa' ? (
           <>
@@ -187,7 +174,7 @@ export function Ozellestirme({ ayarlar, degistir, kapat }: Ozellik) {
           </>
         ) : sekme === 'on' ? (
           <>
-            {izgara('on', [...secenekler('on', kilit), DUZADA_YERI])}
+            {izgara('on')}
             <label className="ayar-satiri ozel-dort-renk">
               <span className="ayar-yazi">
                 <span>{m('ozel.on.dortRenk')}</span>
