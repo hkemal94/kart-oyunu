@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { KartYuzu } from '../kart/KartYuzu';
 import type { Kart } from '../kart/kart';
 
@@ -79,7 +79,7 @@ function sinir(d: Dizilis) {
   return { sol, sag, ust, alt };
 }
 
-export function Yelpaze({ dizilis, sinif = '', enCokKart = 150 }: { dizilis: Dizilis; sinif?: string; enCokKart?: number }) {
+export function Yelpaze({ dizilis, sinif = '', enCokKart = 150, acilan = false }: { dizilis: Dizilis; sinif?: string; enCokKart?: number; acilan?: boolean }) {
   const alan = useRef<HTMLDivElement>(null);
   const [kartEn, setKartEn] = useState(0);
   const k = sinir(dizilis);
@@ -94,7 +94,7 @@ export function Yelpaze({ dizilis, sinif = '', enCokKart = 150 }: { dizilis: Diz
   }, [dizilis, enCokKart]);
   const kartBoy = kartEn * KART_BOY;
   return (
-    <div ref={alan} className={`yelpaze-alani ${sinif}`} aria-hidden="true">
+    <div ref={alan} className={`yelpaze-alani ${acilan ? 'acilan' : ''} ${sinif}`} aria-hidden="true">
       {kartEn > 0 &&
         dizilis.kartlar.map((d, i) => (
           <KartYuzu
@@ -107,6 +107,13 @@ export function Yelpaze({ dizilis, sinif = '', enCokKart = 150 }: { dizilis: Diz
               left: `calc(50% + ${(d.x - (k.sol + k.sag) / 2) * kartEn - kartEn / 2}px)`,
               top: `calc(50% + ${(d.y - (k.ust + k.alt) / 2) * kartEn - kartBoy / 2}px)`,
               transform: `rotate(${d.aci}deg)`,
+              // Açılışta kart ortadan yerine gelir (stil.css → yelpaze-acil)
+              ...({
+                '--sira': i,
+                '--aci': `${d.aci}deg`,
+                '--kx': `${-(d.x - (k.sol + k.sag) / 2) * kartEn}px`,
+                '--ky': `${-(d.y - (k.ust + k.alt) / 2) * kartEn}px`,
+              } as CSSProperties),
             }}
           />
         ))}

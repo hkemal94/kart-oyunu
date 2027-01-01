@@ -53,6 +53,7 @@ import {
   ayriKayit,
   useHaklar,
   useHareket,
+  useKapaliGelen,
   useKayanlar,
   masaPayi,
   useMasaBlogu,
@@ -177,6 +178,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, gunlukAc, ayarlar, a
   // Masa ekranı doldurur; kart alanı bilgi satırı ile alt şerit arasındaki yükseklik (masaOrtak.tsx)
   const { masaRef, blokRef, alanRef, alan } = useMasaBlogu();
   const hareket = useHareket(alanRef);
+  const kapaliGelen = useKapaliGelen();
   const kayan = useKayanlar();
   const koyulasacak = useMemo(() => koyulasacakKartlar(masa), [masa]);
   // Kendiliğinden bitirmede sırası gelen masalar (her biri bir kart daha temelde); boşsa bitirme yok
@@ -304,7 +306,9 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, gunlukAc, ayarlar, a
     const kimden = { x: sutunX(ustSira.deste), y: 0 };
     // Dağıtma sesi ve titreşimi: her kart masaya düştüğü an bir tık (Kemal, 8 Aralık; hareketi değiştirmez)
     dagitma(sira.length, DAGITIM_ADIMI, HAREKET.ucus);
-    hareket.baslat(sira.map((id, j) => ({ id, kimden, gecikme: j * DAGITIM_ADIMI, sure: HAREKET.ucus })));
+    // Açık kartlar da kapalı gelir, dağıtım bitince soldan sağa açılır (Kemal, 1 Ocak 2027)
+    kapaliGelen.gizle(masa.sutunlar.flatMap((s) => s.filter((k) => k.acik).map((k) => k.id)));
+    hareket.baslat(sira.map((id, j) => ({ id, kimden, gecikme: j * DAGITIM_ADIMI, sure: HAREKET.ucus })), kapaliGelen.ac);
   }, [el, alan.olculdu]);
 
   // Deste bir tur döndü, arada kart oynanmadı: el gerçekten kilitliyse uyarı çıkar, o turda bir kez (Kemal, 23 Aralık 2026)
@@ -586,7 +590,7 @@ export function KlondikeMasa({ cekme, anaEkran, oyunSecimi, gunlukAc, ayarlar, a
                   onLostPointerCapture={kartIptal}
                 >
                   {/* İpucu her basışta yeniden parlasın diye kart yeniden çizilir */}
-                  <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={c.k} genislik={kartEn} cevir govdeUstu={c.ortu ?? 0} />
+                  <KartYuzu key={ipucuMu(c) ? `ip-${ipucu?.sayi}` : 'k'} kart={kapaliGelen.gorunen(c.k)} genislik={kartEn} cevir govdeUstu={c.ortu ?? 0} />
                 </div>
               );
             })}

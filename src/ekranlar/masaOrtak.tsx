@@ -159,6 +159,24 @@ export function useHareket(alanRef: RefObject<HTMLDivElement | null>) {
   return { kilitli, baslat, bitir };
 }
 
+// Dağıtımda açık gelecek kartlar masaya kapalı gelir; dağıtım bitince soldan sağa birer birer açılır (Kemal, 1 Ocak 2027: "biter
+// bitmez küt diye açılmasını sevmiyorum"). Yalnız görünüştür: kurallar ve kayıt kartı baştan açık bilir. Hareket azaltılmışsa yok.
+export function useKapaliGelen() {
+  const [kapali, setKapali] = useState<readonly string[]>([]);
+  const [aciliyor, setAciliyor] = useState(false);
+  useEffect(() => {
+    if (!aciliyor || kapali.length === 0) return;
+    const z = setTimeout(() => setKapali((l) => l.slice(1)), HAREKET.acilisDalgasi);
+    return () => clearTimeout(z);
+  }, [aciliyor, kapali]);
+  const gizle = (idler: string[]) => {
+    setAciliyor(false);
+    setKapali(hareketAzMi() || HAREKET.acilis === 0 ? [] : idler);
+  };
+  const gorunen = <K extends { id: string; acik: boolean }>(k: K): K => (k.acik && kapali.includes(k.id) ? { ...k, acik: false } : k);
+  return { gizle, ac: () => setAciliyor(true), gorunen };
+}
+
 // Hareket sürerken masanın üstünde görünmez kalkan: dokunuşu kartlara geçirmez, hareketi bitirir
 export function HareketKalkani({ bitir }: { bitir: () => void }) {
   return (

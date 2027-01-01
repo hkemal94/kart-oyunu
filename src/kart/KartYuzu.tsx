@@ -51,7 +51,11 @@ const KOSE_ORAN: Record<KartOnu, { deger: number; simge: number }> = {
 };
 const KENAR = 0.06; // köşenin kart kenarına uzaklığı
 // Köşedeki değerin çizgi kalınlığı (değer kutusunun binde biri). Kennard'ınki 80; küçük kartta kalın olan okunur.
-const DEGER_KALINLIK = 140;
+const DEGER_KALINLIK = 150;
+// Tıknazlık (Kemal, 1 Ocak 2027: "sayı ve logoları çok ince uzun, biraz daha tıknaz olmalı"): boy aynı kalır, en bu kadar
+// genişler; köşedeki değer ve bütün takım simgeleri için. Spider'ın dar kartında köşe yine sığar.
+const DEGER_EN = 1.24;
+const SIMGE_EN = 1.16;
 
 export function degerYazisi(deger: number): string {
   if (deger === 1 || deger > 10) return m(`kart.deger.${deger}` as MetinAnahtari);
@@ -78,7 +82,9 @@ interface Ozellik {
 // yüz yan döner, ikinci yarıda ön yüz gelir. Süre ayar dosyasında (hareket → acilis; onaylı 7 Aralık). Telefonda
 // "hareketi azalt" açıksa dönmez, yalnız yumuşak geçişle belirir. Kart ilk çizildiğinde (dağıtım, kaldığı
 // yerden devam) ve kapanırken (geri al) dönme yok.
-type Evre = 'yok' | 'arka' | 'on' | 'soluk';
+// 1 Ocak 2027 (Kemal: "biter bitmez küt diye açılmasını sevmiyorum"): kart önce kısa bir an bekler (hareket → acilisBekleme),
+// üstünden kalkan kart uzaklaşınca hafifçe kalkarak döner.
+type Evre = 'yok' | 'bekle' | 'arka' | 'on' | 'soluk';
 // Hareket azaltılsın mı: telefonun ayarı ya da Ayarlar → Animasyonları azalt (8 Aralık 2026); Uygulama html'e yazar
 const hareketAz = () => typeof document !== 'undefined' && document.documentElement.dataset.hareket === 'az';
 
@@ -88,12 +94,12 @@ function useCevirme(acik: boolean, cevir: boolean): Evre {
   if (onceki !== acik) {
     // Önceki çizime göre değişti: açıldıysa dönme başlar, kapandıysa hemen kapalı
     setOnceki(acik);
-    setEvre(acik && cevir && HAREKET.acilis > 0 ? (hareketAz() ? 'soluk' : 'arka') : 'yok');
+    setEvre(acik && cevir && HAREKET.acilis > 0 ? (hareketAz() ? 'soluk' : 'bekle') : 'yok');
   }
   useEffect(() => {
     if (evre === 'yok') return;
-    const sure = evre === 'soluk' ? HAREKET.acilis : HAREKET.acilis / 2;
-    const z = setTimeout(() => setEvre(evre === 'arka' ? 'on' : 'yok'), sure);
+    const sure = evre === 'bekle' ? HAREKET.acilisBekleme : evre === 'soluk' ? HAREKET.acilis : HAREKET.acilis / 2;
+    const z = setTimeout(() => setEvre(evre === 'bekle' ? 'arka' : evre === 'arka' ? 'on' : 'yok'), sure);
     return () => clearTimeout(z);
   }, [evre]);
   return evre;
@@ -101,7 +107,7 @@ function useCevirme(acik: boolean, cevir: boolean): Evre {
 
 // Takım simgesi: Kennard'ın simge kutusu (x, y) ortalı, boy kadar; hep dik (src/kart/kartOnu.ts)
 function Simge({ takim, x, y, boy }: { takim: Takim; x: number; y: number; boy: number }) {
-  return <path d={TAKIM_YOLU[takim]} transform={`translate(${x} ${y}) scale(${boy / SIMGE_KUTUSU})`} />;
+  return <path d={TAKIM_YOLU[takim]} transform={`translate(${x} ${y}) scale(${(boy / SIMGE_KUTUSU) * SIMGE_EN} ${boy / SIMGE_KUTUSU})`} />;
 }
 
 // Köşedeki değer: Kennard'ın çizgi harfleri, (x, y) ortalı, boy kadar
@@ -109,7 +115,7 @@ function Deger({ deger, x, y, boy }: { deger: number; x: number; y: number; boy:
   return (
     <path
       d={DEGER_YOLU[deger]}
-      transform={`translate(${x} ${y}) scale(${boy / DEGER_KUTUSU})`}
+      transform={`translate(${x} ${y}) scale(${(boy / DEGER_KUTUSU) * DEGER_EN} ${boy / DEGER_KUTUSU})`}
       className="kose-deger"
       fill="none"
       strokeWidth={DEGER_KALINLIK}
@@ -120,7 +126,7 @@ function Deger({ deger, x, y, boy }: { deger: number; x: number; y: number; boy:
 }
 
 // Değerin çizgi payıyla yarı genişliği (değer kutusunun oranı): 10 iki işaret, öbürleri tek
-const degerYariEn = (deger: number) => (deger === 10 ? 0.26 : 0.27) + DEGER_KALINLIK / DEGER_KUTUSU / 2;
+const degerYariEn = (deger: number) => ((deger === 10 ? 0.26 : 0.27) + DEGER_KALINLIK / DEGER_KUTUSU / 2) * DEGER_EN;
 
 // Sayı kartında simge boyu: en çok verilen boy; gövde kısalınca (Spider'ın üst üste binen kartı) küçülür, ama
 // hiçbir iki simge birbirine değmez (simgenin kendisi kutusunun %83'ü; aralarında ince boşluk kalır).
@@ -177,8 +183,8 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
     ...(evre === 'yok' ? {} : { '--cevir': `${evre === 'soluk' ? HAREKET.acilis : HAREKET.acilis / 2}ms` }),
     ...stil,
   } as CSSProperties;
-  const sinif = evre === 'yok' ? ekSinif : `${ekSinif ?? ''} cevir-${evre}`;
-  if (!kart.acik || evre === 'arka') {
+  const sinif = evre === 'yok' || evre === 'bekle' ? ekSinif : `${ekSinif ?? ''} cevir-${evre}`;
+  if (!kart.acik || evre === 'bekle' || evre === 'arka') {
     const secili = arka ?? deste;
     // Kulüp etkinliğiyle açılan arka (1 Aralık 2026): görseli gelene kadar kodla çizilen yer tutucu
     const etkinlik = etkinlikNo(secili);
@@ -206,10 +212,10 @@ export function KartYuzu({ kart, genislik, yukseklik = genislik * 1.42, stil, si
   const olcu = KOSE_ORAN[cesit] ?? KOSE_ORAN.iri;
   const kenar = genislik * KENAR;
   const degerBoy = genislik * olcu.deger;
-  const degerX = kenar + degerBoy * degerYariEn(kart.deger);
-  const degerY = kenar * 0.8 + degerBoy / 2;
+  const degerX = kenar + genislik * 0.015 + 1 + degerBoy * degerYariEn(kart.deger);
+  const degerY = kenar * 0.8 + 1 + degerBoy / 2;
   const simgeBoy = genislik * olcu.simge;
-  const simgeX = degerX + degerBoy * degerYariEn(kart.deger) + genislik * 0.02 + simgeBoy * 0.42;
+  const simgeX = degerX + degerBoy * degerYariEn(kart.deger) + genislik * 0.045 + simgeBoy * 0.3 * SIMGE_EN;
   const koseAlt = degerY + degerBoy / 2 + Math.max(kenar * 0.8, degerBoy * DEGER_KALINLIK / DEGER_KUTUSU);
   // Gövde köşenin altından başlar; masada üst üste binen kartta görünen şeridin de altından (yarım simge görünmez)
   const govdeUst = Math.max(koseAlt, Math.min(govdeUstu + genislik * 0.03, yukseklik * 0.6));

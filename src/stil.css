@@ -48,11 +48,11 @@ button:disabled { cursor: default; }
 .kart.dort-renk.takim-kupa { color: var(--on-kirmizi); }
 .kart.dort-renk.takim-karo { color: var(--kart-mavi); }
 .kart.dort-renk.takim-sinek { color: var(--kart-yesil); }
-.kart.arka { background: var(--kiremit); border: 2px solid var(--krem); }
-/* Renk geçişli arka (8 Aralık 2026; çizim src/kart/arkaCizimi.ts); ince krem kenar üst üste binen kartları ayırır */
-.kart.arka.gecis { background-color: var(--lacivert); background-size: 100% 100%; border: 1px solid var(--krem); }
+.kart.arka { background: var(--kiremit); border: 2px solid #fff; } /* kenar kartın önü gibi beyaz (Kemal, 1 Ocak 2027; önce kremdi) */
+/* Renk geçişli arka (8 Aralık 2026; çizim src/kart/arkaCizimi.ts); ince beyaz kenar üst üste binen kartları ayırır */
+.kart.arka.gecis { background-color: var(--lacivert); background-size: 100% 100%; border: 1px solid #fff; }
 /* Ön yüz (8 Aralık 2026, Kemal: "iç yüzler çok zayıf"): kalın köşe, dolgun çizilmiş simgeler; gövde SVG */
-.govde { fill: currentColor; stroke: none; display: block; position: absolute; inset: 0; }
+.govde { fill: currentColor; stroke: none; display: block; position: absolute; inset: -1px; }
 .govde .kose-deger { stroke: currentColor; }
 
 /* Açılış */
@@ -99,11 +99,11 @@ button:disabled { cursor: default; }
 /* Kart açılışı (Kemal, 5 Aralık): kapalı kart kendi dikey ekseninde döner; önce arka yüz yana döner,
    sonra ön yüz gelir. Süre --cevir (yarısı; ayar dosyası → hareket → acilis). "Hareketi azalt" açıksa
    dönme yok, kart yumuşakça belirir (KartYuzu.tsx). */
-.kart.cevir-arka { animation: cevir-arka var(--cevir, 150ms) ease-in both; }
-.kart.cevir-on { animation: cevir-on var(--cevir, 150ms) ease-out both; }
+.kart.cevir-arka { animation: cevir-arka var(--cevir, 210ms) cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+.kart.cevir-on { animation: cevir-on var(--cevir, 210ms) cubic-bezier(0.1, 0.5, 0.3, 1) both; }
 .kart.cevir-soluk { animation: cevir-soluk var(--cevir, 300ms) ease-out both; }
-@keyframes cevir-arka { from { transform: perspective(500px) rotateY(0deg); } to { transform: perspective(500px) rotateY(90deg) scale(1.04); } }
-@keyframes cevir-on { from { transform: perspective(500px) rotateY(-90deg) scale(1.04); } to { transform: perspective(500px) rotateY(0deg); } }
+@keyframes cevir-arka { from { transform: perspective(600px) rotateY(0deg); } to { transform: perspective(600px) translateY(-5%) rotateY(90deg) scale(1.08); } }
+@keyframes cevir-on { from { transform: perspective(600px) translateY(-5%) rotateY(-90deg) scale(1.08); } to { transform: perspective(600px) rotateY(0deg); } }
 @keyframes cevir-soluk { from { opacity: 0.35; } to { opacity: 1; } }
 /* Kurala uymayan taşıma: kart yerine döner ve hafifçe sallanır */
 .kart-yeri.reddedildi .kart { animation: sars 0.36s ease-in-out; }
@@ -402,7 +402,7 @@ button:disabled { cursor: default; }
    (marka kitinin yardımcı rengi), zor kiremit; karede 1, 2, 3 nokta da. Kart arkasının görseli gelene kadar
    kodla çizilen yer tutucu: lacivert zemin, kesik krem çerçeve, ortada etkinliğin sırası. */
 :root { --sessiz-bej: #bba591; }
-.kart.arka.etkinlik-arka { position: relative; background-color: var(--lacivert); background-size: cover; background-position: center; border: 1px solid var(--krem); box-sizing: border-box; }
+.kart.arka.etkinlik-arka { position: relative; background-color: var(--lacivert); background-size: cover; background-position: center; border: 1px solid #fff; box-sizing: border-box; }
 .etkinlik-arka-cerceve { position: absolute; display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(243, 239, 232, 0.7); border-radius: 6%; color: var(--krem); font-weight: 600; line-height: 1; }
 .etkinlik-kart-bilgi { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; opacity: 0.85; font-variant-numeric: tabular-nums; }
 .ana-kart.etkinlik-kart { border: none; text-align: left; font: inherit; color: var(--krem); }
@@ -880,3 +880,10 @@ body { touch-action: manipulation; }
 .acilis .yelpaze-alani { height: auto; flex: 0 1 auto; min-height: 110px; width: min(100%, 340px); aspect-ratio: 3.3 / 2.75; margin-bottom: 4px; }
 /* Çıkış sorusu */
 .cikis-kagidi .cikis-evet { margin-top: -2px; }
+
+/* Açılış ekranının gelişi (Kemal, 1 Ocak 2027: "kart açılışı daha hoş olurdu"): telefonun açılış ekranından sonra kartlar ortada
+   toplu durur, sırayla yelpazeye açılır; logo ve düğme yumuşakça belirir. Ekran ilk andan dokunulabilir. */
+.yelpaze-alani.acilan .kart { animation: yelpaze-acil 0.62s cubic-bezier(0.2, 0.85, 0.3, 1) backwards; animation-delay: calc(0.18s + var(--sira) * 0.055s); }
+@keyframes yelpaze-acil { from { transform: translate(var(--kx), var(--ky)) rotate(0deg) scale(0.92); } to { transform: rotate(var(--aci)) scale(1); } }
+.acilis-orta > :not(.yelpaze-alani), .sahne.acilis .acilis-alt { animation: belir 0.45s ease-out 0.42s backwards; }
+[data-hareket='az'] .yelpaze-alani.acilan .kart, [data-hareket='az'] .acilis-orta > *, [data-hareket='az'] .sahne.acilis .acilis-alt { animation: none; }

@@ -256,7 +256,7 @@ En yeni üstte.
 - **5 Aralık (Kemal'in dört isteği; öneri `ajans/kart-acilisi-otomatik-coz`):** (1) **Kart açılışı:**
   "pat diye açılıyor, makul bir kart açılışı olsun". Kapalı kart açılan her yerde (Spider ve klasikte üstteki
   kart kalkınca, klasikte desteden çekilince) kart kendi dikey ekseninde döner: önce arka yüz yana döner,
-  sonra ön yüz gelir; toplam 0,3 saniye (DENEME, ayar dosyası `hareket → acilis`). Telefonda "hareketi
+  sonra ön yüz gelir; toplam 0,42 saniye (1 Ocak 2027; önce 0,3; ayar dosyası `hareket → acilis`). Telefonda "hareketi
   azalt" açıksa dönmez, yalnız yumuşakça belirir. (2) **Otomatik çöz:** klasik solitaire'deki "Bitir"
   düğmesinin adı "Otomatik çöz" oldu (İngilizcesi "Auto-solve"); koşul aynı (bütün kartlar açık, deste ve
   açılanlar boş). Bu koşulda el her zaman kazanılır (1.3); düğme artık yalnız çözümün adımları kazanılmış

@@ -17,6 +17,11 @@ sonra "güzel mi". Kemal "şimdi" derse bir paket öne geçer.
 
 ## Neredeyiz
 
+- 1 Ocak 2027 (`ajans/hak-bitti-penceresi`; Kemal'in telefon yorumları): **beyaz kart, tıknaz sayılar, yumuşak açılış.** Uygulama simgesindeki ve
+  telefonun açılışındaki kartın zemini krem yerine beyaz; kart arkalarının kenarı da beyaz. Kartlardaki sayı ve harfler ile takım işaretleri boyu
+  değişmeden genişledi. Kart açılışı: dağıtımda bütün kartlar kapalı gelir, dağıtım bitince öndekiler soldan sağa birer birer döner; oyunda alttaki
+  kart, üstündeki uzaklaşınca kısa bir an sonra hafifçe kalkarak açılır (0,42 saniye, önce 0,3). Açılış ekranında kartlar ortadan yelpazeye açılır,
+  logo ve düğme yumuşakça belirir. "Animasyonları azalt" açıkken hareket yok. Bilgisayarda denendi; Android simülatöründe ve telefonda denenmedi.
 - 31 Aralık 2026 (`ajans/hak-bitti-penceresi`; Kemal): **hak bitti penceresi.** İpucu ya da Geri al hakkı bitince çıkan pencere açıkken süre durur, kapanınca
   kaldığı yerden sürer (reklam izlenirken zaten duruyordu). Bekleme sürerken, günün hakkı dolunca ya da reklam yokken ne kazanılacağı yazmaz; yalnız durum
   cümlesi kalır (web ve telefon). Bilgisayarda web ve taklit telefonla denendi; Android simülatöründe ve gerçek telefonda denenmedi. Kemal'in öbür
