@@ -102,6 +102,13 @@
           },
           "varsayilan": true
         },
+        "tiknaz": {
+          "ad": "Tıknaz",
+          "oyunda": true,
+          "acilis": {
+            "tur": "hep"
+          }
+        },
         "klasik": {
           "ad": "Klasik resimli",
           "oyunda": true,

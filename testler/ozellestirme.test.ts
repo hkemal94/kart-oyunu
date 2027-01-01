@@ -52,7 +52,7 @@ test('masa: her renk bir seçenek, seçili olan ayardaki renk (5 Aralık)', () =
 });
 
 test('kartın önü: üç tarz açık (Düzada özel yalnız ekranda, kilitli); seçili olan ayardaki tarz (8 Aralık 2026)', () => {
-  assert.deepEqual(OZEL_SECENEKLER.on.map((s) => s.id), ['iri', 'klasik', 'duz']);
+  assert.deepEqual(OZEL_SECENEKLER.on.map((s) => s.id), ['iri', 'tiknaz', 'klasik', 'duz']);
   assert.ok(OZEL_SECENEKLER.on.every(acikMi));
   assert.equal(seciliId('on', 'surek'), 'iri');
   assert.equal(seciliId('on', 'surek', 'lacivert', 'duz'), 'duz');
